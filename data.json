@@ -13,20 +13,20 @@
   },
   {
    "sira": 2,
-   "plaka": 13,
-   "il": "Bitlis",
+   "plaka": 37,
+   "il": "Kastamonu",
    "oy": 1
   },
   {
    "sira": 3,
-   "plaka": 42,
-   "il": "Konya",
+   "plaka": 61,
+   "il": "Trabzon",
    "oy": 1
   },
   {
    "sira": 4,
-   "plaka": 1,
-   "il": "Adana",
+   "plaka": 21,
+   "il": "Diyarbakır",
    "oy": 1
   },
   {
@@ -43,7 +43,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 4
+   "sira": 8
   },
   {
    "plaka": 2,
@@ -129,7 +129,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 2
+   "sira": 6
   },
   {
    "plaka": 14,
@@ -187,7 +187,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 6
+   "sira": 4
   },
   {
    "plaka": 22,
@@ -301,7 +301,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 7
+   "sira": 2
   },
   {
    "plaka": 38,
@@ -337,7 +337,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 3
+   "sira": 7
   },
   {
    "plaka": 43,
@@ -473,7 +473,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 8
+   "sira": 3
   },
   {
    "plaka": 62,
@@ -632,20 +632,20 @@
    },
    {
     "sira": 2,
-    "plaka": 13,
-    "il": "Bitlis",
+    "plaka": 37,
+    "il": "Kastamonu",
     "oy": 1
    },
    {
     "sira": 3,
-    "plaka": 42,
-    "il": "Konya",
+    "plaka": 61,
+    "il": "Trabzon",
     "oy": 1
    },
    {
     "sira": 4,
-    "plaka": 1,
-    "il": "Adana",
+    "plaka": 21,
+    "il": "Diyarbakır",
     "oy": 1
    },
    {
@@ -660,7 +660,7 @@
     1,
     1,
     0,
-    4
+    8
    ],
    "12": [
     2,
@@ -672,7 +672,7 @@
     1,
     1,
     0,
-    2
+    6
    ],
    "16": [
     1,
@@ -684,7 +684,7 @@
     1,
     1,
     0,
-    6
+    4
    ],
    "33": [
     1,
@@ -696,13 +696,13 @@
     1,
     1,
     0,
-    7
+    2
    ],
    "42": [
     1,
     1,
     0,
-    3
+    7
    ],
    "55": [
     1,
@@ -714,7 +714,7 @@
     1,
     1,
     0,
-    8
+    3
    ],
    "65": [
     1,
@@ -726,8 +726,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-11",
- "guncelleme": "2026-12-11T15:55:09+03:00",
- "guncelleme_metin": "11.12.2026 15:55",
+ "guncelleme": "2026-12-11T15:56:14+03:00",
+ "guncelleme_metin": "11.12.2026 15:56",
  "yorum": "Bingöl 2 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Bingöl! Daha 69 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
