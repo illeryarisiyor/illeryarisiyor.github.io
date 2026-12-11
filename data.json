@@ -1,0 +1,855 @@
+{
+ "guncelleme": "2026-12-11T11:37:30+03:00",
+ "guncelleme_metin": "11.12.2026 11:37",
+ "toplam_oy": 12,
+ "youtube_oy": 11,
+ "tiktok_oy": 1,
+ "oy_alan_il": 11,
+ "lider": "Bingöl",
+ "ilk5": [
+  {
+   "sira": 1,
+   "plaka": 12,
+   "il": "Bingöl",
+   "oy": 2
+  },
+  {
+   "sira": 2,
+   "plaka": 13,
+   "il": "Bitlis",
+   "oy": 1
+  },
+  {
+   "sira": 3,
+   "plaka": 42,
+   "il": "Konya",
+   "oy": 1
+  },
+  {
+   "sira": 4,
+   "plaka": 1,
+   "il": "Adana",
+   "oy": 1
+  },
+  {
+   "sira": 5,
+   "plaka": 16,
+   "il": "Bursa",
+   "oy": 1
+  }
+ ],
+ "iller": [
+  {
+   "plaka": 1,
+   "il": "Adana",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 4
+  },
+  {
+   "plaka": 2,
+   "il": "Adıyaman",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 3,
+   "il": "Afyonkarahisar",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 4,
+   "il": "Ağrı",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 5,
+   "il": "Amasya",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 6,
+   "il": "Ankara",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 7,
+   "il": "Antalya",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 8,
+   "il": "Artvin",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 9,
+   "il": "Aydın",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 10,
+   "il": "Balıkesir",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 11,
+   "il": "Bilecik",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 12,
+   "il": "Bingöl",
+   "oy": 2,
+   "youtube": 2,
+   "tiktok": 0,
+   "sira": 1
+  },
+  {
+   "plaka": 13,
+   "il": "Bitlis",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 2
+  },
+  {
+   "plaka": 14,
+   "il": "Bolu",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 15,
+   "il": "Burdur",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 16,
+   "il": "Bursa",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 5
+  },
+  {
+   "plaka": 17,
+   "il": "Çanakkale",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 18,
+   "il": "Çankırı",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 19,
+   "il": "Çorum",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 20,
+   "il": "Denizli",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 21,
+   "il": "Diyarbakır",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 6
+  },
+  {
+   "plaka": 22,
+   "il": "Edirne",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 23,
+   "il": "Elazığ",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 24,
+   "il": "Erzincan",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 25,
+   "il": "Erzurum",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 26,
+   "il": "Eskişehir",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 27,
+   "il": "Gaziantep",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 28,
+   "il": "Giresun",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 29,
+   "il": "Gümüşhane",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 30,
+   "il": "Hakkari",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 31,
+   "il": "Hatay",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 32,
+   "il": "Isparta",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 33,
+   "il": "Mersin",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 10
+  },
+  {
+   "plaka": 34,
+   "il": "İstanbul",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 35,
+   "il": "İzmir",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 36,
+   "il": "Kars",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 37,
+   "il": "Kastamonu",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 7
+  },
+  {
+   "plaka": 38,
+   "il": "Kayseri",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 39,
+   "il": "Kırklareli",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 40,
+   "il": "Kırşehir",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 41,
+   "il": "Kocaeli",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 42,
+   "il": "Konya",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 3
+  },
+  {
+   "plaka": 43,
+   "il": "Kütahya",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 44,
+   "il": "Malatya",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 45,
+   "il": "Manisa",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 46,
+   "il": "Kahramanmaraş",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 47,
+   "il": "Mardin",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 48,
+   "il": "Muğla",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 49,
+   "il": "Muş",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 50,
+   "il": "Nevşehir",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 51,
+   "il": "Niğde",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 52,
+   "il": "Ordu",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 53,
+   "il": "Rize",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 54,
+   "il": "Sakarya",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 55,
+   "il": "Samsun",
+   "oy": 1,
+   "youtube": 0,
+   "tiktok": 1,
+   "sira": 9
+  },
+  {
+   "plaka": 56,
+   "il": "Siirt",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 57,
+   "il": "Sinop",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 58,
+   "il": "Sivas",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 59,
+   "il": "Tekirdağ",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 60,
+   "il": "Tokat",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 61,
+   "il": "Trabzon",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 8
+  },
+  {
+   "plaka": 62,
+   "il": "Tunceli",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 63,
+   "il": "Şanlıurfa",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 64,
+   "il": "Uşak",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 65,
+   "il": "Van",
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 11
+  },
+  {
+   "plaka": 66,
+   "il": "Yozgat",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 67,
+   "il": "Zonguldak",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 68,
+   "il": "Aksaray",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 69,
+   "il": "Bayburt",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 70,
+   "il": "Karaman",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 71,
+   "il": "Kırıkkale",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 72,
+   "il": "Batman",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 73,
+   "il": "Şırnak",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 74,
+   "il": "Bartın",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 75,
+   "il": "Ardahan",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 76,
+   "il": "Iğdır",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 77,
+   "il": "Yalova",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 78,
+   "il": "Karabük",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 79,
+   "il": "Kilis",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 80,
+   "il": "Osmaniye",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  },
+  {
+   "plaka": 81,
+   "il": "Düzce",
+   "oy": 0,
+   "youtube": 0,
+   "tiktok": 0
+  }
+ ],
+ "gunluk": {
+  "gun": "2026-12-10",
+  "gun_metin": "10.12.2026",
+  "toplam_oy": 12,
+  "oy_alan_il": 11,
+  "sampiyon": "Bingöl",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 12,
+    "il": "Bingöl",
+    "oy": 2
+   },
+   {
+    "sira": 2,
+    "plaka": 13,
+    "il": "Bitlis",
+    "oy": 1
+   },
+   {
+    "sira": 3,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 1
+   },
+   {
+    "sira": 4,
+    "plaka": 1,
+    "il": "Adana",
+    "oy": 1
+   },
+   {
+    "sira": 5,
+    "plaka": 16,
+    "il": "Bursa",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "1": [
+    1,
+    1,
+    0,
+    4
+   ],
+   "12": [
+    2,
+    2,
+    0,
+    1
+   ],
+   "13": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "16": [
+    1,
+    1,
+    0,
+    5
+   ],
+   "21": [
+    1,
+    1,
+    0,
+    6
+   ],
+   "33": [
+    1,
+    1,
+    0,
+    10
+   ],
+   "37": [
+    1,
+    1,
+    0,
+    7
+   ],
+   "42": [
+    1,
+    1,
+    0,
+    3
+   ],
+   "55": [
+    1,
+    0,
+    1,
+    9
+   ],
+   "61": [
+    1,
+    1,
+    0,
+    8
+   ],
+   "65": [
+    1,
+    1,
+    0,
+    11
+   ]
+  }
+ },
+ "yukselen": null,
+ "gun": "2026-12-11",
+ "yorum": "Bingöl 2 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Bingöl! Daha 70 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "isteyenler": {
+  "Bitlis": {
+   "adlar": [
+    {
+     "ad": "@nuraydulkadir3073",
+     "p": "yt",
+     "link": "https://www.youtube.com/@nuraydulkadir3073"
+    }
+   ],
+   "fazla": 0
+  },
+  "Konya": {
+   "adlar": [
+    {
+     "ad": "@EylülelifYaman",
+     "p": "yt",
+     "link": "https://www.youtube.com/@EylülelifYaman"
+    }
+   ],
+   "fazla": 0
+  },
+  "Kastamonu": {
+   "adlar": [
+    {
+     "ad": "@HuseyinKara-m2b",
+     "p": "yt",
+     "link": "https://www.youtube.com/@HuseyinKara-m2b"
+    }
+   ],
+   "fazla": 0
+  },
+  "Diyarbakır": {
+   "adlar": [
+    {
+     "ad": "@selahattinSavaş-b4m",
+     "p": "yt",
+     "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+    }
+   ],
+   "fazla": 0
+  },
+  "Bursa": {
+   "adlar": [
+    {
+     "ad": "@komikçoçuk-g1e",
+     "p": "yt",
+     "link": "https://www.youtube.com/@komikçoçuk-g1e"
+    }
+   ],
+   "fazla": 0
+  },
+  "Bingöl": {
+   "adlar": [
+    {
+     "ad": "@Oyunberat-e9i",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Oyunberat-e9i"
+    },
+    {
+     "ad": "@Şeymamina-d9t",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Şeymamina-d9t"
+    }
+   ],
+   "fazla": 0
+  },
+  "Adana": {
+   "adlar": [
+    {
+     "ad": "@FethiYağız",
+     "p": "yt",
+     "link": "https://www.youtube.com/@FethiYağız"
+    }
+   ],
+   "fazla": 0
+  },
+  "Trabzon": {
+   "adlar": [
+    {
+     "ad": "@incisavas1667",
+     "p": "yt",
+     "link": "https://www.youtube.com/@incisavas1667"
+    }
+   ],
+   "fazla": 0
+  },
+  "Samsun": {
+   "adlar": [
+    {
+     "ad": "@helpy607",
+     "p": "tt",
+     "link": "https://www.tiktok.com/@helpy607"
+    }
+   ],
+   "fazla": 0
+  },
+  "Mersin": {
+   "adlar": [
+    {
+     "ad": "@AsyaOrakçı",
+     "p": "yt",
+     "link": "https://www.youtube.com/@AsyaOrakçı"
+    }
+   ],
+   "fazla": 0
+  },
+  "Van": {
+   "adlar": [
+    {
+     "ad": "@wearecrushboysFAN-k6b",
+     "p": "yt",
+     "link": "https://www.youtube.com/@wearecrushboysFAN-k6b"
+    }
+   ],
+   "fazla": 0
+  }
+ },
+ "lider_video": {
+  "url": "https://youtube.com/shorts/fUroA-WtULQ",
+  "tur": "video"
+ },
+ "bugun_bolum": {
+  "zaman": "2026-12-11T19:00:00+03:00"
+ }
+}
