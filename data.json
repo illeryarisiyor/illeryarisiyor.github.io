@@ -1,10 +1,8 @@
 {
- "guncelleme": "2026-12-11T15:38:00+03:00",
- "guncelleme_metin": "11.12.2026 15:38",
- "toplam_oy": 12,
+ "toplam_oy": 13,
  "youtube_oy": 11,
- "tiktok_oy": 1,
- "oy_alan_il": 11,
+ "tiktok_oy": 2,
+ "oy_alan_il": 12,
  "lider": "Bingöl",
  "ilk5": [
   {
@@ -379,9 +377,10 @@
   {
    "plaka": 48,
    "il": "Muğla",
-   "oy": 0,
+   "oy": 1,
    "youtube": 0,
-   "tiktok": 0
+   "tiktok": 1,
+   "sira": 12
   },
   {
    "plaka": 49,
@@ -727,7 +726,9 @@
  },
  "yukselen": null,
  "gun": "2026-12-11",
- "yorum": "Bingöl 2 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Bingöl! Daha 70 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-11T15:55:09+03:00",
+ "guncelleme_metin": "11.12.2026 15:55",
+ "yorum": "Bingöl 2 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Bingöl! Daha 69 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -814,16 +815,6 @@
    ],
    "fazla": 0
   },
-  "Samsun": {
-   "adlar": [
-    {
-     "ad": "@helpy607",
-     "p": "tt",
-     "link": "https://www.tiktok.com/@helpy607"
-    }
-   ],
-   "fazla": 0
-  },
   "Mersin": {
    "adlar": [
     {
@@ -840,6 +831,26 @@
      "ad": "@wearecrushboysFAN-k6b",
      "p": "yt",
      "link": "https://www.youtube.com/@wearecrushboysFAN-k6b"
+    }
+   ],
+   "fazla": 0
+  },
+  "Samsun": {
+   "adlar": [
+    {
+     "ad": "@helpy607",
+     "p": "tt",
+     "link": "https://www.tiktok.com/@helpy607"
+    }
+   ],
+   "fazla": 0
+  },
+  "Muğla": {
+   "adlar": [
+    {
+     "ad": "@minecraft.fan4848",
+     "p": "tt",
+     "link": "https://www.tiktok.com/@minecraft.fan4848"
     }
    ],
    "fazla": 0
