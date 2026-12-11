@@ -148,13 +148,15 @@ function color(o,mx){if(!o)return EMPTY;const k=mx<=1?0:Math.sqrt((o-1)/(mx-1)),
 
 // Konfeti: lider ilin uzerinde kisa patlama (sayfa acilinca ve lidere dokununca). Hareket azaltma tercihi varsa yok.
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function konfeti(el){if(RM||!el)return;const cv=document.getElementById('konfeti'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
-  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-  const b=el.getBoundingClientRect(),ox=b.left+b.width/2,oy=b.top+b.height/2,C=['#FFD23F','#FF8A3D','#E8322A','#B6FF6E','#5CE1E6','#C77DFF','#fff'];
-  const P=Array.from({length:90},()=>{const a=-Math.PI/2+(Math.random()-.5)*2.4,v=4+Math.random()*7;return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,s:3+Math.random()*4,c:C[Math.random()*C.length|0],w:Math.random()*.3}});
-  const t0=performance.now();(function f(t){const k=(t-t0)/1400;ctx.clearRect(0,0,innerWidth,innerHeight);if(k>=1)return;
-    P.forEach(p=>{p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.w;ctx.save();ctx.globalAlpha=1-k*k;ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
-    requestAnimationFrame(f)})(t0)}
+let KP=[],KR=false;
+function konfeti(el,tekrar=1){if(RM||!el)return;for(let i=0;i<tekrar;i++)setTimeout(()=>patla(el),i*650)}
+function patla(el){const cv=document.getElementById('konfeti'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
+  if(!KR){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+  const b=el.getBoundingClientRect(),ox=b.left+b.width/2,oy=b.top+b.height/2,C=['#FFD23F','#FF8A3D','#E8322A','#B6FF6E','#5CE1E6','#C77DFF','#fff'],t0=performance.now();
+  for(let i=0;i<80;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=4+Math.random()*7;KP.push({t0,x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,s:3+Math.random()*4,c:C[Math.random()*C.length|0],w:Math.random()*.3})}
+  if(KR)return;KR=true;(function f(t){ctx.clearRect(0,0,innerWidth,innerHeight);KP=KP.filter(p=>t-p.t0<1400);
+    KP.forEach(p=>{const k=(t-p.t0)/1400;p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.w;ctx.save();ctx.globalAlpha=1-k*k;ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+    if(KP.length)requestAnimationFrame(f);else{KR=false;ctx.clearRect(0,0,innerWidth,innerHeight)}})(t0)}
 Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now()).then(r=>r.json())]).then(([g,d])=>{
   const svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg',base={};
   d.iller.forEach(x=>base[x.plaka]=x);
@@ -228,7 +230,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     const o=V[mode].oy(p);tip.textContent=`${base[p].il}: ${o.oy} oy`+(o.sira?` · ${o.sira}. sırada`:'');tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'});
   svg.addEventListener('mouseleave',()=>tip.style.display='none');
   paint();
-  setTimeout(()=>{const l=V[mode].ilk5[0];if(l)konfeti(paths[l.plaka])},450);
+  setTimeout(()=>{const l=V[mode].ilk5[0];if(l)konfeti(paths[l.plaka],3)},450);
 }).catch(()=>{document.getElementById('yorum').textContent='Harita şu an yüklenemedi evladım, birazdan tekrar dene.'});
 </script>
 </body>
