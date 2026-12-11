@@ -1,6 +1,6 @@
 name: Harita guncelle
 # Bilgisayar kapaliyken de calisir: YouTube yorumlarindan il oylarini okur, haritayi ve gunun sampiyonunu gunceller.
-# Saatler UTC (TSI = UTC+3): 00:40, 04:40, 08:40, 12:40, 16:40, 20:40 TSI ve gece yarisi icin 00:05 TSI.
+# Saatler UTC (TSI = UTC+3): 00:40, 04:40, 08:40, 12:40, 16:40, 20:40 TSI ve gece yarisi icin 00:05 TSI. (zamanlama yeniden kaydedildi 12 Ara)
 on:
   schedule:
     - cron: '40 1,5,9,13,17,21 * * *'
