@@ -1,38 +1,38 @@
 {
- "toplam_oy": 13,
- "youtube_oy": 11,
+ "toplam_oy": 18,
+ "youtube_oy": 16,
  "tiktok_oy": 2,
- "oy_alan_il": 12,
+ "oy_alan_il": 14,
  "lider": "Bingöl",
  "ilk5": [
   {
    "sira": 1,
    "plaka": 12,
    "il": "Bingöl",
-   "oy": 2
+   "oy": 3
   },
   {
    "sira": 2,
+   "plaka": 65,
+   "il": "Van",
+   "oy": 2
+  },
+  {
+   "sira": 3,
+   "plaka": 13,
+   "il": "Bitlis",
+   "oy": 2
+  },
+  {
+   "sira": 4,
    "plaka": 37,
    "il": "Kastamonu",
    "oy": 1
   },
   {
-   "sira": 3,
+   "sira": 5,
    "plaka": 61,
    "il": "Trabzon",
-   "oy": 1
-  },
-  {
-   "sira": 4,
-   "plaka": 21,
-   "il": "Diyarbakır",
-   "oy": 1
-  },
-  {
-   "sira": 5,
-   "plaka": 16,
-   "il": "Bursa",
    "oy": 1
   }
  ],
@@ -43,7 +43,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 2,
@@ -118,18 +118,18 @@
   {
    "plaka": 12,
    "il": "Bingöl",
-   "oy": 2,
-   "youtube": 2,
+   "oy": 3,
+   "youtube": 3,
    "tiktok": 0,
    "sira": 1
   },
   {
    "plaka": 13,
    "il": "Bitlis",
-   "oy": 1,
-   "youtube": 1,
+   "oy": 2,
+   "youtube": 2,
    "tiktok": 0,
-   "sira": 6
+   "sira": 3
   },
   {
    "plaka": 14,
@@ -151,7 +151,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 5
+   "sira": 7
   },
   {
    "plaka": 17,
@@ -187,7 +187,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 4
+   "sira": 6
   },
   {
    "plaka": 22,
@@ -213,9 +213,10 @@
   {
    "plaka": 25,
    "il": "Erzurum",
-   "oy": 0,
-   "youtube": 0,
-   "tiktok": 0
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 13
   },
   {
    "plaka": 26,
@@ -272,7 +273,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 10
+   "sira": 11
   },
   {
    "plaka": 34,
@@ -301,7 +302,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 2
+   "sira": 4
   },
   {
    "plaka": 38,
@@ -337,7 +338,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 7
+   "sira": 8
   },
   {
    "plaka": 43,
@@ -370,9 +371,10 @@
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 0,
-   "youtube": 0,
-   "tiktok": 0
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 14
   },
   {
    "plaka": 48,
@@ -430,7 +432,7 @@
    "oy": 1,
    "youtube": 0,
    "tiktok": 1,
-   "sira": 9
+   "sira": 10
   },
   {
    "plaka": 56,
@@ -473,7 +475,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 3
+   "sira": 5
   },
   {
    "plaka": 62,
@@ -499,10 +501,10 @@
   {
    "plaka": 65,
    "il": "Van",
-   "oy": 1,
-   "youtube": 1,
+   "oy": 2,
+   "youtube": 2,
    "tiktok": 0,
-   "sira": 11
+   "sira": 2
   },
   {
    "plaka": 66,
@@ -618,55 +620,49 @@
   }
  ],
  "gunluk": {
-  "gun": "2026-12-10",
-  "gun_metin": "10.12.2026",
-  "toplam_oy": 12,
-  "oy_alan_il": 11,
-  "sampiyon": "Bingöl",
+  "gun": "2026-12-11",
+  "gun_metin": "11.12.2026",
+  "toplam_oy": 6,
+  "oy_alan_il": 6,
+  "sampiyon": "Muğla",
   "ilk5": [
    {
     "sira": 1,
-    "plaka": 12,
-    "il": "Bingöl",
-    "oy": 2
+    "plaka": 48,
+    "il": "Muğla",
+    "oy": 1
    },
    {
     "sira": 2,
-    "plaka": 37,
-    "il": "Kastamonu",
+    "plaka": 25,
+    "il": "Erzurum",
     "oy": 1
    },
    {
     "sira": 3,
-    "plaka": 61,
-    "il": "Trabzon",
+    "plaka": 65,
+    "il": "Van",
     "oy": 1
    },
    {
     "sira": 4,
-    "plaka": 21,
-    "il": "Diyarbakır",
+    "plaka": 12,
+    "il": "Bingöl",
     "oy": 1
    },
    {
     "sira": 5,
-    "plaka": 16,
-    "il": "Bursa",
+    "plaka": 47,
+    "il": "Mardin",
     "oy": 1
    }
   ],
   "oylar": {
-   "1": [
-    1,
-    1,
-    0,
-    8
-   ],
    "12": [
-    2,
-    2,
+    1,
+    1,
     0,
-    1
+    4
    ],
    "13": [
     1,
@@ -674,61 +670,41 @@
     0,
     6
    ],
-   "16": [
-    1,
-    1,
-    0,
-    5
-   ],
-   "21": [
-    1,
-    1,
-    0,
-    4
-   ],
-   "33": [
-    1,
-    1,
-    0,
-    10
-   ],
-   "37": [
+   "25": [
     1,
     1,
     0,
     2
    ],
-   "42": [
+   "47": [
     1,
     1,
     0,
-    7
+    5
    ],
-   "55": [
+   "48": [
     1,
     0,
     1,
-    9
-   ],
-   "61": [
-    1,
-    1,
-    0,
-    3
+    1
    ],
    "65": [
     1,
     1,
     0,
-    11
+    3
    ]
   }
  },
- "yukselen": null,
- "gun": "2026-12-11",
- "guncelleme": "2026-12-11T16:05:34+03:00",
- "guncelleme_metin": "11.12.2026 16:05",
- "yorum": "Bingöl 2 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Bingöl! Daha 69 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "yukselen": {
+  "plaka": 48,
+  "il": "Muğla",
+  "artis": 1
+ },
+ "gun": "2026-12-12",
+ "guncelleme": "2026-12-12T02:57:21+03:00",
+ "guncelleme_metin": "12.12.2026 02:57",
+ "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Muğla, bir günde 1 oy topladı! Daha 67 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -736,6 +712,11 @@
      "ad": "@nuraydulkadir3073",
      "p": "yt",
      "link": "https://www.youtube.com/@nuraydulkadir3073"
+    },
+    {
+     "ad": "@YarenTemelli-o1w2q",
+     "p": "yt",
+     "link": "https://www.youtube.com/@YarenTemelli-o1w2q"
     }
    ],
    "fazla": 0
@@ -791,6 +772,11 @@
      "ad": "@Şeymamina-d9t",
      "p": "yt",
      "link": "https://www.youtube.com/@Şeymamina-d9t"
+    },
+    {
+     "ad": "@HanzalaÖzdemir-c5d",
+     "p": "yt",
+     "link": "https://www.youtube.com/@HanzalaÖzdemir-c5d"
     }
    ],
    "fazla": 0
@@ -831,6 +817,11 @@
      "ad": "@wearecrushboysFAN-k6b",
      "p": "yt",
      "link": "https://www.youtube.com/@wearecrushboysFAN-k6b"
+    },
+    {
+     "ad": "@MUSTİ_REXSGRUPOFFİCAL",
+     "p": "yt",
+     "link": "https://www.youtube.com/@MUSTİ_REXSGRUPOFFİCAL"
     }
    ],
    "fazla": 0
@@ -854,17 +845,36 @@
     }
    ],
    "fazla": 0
+  },
+  "Mardin": {
+   "adlar": [
+    {
+     "ad": "@metinsavas7375",
+     "p": "yt",
+     "link": "https://www.youtube.com/@metinsavas7375"
+    }
+   ],
+   "fazla": 0
+  },
+  "Erzurum": {
+   "adlar": [
+    {
+     "ad": "@MUSTİ_REXSGRUPOFFİCAL",
+     "p": "yt",
+     "link": "https://www.youtube.com/@MUSTİ_REXSGRUPOFFİCAL"
+    }
+   ],
+   "fazla": 0
   }
  },
  "lider_video": {
   "url": "https://youtube.com/shorts/fUroA-WtULQ",
   "tur": "video"
  },
- "bugun_bolum": {
-  "zaman": "2026-12-11T19:00:00+03:00"
- },
+ "bugun_bolum": null,
  "listeler": {
   "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
+  "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
   "İller Kapışıyor": "https://www.youtube.com/playlist?list=PLMEZ2S98BX1I"
  }
 }
