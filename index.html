@@ -9,6 +9,7 @@
 <meta property="og:description" content="Hangi il önde? Hamiyet Teyze'nin haritası 4 saatte bir güncellenir.">
 <meta property="og:image" content="hamiyet.jpg">
 <link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="ortak.css">
 <style>
 @font-face{font-family:Fredoka;src:url(fredoka.ttf) format("truetype");font-weight:700;font-display:swap}
 :root{--bg:#1C1236;--bg2:#2A1B4E;--card:#241544;--ink:#1E122E;--yel:#FFD23F;--gold:#FFC828;--red:#E5251E;--txt:#F4EEFF;--mut:#BFB2DA;--line:#3D2A66}
@@ -81,11 +82,28 @@ footer a{color:var(--mut)}
 .pb:disabled{opacity:.35;cursor:default}
 .ara{width:100%;max-width:320px;margin:8px 0 2px;padding:8px 12px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:#2a1640;font-size:15px}
 .btn.pasif{opacity:.7;cursor:default;box-shadow:0 5px 0 var(--ink)}
+.seriserit{margin-top:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seriserit .ss-b{color:var(--yel);font-size:20px;margin-right:6px}
+.seriserit a{background:#3C2660;border:3px solid var(--ink);border-radius:999px;padding:5px 12px;color:var(--txt);text-decoration:none;font-size:15px}
+.seriserit a:hover{background:#56388a}
+.seriserit small{color:var(--yel);margin-left:4px}
 .close{float:right;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer;line-height:1}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.legend .bar{flex-basis:70px}.host img{width:70px;height:70px}}
 </style>
 </head>
 <body>
+<nav class="ust">
+  <div class="ust-ic">
+    <a class="logo h" href="./">İller Yarışıyor</a>
+    <div class="menu">
+      <a href="./" aria-current="page">Harita</a>
+      <a href="hakkinda.html#seriler">Seriler</a>
+      <a href="hakkinda.html#yayin-akisi">Yayın akışı</a>
+      <a href="hakkinda.html">Hakkında</a>
+      <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
+    </div>
+  </div>
+</nav>
 <div class="wrap">
   <header>
     <h1 class="h">İL YARIŞI HARİTASI</h1>
@@ -121,6 +139,13 @@ footer a{color:var(--mut)}
     </div>
   </div>
 
+  <div class="card seriserit">
+    <div class="h ss-b">Seriler</div>
+    <a href="hakkinda.html#seriler">🍲 İller Yarışıyor</a><a href="hakkinda.html#seriler">🥊 İller Kapışıyor</a><a href="hakkinda.html#seriler">🏆 Önde Kim?</a>
+    <a href="hakkinda.html#seriler">🎤 İl Sesi <small>10 Ocak</small></a><a href="hakkinda.html#seriler">🗣️ Şive Düellosu <small>11 Ocak</small></a>
+    <a href="hakkinda.html#seriler">⚖️ İller Divanı <small>Ocak</small></a><a href="hakkinda.html#seriler">✨ Altın Kutu <small>Şubat</small></a>
+  </div>
+
   <div class="card how">
     <h2 class="h">İlini nasıl öne çıkarırsın?</h2>
     <ol>
@@ -131,11 +156,16 @@ footer a{color:var(--mut)}
     <p class="more" style="margin:10px 0 0">Adının listede görünmesini istemiyorsan yorumlarda “listeden çıkar” yazman yeterli, bir sonraki güncellemede kaldırılır.</p>
   </div>
 
-  <footer>
-    İller Yarışıyor · Hamiyet Teyze ve 81 il · <a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">youtube.com/@illeryarisiyor</a><br>
-    Harita sınırları: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> / © OpenStreetMap katkıcıları (CC BY-SA)
-  </footer>
+
 </div>
+<footer class="alt">
+  <div class="alt-ic">
+    <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
+    <div><a href="./">Harita</a> · <a href="hakkinda.html#seriler">Seriler</a> · <a href="hakkinda.html#yayin-akisi">Yayın akışı</a> · <a href="hakkinda.html">Hakkında</a></div>
+    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@dawnprompt" target="_blank" rel="noopener">TikTok</a></div>
+  </div>
+  <div class="telif">© 2026 İller Yarışıyor · Harita sınırları: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> / © OpenStreetMap katkıcıları (CC BY-SA)</div>
+</footer>
 <div id="tip"></div>
 <canvas id="konfeti" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:6"></canvas>
 
