@@ -86,6 +86,7 @@ footer a{color:var(--mut)}
 .seriserit .ss-b{color:var(--yel);font-size:20px;margin-right:6px}
 .seriserit a{background:#3C2660;border:3px solid var(--ink);border-radius:999px;padding:5px 12px;color:var(--txt);text-decoration:none;font-size:15px}
 .seriserit a:hover{background:#56388a}
+.seriserit a.kapali{cursor:default;opacity:.75}
 .seriserit small{color:var(--yel);margin-left:4px}
 .close{float:right;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer;line-height:1}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.legend .bar{flex-basis:70px}.host img{width:70px;height:70px}}
@@ -141,9 +142,9 @@ footer a{color:var(--mut)}
 
   <div class="card seriserit">
     <div class="h ss-b">Seriler</div>
-    <a href="hakkinda.html#seriler">🍲 İller Yarışıyor</a><a href="hakkinda.html#seriler">🥊 İller Kapışıyor</a><a href="hakkinda.html#seriler">🏆 Önde Kim?</a>
-    <a href="hakkinda.html#seriler">🎤 İl Sesi <small>10 Ocak</small></a><a href="hakkinda.html#seriler">🗣️ Şive Düellosu <small>11 Ocak</small></a>
-    <a href="hakkinda.html#seriler">⚖️ İller Divanı <small>Ocak</small></a><a href="hakkinda.html#seriler">✨ Altın Kutu <small>Şubat</small></a>
+    <a href="hakkinda.html#seriler" data-seri="İller Yarışıyor" data-yayinda="1">🍲 İller Yarışıyor</a><a href="hakkinda.html#seriler" data-seri="İller Kapışıyor" data-yayinda="1">🥊 İller Kapışıyor</a><a href="hakkinda.html#seriler" data-seri="Önde Kim?" data-yayinda="1">🏆 Önde Kim?</a>
+    <a href="hakkinda.html#seriler" data-seri="İl Sesi" data-yayinda="0">🎤 İl Sesi <small>10 Ocak</small></a><a href="hakkinda.html#seriler" data-seri="Şive Düellosu" data-yayinda="0">🗣️ Şive Düellosu <small>11 Ocak</small></a>
+    <a href="hakkinda.html#seriler" data-seri="İller Divanı" data-yayinda="0">⚖️ İller Divanı <small>Ocak</small></a><a href="hakkinda.html#seriler" data-seri="Altın Kutu" data-yayinda="0">✨ Altın Kutu <small>Şubat</small></a>
   </div>
 
   <div class="card how">
@@ -262,6 +263,13 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
   paint();
   setTimeout(()=>{const l=V[mode].ilk5[0];if(l)konfeti(paths[l.plaka],3)},450);
 }).catch(()=>{document.getElementById('yorum').textContent='Harita şu an yüklenemedi evladım, birazdan tekrar dene.'});
+</script>
+<script>
+// Seri baglantilari: kanalin herkese acik oynatma listesi varsa oraya; yoksa yayindaki seri kanal Shorts'una, gelecek seri tiklanmaz.
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{const L=d.listeler||{};
+  document.querySelectorAll('[data-seri]').forEach(el=>{const ad=el.dataset.seri,yayinda=el.dataset.yayinda==='1',u=L[ad]||(yayinda?'https://www.youtube.com/@illeryarisiyor/shorts':null);
+    if(!u){el.removeAttribute('href');el.classList.add('kapali');return}
+    if(el.tagName==='A'){el.href=u;el.target='_blank';el.rel='noopener'}else{el.classList.add('tik');el.onclick=()=>window.open(u,'_blank','noopener');el.setAttribute('role','link');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')el.onclick()};el.title=L[ad]?'Oynatma listesini aç':'Kanalda izle'}})}).catch(()=>{});
 </script>
 </body>
 </html>
