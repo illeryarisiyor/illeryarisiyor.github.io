@@ -1,0 +1,301 @@
+"""İl Yarışı Haritası - ortak güncelleme betiği (GitHub Actions ve kanalın bilgisayarı aynı kodu çalıştırır).
+
+Oy kaynakları (kişi başına, il başına, platform başına 1 oy; aynı kişi tekrar yazarsa oy artmaz):
+  oylar/pc.csv      : bilgisayardaki yorum turunun kayıtları; kişi adı YERİNE özet (sha256) tutulur
+  oylar/yt-api.csv  : GitHub'ın YouTube Data API ile okuduğu yorumlar (--yt-cek); kişi adı yerine özet
+  oylar/adlar.json  : sitede gösterilen herkese açık adlar (il -> [{ad, p, link}]), gizlenecekler hariç
+Kayıtlar özet üzerinden birleştirilir (aynı platform+il+kişi tek oy, en erken zaman geçerli).
+
+Kullanım:  python arac/guncelle.py [--yt-cek]      (YT_API_KEY ortam değişkeni --yt-cek için gerekir)
+Çıktı: data.json, oylar/sampiyonlar.csv
+"""
+import csv, datetime, hashlib, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+from collections import defaultdict
+from pathlib import Path
+
+K = Path(__file__).resolve().parent.parent          # site kökü
+O = K / 'oylar'
+TZ = datetime.timezone(datetime.timedelta(hours=3))
+KANAL = 'UChQdKHcoI7gbrTQy7-_eVIg'                   # İller Yarışıyor
+ONDE_KIM_LISTE = 'https://www.youtube.com/playlist?list=PLaufU5RMLHW4'
+SERI_ADLARI = ['İller Yarışıyor', 'İller Kapışıyor', 'Önde Kim?', 'İl Sesi', 'Şive Düellosu', 'İller Divanı', 'Altın Kutu']
+ABONE = " Abone olmayı da unutma evladım! 🔔"
+ILLER = ['Adana', 'Adıyaman', 'Afyonkarahisar', 'Ağrı', 'Amasya', 'Ankara', 'Antalya', 'Artvin', 'Aydın', 'Balıkesir',
+         'Bilecik', 'Bingöl', 'Bitlis', 'Bolu', 'Burdur', 'Bursa', 'Çanakkale', 'Çankırı', 'Çorum', 'Denizli',
+         'Diyarbakır', 'Edirne', 'Elazığ', 'Erzincan', 'Erzurum', 'Eskişehir', 'Gaziantep', 'Giresun', 'Gümüşhane', 'Hakkari',
+         'Hatay', 'Isparta', 'Mersin', 'İstanbul', 'İzmir', 'Kars', 'Kastamonu', 'Kayseri', 'Kırklareli', 'Kırşehir',
+         'Kocaeli', 'Konya', 'Kütahya', 'Malatya', 'Manisa', 'Kahramanmaraş', 'Mardin', 'Muğla', 'Muş', 'Nevşehir',
+         'Niğde', 'Ordu', 'Rize', 'Sakarya', 'Samsun', 'Siirt', 'Sinop', 'Sivas', 'Tekirdağ', 'Tokat',
+         'Trabzon', 'Tunceli', 'Şanlıurfa', 'Uşak', 'Van', 'Yozgat', 'Zonguldak', 'Aksaray', 'Bayburt', 'Karaman',
+         'Kırıkkale', 'Batman', 'Şırnak', 'Bartın', 'Ardahan', 'Iğdır', 'Yalova', 'Karabük', 'Kilis', 'Osmaniye', 'Düzce']
+TAKMA = {'afyon': 'Afyonkarahisar', 'antep': 'Gaziantep', 'urfa': 'Şanlıurfa', 'maras': 'Kahramanmaraş',
+         'icel': 'Mersin', 'dersim': 'Tunceli', 'izmit': 'Kocaeli', 'adapazari': 'Sakarya', 'hakkari': 'Hakkari'}
+EKLER = r"(?:'?(?:li|lı|lu|lü|liyim|lıyım|luyum|lüyüm|liyiz|lıyız|luyuz|lüyüz|lilar|lılar|lular|lüler|liler|dan|den|tan|ten|"\
+        r"da|de|ta|te|a|e|ya|ye|ı|i|u|ü|yı|yi|yu|yü|ın|in|un|ün|nın|nin|nun|nün|im|ım|um|üm|imiz|ımız|umuz|ümüz|cim|cım|cığım|ciğim))?"
+ALAN = ['platform', 'il', 'kisi', 'zaman']  # kisi = ozet(ad)
+
+
+def kat(s):
+    """Türkçe küçük harf + aksan kaldırma ('İzmir' -> 'izmir', 'Bingöl' -> 'bingol')."""
+    s = s.replace('İ', 'i').replace('I', 'ı').lower()
+    s = s.translate(str.maketrans('çğıöşüâîû', 'cgiosuaiu'))
+    return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+
+
+ADLAR = {kat(il): il for il in ILLER}
+ADLAR.update(TAKMA)
+EKLER_K = kat(EKLER)
+IL_RE = re.compile(r"(?<![a-z0-9])(" + '|'.join(sorted(map(re.escape, ADLAR), key=len, reverse=True)) + r")" + EKLER_K + r"(?![a-z0-9])")
+
+
+def iller_bul(metin):
+    return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(kat(metin))})
+
+
+def oku(f):
+    return [r for r in csv.DictReader(open(f, encoding='utf-8-sig'))] if f.exists() else []
+
+
+def yaz(f, rows):
+    f.parent.mkdir(exist_ok=True)
+    with open(f, 'w', encoding='utf-8', newline='') as h:
+        w = csv.DictWriter(h, fieldnames=ALAN)
+        w.writeheader()
+        w.writerows({k: r.get(k, '') for k in ALAN} for r in rows)
+
+
+# ---------------- YouTube Data API ----------------
+def api(yol, **p):
+    p['key'] = os.environ['YT_API_KEY']
+    with urllib.request.urlopen(f'https://www.googleapis.com/youtube/v3/{yol}?' + urllib.parse.urlencode(p), timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def yt_cek():
+    """Kanalın herkese açık tüm videolarındaki yorum ve yanıtlardan il oylarını toplar (kanalın kendi yorumları hariç)."""
+    vids, tok = [], None
+    while True:
+        r = api('playlistItems', part='contentDetails', playlistId='UU' + KANAL[2:], maxResults=50, **({'pageToken': tok} if tok else {}))
+        vids += [i['contentDetails']['videoId'] for i in r.get('items', [])]
+        tok = r.get('nextPageToken')
+        if not tok:
+            break
+    yeni, adlar = [], []
+
+    def ekle(sn):
+        if (sn.get('authorChannelId') or {}).get('value') == KANAL:
+            return
+        ad = (sn.get('authorDisplayName') or '').strip()
+        if not ad:
+            return
+        t = datetime.datetime.fromisoformat(sn['publishedAt'].replace('Z', '+00:00')).astimezone(TZ).strftime('%Y-%m-%dT%H:%M:%S')
+        for il in iller_bul(sn.get('textOriginal') or sn.get('textDisplay') or ''):
+            yeni.append({'platform': 'youtube', 'il': il, 'kisi': ozet(ad), 'zaman': t})
+            adlar.append({'il': il, 'ad': ad.lstrip('@'), 'p': 'yt'})
+
+    for v in vids:
+        tok = None
+        while True:
+            try:
+                r = api('commentThreads', part='snippet,replies', videoId=v, maxResults=100, textFormat='plainText',
+                        **({'pageToken': tok} if tok else {}))
+            except Exception:
+                break  # yorumu kapalı ya da erişilemeyen video
+            for th in r.get('items', []):
+                ust = th['snippet']['topLevelComment']['snippet']
+                ekle(ust)
+                yan = (th.get('replies') or {}).get('comments', [])
+                if th['snippet'].get('totalReplyCount', 0) > len(yan):
+                    t2, yan = None, []
+                    while True:
+                        rr = api('comments', part='snippet', parentId=th['id'], maxResults=100, textFormat='plainText',
+                                 **({'pageToken': t2} if t2 else {}))
+                        yan += rr.get('items', [])
+                        t2 = rr.get('nextPageToken')
+                        if not t2:
+                            break
+                for c in yan:
+                    ekle(c['snippet'])
+            tok = r.get('nextPageToken')
+            if not tok:
+                break
+    eski = oku(O / 'yt-api.csv')
+    yaz(O / 'yt-api.csv', birlestir(eski + yeni))
+    ad_ekle(adlar)
+    print(f'youtube api: {len(vids)} video, {len(yeni)} il eşleşmesi')
+
+
+# ---------------- hesap ----------------
+def anahtar(r):
+    return (r['platform'].strip().lower(), r['il'].strip(), r['kisi'])
+
+
+def birlestir(rows):
+    en = {}
+    for r in rows:
+        if r.get('il', '').strip() not in ILLER or not r.get('kisi', '').strip():
+            continue
+        k = anahtar(r)
+        if k not in en or r.get('zaman', '') < en[k].get('zaman', ''):
+            en[k] = r
+    return sorted(en.values(), key=lambda r: (r.get('zaman', ''), r['il']))
+
+
+def hesapla(rows, gun=None):
+    if gun:
+        rows = [r for r in rows if r.get('zaman', '')[:10] == gun]
+    yt, tt, zaman = defaultdict(int), defaultdict(int), defaultdict(list)
+    for r in rows:
+        (tt if r['platform'].strip().lower() == 'tiktok' else yt)[r['il']] += 1
+        zaman[r['il']].append(r.get('zaman', ''))
+    iller = []
+    for p, il in enumerate(ILLER, 1):
+        n = yt[il] + tt[il]
+        iller.append({'plaka': p, 'il': il, 'oy': n, 'youtube': yt[il], 'tiktok': tt[il],
+                      '_u': sorted(zaman[il])[n - 1] if n else ''})
+    sirali = sorted([x for x in iller if x['oy']], key=lambda x: (-x['oy'], x['_u'], x['plaka']))  # eşitlikte önce ulaşan
+    for i, x in enumerate(sirali, 1):
+        x['sira'] = i
+    for x in iller:
+        x.pop('_u')
+    return {'toplam_oy': sum(x['oy'] for x in iller), 'youtube_oy': sum(x['youtube'] for x in iller),
+            'tiktok_oy': sum(x['tiktok'] for x in iller), 'oy_alan_il': len(sirali),
+            'lider': sirali[0]['il'] if sirali else None,
+            'ilk5': [{'sira': x['sira'], 'plaka': x['plaka'], 'il': x['il'], 'oy': x['oy']} for x in sirali[:5]],
+            'iller': iller}
+
+
+def gizli():
+    """oylar/gizli-ad.txt: listelenmeyecek adların sha256 özetleri (kaba/siyasi yazanlar, listeden çıkmak isteyenler).
+    Adların kendisi herkese açık depoya yazılmaz. Oyları sayılır, adları gösterilmez."""
+    f = O / 'gizli-ad.txt'
+    return {x.strip() for x in f.read_text(encoding='utf-8').splitlines() if x.strip()} if f.exists() else set()
+
+
+def ozet(ad):
+    return hashlib.sha256(ad.strip().lstrip('@').lower().encode()).hexdigest()
+
+
+def ad_ekle(yeni):
+    """oylar/adlar.json'a herkese açık adları ekler (il başına, platform başına tekil). Gizlenecekler eklenmez."""
+    f = O / 'adlar.json'
+    d = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+    g = gizli()
+    for x in yeni:
+        if ozet(x['ad']) in g:
+            continue
+        lst = d.setdefault(x['il'], [])
+        if not any(y['ad'].lower() == x['ad'].lower() and y['p'] == x['p'] for y in lst):
+            lst.append({'ad': x['ad'], 'p': x['p']})
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding='utf-8')
+
+
+def isteyenler():
+    g = gizli()
+    d = json.loads((O / 'adlar.json').read_text(encoding='utf-8')) if (O / 'adlar.json').exists() else {}
+    out = {}
+    for il, lst in d.items():
+        v = [{'ad': '@' + x['ad'], 'p': x['p'], 'link': (f"https://www.tiktok.com/@{x['ad']}" if x['p'] == 'tt' else f"https://www.youtube.com/@{x['ad']}")}
+             for x in lst if ozet(x['ad']) not in g]
+        if v:
+            out[il] = {'adlar': v, 'fazla': 0}
+    return out
+
+
+def lider_videosu(lider):
+    """oylar/kutu-yayinda.csv: YALNIZCA yayına girmiş kutu açılışları (zaman,iller,url). Planlı olanlar buraya yazılmaz."""
+    now = datetime.datetime.now(TZ).strftime('%Y-%m-%dT%H:%M')
+    for r in sorted(oku(O / 'kutu-yayinda.csv'), key=lambda r: r['zaman'], reverse=True):
+        if not lider or lider not in [x.strip() for x in r['iller'].split(';')] or r['zaman'] > now:
+            continue
+        try:
+            q = urllib.parse.quote(r['url'], safe='')
+            urllib.request.urlopen(f'https://www.youtube.com/oembed?url={q}&format=json', timeout=15).read()
+            return {'url': r['url'], 'tur': 'video'}
+        except Exception:
+            continue
+    return {'url': ONDE_KIM_LISTE, 'tur': 'liste'}
+
+
+def oynatma_listeleri():
+    try:
+        req = urllib.request.Request('https://www.youtube.com/@illeryarisiyor/playlists',
+                                     headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr'})
+        h = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'replace')
+    except Exception:
+        return None
+    out = {}
+    for parca in h.split('"lockupViewModel":')[1:]:
+        cid = re.search(r'"contentId":"(PL[\w-]+)"', parca)
+        t = re.search(r'"lockupMetadataViewModel":\{"title":\{"content":"([^"]+)"', parca)
+        if cid and t:
+            for ad in SERI_ADLARI:
+                if ad.lower() in t.group(1).lower() and ad not in out:
+                    out[ad] = f'https://www.youtube.com/playlist?list={cid.group(1)}'
+    return out
+
+
+def yorum(v):
+    gl = v.get('gunluk') or {}
+    if not v['lider']:
+        return "Harita bomboş evladım! İlini yorumlara yaz, ilk renklenen il seninki olsun!" + ABONE
+    l = v['ilk5'][0]
+    s = f"{l['il']} {l['oy']} oyla zirvede, tacı takmış!"
+    if gl.get('sampiyon') and gl['sampiyon'] == v['lider']:
+        s += f" Dünün şampiyonu da yine {gl['sampiyon']}!"
+    elif gl.get('sampiyon'):
+        s += f" Dünün şampiyonu {gl['sampiyon']}, bir günde {gl['ilk5'][0]['oy']} oy topladı!"
+    s += f" Daha {81 - v['oy_alan_il']} il soluk duruyor; ilin oradaysa yaz, haritaya çıkar!"
+    return s + ABONE
+
+
+def sampiyon_kaydet(gl):
+    f = O / 'sampiyonlar.csv'
+    rows = list(csv.reader(open(f, encoding='utf-8-sig'))) if f.exists() else [['gun', 'sampiyon', 'oy', 'gunluk_toplam_oy']]
+    rows = [r for r in rows if r and r[0] != gl['gun']]
+    if gl['sampiyon']:
+        rows.append([gl['gun'], gl['sampiyon'], str(gl['ilk5'][0]['oy']), str(gl['toplam_oy'])])
+    rows = [rows[0]] + sorted(rows[1:])
+    with open(f, 'w', encoding='utf-8', newline='') as h:
+        csv.writer(h).writerows(rows)
+
+
+def guncelle():
+    now = datetime.datetime.now(TZ)
+    gun = now.strftime('%Y-%m-%d')
+    rows = birlestir(oku(O / 'pc.csv') + oku(O / 'yt-api.csv'))
+    v = hesapla(rows)
+    dun = (now.date() - datetime.timedelta(days=1)).isoformat()
+    g = hesapla(rows, dun)
+    v['gunluk'] = {'gun': dun, 'gun_metin': datetime.date.fromisoformat(dun).strftime('%d.%m.%Y'),
+                   'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
+                   'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in g['iller'] if x['oy']}}
+    sampiyon_kaydet(v['gunluk'])
+    s0 = g['ilk5'][0] if g['ilk5'] else None
+    v['yukselen'] = {'plaka': s0['plaka'], 'il': s0['il'], 'artis': s0['oy']} if s0 and s0['il'] != v['lider'] else None
+    v['gun'] = gun
+    v['guncelleme'] = now.strftime('%Y-%m-%dT%H:%M:%S+03:00')
+    v['guncelleme_metin'] = now.strftime('%d.%m.%Y %H:%M')
+    v['yorum'] = yorum(v)
+    v['isteyenler'] = isteyenler()
+    v['lider_video'] = lider_videosu(v['lider'])
+    try:
+        eski = json.loads((K / 'data.json').read_text(encoding='utf-8'))
+    except Exception:
+        eski = {}
+    bb = eski.get('bugun_bolum')  # bölüm linkini yalnızca bilgisayar yazar (takvim gizli); aynı günse korunur
+    v['bugun_bolum'] = bb if bb and bb.get('zaman', '')[:10] == gun else None
+    ls = oynatma_listeleri()
+    v['listeler'] = ls if ls is not None else eski.get('listeler', {})
+    (K / 'data.json').write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f"data.json: {v['toplam_oy']} oy, lider {v['lider']}, dünün şampiyonu {v['gunluk']['sampiyon']}")
+    return v
+
+
+if __name__ == '__main__':
+    if '--yt-cek' in sys.argv:
+        if os.environ.get('YT_API_KEY'):
+            yt_cek()
+        else:
+            print('YT_API_KEY yok: YouTube API okuması atlandı')
+    guncelle()
