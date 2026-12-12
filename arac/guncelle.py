@@ -265,14 +265,15 @@ def sampiyon_kaydet(gl):
 def elle_sec(g, gun):
     """oylar/sampiyon-elle.csv (gun,sampiyon): kanal sahibinin eşitlikte seçtiği günün kazananı. Sadece o gün en yüksek oyu
     alanlardan biriyse uygulanır (oy sayısı değiştirilmez, sadece sıra)."""
-    sec = {r['gun']: r['sampiyon'].strip() for r in oku(O / 'sampiyon-elle.csv')}.get(gun)
+    satir = {r['gun']: r for r in oku(O / 'sampiyon-elle.csv')}.get(gun) or {}
+    sec, rakip = (satir.get('sampiyon') or '').strip(), (satir.get('rakip') or '').strip()
     if not sec:
         return
     tepe = max((x['oy'] for x in g['iller']), default=0)
     hedef = next((x for x in g['iller'] if x['il'] == sec and x['oy'] == tepe and tepe > 0), None)
     if not hedef:
         return
-    sirali = sorted([x for x in g['iller'] if x['oy']], key=lambda x: (x['il'] != sec, -x['oy'], x.get('sira') or 99))
+    sirali = sorted([x for x in g['iller'] if x['oy']], key=lambda x: (x['il'] != sec, x['il'] != rakip, -x['oy'], x.get('sira') or 99))  # günün kazananı 1., rakibi 2.
     for i, x in enumerate(sirali, 1):
         x['sira'] = i
     g['lider'] = sec
