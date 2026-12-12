@@ -277,6 +277,22 @@ def elle_sec(g, gun):
     g['ilk5'] = [{'sira': x['sira'], 'plaka': x['plaka'], 'il': x['il'], 'oy': x['oy']} for x in sirali[:5]]
 
 
+def kazananlar_yaz():
+    """kazananlar.json: günün kazananları (oylar/sampiyonlar.csv) + YAYINDAKİ açıklama/düello videoları
+    (oylar/kazanan-video-yayinda.csv; bilgisayar sadece yayın saati geçmiş satırları koyar). En yeni üstte."""
+    vid = defaultdict(dict)
+    for r in oku(O / 'kazanan-video-yayinda.csv'):
+        vid[r['gun']][r['tur']] = {'url': r.get('url') or None, 'zaman': r['zaman'] + ':00+03:00'}
+    rakip = {r['gun']: (r.get('rakip') or '').strip() or None for r in oku(O / 'sampiyon-elle.csv')}
+    out = []
+    for r in oku(O / 'sampiyonlar.csv'):
+        out.append({'gun': r['gun'], 'gun_metin': datetime.date.fromisoformat(r['gun']).strftime('%d.%m.%Y'),
+                    'il': r['sampiyon'], 'rakip': rakip.get(r['gun']), 'oy': int(r['oy'] or 0),
+                    'aciklama': vid[r['gun']].get('aciklama'), 'duello': vid[r['gun']].get('duello')})
+    out.sort(key=lambda x: x['gun'], reverse=True)
+    (K / 'kazananlar.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 def guncelle():
     now = datetime.datetime.now(TZ)
     gun = now.strftime('%Y-%m-%d')
@@ -306,6 +322,7 @@ def guncelle():
     ls = oynatma_listeleri()
     v['listeler'] = ls if ls is not None else eski.get('listeler', {})
     (K / 'data.json').write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding='utf-8')
+    kazananlar_yaz()
     print(f"data.json: {v['toplam_oy']} oy, lider {v['lider']}, dünün şampiyonu {v['gunluk']['sampiyon']}")
     return v
 
@@ -316,4 +333,7 @@ if __name__ == '__main__':
             yt_cek()
         else:
             print('YT_API_KEY yok: YouTube API okuması atlandı')
-    guncelle()
+    if '--sadece-kazananlar' in sys.argv:
+        kazananlar_yaz()
+    else:
+        guncelle()
