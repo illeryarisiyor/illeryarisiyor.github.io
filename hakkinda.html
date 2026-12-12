@@ -152,5 +152,6 @@ fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{const L=d.listeler||{}
     if(!u){el.removeAttribute('href');el.classList.add('kapali');return}
     if(el.tagName==='A'){el.href=u;el.target='_blank';el.rel='noopener'}else{el.classList.add('tik');el.onclick=()=>window.open(u,'_blank','noopener');el.setAttribute('role','link');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')el.onclick()};el.title=L[ad]?'Oynatma listesini aç':'Kanalda izle'}})}).catch(()=>{});
 </script>
+<script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
