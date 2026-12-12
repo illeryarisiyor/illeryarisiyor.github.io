@@ -906,8 +906,8 @@
   "artis": 1
  },
  "gun": "2026-12-12",
- "guncelleme": "2026-12-12T18:48:39+03:00",
- "guncelleme_metin": "12.12.2026 18:48",
+ "guncelleme": "2026-12-12T19:01:02+03:00",
+ "guncelleme_metin": "12.12.2026 19:01",
  "yorum": "Mardin 4 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 50 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1327,7 +1327,8 @@
   "zaman": "2026-12-12T08:00"
  },
  "bugun_bolum": {
-  "zaman": "2026-12-12T19:00:00+03:00"
+  "zaman": "2026-12-12T19:00:00+03:00",
+  "url": "https://youtube.com/shorts/khgPZuwHEDw"
  },
  "listeler": {
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
