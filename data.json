@@ -634,26 +634,26 @@
    },
    {
     "sira": 2,
+    "plaka": 47,
+    "il": "Mardin",
+    "oy": 1
+   },
+   {
+    "sira": 3,
     "plaka": 12,
     "il": "Bingöl",
     "oy": 1
    },
    {
-    "sira": 3,
+    "sira": 4,
     "plaka": 13,
     "il": "Bitlis",
     "oy": 1
    },
    {
-    "sira": 4,
+    "sira": 5,
     "plaka": 48,
     "il": "Muğla",
-    "oy": 1
-   },
-   {
-    "sira": 5,
-    "plaka": 25,
-    "il": "Erzurum",
     "oy": 1
    }
   ],
@@ -662,31 +662,31 @@
     1,
     1,
     0,
-    2
+    3
    ],
    "13": [
     1,
     1,
     0,
-    3
+    4
    ],
    "25": [
     1,
     1,
     0,
-    5
+    6
    ],
    "47": [
     1,
     1,
     0,
-    6
+    2
    ],
    "48": [
     1,
     0,
     1,
-    4
+    5
    ],
    "65": [
     1,
@@ -702,8 +702,8 @@
   "artis": 1
  },
  "gun": "2026-12-12",
- "guncelleme": "2026-12-12T03:19:48+03:00",
- "guncelleme_metin": "12.12.2026 03:19",
+ "guncelleme": "2026-12-12T03:25:02+03:00",
+ "guncelleme_metin": "12.12.2026 03:25",
  "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 67 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
