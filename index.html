@@ -30,9 +30,11 @@ header h1{margin:0;font-size:clamp(34px,6vw,64px);color:var(--yel);-webkit-text-
 #map path{stroke:#1E122E;stroke-width:.9;cursor:pointer;transition:filter .15s}
 #map path:hover,#map path.sel{filter:brightness(1.15) drop-shadow(0 0 3px #fff)}
 #map path.sel{stroke:#fff;stroke-width:2.2}
-#map .lead{stroke:var(--gold);stroke-width:2.6}
+#map .lead{stroke:#fff;stroke-width:3.4;filter:drop-shadow(0 0 4px #FFD000) drop-shadow(0 0 9px rgba(255,208,0,.85));animation:nabiz 2.4s ease-in-out infinite}
+@keyframes nabiz{0%,100%{filter:drop-shadow(0 0 3px #FFD000) drop-shadow(0 0 6px rgba(255,208,0,.6))}50%{filter:brightness(1.18) drop-shadow(0 0 6px #FFE24D) drop-shadow(0 0 16px rgba(255,208,0,1))}}
+@media (prefers-reduced-motion:reduce){#map .lead{animation:none}}
 .legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);padding:6px 8px 2px;flex-wrap:wrap}
-.legend .bar{flex:0 0 140px;height:12px;border-radius:6px;border:2px solid var(--ink);background:linear-gradient(90deg,#FFEC8C,#FFD23F,#FF8A3D,#E8322A)}
+.legend .bar{flex:0 0 140px;height:12px;border-radius:6px;border:2px solid var(--ink);background:linear-gradient(90deg,#FFE2CC,#FFB284,#F4704A,#C82434)}
 .legend .sw{width:14px;height:14px;border-radius:4px;border:2px solid var(--ink);display:inline-block;vertical-align:-2px}
 .side{display:flex;flex-direction:column;gap:18px}
 .top5{padding:16px}
@@ -142,7 +144,7 @@ footer a{color:var(--mut)}
       <div id="sampiyon" class="champ"></div>
       <div class="card mapcard">
         <svg id="map" role="img" aria-label="Türkiye il oy haritası"></svg>
-        <div class="legend"><span class="sw" style="background:#544278"></span> Henüz oy yok <span style="width:10px"></span> az <span class="bar"></span> çok <span style="width:10px"></span><span class="sw" style="background:var(--gold)"></span> Lider <span style="width:10px"></span> Etiketteki sayı sıralamadır; oy sayısı için ile dokun</div>
+        <div class="legend"><span class="sw" style="background:#544278"></span> Henüz oy yok <span style="width:10px"></span> az <span class="bar"></span> çok <span style="width:10px"></span><span class="sw" style="background:#FFD000;border-color:#fff;box-shadow:0 0 6px #FFD000"></span> Lider <span style="width:10px"></span> Etiketteki sayı sıralamadır; oy sayısı için ile dokun</div>
       </div>
       <div class="card" id="info" aria-live="polite"></div>
     </div>
@@ -203,7 +205,7 @@ footer a{color:var(--mut)}
 <canvas id="konfeti" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:6"></canvas>
 
 <script>
-const STOPS=[[255,236,140],[255,210,63],[255,138,61],[232,50,42]], EMPTY='#544278', GOLD='#FFC828';
+const STOPS=[[255,226,204],[255,178,132],[244,112,74],[200,36,52]], EMPTY='#544278', GOLD='#FFD000'; // ölçek krem/şeftali→kırmızı; lider ölçek dışı parlak altın
 const up=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toLocaleUpperCase('tr-TR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function color(o,mx){if(!o)return EMPTY;const k=mx<=1?0:Math.sqrt((o-1)/(mx-1)),x=k*(STOPS.length-1),i=Math.min(Math.floor(x),STOPS.length-2),f=x-i,a=STOPS[i],b=STOPS[i+1];
@@ -241,15 +243,16 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
   function paint(){const M=V[mode],mx=Math.max(1,...Object.keys(paths).map(p=>M.oy(p).oy)),lead=M.ilk5[0];
     Object.entries(paths).forEach(([p,el])=>{const o=M.oy(p);el.classList.toggle('lead',!!lead&&lead.plaka==p);
       el.setAttribute('fill',lead&&lead.plaka==p?GOLD:color(o.oy,mx));el.setAttribute('aria-label',`${base[p].il}: ${o.oy} oy`)});
+    if(lead&&paths[lead.plaka])svg.insertBefore(paths[lead.plaka],labels); // lider en üstte (kenarlık ve parıltı kesilmesin)
     labels.innerHTML='';
     M.ilk5.forEach(r=>{const [cx,cy]=g.iller[r.plaka].c,ld=r.sira===1,c=document.createElementNS(NS,'g');c.setAttribute('pointer-events','none');
-      if(ld)c.innerHTML=`<g transform="translate(${cx-20},${cy-58})"><polygon points="0,27 0,7 10,17 20,0 30,17 40,7 40,27" fill="#FFC828" stroke="#1E122E" stroke-width="2.5"/><rect x="0" y="23" width="40" height="6" fill="#FFE678" stroke="#1E122E" stroke-width="2"/></g>`;
-      const t=document.createElementNS(NS,'text');t.setAttribute('x',cx);t.setAttribute('y',cy+5);t.setAttribute('text-anchor','middle');
-      t.setAttribute('font-family','Fredoka,sans-serif');t.setAttribute('font-weight','700');t.setAttribute('font-size','13');t.setAttribute('fill','#1E122E');
+      if(ld)c.innerHTML=`<g transform="translate(${cx-26},${cy-58}) scale(1.3)"><polygon points="0,27 0,7 10,17 20,0 30,17 40,7 40,27" fill="#FFD000" stroke="#1E122E" stroke-width="2.5"/><rect x="0" y="23" width="40" height="6" fill="#FFE678" stroke="#1E122E" stroke-width="2"/></g>`;
+      const t=document.createElementNS(NS,'text');const ly=ld?cy-74:cy;t.setAttribute('x',cx);t.setAttribute('y',ly+(ld?6:5)); // lider etiketi tacın üstünde: altın il ve komşu etiketler görünür kalsınt.setAttribute('text-anchor','middle');
+      t.setAttribute('font-family','Fredoka,sans-serif');t.setAttribute('font-weight','700');t.setAttribute('font-size',ld?'16':'13');t.setAttribute('fill','#1E122E');
       t.textContent=`${r.sira}. ${up(r.il)}`;c.appendChild(t);labels.appendChild(c);
       const w=t.getComputedTextLength()+14,bg=document.createElementNS(NS,'rect');
-      bg.setAttribute('x',cx-w/2);bg.setAttribute('y',cy-9);bg.setAttribute('width',w);bg.setAttribute('height',19);bg.setAttribute('rx',9.5);
-      bg.setAttribute('fill',ld?'#FFC828':'#fff');bg.setAttribute('stroke','#1E122E');bg.setAttribute('stroke-width','2');c.insertBefore(bg,t)});
+      const hh=ld?24:19;bg.setAttribute('x',cx-w/2);bg.setAttribute('y',ly-hh/2);bg.setAttribute('width',w);bg.setAttribute('height',hh);bg.setAttribute('rx',hh/2);
+      bg.setAttribute('fill',ld?'#FFD000':'#fff');bg.setAttribute('stroke',ld?'#fff':'#1E122E');bg.setAttribute('stroke-width',ld?'2.5':'2');c.insertBefore(bg,t)});
     document.getElementById('t5h').textContent=M.baslik;
     document.getElementById('t5n').textContent=`${M.not}: ${M.toplam} oy (YouTube + TikTok)`;
     document.getElementById('tot').textContent=`${d.toplam_oy} oy · ${d.oy_alan_il}/81 il renkli`;
