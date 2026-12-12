@@ -1,8 +1,8 @@
 {
- "toplam_oy": 25,
- "youtube_oy": 23,
- "tiktok_oy": 2,
- "oy_alan_il": 16,
+ "toplam_oy": 30,
+ "youtube_oy": 26,
+ "tiktok_oy": 4,
+ "oy_alan_il": 19,
  "lider": "Bingöl",
  "ilk5": [
   {
@@ -25,14 +25,14 @@
   },
   {
    "sira": 4,
-   "plaka": 13,
-   "il": "Bitlis",
-   "oy": 2
+   "plaka": 47,
+   "il": "Mardin",
+   "oy": 3
   },
   {
    "sira": 5,
-   "plaka": 47,
-   "il": "Mardin",
+   "plaka": 13,
+   "il": "Bitlis",
    "oy": 2
   }
  ],
@@ -40,10 +40,10 @@
   {
    "plaka": 1,
    "il": "Adana",
-   "oy": 1,
-   "youtube": 1,
+   "oy": 2,
+   "youtube": 2,
    "tiktok": 0,
-   "sira": 10
+   "sira": 7
   },
   {
    "plaka": 2,
@@ -129,14 +129,15 @@
    "oy": 2,
    "youtube": 2,
    "tiktok": 0,
-   "sira": 4
+   "sira": 5
   },
   {
    "plaka": 14,
    "il": "Bolu",
-   "oy": 0,
+   "oy": 1,
    "youtube": 0,
-   "tiktok": 0
+   "tiktok": 1,
+   "sira": 18
   },
   {
    "plaka": 15,
@@ -151,7 +152,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 17,
@@ -256,9 +257,10 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 0,
+   "oy": 1,
    "youtube": 0,
-   "tiktok": 0
+   "tiktok": 1,
+   "sira": 17
   },
   {
    "plaka": 32,
@@ -303,7 +305,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 7
+   "sira": 8
   },
   {
    "plaka": 38,
@@ -339,7 +341,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 9
+   "sira": 10
   },
   {
    "plaka": 43,
@@ -372,10 +374,10 @@
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 2,
-   "youtube": 2,
+   "oy": 3,
+   "youtube": 3,
    "tiktok": 0,
-   "sira": 5
+   "sira": 4
   },
   {
    "plaka": 48,
@@ -388,9 +390,10 @@
   {
    "plaka": 49,
    "il": "Muş",
-   "oy": 0,
-   "youtube": 0,
-   "tiktok": 0
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 19
   },
   {
    "plaka": 50,
@@ -705,9 +708,9 @@
   "artis": 1
  },
  "gun": "2026-12-12",
- "guncelleme": "2026-12-12T10:04:54+03:00",
- "guncelleme_metin": "12.12.2026 10:04",
- "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 65 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-12T12:40:38+03:00",
+ "guncelleme_metin": "12.12.2026 12:40",
+ "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 62 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -800,6 +803,11 @@
      "ad": "@FethiYağız",
      "p": "yt",
      "link": "https://www.youtube.com/@FethiYağız"
+    },
+    {
+     "ad": "@poyraz.01-b3v",
+     "p": "yt",
+     "link": "https://www.youtube.com/@poyraz.01-b3v"
     }
    ],
    "fazla": 0
@@ -880,6 +888,11 @@
      "ad": "@YusufAydin-g3m",
      "p": "yt",
      "link": "https://www.youtube.com/@YusufAydin-g3m"
+    },
+    {
+     "ad": "@SudePolik",
+     "p": "yt",
+     "link": "https://www.youtube.com/@SudePolik"
     }
    ],
    "fazla": 0
@@ -910,6 +923,36 @@
      "ad": "@alxrawlsyhly",
      "p": "yt",
      "link": "https://www.youtube.com/@alxrawlsyhly"
+    }
+   ],
+   "fazla": 0
+  },
+  "Hatay": {
+   "adlar": [
+    {
+     "ad": "@halilbrahimturan8",
+     "p": "tt",
+     "link": "https://www.tiktok.com/@halilbrahimturan8"
+    }
+   ],
+   "fazla": 0
+  },
+  "Bolu": {
+   "adlar": [
+    {
+     "ad": "@ahmet.eray.akgl",
+     "p": "tt",
+     "link": "https://www.tiktok.com/@ahmet.eray.akgl"
+    }
+   ],
+   "fazla": 0
+  },
+  "Muş": {
+   "adlar": [
+    {
+     "ad": "@BirsenGüzelçin",
+     "p": "yt",
+     "link": "https://www.youtube.com/@BirsenGüzelçin"
     }
    ],
    "fazla": 0
