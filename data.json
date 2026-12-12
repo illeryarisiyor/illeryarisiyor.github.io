@@ -1,8 +1,8 @@
 {
- "toplam_oy": 30,
- "youtube_oy": 26,
+ "toplam_oy": 32,
+ "youtube_oy": 28,
  "tiktok_oy": 4,
- "oy_alan_il": 19,
+ "oy_alan_il": 20,
  "lider": "Bingöl",
  "ilk5": [
   {
@@ -149,10 +149,10 @@
   {
    "plaka": 16,
    "il": "Bursa",
-   "oy": 1,
-   "youtube": 1,
+   "oy": 2,
+   "youtube": 2,
    "tiktok": 0,
-   "sira": 9
+   "sira": 8
   },
   {
    "plaka": 17,
@@ -229,9 +229,10 @@
   {
    "plaka": 27,
    "il": "Gaziantep",
-   "oy": 0,
-   "youtube": 0,
-   "tiktok": 0
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 20
   },
   {
    "plaka": 28,
@@ -305,7 +306,7 @@
    "oy": 1,
    "youtube": 1,
    "tiktok": 0,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 38,
@@ -708,9 +709,9 @@
   "artis": 1
  },
  "gun": "2026-12-12",
- "guncelleme": "2026-12-12T12:40:38+03:00",
- "guncelleme_metin": "12.12.2026 12:40",
- "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 62 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-12T13:54:41+03:00",
+ "guncelleme_metin": "12.12.2026 13:54",
+ "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 61 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -773,6 +774,11 @@
      "ad": "@komikçoçuk-g1e",
      "p": "yt",
      "link": "https://www.youtube.com/@komikçoçuk-g1e"
+    },
+    {
+     "ad": "@helloNeiq",
+     "p": "yt",
+     "link": "https://www.youtube.com/@helloNeiq"
     }
    ],
    "fazla": 0
@@ -956,6 +962,16 @@
     }
    ],
    "fazla": 0
+  },
+  "Gaziantep": {
+   "adlar": [
+    {
+     "ad": "@Yusuf-o3t5n",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Yusuf-o3t5n"
+    }
+   ],
+   "fazla": 0
   }
  },
  "lider_video": {
@@ -967,7 +983,6 @@
   "zaman": "2026-12-12T19:00:00+03:00"
  },
  "listeler": {
-  "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
   "İller Kapışıyor": "https://www.youtube.com/playlist?list=PLMEZ2S98BX1I"
  }
