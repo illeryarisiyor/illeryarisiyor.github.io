@@ -260,6 +260,23 @@ def sampiyon_kaydet(gl):
         csv.writer(h).writerows(rows)
 
 
+def elle_sec(g, gun):
+    """oylar/sampiyon-elle.csv (gun,sampiyon): kanal sahibinin eşitlikte seçtiği günün kazananı. Sadece o gün en yüksek oyu
+    alanlardan biriyse uygulanır (oy sayısı değiştirilmez, sadece sıra)."""
+    sec = {r['gun']: r['sampiyon'].strip() for r in oku(O / 'sampiyon-elle.csv')}.get(gun)
+    if not sec:
+        return
+    tepe = max((x['oy'] for x in g['iller']), default=0)
+    hedef = next((x for x in g['iller'] if x['il'] == sec and x['oy'] == tepe and tepe > 0), None)
+    if not hedef:
+        return
+    sirali = sorted([x for x in g['iller'] if x['oy']], key=lambda x: (x['il'] != sec, -x['oy'], x.get('sira') or 99))
+    for i, x in enumerate(sirali, 1):
+        x['sira'] = i
+    g['lider'] = sec
+    g['ilk5'] = [{'sira': x['sira'], 'plaka': x['plaka'], 'il': x['il'], 'oy': x['oy']} for x in sirali[:5]]
+
+
 def guncelle():
     now = datetime.datetime.now(TZ)
     gun = now.strftime('%Y-%m-%d')
@@ -267,6 +284,7 @@ def guncelle():
     v = hesapla(rows)
     dun = (now.date() - datetime.timedelta(days=1)).isoformat()
     g = hesapla(rows, dun)
+    elle_sec(g, dun)
     v['gunluk'] = {'gun': dun, 'gun_metin': datetime.date.fromisoformat(dun).strftime('%d.%m.%Y'),
                    'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
                    'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in g['iller'] if x['oy']}}
