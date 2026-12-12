@@ -313,7 +313,7 @@ fetch('kazananlar.json?'+Date.now()).then(r=>r.json()).then(L=>{const e=document
     return `<span class="pas" title="Video yayına girince açılır">🔒 ${saat}</span>`};
   if(!L.length){e.innerHTML='<span class="more">Henüz kazanan yok.</span>';return}
   e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün kazananı</th><th>Rakibi</th><th>Açıklama videosu</th><th>Düello videosu</th></tr></thead><tbody>${
-    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Kazanan" class="h kz-il">👑 ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Rakibi">${k.rakip?es(k.rakip):'—'}</td><td data-b="Açıklama">${hucre(k.aciklama,'Hamiyet açıklıyor')}</td><td data-b="Düello">${hucre(k.duello,'Düelloyu izle')}</td></tr>`).join('')}</tbody></table>`;
+    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Kazanan" class="h kz-il">👑 ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Rakibi">${k.rakip?es(k.rakip):(k.aciklama?`<span class="pas" title="Hamiyet Teyze kutuyu açınca belli olur">🔒 ${new Date(k.aciklama.zaman).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span>`:'—')}</td><td data-b="Açıklama">${hucre(k.aciklama,'Hamiyet açıklıyor')}</td><td data-b="Düello">${hucre(k.duello,'Düelloyu izle')}</td></tr>`).join('')}</tbody></table>`;
   }).catch(()=>{});
 </script>
 </body>
