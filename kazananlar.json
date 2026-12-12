@@ -1,5 +1,14 @@
 [
  {
+  "gun": "2026-12-12",
+  "gun_metin": "12.12.2026",
+  "il": "Mardin",
+  "rakip": null,
+  "oy": 5,
+  "aciklama": null,
+  "duello": null
+ },
+ {
   "gun": "2026-12-11",
   "gun_metin": "11.12.2026",
   "il": "Van",

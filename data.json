@@ -1,6 +1,6 @@
 {
- "toplam_oy": 54,
- "youtube_oy": 50,
+ "toplam_oy": 56,
+ "youtube_oy": 52,
  "tiktok_oy": 4,
  "oy_alan_il": 31,
  "lider": "Mardin",
@@ -9,7 +9,7 @@
    "sira": 1,
    "plaka": 47,
    "il": "Mardin",
-   "oy": 4
+   "oy": 6
   },
   {
    "sira": 2,
@@ -382,8 +382,8 @@
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 4,
-   "youtube": 4,
+   "oy": 6,
+   "youtube": 6,
    "tiktok": 0,
    "sira": 1
   },
@@ -637,87 +637,9 @@
   }
  ],
  "gunluk": {
-  "gun": "2026-12-11",
-  "gun_metin": "11.12.2026",
-  "toplam_oy": 6,
-  "oy_alan_il": 6,
-  "sampiyon": "Van",
-  "ilk5": [
-   {
-    "sira": 1,
-    "plaka": 65,
-    "il": "Van",
-    "oy": 1
-   },
-   {
-    "sira": 2,
-    "plaka": 47,
-    "il": "Mardin",
-    "oy": 1
-   },
-   {
-    "sira": 3,
-    "plaka": 12,
-    "il": "Bingöl",
-    "oy": 1
-   },
-   {
-    "sira": 4,
-    "plaka": 48,
-    "il": "Muğla",
-    "oy": 1
-   },
-   {
-    "sira": 5,
-    "plaka": 13,
-    "il": "Bitlis",
-    "oy": 1
-   }
-  ],
-  "oylar": {
-   "12": [
-    1,
-    1,
-    0,
-    3
-   ],
-   "13": [
-    1,
-    1,
-    0,
-    5
-   ],
-   "25": [
-    1,
-    1,
-    0,
-    6
-   ],
-   "47": [
-    1,
-    1,
-    0,
-    2
-   ],
-   "48": [
-    1,
-    0,
-    1,
-    4
-   ],
-   "65": [
-    1,
-    1,
-    0,
-    1
-   ]
-  },
-  "yorum": "11.12.2026 günün şampiyonu Van oldu, 1 oy aldı! Ama kıl payı evladım: 6 il eşit oyla başa baş gitti, tacı Van kaptı! Ödül düellosunda rakibi Mardin! Kutuyu açtım, gerisi akşam 19:00'da! Abone olmayı da unutma evladım! 🔔"
- },
- "bugun": {
   "gun": "2026-12-12",
   "gun_metin": "12.12.2026",
-  "toplam_oy": 36,
+  "toplam_oy": 38,
   "oy_alan_il": 24,
   "sampiyon": "Mardin",
   "ilk5": [
@@ -725,7 +647,7 @@
     "sira": 1,
     "plaka": 47,
     "il": "Mardin",
-    "oy": 3
+    "oy": 5
    },
    {
     "sira": 2,
@@ -838,8 +760,8 @@
     18
    ],
    "47": [
-    3,
-    3,
+    5,
+    5,
     0,
     1
    ],
@@ -898,17 +820,23 @@
     14
    ]
   },
-  "yorum": "Bugün şu ana kadar Mardin 3 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, tacı sen kap! Bugünün şampiyonu gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔"
+  "yorum": "12.12.2026 günün şampiyonu Mardin oldu, 5 oy aldı! En yakın rakibinden 2 oy farkla öne geçti. Ödülü bir düello! Rakibini kutuyu açınca söyleyeceğim, sabah 08:00'i kaçırma! Abone olmayı da unutma evladım! 🔔"
  },
- "yukselen": {
-  "plaka": 65,
-  "il": "Van",
-  "artis": 1
+ "bugun": {
+  "gun": "2026-12-13",
+  "gun_metin": "13.12.2026",
+  "toplam_oy": 0,
+  "oy_alan_il": 0,
+  "sampiyon": null,
+  "ilk5": [],
+  "oylar": {},
+  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk şampiyonu sen ol! Abone olmayı da unutma evladım! 🔔"
  },
- "gun": "2026-12-12",
- "guncelleme": "2026-12-12T20:40:37+03:00",
- "guncelleme_metin": "12.12.2026 20:40",
- "yorum": "Mardin 4 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 50 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "yukselen": null,
+ "gun": "2026-12-13",
+ "guncelleme": "2026-12-13T00:40:38+03:00",
+ "guncelleme_metin": "13.12.2026 00:40",
+ "yorum": "Mardin 6 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Mardin! Daha 50 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -1116,6 +1044,16 @@
      "ad": "@TürkanTopaloğlu",
      "p": "yt",
      "link": "https://www.youtube.com/@TürkanTopaloğlu"
+    },
+    {
+     "ad": "@HümeyraBirgealp-u2j8s",
+     "p": "yt",
+     "link": "https://www.youtube.com/@HümeyraBirgealp-u2j8s"
+    },
+    {
+     "ad": "@ArdaSoydogan-67",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ArdaSoydogan-67"
     }
    ],
    "fazla": 0
@@ -1341,10 +1279,7 @@
   "tur": "video",
   "zaman": "2026-12-12T08:00"
  },
- "bugun_bolum": {
-  "zaman": "2026-12-12T19:00:00+03:00",
-  "url": "https://youtube.com/shorts/khgPZuwHEDw"
- },
+ "bugun_bolum": null,
  "listeler": {
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
   "İller Kapışıyor": "https://www.youtube.com/playlist?list=PLMEZ2S98BX1I"
