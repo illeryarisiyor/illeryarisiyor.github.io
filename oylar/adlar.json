@@ -25,6 +25,10 @@
 {
 "ad": "selahattinSavaş-b4m",
 "p": "yt"
+},
+{
+"ad": "SimanurÇelik-i2x",
+"p": "yt"
 }
 ],
 "Bursa": [
@@ -73,6 +77,10 @@
 {
 "ad": "MUSTİ_REXSGRUPOFFİCAL",
 "p": "yt"
+},
+{
+"ad": "MırazKaya-d5q",
+"p": "yt"
 }
 ],
 "Samsun": [
@@ -91,11 +99,21 @@
 {
 "ad": "metinsavas7375",
 "p": "yt"
+},
+{
+"ad": "YusufAydin-g3m",
+"p": "yt"
 }
 ],
 "Erzurum": [
 {
 "ad": "MUSTİ_REXSGRUPOFFİCAL",
+"p": "yt"
+}
+],
+"Bartın": [
+{
+"ad": "EfeAls",
 "p": "yt"
 }
 ]
