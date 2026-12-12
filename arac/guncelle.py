@@ -204,6 +204,24 @@ def isteyenler():
     return out
 
 
+def gunun_kutusu():
+    """Sitedeki düğme (sahibin kuralı 12 Ara): yayına girmiş EN SON kutu açılışı videosu (günün kazananı + rakibi).
+    Kaynaklar: oylar/kazanan-video-yayinda.csv (aciklama) ve oylar/kutu-yayinda.csv; ikisi de sadece yayındaki videoları içerir."""
+    now = datetime.datetime.now(TZ).strftime('%Y-%m-%dT%H:%M')
+    aday = [(r['zaman'], r['url']) for r in oku(O / 'kazanan-video-yayinda.csv') if r.get('tur') == 'aciklama' and r.get('url')]
+    aday += [(r['zaman'], r['url']) for r in oku(O / 'kutu-yayinda.csv') if r.get('url')]
+    for z, u in sorted(aday, reverse=True):
+        if z > now:
+            continue
+        try:
+            q = urllib.parse.quote(u, safe='')
+            urllib.request.urlopen(f'https://www.youtube.com/oembed?url={q}&format=json', timeout=15).read()
+            return {'url': u, 'tur': 'video', 'zaman': z}
+        except Exception:
+            continue
+    return {'url': ONDE_KIM_LISTE, 'tur': 'liste'}
+
+
 def lider_videosu(lider):
     """oylar/kutu-yayinda.csv: YALNIZCA yayına girmiş kutu açılışları (zaman,iller,url). Planlı olanlar buraya yazılmaz."""
     now = datetime.datetime.now(TZ).strftime('%Y-%m-%dT%H:%M')
@@ -338,7 +356,7 @@ def guncelle():
     v['guncelleme_metin'] = now.strftime('%d.%m.%Y %H:%M')
     v['yorum'] = yorum(v)
     v['isteyenler'] = isteyenler()
-    v['lider_video'] = lider_videosu(v['lider'])
+    v['lider_video'] = gunun_kutusu()
     try:
         eski = json.loads((K / 'data.json').read_text(encoding='utf-8'))
     except Exception:
