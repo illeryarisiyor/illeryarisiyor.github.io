@@ -1,0 +1,32 @@
+[
+ {
+  "gun": "2026-12-11",
+  "gun_metin": "11.12.2026",
+  "il": "Mardin",
+  "rakip": "Muğla",
+  "oy": 1,
+  "aciklama": {
+   "url": null,
+   "zaman": "2026-12-12T08:00:00+03:00"
+  },
+  "duello": {
+   "url": null,
+   "zaman": "2026-12-12T19:00:00+03:00"
+  }
+ },
+ {
+  "gun": "2026-12-10",
+  "gun_metin": "10.12.2026",
+  "il": "Bingöl",
+  "rakip": "Bitlis",
+  "oy": 2,
+  "aciklama": {
+   "url": "https://youtube.com/shorts/fUroA-WtULQ",
+   "zaman": "2026-12-11T08:00:00+03:00"
+  },
+  "duello": {
+   "url": "https://youtube.com/shorts/2T_rXJAwrpc",
+   "zaman": "2026-12-11T19:00:00+03:00"
+  }
+ }
+]

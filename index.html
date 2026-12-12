@@ -88,6 +88,29 @@ footer a{color:var(--mut)}
 .seriserit a:hover{background:#56388a}
 .seriserit a.kapali{cursor:default;opacity:.75}
 .seriserit small{color:var(--yel);margin-left:4px}
+.kazananlar{margin-top:18px;padding:16px}
+.kazananlar h2{margin:0 0 6px;color:var(--yel);font-size:26px}
+.kz-liste{overflow-x:auto}
+.kzt{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:15px}
+.kzt th{text-align:left;color:var(--mut);font-weight:600;font-size:13px;padding:0 10px}
+.kzt td{background:#3C2660;padding:10px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.kzt td:first-child{border-left:3px solid var(--ink);border-radius:14px 0 0 14px}
+.kzt td:last-child{border-right:3px solid var(--ink);border-radius:0 14px 14px 0}
+.kzt tr.ilk td{background:#7A5408}
+.kz-il{color:var(--yel);font-size:19px}.kz-il small{color:var(--mut);font-family:system-ui;font-size:12px}
+.kzt a.ac{display:inline-block;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;text-decoration:none;font-size:14px;white-space:nowrap}
+.kzt .pas{display:inline-block;background:rgba(255,255,255,.08);color:var(--mut);border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
+@media (max-width:700px){.kzt thead{display:none}.kzt,.kzt tbody,.kzt tr,.kzt td{display:block;width:100%}.kzt tr{margin-bottom:10px}
+ .kzt td{border:0!important;border-radius:0!important;padding:6px 12px}.kzt tr td:first-child{border-radius:14px 14px 0 0!important;padding-top:10px}
+ .kzt tr td:last-child{border-radius:0 0 14px 14px!important;padding-bottom:10px}.kzt td::before{content:attr(data-b)": ";color:var(--mut);font-size:12px}}
+.kz{background:#3C2660;border:3px solid var(--ink);border-radius:18px;padding:12px 14px}
+.kz.ilk{background:#7A5408;border-color:var(--gold)}
+.kz .t{color:var(--mut);font-size:13px}
+.kz .il{font-size:24px;color:var(--yel);margin:2px 0 8px}
+.kz .vl{display:flex;gap:8px;flex-wrap:wrap}
+.kz .vl a,.kz .vl span{font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;text-decoration:none}
+.kz .vl a{background:var(--red);color:#fff}
+.kz .vl span{background:rgba(255,255,255,.08);color:var(--mut)}
 .close{float:right;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer;line-height:1}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.legend .bar{flex-basis:70px}.host img{width:70px;height:70px}}
 </style>
@@ -99,6 +122,7 @@ footer a{color:var(--mut)}
     <div class="menu">
       <a href="./" aria-current="page">Harita</a>
       <a href="hakkinda.html#seriler">Seriler</a>
+      <a href="./#kazananlar">Kazananlar</a>
       <a href="hakkinda.html#yayin-akisi">Yayın akışı</a>
       <a href="hakkinda.html#oneri">Öneri</a>
       <a href="hakkinda.html">Hakkında</a>
@@ -139,6 +163,12 @@ footer a{color:var(--mut)}
         <a class="btn tt" href="https://www.tiktok.com/@dawnprompt" target="_blank" rel="noopener">♪ TikTok'ta takip et</a>
       </div>
     </div>
+  </div>
+
+  <div class="card kazananlar" id="kazananlar">
+    <h2 class="h">⭐ Günün kazananları</h2>
+    <p class="more" style="margin:0 0 10px">Her gece 00:00'da o günün en çok oy alan ili belli olur. Hamiyet Teyze ertesi gün kutuyu açar, akşam da kazananın düellosu yayınlanır.</p>
+    <div id="kz-liste" class="kz-liste"><span class="more">Yükleniyor…</span></div>
   </div>
 
   <div class="card seriserit">
@@ -272,6 +302,18 @@ fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{const L=d.listeler||{}
   document.querySelectorAll('[data-seri]').forEach(el=>{const ad=el.dataset.seri,yayinda=el.dataset.yayinda==='1',u=L[ad]||(yayinda?'https://www.youtube.com/@illeryarisiyor/shorts':null);
     if(!u){el.removeAttribute('href');el.classList.add('kapali');return}
     if(el.tagName==='A'){el.href=u;el.target='_blank';el.rel='noopener'}else{el.classList.add('tik');el.onclick=()=>window.open(u,'_blank','noopener');el.setAttribute('role','link');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')el.onclick()};el.title=L[ad]?'Oynatma listesini aç':'Kanalda izle'}})}).catch(()=>{});
+</script>
+<script>
+// Günün kazananları tablosu: video linki ancak yayın saati gelince (ve link gelmişse) tıklanır; öncesinde saat gösterilir.
+fetch('kazananlar.json?'+Date.now()).then(r=>r.json()).then(L=>{const e=document.getElementById('kz-liste');
+  const es=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hucre=(v,ad)=>{if(!v)return '<span class="pas">—</span>';const T=new Date(v.zaman),saat=T.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    if(v.url&&Date.now()>=T.getTime())return `<a class="ac" href="${es(v.url)}" target="_blank" rel="noopener">▶ ${ad}</a>`;
+    return `<span class="pas" title="Video yayına girince açılır">🔒 ${saat}</span>`};
+  if(!L.length){e.innerHTML='<span class="more">Henüz kazanan yok.</span>';return}
+  e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün kazananı</th><th>Rakibi</th><th>Açıklama videosu</th><th>Düello videosu</th></tr></thead><tbody>${
+    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Kazanan" class="h kz-il">👑 ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Rakibi">${k.rakip?es(k.rakip):'—'}</td><td data-b="Açıklama">${hucre(k.aciklama,'Hamiyet açıklıyor')}</td><td data-b="Düello">${hucre(k.duello,'Düelloyu izle')}</td></tr>`).join('')}</tbody></table>`;
+  }).catch(()=>{});
 </script>
 </body>
 </html>
