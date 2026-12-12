@@ -274,6 +274,19 @@ def yorum(v):
     return s + ABONE
 
 
+def bugun_yorumu(b):
+    """'Günün şampiyonu' sekmesinde Hamiyet: bugünün canlı durumu. Rakip/eşleşme söylenmez."""
+    if not b['sampiyon']:
+        return "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk şampiyonu sen ol!" + ABONE
+    il, oy = b['sampiyon'], b['ilk5'][0]['oy']
+    esit = sum(1 for o in b['oylar'].values() if o[0] == oy)
+    s = f"Bugün şu ana kadar {il} {oy} oyla önde!"
+    if esit > 1:
+        s += f" Ama {esit} il başa baş, bir oy her şeyi değiştirir!"
+    s += " Gün bitmeden ilini yaz, tacı sen kap! Bugünün şampiyonu gece 00:00'da belli oluyor."
+    return s + ABONE
+
+
 def gun_yorumu(gl, now):
     """Sitede 'Günün şampiyonu' sekmesinde Hamiyet Teyze'nin balonu. Rakip ve düello, ancak o günün açıklama (kutu)
     videosu YAYINA GİRDİKTEN sonra söylenir (eşleşme önceden duyurulmaz)."""
@@ -353,6 +366,12 @@ def guncelle():
                    'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
                    'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in g['iller'] if x['oy']}}
     v['gunluk']['yorum'] = gun_yorumu(v['gunluk'], now)
+    # BUGÜN (canlı): sahibin isteği 12 Ara - "Günün şampiyonu" sekmesi bugünün 00:00'dan beri gelen oylarını gösterir
+    b = hesapla(rows, gun, toplam={x['il']: x['oy'] for x in v['iller']})
+    v['bugun'] = {'gun': gun, 'gun_metin': now.strftime('%d.%m.%Y'), 'toplam_oy': b['toplam_oy'], 'oy_alan_il': b['oy_alan_il'],
+                  'sampiyon': b['lider'], 'ilk5': b['ilk5'],
+                  'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in b['iller'] if x['oy']}}
+    v['bugun']['yorum'] = bugun_yorumu(v['bugun'])
     sampiyon_kaydet(v['gunluk'])
     s0 = g['ilk5'][0] if g['ilk5'] else None
     v['yukselen'] = {'plaka': s0['plaka'], 'il': s0['il'], 'artis': s0['oy']} if s0 and s0['il'] != v['lider'] else None

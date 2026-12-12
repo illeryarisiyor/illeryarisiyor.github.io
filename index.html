@@ -79,6 +79,7 @@ footer a{color:var(--mut)}
 .tab.on{background:var(--yel);color:var(--ink)}
 .champ{display:none;background:rgba(122,84,8,.92);border:4px solid var(--gold);border-radius:18px;padding:8px 14px;margin-bottom:10px;font-size:16px}
 .champ b{color:var(--yel)}
+.champ .dun{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .pager{display:flex;align-items:center;gap:10px;margin:6px 0 4px}
 .pb{background:#3C2660;color:var(--txt);border:3px solid var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px}
 .pb:disabled{opacity:.35;cursor:default}
@@ -231,14 +232,14 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     el.setAttribute('d',v.r.map(r=>'M'+r.map(q=>q.join(',')).join('L')+'Z').join(''));
     el.dataset.p=p;el.setAttribute('tabindex','0');svg.appendChild(el);paths[p]=el;});
   svg.appendChild(labels);
-  const gl=d.gunluk||null;
+  const gl=d.bugun||null; // Günün şampiyonu sekmesi: BUGÜNÜN canlı oyları (sahibin isteği 12 Ara)
   // iki gorunum: 'tum' (varsayilan, tum zamanlar) ve 'gun' (son tamamlanan gunun oylari)
   const V={tum:{baslik:'İLK 5 İL',etiket:'LİDER',ilk5:d.ilk5,toplam:d.toplam_oy,renkli:d.oy_alan_il,
              oy:p=>{const x=base[p];return {oy:x.oy,yt:x.youtube,tt:x.tiktok,sira:x.sira}},
              not:'Tüm zamanların toplamı'}};
-  if(gl)V.gun={baslik:`${gl.gun_metin} ŞAMPİYONLARI`,etiket:'GÜNÜN ŞAMPİYONU',ilk5:gl.ilk5,toplam:gl.toplam_oy,renkli:gl.oy_alan_il,
+  if(gl)V.gun={baslik:'BUGÜNÜN YARIŞI',etiket:'BUGÜN ÖNDE',ilk5:gl.ilk5,toplam:gl.toplam_oy,renkli:gl.oy_alan_il,
              oy:p=>{const o=gl.oylar[p];return o?{oy:o[0],yt:o[1],tt:o[2],sira:o[3]}:{oy:0,yt:0,tt:0,sira:null}},
-             not:`${gl.gun_metin} günü gelen oylar`};
+             not:`Bugün (${gl.gun_metin}) şu ana kadar gelen oylar`};
   let mode='tum',sel=null;
   function paint(){const M=V[mode],mx=Math.max(1,...Object.keys(paths).map(p=>M.oy(p).oy)),lead=M.ilk5[0];
     Object.entries(paths).forEach(([p,el])=>{const o=M.oy(p);el.classList.toggle('lead',!!lead&&lead.plaka==p);
@@ -256,14 +257,14 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     document.getElementById('t5h').textContent=M.baslik;
     document.getElementById('t5n').textContent=`${M.not}: ${M.toplam} oy (YouTube + TikTok)`;
     document.getElementById('tot').textContent=`${d.toplam_oy} oy · ${d.oy_alan_il}/81 il renkli`;
-    document.getElementById('top5').innerHTML=M.ilk5.length?M.ilk5.map(r=>`<div class="row h ${r.sira===1?'l1':''}" data-p="${r.plaka}">${r.sira===1?`<span class="badge">${M.etiket}</span>`:''}<span class="n">${r.sira}. ${esc(up(r.il))}</span><span class="v">${r.oy} oy</span></div>`).join(''):'<div class="row">Bu gün hiç oy gelmedi</div>';
+    document.getElementById('top5').innerHTML=M.ilk5.length?M.ilk5.map(r=>`<div class="row h ${r.sira===1?'l1':''}" data-p="${r.plaka}">${r.sira===1?`<span class="badge">${M.etiket}</span>`:''}<span class="n">${r.sira}. ${esc(up(r.il))}</span><span class="v">${r.oy} oy</span></div>`).join(''):'<div class="row">Bugün henüz yazan yok, ilk sen ol!</div>';
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
     document.getElementById('yorum').textContent=(mode==='gun'&&gl&&gl.yorum)?gl.yorum:(d.yorum||'');
     if(sel)show(sel);}
   const tabs=document.getElementById('tabs');
-  if(gl){tabs.innerHTML=`<button class="tab h" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h" data-m="gun">⭐ Günün şampiyonu · ${gl.gun_metin}</button>`;
+  if(gl){tabs.innerHTML=`<button class="tab h" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h" data-m="gun">⭐ Günün şampiyonu · Bugün</button>`;
     tabs.onclick=e=>{const b=e.target.closest('.tab');if(b){mode=b.dataset.m;paint();const l=V[mode].ilk5[0];if(l)konfeti(paths[l.plaka])}};
-    const sp=document.getElementById('sampiyon');if(gl.sampiyon){sp.innerHTML=`⭐ ${gl.gun_metin} günün şampiyonu: <b>${esc(gl.sampiyon)}</b> (${gl.ilk5[0].oy} oy)`;sp.style.display='block'}}
+    const sp=document.getElementById('sampiyon');sp.innerHTML=gl.sampiyon?`⭐ Bugün şu an önde: <b>${esc(gl.sampiyon)}</b> (${gl.ilk5[0].oy} oy) · bugünün şampiyonu gece 00:00'da belli olur`:'⭐ Bugün henüz yazan yok, <b>ilk sen ol!</b> İlini yorumlara yaz, bugünün şampiyonu sen ol.';const dn=d.gunluk;if(dn&&dn.sampiyon)sp.innerHTML+=`<span class="dun">Dünün şampiyonu (${esc(dn.gun_metin)}): <b>${esc(dn.sampiyon)}</b></span>`;sp.style.display='block'}
   if(d.lider_video){const a=document.getElementById('rakip');a.href=d.lider_video.url;a.style.display='flex';a.title='Hamiyet Teyze kutuyu açıyor';}
   if(d.bugun_bolum){const a=document.getElementById('bolum'),T=new Date(d.bugun_bolum.zaman).getTime();a.style.display='flex';
     const tik=()=>{const k=T-Date.now();if(k<=0){a.href=d.bugun_bolum.url||'https://www.youtube.com/@illeryarisiyor/shorts';a.textContent='▶ Bugünün yeni bölümü yayında, izle!';a.classList.remove('pasif');return}
