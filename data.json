@@ -624,36 +624,36 @@
   "gun_metin": "11.12.2026",
   "toplam_oy": 6,
   "oy_alan_il": 6,
-  "sampiyon": "Mardin",
+  "sampiyon": "Van",
   "ilk5": [
    {
     "sira": 1,
-    "plaka": 47,
-    "il": "Mardin",
-    "oy": 1
-   },
-   {
-    "sira": 2,
-    "plaka": 48,
-    "il": "Muğla",
-    "oy": 1
-   },
-   {
-    "sira": 3,
-    "plaka": 25,
-    "il": "Erzurum",
-    "oy": 1
-   },
-   {
-    "sira": 4,
     "plaka": 65,
     "il": "Van",
     "oy": 1
    },
    {
-    "sira": 5,
+    "sira": 2,
     "plaka": 12,
     "il": "Bingöl",
+    "oy": 1
+   },
+   {
+    "sira": 3,
+    "plaka": 13,
+    "il": "Bitlis",
+    "oy": 1
+   },
+   {
+    "sira": 4,
+    "plaka": 48,
+    "il": "Muğla",
+    "oy": 1
+   },
+   {
+    "sira": 5,
+    "plaka": 25,
+    "il": "Erzurum",
     "oy": 1
    }
   ],
@@ -662,49 +662,49 @@
     1,
     1,
     0,
-    5
+    2
    ],
    "13": [
     1,
     1,
     0,
-    6
+    3
    ],
    "25": [
     1,
     1,
     0,
-    3
+    5
    ],
    "47": [
     1,
     1,
     0,
-    1
+    6
    ],
    "48": [
     1,
     0,
     1,
-    2
+    4
    ],
    "65": [
     1,
     1,
     0,
-    4
+    1
    ]
   }
  },
  "yukselen": {
-  "plaka": 47,
-  "il": "Mardin",
+  "plaka": 65,
+  "il": "Van",
   "artis": 1
  },
  "gun": "2026-12-12",
- "guncelleme": "2026-12-12T03:10:57+03:00",
- "guncelleme_metin": "12.12.2026 03:10",
- "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Mardin, bir günde 1 oy topladı! Daha 67 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-12T03:19:48+03:00",
+ "guncelleme_metin": "12.12.2026 03:19",
+ "yorum": "Bingöl 3 oyla zirvede, tacı takmış! Dünün şampiyonu Van, bir günde 1 oy topladı! Daha 67 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
