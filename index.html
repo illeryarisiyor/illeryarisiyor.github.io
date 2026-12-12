@@ -246,13 +246,17 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
       el.setAttribute('fill',lead&&lead.plaka==p?GOLD:color(o.oy,mx));el.setAttribute('aria-label',`${base[p].il}: ${o.oy} oy`)});
     if(lead&&paths[lead.plaka])svg.insertBefore(paths[lead.plaka],labels); // lider en üstte (kenarlık ve parıltı kesilmesin)
     labels.innerHTML='';
+    const yer=[];
     M.ilk5.forEach(r=>{const [cx,cy]=g.iller[r.plaka].c,ld=r.sira===1,c=document.createElementNS(NS,'g');c.setAttribute('pointer-events','none');
-      if(ld)c.innerHTML=`<g transform="translate(${cx-26},${cy-70}) scale(1.3)"><polygon points="0,27 0,7 10,17 20,0 30,17 40,7 40,27" fill="#FFD000" stroke="#1E122E" stroke-width="2.5"/><rect x="0" y="23" width="40" height="6" fill="#FFE678" stroke="#1E122E" stroke-width="2"/></g>`;
-      const t=document.createElementNS(NS,'text');const ly=ld?cy-18:cy;t.setAttribute('x',cx);t.setAttribute('y',ly+(ld?6:5));t.setAttribute('text-anchor','middle');
+      if(ld)c.innerHTML=`<g transform="translate(${cx-26},${cy-19}) scale(1.3)"><polygon points="0,27 0,7 10,17 20,0 30,17 40,7 40,27" fill="#FFD000" stroke="#1E122E" stroke-width="2.5"/><rect x="0" y="23" width="40" height="6" fill="#FFE678" stroke="#1E122E" stroke-width="2"/></g>`;
+      const t=document.createElementNS(NS,'text');let ly=ld?cy-36:cy;t.setAttribute('x',cx);t.setAttribute('y',ly+(ld?6:5));t.setAttribute('text-anchor','middle');
       t.setAttribute('font-family','Fredoka,sans-serif');t.setAttribute('font-weight','700');t.setAttribute('font-size',ld?'16':'13');t.setAttribute('fill','#1E122E');
       t.textContent=`${r.sira}. ${up(r.il)}`;c.appendChild(t);labels.appendChild(c);
       const w=t.getComputedTextLength()+14,bg=document.createElementNS(NS,'rect');
-      const hh=ld?24:19;bg.setAttribute('x',cx-w/2);bg.setAttribute('y',ly-hh/2);bg.setAttribute('width',w);bg.setAttribute('height',hh);bg.setAttribute('rx',hh/2);
+      const hh=ld?24:19,cak=y=>yer.some(q=>Math.abs(q.x-cx)<(q.w+w)/2+2&&Math.abs(q.y-y)<(q.h+hh)/2+2);
+      if(!ld&&cak(ly)){for(const dy of [22,-22,44,-44,66]){if(!cak(cy+dy)){ly=cy+dy;break}}t.setAttribute('y',ly+5)}
+      yer.push({x:cx,y:ly,w:w,h:hh});
+      bg.setAttribute('x',cx-w/2);bg.setAttribute('y',ly-hh/2);bg.setAttribute('width',w);bg.setAttribute('height',hh);bg.setAttribute('rx',hh/2);
       bg.setAttribute('fill',ld?'#FFD000':'#fff');bg.setAttribute('stroke',ld?'#fff':'#1E122E');bg.setAttribute('stroke-width',ld?'2.5':'2');c.insertBefore(bg,t)});
     document.getElementById('t5h').textContent=M.baslik;
     document.getElementById('t5n').textContent=`${M.not}: ${M.toplam} oy (YouTube + TikTok)`;
