@@ -871,7 +871,9 @@
   "url": "https://youtube.com/shorts/fUroA-WtULQ",
   "tur": "video"
  },
- "bugun_bolum": null,
+ "bugun_bolum": {
+  "zaman": "2026-12-12T19:00:00+03:00"
+ },
  "listeler": {
   "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
