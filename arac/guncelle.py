@@ -42,14 +42,19 @@ def kat(s):
     return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
 
 
-ADLAR = {kat(il): il for il in ILLER}
-ADLAR.update(TAKMA)
+def tekle(s):
+    """Art arda tekrarlanan harfleri teke indirir ('Mardinnnn' -> 'mardin', 'Hakkari' -> 'hakari')."""
+    return re.sub(r'([a-z])\1+', r'\1', s)
+
+
+ADLAR = {tekle(kat(il)): il for il in ILLER}
+ADLAR.update({tekle(k): v for k, v in TAKMA.items()})
 EKLER_K = kat(EKLER)
 IL_RE = re.compile(r"(?<![a-z0-9])(" + '|'.join(sorted(map(re.escape, ADLAR), key=len, reverse=True)) + r")" + EKLER_K + r"(?![a-z0-9])")
 
 
 def iller_bul(metin):
-    return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(kat(metin))})
+    return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(tekle(kat(metin)))})
 
 
 def oku(f):
