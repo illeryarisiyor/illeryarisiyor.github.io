@@ -251,6 +251,28 @@ def yorum(v):
     return s + ABONE
 
 
+def gun_yorumu(gl, now):
+    """Sitede 'Günün şampiyonu' sekmesinde Hamiyet Teyze'nin balonu. Rakip ve düello, ancak o günün açıklama (kutu)
+    videosu YAYINA GİRDİKTEN sonra söylenir (eşleşme önceden duyurulmaz)."""
+    if not gl.get('sampiyon'):
+        return f"{gl['gun_metin']} günü hiç oy gelmedi evladım! Bugün ilini yaz, yarının şampiyonu sen ol!" + ABONE
+    il, oy = gl['sampiyon'], gl['ilk5'][0]['oy']
+    esit = sum(1 for o in gl.get('oylar', {}).values() if o[0] == oy)
+    s = f"{gl['gun_metin']} günün şampiyonu {il} oldu, {oy} oy aldı!"
+    if esit > 1:
+        s += f" Ama kıl payı evladım: {esit} il eşit oyla başa baş gitti, tacı {il} kaptı!"
+    elif len(gl['ilk5']) > 1:
+        s += f" En yakın rakibinden {oy - gl['ilk5'][1]['oy']} oy farkla öne geçti."
+    v = {r['tur']: r for r in oku(O / 'kazanan-video-yayinda.csv') if r['gun'] == gl['gun']}
+    ac = v.get('aciklama')
+    rakip = {r['gun']: (r.get('rakip') or '').strip() for r in oku(O / 'sampiyon-elle.csv')}.get(gl['gun'])
+    if ac and ac.get('url') and ac['zaman'] <= now.strftime('%Y-%m-%dT%H:%M') and rakip:
+        s += f" Ödül düellosunda rakibi {rakip}! Kutuyu açtım, gerisi akşam {v.get('duello', {}).get('zaman', 'T19:00')[11:16]}'da!"
+    else:
+        s += " Ödülü bir düello! Rakibini kutuyu açınca söyleyeceğim, sabah 08:00'i kaçırma!"
+    return s + ABONE
+
+
 def sampiyon_kaydet(gl):
     f = O / 'sampiyonlar.csv'
     rows = list(csv.reader(open(f, encoding='utf-8-sig'))) if f.exists() else [['gun', 'sampiyon', 'oy', 'gunluk_toplam_oy']]
@@ -307,6 +329,7 @@ def guncelle():
     v['gunluk'] = {'gun': dun, 'gun_metin': datetime.date.fromisoformat(dun).strftime('%d.%m.%Y'),
                    'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
                    'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in g['iller'] if x['oy']}}
+    v['gunluk']['yorum'] = gun_yorumu(v['gunluk'], now)
     sampiyon_kaydet(v['gunluk'])
     s0 = g['ilk5'][0] if g['ilk5'] else None
     v['yukselen'] = {'plaka': s0['plaka'], 'il': s0['il'], 'artis': s0['oy']} if s0 and s0['il'] != v['lider'] else None

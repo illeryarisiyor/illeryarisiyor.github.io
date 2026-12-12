@@ -255,6 +255,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     document.getElementById('tot').textContent=`${d.toplam_oy} oy · ${d.oy_alan_il}/81 il renkli`;
     document.getElementById('top5').innerHTML=M.ilk5.length?M.ilk5.map(r=>`<div class="row h ${r.sira===1?'l1':''}" data-p="${r.plaka}">${r.sira===1?`<span class="badge">${M.etiket}</span>`:''}<span class="n">${r.sira}. ${esc(up(r.il))}</span><span class="v">${r.oy} oy</span></div>`).join(''):'<div class="row">Bu gün hiç oy gelmedi</div>';
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+    document.getElementById('yorum').textContent=(mode==='gun'&&gl&&gl.yorum)?gl.yorum:(d.yorum||'');
     if(sel)show(sel);}
   const tabs=document.getElementById('tabs');
   if(gl){tabs.innerHTML=`<button class="tab h" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h" data-m="gun">⭐ Günün şampiyonu · ${gl.gun_metin}</button>`;
