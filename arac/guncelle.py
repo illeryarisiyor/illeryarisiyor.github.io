@@ -141,7 +141,7 @@ def birlestir(rows):
     return sorted(en.values(), key=lambda r: (r.get('zaman', ''), r['il']))
 
 
-def hesapla(rows, gun=None):
+def hesapla(rows, gun=None, toplam=None):
     if gun:
         rows = [r for r in rows if r.get('zaman', '')[:10] == gun]
     yt, tt, zaman = defaultdict(int), defaultdict(int), defaultdict(list)
@@ -153,7 +153,9 @@ def hesapla(rows, gun=None):
         n = yt[il] + tt[il]
         iller.append({'plaka': p, 'il': il, 'oy': n, 'youtube': yt[il], 'tiktok': tt[il],
                       '_u': sorted(zaman[il])[n - 1] if n else ''})
-    sirali = sorted([x for x in iller if x['oy']], key=lambda x: (-x['oy'], x['_u'], x['plaka']))  # eşitlikte önce ulaşan
+    # eşitlikte: (günlük hesapta) TOPLAM oyu fazla olan il (sahibin kuralı, 12 Ara), o da eşitse o sayıya önce ulaşan
+    t = toplam or {}
+    sirali = sorted([x for x in iller if x['oy']], key=lambda x: (-x['oy'], -t.get(x['il'], 0), x['_u'], x['plaka']))
     for i, x in enumerate(sirali, 1):
         x['sira'] = i
     for x in iller:
@@ -299,7 +301,7 @@ def guncelle():
     rows = birlestir(oku(O / 'pc.csv') + oku(O / 'yt-api.csv'))
     v = hesapla(rows)
     dun = (now.date() - datetime.timedelta(days=1)).isoformat()
-    g = hesapla(rows, dun)
+    g = hesapla(rows, dun, toplam={x['il']: x['oy'] for x in v['iller']})
     elle_sec(g, dun)
     v['gunluk'] = {'gun': dun, 'gun_metin': datetime.date.fromisoformat(dun).strftime('%d.%m.%Y'),
                    'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
