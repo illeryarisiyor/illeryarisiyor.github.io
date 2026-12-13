@@ -1,6 +1,6 @@
 {
- "toplam_oy": 61,
- "youtube_oy": 57,
+ "toplam_oy": 62,
+ "youtube_oy": 58,
  "tiktok_oy": 4,
  "oy_alan_il": 31,
  "lider": "Mardin",
@@ -130,7 +130,7 @@
    "oy": 2,
    "youtube": 2,
    "tiktok": 0,
-   "sira": 9
+   "sira": 10
   },
   {
    "plaka": 14,
@@ -153,7 +153,7 @@
    "oy": 2,
    "youtube": 2,
    "tiktok": 0,
-   "sira": 10
+   "sira": 11
   },
   {
    "plaka": 17,
@@ -205,7 +205,7 @@
    "oy": 2,
    "youtube": 2,
    "tiktok": 0,
-   "sira": 13
+   "sira": 14
   },
   {
    "plaka": 24,
@@ -232,10 +232,10 @@
   {
    "plaka": 27,
    "il": "Gaziantep",
-   "oy": 2,
-   "youtube": 2,
+   "oy": 3,
+   "youtube": 3,
    "tiktok": 0,
-   "sira": 16
+   "sira": 9
   },
   {
    "plaka": 28,
@@ -264,7 +264,7 @@
    "oy": 2,
    "youtube": 1,
    "tiktok": 1,
-   "sira": 15
+   "sira": 16
   },
   {
    "plaka": 32,
@@ -272,7 +272,7 @@
    "oy": 2,
    "youtube": 2,
    "tiktok": 0,
-   "sira": 14
+   "sira": 15
   },
   {
    "plaka": 33,
@@ -393,7 +393,7 @@
    "oy": 2,
    "youtube": 1,
    "tiktok": 1,
-   "sira": 12
+   "sira": 13
   },
   {
    "plaka": 49,
@@ -481,7 +481,7 @@
    "oy": 2,
    "youtube": 2,
    "tiktok": 0,
-   "sira": 11
+   "sira": 12
   },
   {
    "plaka": 61,
@@ -715,25 +715,25 @@
     2,
     2,
     0,
-    7
+    8
    ],
    "27": [
     2,
     2,
     0,
-    10
+    6
    ],
    "31": [
     2,
     1,
     1,
-    9
+    10
    ],
    "32": [
     2,
     2,
     0,
-    8
+    9
    ],
    "34": [
     1,
@@ -787,7 +787,7 @@
     2,
     2,
     0,
-    6
+    7
    ],
    "61": [
     1,
@@ -825,8 +825,8 @@
  "bugun": {
   "gun": "2026-12-13",
   "gun_metin": "13.12.2026",
-  "toplam_oy": 4,
-  "oy_alan_il": 2,
+  "toplam_oy": 5,
+  "oy_alan_il": 3,
   "sampiyon": "Yozgat",
   "ilk5": [
    {
@@ -840,9 +840,21 @@
     "plaka": 61,
     "il": "Trabzon",
     "oy": 1
+   },
+   {
+    "sira": 3,
+    "plaka": 27,
+    "il": "Gaziantep",
+    "oy": 1
    }
   ],
   "oylar": {
+   "27": [
+    1,
+    1,
+    0,
+    3
+   ],
    "61": [
     1,
     1,
@@ -864,6 +876,16 @@
       "ad": "@EmirBerk2019",
       "p": "yt",
       "link": "https://www.youtube.com/@EmirBerk2019"
+     }
+    ],
+    "fazla": 0
+   },
+   "Gaziantep": {
+    "adlar": [
+     {
+      "ad": "@Mertdefne-r1i",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Mertdefne-r1i"
      }
     ],
     "fazla": 0
@@ -892,8 +914,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-13",
- "guncelleme": "2026-12-13T11:32:10+03:00",
- "guncelleme_metin": "13.12.2026 11:32",
+ "guncelleme": "2026-12-13T11:35:49+03:00",
+ "guncelleme_metin": "13.12.2026 11:35",
  "yorum": "Mardin 6 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Mardin! Daha 50 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1201,7 +1223,8 @@
     {
      "ad": "@Mertdefne-r1i",
      "p": "yt",
-     "link": "https://www.youtube.com/@Mertdefne-r1i"
+     "link": "https://www.youtube.com/@Mertdefne-r1i",
+     "oy": 2
     }
    ],
    "fazla": 0
