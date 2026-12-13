@@ -170,7 +170,7 @@ footer a{color:var(--mut)}
 
   <div class="card kazananlar" id="kazananlar">
     <h2 class="h">⭐ Günün kazananları</h2>
-    <p class="more" style="margin:0 0 10px">Her gece 00:00'da o günün en çok oy alan ili belli olur. Hamiyet Teyze ertesi gün kutuyu açar, akşam da kazananın düellosu yayınlanır.</p>
+    <p class="more" style="margin:0 0 10px">Her gece 00:00'da o günün en çok oy alan ili belli olur. Ertesi gün 13:00'te Hamiyet Teyze İller Buluşuyor'da sandığı açar, o günün oylarını haritaya uçurur.</p>
     <div id="kz-liste" class="kz-liste"><span class="more">Yükleniyor…</span></div>
   </div>
 
@@ -271,7 +271,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     const sp=document.getElementById('sampiyon');sp.innerHTML=gl.sampiyon?`⭐ Bugün şu an önde: <b>${esc(gl.sampiyon)}</b> (${gl.ilk5[0].oy} oy) · bugünün şampiyonu gece 00:00'da belli olur`:'⭐ Bugün henüz yazan yok, <b>ilk sen ol!</b> İlini yorumlara yaz, bugünün şampiyonu sen ol.';const dn=d.gunluk;if(dn&&dn.sampiyon)sp.innerHTML+=`<span class="dun">Dünün şampiyonu (${esc(dn.gun_metin)}): <b>${esc(dn.sampiyon)}</b></span>`;sp.style.display='block'}
   if(d.lider_video){const a=document.getElementById('rakip');a.href=d.lider_video.url;a.style.display='flex';a.title='Hamiyet Teyze kutuyu açıyor';}
   if(d.bugun_bolum){const a=document.getElementById('bolum'),T=new Date(d.bugun_bolum.zaman).getTime();a.style.display='flex';
-    const tik=()=>{const k=T-Date.now();if(k<=0){a.href=d.bugun_bolum.url||'https://www.youtube.com/@illeryarisiyor/shorts';a.textContent='▶ Bugünün yeni bölümü yayında, izle!';a.classList.remove('pasif');return}
+    const tik=()=>{const k=T-Date.now();if(k<=0){a.href=d.bugun_bolum.url||'https://www.youtube.com/@illeryarisiyor/'+(d.bugun_bolum.zaman.slice(11,13)==='17'?'videos':'shorts');a.textContent='▶ Bugünün yeni bölümü yayında, izle!';a.classList.remove('pasif');return}
       a.removeAttribute('href');a.classList.add('pasif');const h=Math.floor(k/36e5),m=Math.floor(k%36e5/6e4),sn=Math.floor(k%6e4/1e3);
       a.textContent=`⏰ Yeni bölüm bugün ${d.bugun_bolum.zaman.slice(11,16)}'da · ${h?h+' sa ':''}${m} dk ${sn} sn`;setTimeout(tik,1000)};tik();}
   document.getElementById('upd').textContent=d.guncelleme_metin;
@@ -313,15 +313,16 @@ fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{const L=d.listeler||{}
     if(el.tagName==='A'){el.href=u;el.target='_blank';el.rel='noopener'}else{el.classList.add('tik');el.onclick=()=>window.open(u,'_blank','noopener');el.setAttribute('role','link');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')el.onclick()};el.title=L[ad]?'Oynatma listesini aç':'Kanalda izle'}})}).catch(()=>{});
 </script>
 <script>
-// Günün kazananları tablosu: video linki ancak yayın saati gelince (ve link gelmişse) tıklanır; öncesinde saat gösterilir.
+// Günün kazananları tablosu: o günün İller Buluşuyor videosu yayın saati gelince tıklanır; link henüz gelmediyse serinin oynatma listesi açılır.
+const BUL='https://www.youtube.com/playlist?list=PLcRfwFa6howk';
 fetch('kazananlar.json?'+Date.now()).then(r=>r.json()).then(L=>{const e=document.getElementById('kz-liste');
   const es=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const hucre=(v,ad)=>{if(!v)return '<span class="pas">—</span>';const T=new Date(v.zaman),saat=T.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-    if(v.url&&Date.now()>=T.getTime())return `<a class="ac" href="${es(v.url)}" target="_blank" rel="noopener">▶ ${ad}</a>`;
+    if(Date.now()>=T.getTime())return `<a class="ac" href="${es(v.url||BUL)}" target="_blank" rel="noopener">▶ ${ad}</a>`;
     return `<span class="pas" title="Video yayına girince açılır">🔒 ${saat}</span>`};
   if(!L.length){e.innerHTML='<span class="more">Henüz kazanan yok.</span>';return}
-  e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün kazananı</th><th>Rakibi</th><th>Açıklama videosu</th><th>Düello videosu</th></tr></thead><tbody>${
-    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Kazanan" class="h kz-il">👑 ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Rakibi">${k.rakip?es(k.rakip):(k.aciklama?`<span class="pas" title="Hamiyet Teyze kutuyu açınca belli olur">🔒 ${new Date(k.aciklama.zaman).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span>`:'—')}</td><td data-b="Açıklama">${hucre(k.aciklama,'Hamiyet açıklıyor')}</td><td data-b="Düello">${hucre(k.duello,'Düelloyu izle')}</td></tr>`).join('')}</tbody></table>`;
+  e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün kazananı</th><th>Açıklama videosu</th></tr></thead><tbody>${
+    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Kazanan" class="h kz-il">👑 ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Açıklama">${hucre(k.bulusuyor,'İller Buluşuyor')}</td></tr>`).join('')}</tbody></table>`;
   }).catch(()=>{});
 </script>
 <script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
