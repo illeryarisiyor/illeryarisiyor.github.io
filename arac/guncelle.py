@@ -339,17 +339,18 @@ def elle_sec(g, gun):
 
 
 def kazananlar_yaz():
-    """kazananlar.json: günün kazananları (oylar/sampiyonlar.csv) + YAYINDAKİ açıklama/düello videoları
+    """kazananlar.json: günün kazananları (oylar/sampiyonlar.csv) + o günün İller Buluşuyor videosu
     (oylar/kazanan-video-yayinda.csv; bilgisayar sadece yayın saati geçmiş satırları koyar). En yeni üstte."""
     vid = defaultdict(dict)
     for r in oku(O / 'kazanan-video-yayinda.csv'):
         vid[r['gun']][r['tur']] = {'url': r.get('url') or None, 'zaman': r['zaman'] + ':00+03:00'}
-    rakip = {r['gun']: (r.get('rakip') or '').strip() or None for r in oku(O / 'sampiyon-elle.csv')}
     out = []
     for r in oku(O / 'sampiyonlar.csv'):
         out.append({'gun': r['gun'], 'gun_metin': datetime.date.fromisoformat(r['gun']).strftime('%d.%m.%Y'),
-                    'il': r['sampiyon'], 'rakip': rakip.get(r['gun']), 'oy': int(r['oy'] or 0),
-                    'aciklama': vid[r['gun']].get('aciklama'), 'duello': vid[r['gun']].get('duello')})
+                    'il': r['sampiyon'], 'oy': int(r['oy'] or 0),
+                    # o günün oylarını açan İller Buluşuyor bölümü: ertesi gün 13:00 (cihan, 13 Ara: rakip ve düello sütunu yok)
+                    'bulusuyor': vid[r['gun']].get('bulusuyor') or {'url': None, 'zaman': (
+                        datetime.date.fromisoformat(r['gun']) + datetime.timedelta(days=1)).isoformat() + 'T13:00:00+03:00'}})
     out.sort(key=lambda x: x['gun'], reverse=True)
     (K / 'kazananlar.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
 
