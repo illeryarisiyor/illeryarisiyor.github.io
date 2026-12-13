@@ -280,36 +280,36 @@ def yorum(v):
     l = v['ilk5'][0]
     s = f"{l['il']} {l['oy']} oyla zirvede, tacı takmış!"
     if gl.get('sampiyon') and gl['sampiyon'] == v['lider']:
-        s += f" Dünün şampiyonu da yine {gl['sampiyon']}!"
+        s += f" Dünün yıldızı da yine {gl['sampiyon']}!"
     elif gl.get('sampiyon'):
-        s += f" Dünün şampiyonu {gl['sampiyon']}, bir günde {gl['ilk5'][0]['oy']} oy topladı!"
+        s += f" Dünün yıldızı {gl['sampiyon']}, bir günde {gl['ilk5'][0]['oy']} oy topladı!"
     s += f" Daha {81 - v['oy_alan_il']} il soluk duruyor; ilin oradaysa yaz, haritaya çıkar!"
     return s + ABONE
 
 
 def bugun_yorumu(b):
-    """'Günün şampiyonu' sekmesinde Hamiyet: bugünün canlı durumu. Rakip/eşleşme söylenmez."""
+    """'Günün yıldızı' sekmesinde Hamiyet: bugünün canlı durumu. Rakip/eşleşme söylenmez."""
     if not b['sampiyon']:
-        return "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk şampiyonu sen ol!" + ABONE
+        return "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol!" + ABONE
     il, oy = b['sampiyon'], b['ilk5'][0]['oy']
     esit = sum(1 for o in b['oylar'].values() if o[0] == oy)
     s = f"Bugün şu ana kadar {il} {oy} oyla önde!"
     if esit > 1:
         s += f" Ama {esit} il başa baş, bir oy her şeyi değiştirir!"
-    s += " Gün bitmeden ilini yaz, tacı sen kap! Bugünün şampiyonu gece 00:00'da belli oluyor."
+    s += " Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor."
     return s + ABONE
 
 
 def gun_yorumu(gl, now):
-    """Sitede 'Günün şampiyonu' sekmesinde Hamiyet Teyze'nin balonu. Rakip ve düello, ancak o günün açıklama (kutu)
+    """Sitede 'Günün yıldızı' sekmesinde Hamiyet Teyze'nin balonu. Rakip ve düello, ancak o günün açıklama (kutu)
     videosu YAYINA GİRDİKTEN sonra söylenir (eşleşme önceden duyurulmaz)."""
     if not gl.get('sampiyon'):
-        return f"{gl['gun_metin']} günü hiç oy gelmedi evladım! Bugün ilini yaz, yarının şampiyonu sen ol!" + ABONE
+        return f"{gl['gun_metin']} günü hiç oy gelmedi evladım! Bugün ilini yaz, yarının yıldızı sen ol!" + ABONE
     il, oy = gl['sampiyon'], gl['ilk5'][0]['oy']
     esit = sum(1 for o in gl.get('oylar', {}).values() if o[0] == oy)
-    s = f"{gl['gun_metin']} günün şampiyonu {il} oldu, {oy} oy aldı!"
+    s = f"{gl['gun_metin']} günün yıldızı {il} oldu, {oy} oy aldı!"
     if esit > 1:
-        s += f" Ama kıl payı evladım: {esit} il eşit oyla başa baş gitti, tacı {il} kaptı!"
+        s += f" Ama kıl payı evladım: {esit} il eşit oyla başa baş gitti, yıldızı {il} kaptı!"
     elif len(gl['ilk5']) > 1:
         s += f" En yakın rakibinden {oy - gl['ilk5'][1]['oy']} oy farkla öne geçti."
     v = {r['tur']: r for r in oku(O / 'kazanan-video-yayinda.csv') if r['gun'] == gl['gun']}
@@ -380,7 +380,7 @@ def guncelle():
                    'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
                    'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in g['iller'] if x['oy']}}
     v['gunluk']['yorum'] = gun_yorumu(v['gunluk'], now)
-    # BUGÜN (canlı): sahibin isteği 12 Ara - "Günün şampiyonu" sekmesi bugünün 00:00'dan beri gelen oylarını gösterir
+    # BUGÜN (canlı): sahibin isteği 12 Ara - "Günün yıldızı" sekmesi bugünün 00:00'dan beri gelen oylarını gösterir
     b = hesapla(rows, gun, toplam={x['il']: x['oy'] for x in v['iller']})
     v['bugun'] = {'gun': gun, 'gun_metin': now.strftime('%d.%m.%Y'), 'toplam_oy': b['toplam_oy'], 'oy_alan_il': b['oy_alan_il'],
                   'sampiyon': b['lider'], 'ilk5': b['ilk5'],
@@ -406,7 +406,7 @@ def guncelle():
     v['listeler'] = ls if ls is not None else eski.get('listeler', {})
     (K / 'data.json').write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding='utf-8')
     kazananlar_yaz()
-    print(f"data.json: {v['toplam_oy']} oy, lider {v['lider']}, dünün şampiyonu {v['gunluk']['sampiyon']}")
+    print(f"data.json: {v['toplam_oy']} oy, lider {v['lider']}, dünün yıldızı {v['gunluk']['sampiyon']}")
     return v
 
 
