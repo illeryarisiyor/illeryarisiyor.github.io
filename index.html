@@ -98,6 +98,17 @@ footer a{color:var(--mut)}
 .kazananlar{margin-top:18px;padding:16px}
 .kazananlar h2{margin:0 0 6px;color:var(--yel);font-size:26px}
 .kz-liste{overflow-x:auto}
+.ds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:8px 12px}
+.ds li{display:flex;align-items:center;gap:10px;background:#3C2660;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;min-width:0}
+.ds li.ilk{background:#7A5408;border-color:var(--gold)}
+.ds .s{flex:0 0 28px;text-align:center;font-size:18px;color:var(--yel)}
+.ds .k{flex:1;min-width:0;line-height:1.25}
+.ds .k a{display:block;color:var(--txt);text-decoration:none;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds .k a:hover{text-decoration:underline}
+.ds .k small{color:var(--mut);font-size:12px}
+.ds .g{color:var(--yel);font-size:17px;white-space:nowrap}
+.ds .bos{grid-column:1/-1;color:var(--mut)}
+@media (max-width:700px){.ds{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
 .kzt{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:15px}
 .kzt th{text-align:left;color:var(--mut);font-weight:600;font-size:13px;padding:0 10px}
 .kzt td{background:#3C2660;padding:10px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
@@ -178,6 +189,12 @@ footer a{color:var(--mut)}
     <div id="kz-liste" class="kz-liste"><span class="more">Yükleniyor…</span></div>
   </div>
 
+  <div class="card kazananlar" id="destekciler">
+    <h2 class="h">🏅 Haftanın en sadık destekçileri</h2>
+    <p class="more" style="margin:0 0 10px">İli için en çok gün yazanlar (<span id="ds-hafta">bu hafta</span>). Her gün bir kez sayılır: her gün yaz, yukarı çık! Haftanın ilk 5'ini Hamiyet Teyze pazar 13:00'te İller Buluşuyor'da açıklar.</p>
+    <ol id="ds-h" class="ds"></ol>
+  </div>
+
   <div class="card seriserit">
     <div class="h ss-b">Seriler</div>
     <a href="hakkinda.html#seriler" data-seri="İller Yarışıyor" data-yayinda="1">🍲 İller Yarışıyor</a><a href="hakkinda.html#seriler" data-seri="İller Kapışıyor" data-yayinda="1">🥊 İller Kapışıyor</a><a href="hakkinda.html#seriler" data-seri="Önde Kim?" data-yayinda="1">🏆 Önde Kim?</a>
@@ -194,6 +211,12 @@ footer a{color:var(--mut)}
     </ol>
     <p style="margin:10px 0 0">💡 Yeni seri ya da senaryo fikrin mi var? <a href="hakkinda.html#oneri">Öneri kutusuna yaz</a>.</p>
     <p class="more" style="margin:10px 0 0">Adının listede görünmesini istemiyorsan yorumlarda “listeden çıkar” yazman yeterli, bir sonraki güncellemede kaldırılır.</p>
+  </div>
+
+  <div class="card kazananlar" id="destekciler-tum">
+    <h2 class="h">💛 Tüm zamanların en sadık destekçileri</h2>
+    <p class="more" style="margin:0 0 10px">Haritanın ilk gününden beri en çok gün yazanlar.</p>
+    <ol id="ds-t" class="ds"></ol>
   </div>
 
 
@@ -280,6 +303,8 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
       a.removeAttribute('href');a.classList.add('pasif');const h=Math.floor(k/36e5),m=Math.floor(k%36e5/6e4),sn=Math.floor(k%6e4/1e3);
       a.textContent=`⏰ Yeni bölüm bugün ${d.bugun_bolum.zaman.slice(11,16)}'da · ${h?h+' sa ':''}${m} dk ${sn} sn`;setTimeout(tik,1000)};tik();}
   document.getElementById('upd').textContent=d.guncelleme_metin;
+  const DS=d.destekci||{},ds=(id,L)=>{document.getElementById(id).innerHTML=(L||[]).map((k,i)=>`<li class="${i?'':'ilk'}"><span class="s h">${['🥇','🥈','🥉'][i]||i+1}</span><span class="k"><a href="${esc(k.link)}" target="_blank" rel="noopener nofollow">${esc(k.ad)}</a><small>${esc(k.il.join(', '))} · ${k.p==='tt'?'TikTok':'YouTube'}</small></span><span class="g h">${k.gun} gün</span></li>`).join('')||'<li class="bos">Bu hafta henüz yazan yok, ilk sen ol!</li>'};
+  if(DS.hafta){document.getElementById('ds-hafta').textContent=DS.hafta.metin;ds('ds-h',DS.hafta.liste)}ds('ds-t',DS.tum);
   document.getElementById('yorum').textContent=d.yorum||'';
   const tip=document.getElementById('tip'),info=document.getElementById('info');
   function show(p,boom){const x=base[p],o=V[mode].oy(p),all=V.tum.oy(p);if(sel&&paths[sel])paths[sel].classList.remove('sel');sel=p;paths[p].classList.add('sel');
