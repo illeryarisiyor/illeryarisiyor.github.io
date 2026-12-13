@@ -125,7 +125,7 @@ footer a{color:var(--mut)}
     <div class="menu">
       <a href="./" aria-current="page">Harita</a>
       <a href="hakkinda.html#seriler">Seriler</a>
-      <a href="./#kazananlar">Kazananlar</a>
+      <a href="./#kazananlar">Yıldızlar</a>
       <a href="hakkinda.html#yayin-akisi">Yayın akışı</a>
       <a href="hakkinda.html#oneri">Öneri</a>
       <a href="hakkinda.html">Hakkında</a>
@@ -169,8 +169,8 @@ footer a{color:var(--mut)}
   </div>
 
   <div class="card kazananlar" id="kazananlar">
-    <h2 class="h">⭐ Günün kazananları</h2>
-    <p class="more" style="margin:0 0 10px">Her gece 00:00'da o günün en çok oy alan ili belli olur. Ertesi gün 13:00'te Hamiyet Teyze İller Buluşuyor'da sandığı açar, o günün oylarını haritaya uçurur.</p>
+    <h2 class="h">⭐ Günün yıldızı</h2>
+    <p class="more" style="margin:0 0 10px">O gün en çok oy alan il günün yıldızı olur, her gece 00:00'da belli olur. Ertesi gün 13:00'te Hamiyet Teyze İller Buluşuyor'da yıldızı açıklar.</p>
     <div id="kz-liste" class="kz-liste"><span class="more">Yükleniyor…</span></div>
   </div>
 
@@ -313,16 +313,16 @@ fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{const L=d.listeler||{}
     if(el.tagName==='A'){el.href=u;el.target='_blank';el.rel='noopener'}else{el.classList.add('tik');el.onclick=()=>window.open(u,'_blank','noopener');el.setAttribute('role','link');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')el.onclick()};el.title=L[ad]?'Oynatma listesini aç':'Kanalda izle'}})}).catch(()=>{});
 </script>
 <script>
-// Günün kazananları tablosu: o günün İller Buluşuyor videosu yayın saati gelince tıklanır; link henüz gelmediyse serinin oynatma listesi açılır.
+// Günün yıldızı tablosu: o günün İller Buluşuyor videosu yayın saati gelince tıklanır; link henüz gelmediyse serinin oynatma listesi açılır.
 const BUL='https://www.youtube.com/playlist?list=PLcRfwFa6howk';
 fetch('kazananlar.json?'+Date.now()).then(r=>r.json()).then(L=>{const e=document.getElementById('kz-liste');
   const es=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const hucre=(v,ad)=>{if(!v)return '<span class="pas">—</span>';const T=new Date(v.zaman),saat=T.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     if(Date.now()>=T.getTime())return `<a class="ac" href="${es(v.url||BUL)}" target="_blank" rel="noopener">▶ ${ad}</a>`;
     return `<span class="pas" title="Video yayına girince açılır">🔒 ${saat}</span>`};
-  if(!L.length){e.innerHTML='<span class="more">Henüz kazanan yok.</span>';return}
-  e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün kazananı</th><th>Açıklama videosu</th></tr></thead><tbody>${
-    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Kazanan" class="h kz-il">👑 ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Açıklama">${hucre(k.bulusuyor,'İller Buluşuyor')}</td></tr>`).join('')}</tbody></table>`;
+  if(!L.length){e.innerHTML='<span class="more">Henüz yıldız yok.</span>';return}
+  e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün yıldızı</th><th>Açıklandığı video</th></tr></thead><tbody>${
+    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Yıldız" class="h kz-il">⭐ ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Video">${hucre(k.bulusuyor,'İller Buluşuyor')}</td></tr>`).join('')}</tbody></table>`;
   }).catch(()=>{});
 </script>
 <script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
