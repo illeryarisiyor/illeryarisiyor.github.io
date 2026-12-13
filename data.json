@@ -1,8 +1,8 @@
 {
- "toplam_oy": 106,
- "youtube_oy": 102,
+ "toplam_oy": 107,
+ "youtube_oy": 103,
  "tiktok_oy": 4,
- "oy_alan_il": 46,
+ "oy_alan_il": 47,
  "lider": "Mardin",
  "ilk5": [
   {
@@ -48,9 +48,10 @@
   {
    "plaka": 2,
    "il": "Adıyaman",
-   "oy": 0,
-   "youtube": 0,
-   "tiktok": 0
+   "oy": 1,
+   "youtube": 1,
+   "tiktok": 0,
+   "sira": 47
   },
   {
    "plaka": 3,
@@ -652,192 +653,6 @@
   }
  ],
  "gunluk": {
-  "gun": "2026-12-12",
-  "gun_metin": "12.12.2026",
-  "toplam_oy": 39,
-  "oy_alan_il": 24,
-  "sampiyon": "Mardin",
-  "ilk5": [
-   {
-    "sira": 1,
-    "plaka": 47,
-    "il": "Mardin",
-    "oy": 6
-   },
-   {
-    "sira": 2,
-    "plaka": 38,
-    "il": "Kayseri",
-    "oy": 3
-   },
-   {
-    "sira": 3,
-    "plaka": 21,
-    "il": "Diyarbakır",
-    "oy": 2
-   },
-   {
-    "sira": 4,
-    "plaka": 65,
-    "il": "Van",
-    "oy": 2
-   },
-   {
-    "sira": 5,
-    "plaka": 1,
-    "il": "Adana",
-    "oy": 2
-   }
-  ],
-  "oylar": {
-   "1": [
-    2,
-    2,
-    0,
-    5
-   ],
-   "5": [
-    1,
-    1,
-    0,
-    22
-   ],
-   "14": [
-    1,
-    0,
-    1,
-    21
-   ],
-   "16": [
-    1,
-    1,
-    0,
-    14
-   ],
-   "18": [
-    1,
-    1,
-    0,
-    24
-   ],
-   "21": [
-    2,
-    2,
-    0,
-    3
-   ],
-   "23": [
-    2,
-    2,
-    0,
-    9
-   ],
-   "27": [
-    2,
-    2,
-    0,
-    7
-   ],
-   "31": [
-    2,
-    1,
-    1,
-    6
-   ],
-   "32": [
-    2,
-    2,
-    0,
-    10
-   ],
-   "34": [
-    1,
-    1,
-    0,
-    12
-   ],
-   "38": [
-    3,
-    3,
-    0,
-    2
-   ],
-   "40": [
-    1,
-    1,
-    0,
-    20
-   ],
-   "44": [
-    1,
-    1,
-    0,
-    15
-   ],
-   "47": [
-    6,
-    6,
-    0,
-    1
-   ],
-   "48": [
-    1,
-    1,
-    0,
-    19
-   ],
-   "49": [
-    1,
-    1,
-    0,
-    17
-   ],
-   "57": [
-    1,
-    1,
-    0,
-    18
-   ],
-   "60": [
-    2,
-    2,
-    0,
-    8
-   ],
-   "61": [
-    1,
-    1,
-    0,
-    11
-   ],
-   "65": [
-    2,
-    2,
-    0,
-    4
-   ],
-   "66": [
-    1,
-    1,
-    0,
-    13
-   ],
-   "67": [
-    1,
-    1,
-    0,
-    23
-   ],
-   "74": [
-    1,
-    1,
-    0,
-    16
-   ]
-  },
-  "yorum": "12.12.2026 günün yıldızı Mardin oldu, 6 oy aldı! En yakın rakibinden 3 oy farkla öne geçti. Ödülü bir düello! Rakibini kutuyu açınca söyleyeceğim, sabah 08:00'i kaçırma! Abone olmayı da unutma evladım! 🔔"
- },
- "bugun": {
   "gun": "2026-12-13",
   "gun_metin": "13.12.2026",
   "toplam_oy": 48,
@@ -1075,420 +890,53 @@
     32
    ]
   },
-  "yorum": "Bugün şu ana kadar Trabzon 4 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "13.12.2026 günün yıldızı Trabzon oldu, 4 oy aldı! En yakın rakibinden 1 oy farkla öne geçti. Ödülü bir düello! Rakibini kutuyu açınca söyleyeceğim, sabah 08:00'i kaçırma! Abone olmayı da unutma evladım! 🔔"
+ },
+ "bugun": {
+  "gun": "2026-12-14",
+  "gun_metin": "14.12.2026",
+  "toplam_oy": 1,
+  "oy_alan_il": 1,
+  "sampiyon": "Adıyaman",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 2,
+    "il": "Adıyaman",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "2": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Adıyaman 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
-   "Konya": {
+   "Adıyaman": {
     "adlar": [
      {
-      "ad": "@EylülelifYaman",
+      "ad": "@dawnpromptai",
       "p": "yt",
-      "link": "https://www.youtube.com/@EylülelifYaman"
-     }
-    ],
-    "fazla": 0
-   },
-   "Diyarbakır": {
-    "adlar": [
-     {
-      "ad": "@meryemaktash82",
-      "p": "yt",
-      "link": "https://www.youtube.com/@meryemaktash82"
-     },
-     {
-      "ad": "@ŞengülÇiçek-p5k",
-      "p": "yt",
-      "link": "https://www.youtube.com/@ŞengülÇiçek-p5k"
-     }
-    ],
-    "fazla": 0
-   },
-   "Bursa": {
-    "adlar": [
-     {
-      "ad": "@ErcanTurhan-cx1ks",
-      "p": "yt",
-      "link": "https://www.youtube.com/@ErcanTurhan-cx1ks"
-     }
-    ],
-    "fazla": 0
-   },
-   "Adana": {
-    "adlar": [
-     {
-      "ad": "@k4rsenn",
-      "p": "yt",
-      "link": "https://www.youtube.com/@k4rsenn"
-     }
-    ],
-    "fazla": 0
-   },
-   "Trabzon": {
-    "adlar": [
-     {
-      "ad": "@EmirBerk2019",
-      "p": "yt",
-      "link": "https://www.youtube.com/@EmirBerk2019"
-     },
-     {
-      "ad": "@emirberksavas",
-      "p": "yt",
-      "link": "https://www.youtube.com/@emirberksavas"
-     },
-     {
-      "ad": "@ggg-61",
-      "p": "yt",
-      "link": "https://www.youtube.com/@ggg-61"
-     },
-     {
-      "ad": "@ŞahinMəmədov-h2k",
-      "p": "yt",
-      "link": "https://www.youtube.com/@ŞahinMəmədov-h2k"
-     }
-    ],
-    "fazla": 0
-   },
-   "Van": {
-    "adlar": [
-     {
-      "ad": "@NİSASÖNMEZ-s7p",
-      "p": "yt",
-      "link": "https://www.youtube.com/@NİSASÖNMEZ-s7p"
-     }
-    ],
-    "fazla": 0
-   },
-   "Samsun": {
-    "adlar": [
-     {
-      "ad": "@SamedOcak-i9j",
-      "p": "yt",
-      "link": "https://www.youtube.com/@SamedOcak-i9j"
-     }
-    ],
-    "fazla": 0
-   },
-   "Mardin": {
-    "adlar": [
-     {
-      "ad": "@Ghfgfdv",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Ghfgfdv"
-     }
-    ],
-    "fazla": 0
-   },
-   "Bartın": {
-    "adlar": [
-     {
-      "ad": "@cemalozbay8932",
-      "p": "yt",
-      "link": "https://www.youtube.com/@cemalozbay8932"
-     }
-    ],
-    "fazla": 0
-   },
-   "İstanbul": {
-    "adlar": [
-     {
-      "ad": "@RobloxBooksqwl",
-      "p": "yt",
-      "link": "https://www.youtube.com/@RobloxBooksqwl"
-     },
-     {
-      "ad": "@omeryusufyucesoy-vh8of",
-      "p": "yt",
-      "link": "https://www.youtube.com/@omeryusufyucesoy-vh8of"
-     },
-     {
-      "ad": "@emirberksavas",
-      "p": "yt",
-      "link": "https://www.youtube.com/@emirberksavas"
-     }
-    ],
-    "fazla": 0
-   },
-   "Hatay": {
-    "adlar": [
-     {
-      "ad": "@HakkıYanalak-k4l",
-      "p": "yt",
-      "link": "https://www.youtube.com/@HakkıYanalak-k4l"
-     },
-     {
-      "ad": "@YarenGüzel-f8m",
-      "p": "yt",
-      "link": "https://www.youtube.com/@YarenGüzel-f8m"
-     }
-    ],
-    "fazla": 0
-   },
-   "Muş": {
-    "adlar": [
-     {
-      "ad": "@Çiğdem-h6w8v",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Çiğdem-h6w8v"
-     }
-    ],
-    "fazla": 0
-   },
-   "Gaziantep": {
-    "adlar": [
-     {
-      "ad": "@Mertdefne-r1i",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Mertdefne-r1i"
-     },
-     {
-      "ad": "@babaprodevran02",
-      "p": "yt",
-      "link": "https://www.youtube.com/@babaprodevran02"
-     }
-    ],
-    "fazla": 0
-   },
-   "Tokat": {
-    "adlar": [
-     {
-      "ad": "@Salih-g5",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Salih-g5"
-     }
-    ],
-    "fazla": 0
-   },
-   "Sinop": {
-    "adlar": [
-     {
-      "ad": "@KaanGüler-s3m",
-      "p": "yt",
-      "link": "https://www.youtube.com/@KaanGüler-s3m"
-     }
-    ],
-    "fazla": 0
-   },
-   "Malatya": {
-    "adlar": [
-     {
-      "ad": "@ferhatfirat",
-      "p": "yt",
-      "link": "https://www.youtube.com/@ferhatfirat"
-     },
-     {
-      "ad": "@İkraÖkten-t1i",
-      "p": "yt",
-      "link": "https://www.youtube.com/@İkraÖkten-t1i"
-     }
-    ],
-    "fazla": 0
-   },
-   "Kırşehir": {
-    "adlar": [
-     {
-      "ad": "@İkikaşikkaymakNebilim",
-      "p": "yt",
-      "link": "https://www.youtube.com/@İkikaşikkaymakNebilim"
-     }
-    ],
-    "fazla": 0
-   },
-   "Yozgat": {
-    "adlar": [
-     {
-      "ad": "@NedenOluyor-h1q",
-      "p": "yt",
-      "link": "https://www.youtube.com/@NedenOluyor-h1q"
-     },
-     {
-      "ad": "@RantEleştiri-66",
-      "p": "yt",
-      "link": "https://www.youtube.com/@RantEleştiri-66"
-     },
-     {
-      "ad": "@MustafaEfe-66M",
-      "p": "yt",
-      "link": "https://www.youtube.com/@MustafaEfe-66M"
-     }
-    ],
-    "fazla": 0
-   },
-   "Eskişehir": {
-    "adlar": [
-     {
-      "ad": "@ARDACALLI-o4u",
-      "p": "yt",
-      "link": "https://www.youtube.com/@ARDACALLI-o4u"
-     }
-    ],
-    "fazla": 0
-   },
-   "Kahramanmaraş": {
-    "adlar": [
-     {
-      "ad": "@Ahmetahmet1234.1",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Ahmetahmet1234.1"
-     }
-    ],
-    "fazla": 0
-   },
-   "Ankara": {
-    "adlar": [
-     {
-      "ad": "@Adem-t4i8c",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Adem-t4i8c"
-     }
-    ],
-    "fazla": 0
-   },
-   "Balıkesir": {
-    "adlar": [
-     {
-      "ad": "@ÜmmüGülsümNar-q2k",
-      "p": "yt",
-      "link": "https://www.youtube.com/@ÜmmüGülsümNar-q2k"
-     }
-    ],
-    "fazla": 0
-   },
-   "Antalya": {
-    "adlar": [
-     {
-      "ad": "@BayramŞimsek-c4t",
-      "p": "yt",
-      "link": "https://www.youtube.com/@BayramŞimsek-c4t"
-     }
-    ],
-    "fazla": 0
-   },
-   "Edirne": {
-    "adlar": [
-     {
-      "ad": "@NurgülErdoğan-h1u",
-      "p": "yt",
-      "link": "https://www.youtube.com/@NurgülErdoğan-h1u"
-     }
-    ],
-    "fazla": 0
-   },
-   "Batman": {
-    "adlar": [
-     {
-      "ad": "@xboxkrali",
-      "p": "yt",
-      "link": "https://www.youtube.com/@xboxkrali"
-     }
-    ],
-    "fazla": 0
-   },
-   "İzmir": {
-    "adlar": [
-     {
-      "ad": "@GASTREOYT",
-      "p": "yt",
-      "link": "https://www.youtube.com/@GASTREOYT"
-     },
-     {
-      "ad": "@melikeakcay6299",
-      "p": "yt",
-      "link": "https://www.youtube.com/@melikeakcay6299"
-     }
-    ],
-    "fazla": 0
-   },
-   "Kırıkkale": {
-    "adlar": [
-     {
-      "ad": "@Toprakozkili",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Toprakozkili"
-     },
-     {
-      "ad": "@EŞREFTEK-z2c",
-      "p": "yt",
-      "link": "https://www.youtube.com/@EŞREFTEK-z2c"
-     }
-    ],
-    "fazla": 0
-   },
-   "Karabük": {
-    "adlar": [
-     {
-      "ad": "@yigitbabaliko",
-      "p": "yt",
-      "link": "https://www.youtube.com/@yigitbabaliko"
-     }
-    ],
-    "fazla": 0
-   },
-   "Kars": {
-    "adlar": [
-     {
-      "ad": "@yusufmadak499",
-      "p": "yt",
-      "link": "https://www.youtube.com/@yusufmadak499"
-     },
-     {
-      "ad": "@Aral-e4x",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Aral-e4x"
-     }
-    ],
-    "fazla": 0
-   },
-   "Kütahya": {
-    "adlar": [
-     {
-      "ad": "@yagizbaba-65",
-      "p": "yt",
-      "link": "https://www.youtube.com/@yagizbaba-65"
-     },
-     {
-      "ad": "@OsmanErdemKaraarslan",
-      "p": "yt",
-      "link": "https://www.youtube.com/@OsmanErdemKaraarslan"
-     }
-    ],
-    "fazla": 0
-   },
-   "Sivas": {
-    "adlar": [
-     {
-      "ad": "@TuğbaTemir-t6i",
-      "p": "yt",
-      "link": "https://www.youtube.com/@TuğbaTemir-t6i"
-     }
-    ],
-    "fazla": 0
-   },
-   "Ordu": {
-    "adlar": [
-     {
-      "ad": "@Y-Acee",
-      "p": "yt",
-      "link": "https://www.youtube.com/@Y-Acee"
-     }
-    ],
-    "fazla": 0
-   },
-   "Kocaeli": {
-    "adlar": [
-     {
-      "ad": "@kabaklichar15kabak",
-      "p": "yt",
-      "link": "https://www.youtube.com/@kabaklichar15kabak"
+      "link": "https://www.youtube.com/@dawnpromptai"
      }
     ],
     "fazla": 0
    }
   }
  },
- "yukselen": null,
- "gun": "2026-12-13",
- "guncelleme": "2026-12-13T23:45:57+03:00",
- "guncelleme_metin": "13.12.2026 23:45",
- "yorum": "Mardin 8 oyla zirvede, tacı takmış! Dünün yıldızı da yine Mardin! Daha 35 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "yukselen": {
+  "plaka": 61,
+  "il": "Trabzon",
+  "artis": 4
+ },
+ "gun": "2026-12-14",
+ "guncelleme": "2026-12-14T00:40:37+03:00",
+ "guncelleme_metin": "14.12.2026 00:40",
+ "yorum": "Mardin 8 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 4 oy topladı! Daha 34 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -2233,6 +1681,16 @@
     }
    ],
    "fazla": 0
+  },
+  "Adıyaman": {
+   "adlar": [
+    {
+     "ad": "@dawnpromptai",
+     "p": "yt",
+     "link": "https://www.youtube.com/@dawnpromptai"
+    }
+   ],
+   "fazla": 0
   }
  },
  "destekci": {
@@ -2456,10 +1914,7 @@
   "tur": "video",
   "zaman": "2026-12-13T08:00"
  },
- "bugun_bolum": {
-  "zaman": "2026-12-13T17:30:00+03:00",
-  "url": "https://youtu.be/nhmq-aEZ4Yk"
- },
+ "bugun_bolum": null,
  "listeler": {
   "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
