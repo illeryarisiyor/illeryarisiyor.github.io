@@ -834,8 +834,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-13",
- "guncelleme": "2026-12-13T04:40:36+03:00",
- "guncelleme_metin": "13.12.2026 04:40",
+ "guncelleme": "2026-12-13T08:01:03+03:00",
+ "guncelleme_metin": "13.12.2026 08:01",
  "yorum": "Mardin 6 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Mardin! Daha 50 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1275,11 +1275,13 @@
   }
  },
  "lider_video": {
-  "url": "https://youtube.com/shorts/-SZxi1s9y-4",
+  "url": "https://youtu.be/rL8dFsfVLpQ",
   "tur": "video",
-  "zaman": "2026-12-12T08:00"
+  "zaman": "2026-12-13T08:00"
  },
- "bugun_bolum": null,
+ "bugun_bolum": {
+  "zaman": "2026-12-13T19:00:00+03:00"
+ },
  "listeler": {
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
   "İller Kapışıyor": "https://www.youtube.com/playlist?list=PLMEZ2S98BX1I"
