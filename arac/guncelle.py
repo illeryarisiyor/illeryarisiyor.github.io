@@ -1,10 +1,14 @@
 """İl Yarışı Haritası - ortak güncelleme betiği (GitHub Actions ve kanalın bilgisayarı aynı kodu çalıştırır).
 
-Oy kaynakları (kişi başına, il başına, platform başına 1 oy; aynı kişi tekrar yazarsa oy artmaz):
+Oy kuralı (sahibin kararı, 13 Ara): oy = katkı. Kişi başına, il başına, platform başına GÜNDE 1 oy; ertesi gün yeniden yazan ilin
+oyunu yine artırır. Ad listelerinde herkes bir kez görünür. 13 Ara öncesi günler eski kuralla (toplamda 1 oy) sabit kalır:
+o günlerin sayıları yayınlanmış videolarda var.
+
+Oy kaynakları:
   oylar/pc.csv      : bilgisayardaki yorum turunun kayıtları; kişi adı YERİNE özet (sha256) tutulur
   oylar/yt-api.csv  : GitHub'ın YouTube Data API ile okuduğu yorumlar (--yt-cek); kişi adı yerine özet
   oylar/adlar.json  : sitede gösterilen herkese açık adlar (il -> [{ad, p, link}]), gizlenecekler hariç
-Kayıtlar özet üzerinden birleştirilir (aynı platform+il+kişi tek oy, en erken zaman geçerli).
+Kayıtlar özet üzerinden birleştirilir (aynı platform+il+kişi+gün tek oy, en erken zaman geçerli).
 
 Kullanım:  python arac/guncelle.py [--yt-cek]      (YT_API_KEY ortam değişkeni --yt-cek için gerekir)
 Çıktı: data.json, oylar/sampiyonlar.csv
@@ -131,8 +135,13 @@ def yt_cek():
 
 
 # ---------------- hesap ----------------
+GUNLUK_OY = '2026-12-13'  # bu günden itibaren aynı kişi her yeni gün ilini yazarak bir oy daha ekler
+
+
 def anahtar(r):
-    return (r['platform'].strip().lower(), r['il'].strip(), r['kisi'])
+    k = (r['platform'].strip().lower(), r['il'].strip(), r['kisi'])
+    gun = r.get('zaman', '')[:10]
+    return k + (gun,) if gun >= GUNLUK_OY else k
 
 
 def birlestir(rows):
