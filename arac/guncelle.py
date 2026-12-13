@@ -197,13 +197,15 @@ def ad_ekle(yeni):
     f.write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding='utf-8')
 
 
-def isteyenler():
+def isteyenler(rows=None):
+    """rows verilirse yalnızca o satırlarda oyu olan isimler döner (Bugün sekmesi: sadece bugün yazanlar)."""
     g = gizli()
+    izin = None if rows is None else {('tt' if r['platform'].strip().lower() == 'tiktok' else 'yt', r['il'], r['kisi'].strip()) for r in rows}
     d = json.loads((O / 'adlar.json').read_text(encoding='utf-8')) if (O / 'adlar.json').exists() else {}
     out = {}
     for il, lst in d.items():
         v = [{'ad': '@' + x['ad'], 'p': x['p'], 'link': (f"https://www.tiktok.com/@{x['ad']}" if x['p'] == 'tt' else f"https://www.youtube.com/@{x['ad']}")}
-             for x in lst if ozet(x['ad']) not in g]
+             for x in lst if ozet(x['ad']) not in g and (izin is None or (x['p'], il, ozet(x['ad'])) in izin)]
         if v:
             out[il] = {'adlar': v, 'fazla': 0}
     return out
@@ -373,6 +375,7 @@ def guncelle():
                   'sampiyon': b['lider'], 'ilk5': b['ilk5'],
                   'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in b['iller'] if x['oy']}}
     v['bugun']['yorum'] = bugun_yorumu(v['bugun'])
+    v['bugun']['isteyenler'] = isteyenler([r for r in rows if r.get('zaman', '')[:10] == gun])
     sampiyon_kaydet(v['gunluk'])
     s0 = g['ilk5'][0] if g['ilk5'] else None
     v['yukselen'] = {'plaka': s0['plaka'], 'il': s0['il'], 'artis': s0['oy']} if s0 and s0['il'] != v['lider'] else None
