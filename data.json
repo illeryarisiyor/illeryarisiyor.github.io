@@ -914,8 +914,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-13",
- "guncelleme": "2026-12-13T12:01:55+03:00",
- "guncelleme_metin": "13.12.2026 12:01",
+ "guncelleme": "2026-12-13T12:25:49+03:00",
+ "guncelleme_metin": "13.12.2026 12:25",
  "yorum": "Mardin 6 oyla zirvede, tacı takmış! Dünün yıldızı da yine Mardin! Daha 50 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1379,6 +1379,170 @@
    ],
    "fazla": 0
   }
+ },
+ "destekci": {
+  "hafta": {
+   "bas": "2026-12-13",
+   "son": "2026-12-19",
+   "metin": "13 Aralık - 19 Aralık",
+   "liste": [
+    {
+     "ad": "@Mertdefne-r1i",
+     "p": "yt",
+     "gun": 1,
+     "oy": 1,
+     "il": [
+      "Gaziantep"
+     ],
+     "link": "https://www.youtube.com/@Mertdefne-r1i"
+    },
+    {
+     "ad": "@MustafaEfe-66M",
+     "p": "yt",
+     "gun": 1,
+     "oy": 1,
+     "il": [
+      "Yozgat"
+     ],
+     "link": "https://www.youtube.com/@MustafaEfe-66M"
+    },
+    {
+     "ad": "@RantEleştiri-66",
+     "p": "yt",
+     "gun": 1,
+     "oy": 1,
+     "il": [
+      "Yozgat"
+     ],
+     "link": "https://www.youtube.com/@RantEleştiri-66"
+    },
+    {
+     "ad": "@EmirBerk2019",
+     "p": "yt",
+     "gun": 1,
+     "oy": 1,
+     "il": [
+      "Trabzon"
+     ],
+     "link": "https://www.youtube.com/@EmirBerk2019"
+    },
+    {
+     "ad": "@NedenOluyor-h1q",
+     "p": "yt",
+     "gun": 1,
+     "oy": 1,
+     "il": [
+      "Yozgat"
+     ],
+     "link": "https://www.youtube.com/@NedenOluyor-h1q"
+    }
+   ]
+  },
+  "tum": [
+   {
+    "ad": "@wearecrushboysFAN-k6b",
+    "p": "yt",
+    "gun": 2,
+    "oy": 2,
+    "il": [
+     "Van",
+     "Diyarbakır"
+    ],
+    "link": "https://www.youtube.com/@wearecrushboysFAN-k6b"
+   },
+   {
+    "ad": "@Mertdefne-r1i",
+    "p": "yt",
+    "gun": 2,
+    "oy": 2,
+    "il": [
+     "Gaziantep"
+    ],
+    "link": "https://www.youtube.com/@Mertdefne-r1i"
+   },
+   {
+    "ad": "@MUSTİ_REXSGRUPOFFİCAL",
+    "p": "yt",
+    "gun": 1,
+    "oy": 2,
+    "il": [
+     "Erzurum",
+     "Van"
+    ],
+    "link": "https://www.youtube.com/@MUSTİ_REXSGRUPOFFİCAL"
+   },
+   {
+    "ad": "@alxrawlsyhly",
+    "p": "yt",
+    "gun": 1,
+    "oy": 2,
+    "il": [
+     "Trabzon",
+     "İstanbul"
+    ],
+    "link": "https://www.youtube.com/@alxrawlsyhly"
+   },
+   {
+    "ad": "@HuseyinKara-m2b",
+    "p": "yt",
+    "gun": 1,
+    "oy": 1,
+    "il": [
+     "Kastamonu"
+    ],
+    "link": "https://www.youtube.com/@HuseyinKara-m2b"
+   },
+   {
+    "ad": "@Şeymamina-d9t",
+    "p": "yt",
+    "gun": 1,
+    "oy": 1,
+    "il": [
+     "Bingöl"
+    ],
+    "link": "https://www.youtube.com/@Şeymamina-d9t"
+   },
+   {
+    "ad": "@incisavas1667",
+    "p": "yt",
+    "gun": 1,
+    "oy": 1,
+    "il": [
+     "Trabzon"
+    ],
+    "link": "https://www.youtube.com/@incisavas1667"
+   },
+   {
+    "ad": "@emirberksavas",
+    "p": "yt",
+    "gun": 1,
+    "oy": 1,
+    "il": [
+     "Trabzon"
+    ],
+    "link": "https://www.youtube.com/@emirberksavas"
+   },
+   {
+    "ad": "@selahattinSavaş-b4m",
+    "p": "yt",
+    "gun": 1,
+    "oy": 1,
+    "il": [
+     "Diyarbakır"
+    ],
+    "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+   },
+   {
+    "ad": "@komikçoçuk-g1e",
+    "p": "yt",
+    "gun": 1,
+    "oy": 1,
+    "il": [
+     "Bursa"
+    ],
+    "link": "https://www.youtube.com/@komikçoçuk-g1e"
+   }
+  ]
  },
  "lider_video": {
   "url": "https://youtu.be/rL8dFsfVLpQ",

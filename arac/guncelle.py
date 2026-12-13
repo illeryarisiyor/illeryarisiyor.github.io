@@ -23,6 +23,7 @@ TZ = datetime.timezone(datetime.timedelta(hours=3))
 KANAL = 'UChQdKHcoI7gbrTQy7-_eVIg'                   # İller Yarışıyor
 ONDE_KIM_LISTE = 'https://www.youtube.com/playlist?list=PLaufU5RMLHW4'
 SERI_ADLARI = ['İller Yarışıyor', 'İller Kapışıyor', 'Önde Kim?', 'İl Sesi', 'Şive Düellosu', 'İller Divanı', 'Altın Kutu']
+AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 ABONE = " Abone olmayı da unutma evladım! 🔔"
 ILLER = ['Adana', 'Adıyaman', 'Afyonkarahisar', 'Ağrı', 'Amasya', 'Ankara', 'Antalya', 'Artvin', 'Aydın', 'Balıkesir',
          'Bilecik', 'Bingöl', 'Bitlis', 'Bolu', 'Burdur', 'Bursa', 'Çanakkale', 'Çankırı', 'Çorum', 'Denizli',
@@ -222,6 +223,36 @@ def isteyenler(rows, hepsi=True):
     return out
 
 
+def destekciler(rows, n=10):
+    """En sadık destekçiler (cihan, 13 Ara). Ölçü: yorum yazılan FARKLI GÜN sayısı (bir günde kaç yorum / kaç il yazılırsa yazılsın
+    1 gün). Eşitlikte toplam oyu çok olan, sonra o sayıya önce ulaşan. Gizlenecek adlar listelenmez."""
+    g = gizli()
+    d = json.loads((O / 'adlar.json').read_text(encoding='utf-8')) if (O / 'adlar.json').exists() else {}
+    ad = {(x['p'], ozet(x['ad'])): x['ad'] for l in d.values() for x in l}
+    K_ = defaultdict(list)
+    for r in rows:
+        k = ('tt' if r['platform'].strip().lower() == 'tiktok' else 'yt', r['kisi'].strip())
+        if k in ad and k[1] not in g:
+            K_[k].append(r)
+    out = []
+    for k, rs in K_.items():
+        ilk = {}
+        for r in rs:
+            z = r.get('zaman', ''); ilk[z[:10]] = min(z, ilk.get(z[:10], z))
+        il = Counter(r['il'] for r in sorted(rs, key=lambda r: r.get('zaman', '')))
+        out.append(((-len(ilk), -len(rs), max(ilk.values())), {
+            'ad': '@' + ad[k], 'p': k[0], 'gun': len(ilk), 'oy': len(rs), 'il': [x for x, _ in il.most_common(3)],
+            'link': ('https://www.tiktok.com/@' if k[0] == 'tt' else 'https://www.youtube.com/@') + ad[k]}))
+    return [x for _, x in sorted(out, key=lambda t: t[0])[:n]]
+
+
+def hafta(gun):
+    """Destekçi haftası: pazar 00:00 - cumartesi 23:59. Pazar 13:00 İller Buluşuyor bir önceki haftanın ilk 5'ini açıklar."""
+    g = datetime.date.fromisoformat(gun)
+    b = g - datetime.timedelta(days=(g.weekday() + 1) % 7)
+    return b.isoformat(), (b + datetime.timedelta(days=6)).isoformat()
+
+
 def gunun_kutusu():
     """Sitedeki düğme (sahibin kuralı 12 Ara): yayına girmiş EN SON kutu açılışı videosu (günün kazananı + rakibi).
     Kaynaklar: oylar/kazanan-video-yayinda.csv (aciklama) ve oylar/kutu-yayinda.csv; ikisi de sadece yayındaki videoları içerir."""
@@ -395,6 +426,11 @@ def guncelle():
     v['guncelleme_metin'] = now.strftime('%d.%m.%Y %H:%M')
     v['yorum'] = yorum(v)
     v['isteyenler'] = isteyenler(rows)
+    h0, h1 = hafta(gun)
+    gg = lambda x: f"{int(x[8:])} {AYLAR[int(x[5:7]) - 1]}"
+    v['destekci'] = {'hafta': {'bas': h0, 'son': h1, 'metin': f'{gg(h0)} - {gg(h1)}',
+                               'liste': destekciler([r for r in rows if h0 <= r.get('zaman', '')[:10] <= h1])},
+                     'tum': destekciler(rows)}
     v['lider_video'] = gunun_kutusu()
     try:
         eski = json.loads((K / 'data.json').read_text(encoding='utf-8'))
