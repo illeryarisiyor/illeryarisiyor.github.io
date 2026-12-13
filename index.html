@@ -185,7 +185,7 @@ footer a{color:var(--mut)}
     <h2 class="h">İlini nasıl öne çıkarırsın?</h2>
     <ol>
       <li><b>İller Yarışıyor</b> videolarından birinin altına (YouTube ya da TikTok) <b>ilinin adını</b> yorum olarak yaz.</li>
-      <li><b>Her gün yaz, her gün katkı ver:</b> her kişi her il için platform başına <b>günde 1 oy</b> ekler. Yarın yine yaz, ilin bir oy daha kazansın! Listede adın bir kez görünür.</li>
+      <li><b>Her gün yaz, her gün katkı ver:</b> her kişi her il için platform başına <b>günde 1 oy</b> ekler. Yarın yine yaz, ilin bir oy daha kazansın! Listede adının yanında toplam oyun yazar.</li>
       <li>Harita <b>4 saatte bir</b> güncellenir. Günün şampiyonu her gece <b>00:00</b>'da belli olur; eşitlikte toplam oyu fazla olan il kazanır. En çok oy alan iller yeni bölümlerde yarışır.</li>
     </ol>
     <p style="margin:10px 0 0">💡 Yeni seri ya da senaryo fikrin mi var? <a href="hakkinda.html#oneri">Öneri kutusuna yaz</a>.</p>
@@ -290,7 +290,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     if(boom){const l=V[mode].ilk5[0];if(l&&l.plaka==p)konfeti(paths[p])}
     if(ist.adlar.length){let sayfa=0,q='';const box=info.querySelector('.names'),pg=info.querySelector('.pager'),ara=info.querySelector('.ara');
       const ciz=()=>{const L=ist.adlar.filter(a=>a.ad.toLocaleLowerCase('tr-TR').includes(q)),n=Math.max(1,Math.ceil(L.length/SAY));sayfa=Math.min(sayfa,n-1);
-        box.innerHTML=L.slice(sayfa*SAY,sayfa*SAY+SAY).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}<span class="p">${a.p==='tt'?'TikTok':'YouTube'}</span></a>`).join('')||'<span class="more">Bu isimde kimse yok.</span>';
+        box.innerHTML=L.slice(sayfa*SAY,sayfa*SAY+SAY).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}${a.oy>1?` <b style="color:var(--yel)">(${a.oy} oy)</b>`:''}<span class="p">${a.p==='tt'?'TikTok':'YouTube'}</span></a>`).join('')||'<span class="more">Bu isimde kimse yok.</span>';
         pg.innerHTML=n>1?`<button class="pb" data-d="-1" ${sayfa?'':'disabled'} aria-label="Önceki sayfa">‹ Önceki</button><span class="more">Sayfa ${sayfa+1} / ${n}</span><button class="pb" data-d="1" ${sayfa<n-1?'':'disabled'} aria-label="Sonraki sayfa">Sonraki ›</button>`:''};
       pg.onclick=e=>{const b=e.target.closest('.pb');if(b&&!b.disabled){sayfa+=+b.dataset.d;ciz()}};
       if(ara)ara.oninput=()=>{q=ara.value.trim().toLocaleLowerCase('tr-TR');sayfa=0;ciz()};ciz();}

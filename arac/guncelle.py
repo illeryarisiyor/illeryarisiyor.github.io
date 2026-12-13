@@ -14,7 +14,7 @@ Kullanım:  python arac/guncelle.py [--yt-cek]      (YT_API_KEY ortam değişken
 Çıktı: data.json, oylar/sampiyonlar.csv
 """
 import csv, datetime, hashlib, json, os, re, sys, unicodedata, urllib.parse, urllib.request
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 K = Path(__file__).resolve().parent.parent          # site kökü
@@ -206,15 +206,17 @@ def ad_ekle(yeni):
     f.write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding='utf-8')
 
 
-def isteyenler(rows=None):
-    """rows verilirse yalnızca o satırlarda oyu olan isimler döner (Bugün sekmesi: sadece bugün yazanlar)."""
+def isteyenler(rows, hepsi=True):
+    """İl -> adlar; her ad bir kez, 'oy' = o ile verdiği oy (1'den fazlaysa yazılır, site '(2 oy)' gösterir; cihan, 13 Ara).
+    hepsi=False: yalnızca rows içinde oyu olanlar (Bugün sekmesi: sadece bugün yazanlar)."""
     g = gizli()
-    izin = None if rows is None else {('tt' if r['platform'].strip().lower() == 'tiktok' else 'yt', r['il'], r['kisi'].strip()) for r in rows}
+    say = Counter(('tt' if r['platform'].strip().lower() == 'tiktok' else 'yt', r['il'].strip(), r['kisi'].strip()) for r in rows)
     d = json.loads((O / 'adlar.json').read_text(encoding='utf-8')) if (O / 'adlar.json').exists() else {}
     out = {}
     for il, lst in d.items():
-        v = [{'ad': '@' + x['ad'], 'p': x['p'], 'link': (f"https://www.tiktok.com/@{x['ad']}" if x['p'] == 'tt' else f"https://www.youtube.com/@{x['ad']}")}
-             for x in lst if ozet(x['ad']) not in g and (izin is None or (x['p'], il, ozet(x['ad'])) in izin)]
+        v = [{'ad': '@' + x['ad'], 'p': x['p'], 'link': (f"https://www.tiktok.com/@{x['ad']}" if x['p'] == 'tt' else f"https://www.youtube.com/@{x['ad']}"),
+              **({'oy': n} if (n := say[(x['p'], il, ozet(x['ad']))]) > 1 else {})}
+             for x in lst if ozet(x['ad']) not in g and (hepsi or (x['p'], il, ozet(x['ad'])) in say)]
         if v:
             out[il] = {'adlar': v, 'fazla': 0}
     return out
@@ -384,7 +386,7 @@ def guncelle():
                   'sampiyon': b['lider'], 'ilk5': b['ilk5'],
                   'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in b['iller'] if x['oy']}}
     v['bugun']['yorum'] = bugun_yorumu(v['bugun'])
-    v['bugun']['isteyenler'] = isteyenler([r for r in rows if r.get('zaman', '')[:10] == gun])
+    v['bugun']['isteyenler'] = isteyenler([r for r in rows if r.get('zaman', '')[:10] == gun], hepsi=False)
     sampiyon_kaydet(v['gunluk'])
     s0 = g['ilk5'][0] if g['ilk5'] else None
     v['yukselen'] = {'plaka': s0['plaka'], 'il': s0['il'], 'artis': s0['oy']} if s0 and s0['il'] != v['lider'] else None
@@ -392,7 +394,7 @@ def guncelle():
     v['guncelleme'] = now.strftime('%Y-%m-%dT%H:%M:%S+03:00')
     v['guncelleme_metin'] = now.strftime('%d.%m.%Y %H:%M')
     v['yorum'] = yorum(v)
-    v['isteyenler'] = isteyenler()
+    v['isteyenler'] = isteyenler(rows)
     v['lider_video'] = gunun_kutusu()
     try:
         eski = json.loads((K / 'data.json').read_text(encoding='utf-8'))
