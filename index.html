@@ -288,7 +288,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
       bg.setAttribute('fill',ld?'#FFD000':'#fff');bg.setAttribute('stroke',ld?'#fff':'#1E122E');bg.setAttribute('stroke-width',ld?'2.5':'2');c.insertBefore(bg,t)});
     document.getElementById('t5h').textContent=M.baslik;
     document.getElementById('t5n').textContent=`${M.not}: ${M.toplam} oy (YouTube + TikTok)`;
-    document.getElementById('tot').textContent=`${d.toplam_oy} oy · ${d.oy_alan_il}/81 il renkli`;
+    document.getElementById('tot').textContent=mode==='gun'?`Bugün ${M.toplam} oy · ${M.renkli} il`:`${M.toplam} oy · ${M.renkli}/81 il renkli`;
     document.getElementById('top5').innerHTML=M.ilk5.length?M.ilk5.map(r=>`<div class="row h ${r.sira===1?'l1':''}" data-p="${r.plaka}">${r.sira===1?`<span class="badge">${M.etiket}</span>`:''}<span class="n">${r.sira}. ${esc(up(r.il))}</span><span class="v">${r.oy} oy</span></div>`).join(''):'<div class="row">Bugün henüz yazan yok, ilk sen ol!</div>';
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
     document.getElementById('yorum').textContent=(mode==='gun'&&gl&&gl.yorum)?gl.yorum:(d.yorum||'');
