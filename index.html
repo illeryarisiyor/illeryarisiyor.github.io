@@ -278,14 +278,14 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
   document.getElementById('yorum').textContent=d.yorum||'';
   const tip=document.getElementById('tip'),info=document.getElementById('info');
   function show(p,boom){const x=base[p],o=V[mode].oy(p),all=V.tum.oy(p);if(sel&&paths[sel])paths[sel].classList.remove('sel');sel=p;paths[p].classList.add('sel');
-    const ist=(d.isteyenler||{})[x.il]||{adlar:[],fazla:0};
+    const bug=mode==='gun',ist=((bug?gl.isteyenler:d.isteyenler)||{})[x.il]||{adlar:[],fazla:0};
     const SAY=20;
     const rank=o.sira?`${o.sira}. sırada`:'henüz sıralamada değil';
     const ek=mode==='gun'?`<div class="more">Tüm zamanlar: ${all.oy} oy${all.sira?`, ${all.sira}. sırada`:''}</div>`:'';
     info.innerHTML=`<button class="close" aria-label="Kapat">×</button><h3 class="h">${String(x.plaka).padStart(2,'0')} ${esc(up(x.il))}</h3>
       <div class="meta">${mode==='gun'?esc(V.gun.not)+' · ':''}${rank}</div>
       <div class="big h">${o.oy} oy <span class="more" style="font-family:system-ui">(YouTube ${o.yt} · TikTok ${o.tt})</span></div>${ek}
-      ${ist.adlar.length?`<div class="h" style="margin-top:12px;color:var(--yel)">★ ${esc(x.il)} için yazanlar <span class="more" style="font-family:system-ui">(${ist.adlar.length} kişi)</span></div>${ist.adlar.length>SAY?'<input class="ara" type="search" placeholder="İsim ara…" aria-label="İsim ara">':''}<div class="names"></div><div class="pager"></div>`:`<p class="more">${esc(x.il)} için henüz kimse yazmadı. İlk sen ol!</p>`}
+      ${ist.adlar.length?`<div class="h" style="margin-top:12px;color:var(--yel)">★ ${esc(x.il)} için ${bug?'bugün ':''}yazanlar <span class="more" style="font-family:system-ui">(${ist.adlar.length} kişi)</span></div>${ist.adlar.length>SAY?'<input class="ara" type="search" placeholder="İsim ara…" aria-label="İsim ara">':''}<div class="names"></div><div class="pager"></div>`:`<p class="more">${esc(x.il)} için ${bug?'bugün ':''}henüz kimse yazmadı. İlk sen ol!</p>`}
       <div class="cta" style="justify-content:flex-start"><a class="btn y" href="https://www.youtube.com/@illeryarisiyor/shorts" target="_blank" rel="noopener">${all.oy?'İlini öne çıkar!':'İlini haritaya çıkar!'} Yorumlara “${esc(x.il)}” yaz</a></div>`;
     if(boom){const l=V[mode].ilk5[0];if(l&&l.plaka==p)konfeti(paths[p])}
     if(ist.adlar.length){let sayfa=0,q='';const box=info.querySelector('.names'),pg=info.querySelector('.pager'),ara=info.querySelector('.ara');

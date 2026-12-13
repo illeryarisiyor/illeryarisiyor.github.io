@@ -856,12 +856,44 @@
     1
    ]
   },
-  "yorum": "Bugün şu ana kadar Yozgat 3 oyla önde! Gün bitmeden ilini yaz, tacı sen kap! Bugünün şampiyonu gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔"
+  "yorum": "Bugün şu ana kadar Yozgat 3 oyla önde! Gün bitmeden ilini yaz, tacı sen kap! Bugünün şampiyonu gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Trabzon": {
+    "adlar": [
+     {
+      "ad": "@EmirBerk2019",
+      "p": "yt",
+      "link": "https://www.youtube.com/@EmirBerk2019"
+     }
+    ],
+    "fazla": 0
+   },
+   "Yozgat": {
+    "adlar": [
+     {
+      "ad": "@NedenOluyor-h1q",
+      "p": "yt",
+      "link": "https://www.youtube.com/@NedenOluyor-h1q"
+     },
+     {
+      "ad": "@RantEleştiri-66",
+      "p": "yt",
+      "link": "https://www.youtube.com/@RantEleştiri-66"
+     },
+     {
+      "ad": "@MustafaEfe-66M",
+      "p": "yt",
+      "link": "https://www.youtube.com/@MustafaEfe-66M"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": null,
  "gun": "2026-12-13",
- "guncelleme": "2026-12-13T11:21:17+03:00",
- "guncelleme_metin": "13.12.2026 11:21",
+ "guncelleme": "2026-12-13T11:28:14+03:00",
+ "guncelleme_metin": "13.12.2026 11:28",
  "yorum": "Mardin 6 oyla zirvede, tacı takmış! Dünün şampiyonu da yine Mardin! Daha 50 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
