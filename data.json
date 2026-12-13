@@ -1486,9 +1486,9 @@
  },
  "yukselen": null,
  "gun": "2026-12-13",
- "guncelleme": "2026-12-13T19:01:26+03:00",
- "guncelleme_metin": "13.12.2026 19:01",
- "yorum": "Mardin 8 oyla zirvede, tacı takmış! Dünün yıldızı da yine Mardin! Daha 42 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-13T23:45:57+03:00",
+ "guncelleme_metin": "13.12.2026 23:45",
+ "yorum": "Mardin 8 oyla zirvede, tacı takmış! Dünün yıldızı da yine Mardin! Daha 35 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -2452,8 +2452,9 @@
   ]
  },
  "lider_video": {
-  "url": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
-  "tur": "liste"
+  "url": "https://youtu.be/rL8dFsfVLpQ",
+  "tur": "video",
+  "zaman": "2026-12-13T08:00"
  },
  "bugun_bolum": {
   "zaman": "2026-12-13T17:30:00+03:00",
