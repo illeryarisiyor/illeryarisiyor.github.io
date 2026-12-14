@@ -1,5 +1,15 @@
 [
  {
+  "gun": "2026-12-14",
+  "gun_metin": "14.12.2026",
+  "il": "Afyonkarahisar",
+  "oy": 4,
+  "bulusuyor": {
+   "url": null,
+   "zaman": "2026-12-15T13:00:00+03:00"
+  }
+ },
+ {
   "gun": "2026-12-13",
   "gun_metin": "13.12.2026",
   "il": "Trabzon",
