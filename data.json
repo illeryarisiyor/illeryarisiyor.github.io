@@ -1,6 +1,6 @@
 {
- "toplam_oy": 108,
- "youtube_oy": 104,
+ "toplam_oy": 113,
+ "youtube_oy": 109,
  "tiktok_oy": 4,
  "oy_alan_il": 47,
  "lider": "Mardin",
@@ -9,7 +9,7 @@
    "sira": 1,
    "plaka": 47,
    "il": "Mardin",
-   "oy": 8
+   "oy": 10
   },
   {
    "sira": 2,
@@ -19,31 +19,31 @@
   },
   {
    "sira": 3,
+   "plaka": 1,
+   "il": "Adana",
+   "oy": 6
+  },
+  {
+   "sira": 4,
    "plaka": 65,
    "il": "Van",
    "oy": 5
   },
   {
-   "sira": 4,
+   "sira": 5,
    "plaka": 21,
    "il": "Diyarbakır",
    "oy": 5
-  },
-  {
-   "sira": 5,
-   "plaka": 66,
-   "il": "Yozgat",
-   "oy": 4
   }
  ],
  "iller": [
   {
    "plaka": 1,
    "il": "Adana",
-   "oy": 4,
-   "youtube": 4,
+   "oy": 6,
+   "youtube": 6,
    "tiktok": 0,
-   "sira": 7
+   "sira": 3
   },
   {
    "plaka": 2,
@@ -194,7 +194,7 @@
    "oy": 5,
    "youtube": 5,
    "tiktok": 0,
-   "sira": 4
+   "sira": 5
   },
   {
    "plaka": 22,
@@ -241,7 +241,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 6
+   "sira": 8
   },
   {
    "plaka": 28,
@@ -270,7 +270,7 @@
    "oy": 4,
    "youtube": 3,
    "tiktok": 1,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 32,
@@ -294,7 +294,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 9
+   "sira": 10
   },
   {
    "plaka": 35,
@@ -370,10 +370,10 @@
   {
    "plaka": 44,
    "il": "Malatya",
-   "oy": 4,
-   "youtube": 4,
+   "oy": 5,
+   "youtube": 5,
    "tiktok": 0,
-   "sira": 10
+   "sira": 6
   },
   {
    "plaka": 45,
@@ -393,8 +393,8 @@
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 8,
-   "youtube": 8,
+   "oy": 10,
+   "youtube": 10,
    "tiktok": 0,
    "sira": 1
   },
@@ -531,7 +531,7 @@
    "oy": 5,
    "youtube": 5,
    "tiktok": 0,
-   "sira": 3
+   "sira": 4
   },
   {
    "plaka": 66,
@@ -539,7 +539,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 5
+   "sira": 7
   },
   {
    "plaka": 67,
@@ -685,8 +685,8 @@
    },
    {
     "sira": 5,
-    "plaka": 27,
-    "il": "Gaziantep",
+    "plaka": 44,
+    "il": "Malatya",
     "oy": 2
    }
   ],
@@ -695,7 +695,7 @@
     1,
     1,
     0,
-    14
+    13
    ],
    "6": [
     1,
@@ -743,13 +743,13 @@
     2,
     2,
     0,
-    5
+    6
    ],
    "31": [
     2,
     2,
     0,
-    6
+    7
    ],
    "34": [
     3,
@@ -797,7 +797,7 @@
     2,
     2,
     0,
-    7
+    5
    ],
    "46": [
     1,
@@ -857,7 +857,7 @@
     1,
     1,
     0,
-    13
+    14
    ],
    "66": [
     3,
@@ -895,45 +895,104 @@
  "bugun": {
   "gun": "2026-12-14",
   "gun_metin": "14.12.2026",
-  "toplam_oy": 2,
-  "oy_alan_il": 2,
-  "sampiyon": "Malatya",
+  "toplam_oy": 7,
+  "oy_alan_il": 4,
+  "sampiyon": "Mardin",
   "ilk5": [
    {
     "sira": 1,
-    "plaka": 44,
-    "il": "Malatya",
-    "oy": 1
+    "plaka": 47,
+    "il": "Mardin",
+    "oy": 2
    },
    {
     "sira": 2,
+    "plaka": 1,
+    "il": "Adana",
+    "oy": 2
+   },
+   {
+    "sira": 3,
+    "plaka": 44,
+    "il": "Malatya",
+    "oy": 2
+   },
+   {
+    "sira": 4,
     "plaka": 2,
     "il": "Adıyaman",
     "oy": 1
    }
   ],
   "oylar": {
+   "1": [
+    2,
+    2,
+    0,
+    2
+   ],
    "2": [
     1,
     1,
     0,
-    2
+    4
    ],
    "44": [
-    1,
-    1,
+    2,
+    2,
+    0,
+    3
+   ],
+   "47": [
+    2,
+    2,
     0,
     1
    ]
   },
-  "yorum": "Bugün şu ana kadar Malatya 1 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Mardin 2 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Adana": {
+    "adlar": [
+     {
+      "ad": "@bambambom123",
+      "p": "yt",
+      "link": "https://www.youtube.com/@bambambom123"
+     },
+     {
+      "ad": "@mox2ra2",
+      "p": "yt",
+      "link": "https://www.youtube.com/@mox2ra2"
+     }
+    ],
+    "fazla": 0
+   },
+   "Mardin": {
+    "adlar": [
+     {
+      "ad": "@Ghfgfdv",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Ghfgfdv"
+     },
+     {
+      "ad": "@ayaztuana00",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ayaztuana00"
+     }
+    ],
+    "fazla": 0
+   },
    "Malatya": {
     "adlar": [
      {
       "ad": "@ferhatfirat",
       "p": "yt",
       "link": "https://www.youtube.com/@ferhatfirat"
+     },
+     {
+      "ad": "@EfsaLina-c3o",
+      "p": "yt",
+      "link": "https://www.youtube.com/@EfsaLina-c3o"
      }
     ],
     "fazla": 0
@@ -956,9 +1015,9 @@
   "artis": 4
  },
  "gun": "2026-12-14",
- "guncelleme": "2026-12-14T12:40:39+03:00",
- "guncelleme_metin": "14.12.2026 12:40",
- "yorum": "Mardin 8 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 4 oy topladı! Daha 34 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-14T16:09:34+03:00",
+ "guncelleme_metin": "14.12.2026 16:09",
+ "yorum": "Mardin 10 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 4 oy topladı! Daha 34 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -1087,6 +1146,16 @@
      "ad": "@k4rsenn",
      "p": "yt",
      "link": "https://www.youtube.com/@k4rsenn"
+    },
+    {
+     "ad": "@bambambom123",
+     "p": "yt",
+     "link": "https://www.youtube.com/@bambambom123"
+    },
+    {
+     "ad": "@mox2ra2",
+     "p": "yt",
+     "link": "https://www.youtube.com/@mox2ra2"
     }
    ],
    "fazla": 0
@@ -1232,12 +1301,18 @@
     {
      "ad": "@Ghfgfdv",
      "p": "yt",
-     "link": "https://www.youtube.com/@Ghfgfdv"
+     "link": "https://www.youtube.com/@Ghfgfdv",
+     "oy": 2
     },
     {
      "ad": "@AsyaAltundağ-p5y",
      "p": "yt",
      "link": "https://www.youtube.com/@AsyaAltundağ-p5y"
+    },
+    {
+     "ad": "@ayaztuana00",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ayaztuana00"
     }
    ],
    "fazla": 0
@@ -1440,6 +1515,11 @@
      "ad": "@İkraÖkten-t1i",
      "p": "yt",
      "link": "https://www.youtube.com/@İkraÖkten-t1i"
+    },
+    {
+     "ad": "@EfsaLina-c3o",
+     "p": "yt",
+     "link": "https://www.youtube.com/@EfsaLina-c3o"
     }
    ],
    "fazla": 0
@@ -1732,6 +1812,16 @@
      "link": "https://www.youtube.com/@ferhatfirat"
     },
     {
+     "ad": "@Ghfgfdv",
+     "p": "yt",
+     "gun": 2,
+     "oy": 2,
+     "il": [
+      "Mardin"
+     ],
+     "link": "https://www.youtube.com/@Ghfgfdv"
+    },
+    {
      "ad": "@emirberksavas",
      "p": "yt",
      "gun": 1,
@@ -1803,16 +1893,6 @@
      "link": "https://www.youtube.com/@EylülelifYaman"
     },
     {
-     "ad": "@Ghfgfdv",
-     "p": "yt",
-     "gun": 1,
-     "oy": 1,
-     "il": [
-      "Mardin"
-     ],
-     "link": "https://www.youtube.com/@Ghfgfdv"
-    },
-    {
      "ad": "@NİSASÖNMEZ-s7p",
      "p": "yt",
      "gun": 1,
@@ -1878,6 +1958,16 @@
     "link": "https://www.youtube.com/@EylülelifYaman"
    },
    {
+    "ad": "@Ghfgfdv",
+    "p": "yt",
+    "gun": 2,
+    "oy": 2,
+    "il": [
+     "Mardin"
+    ],
+    "link": "https://www.youtube.com/@Ghfgfdv"
+   },
+   {
     "ad": "@MUSTİ_REXSGRUPOFFİCAL",
     "p": "yt",
     "gun": 1,
@@ -1918,16 +2008,6 @@
      "Bingöl"
     ],
     "link": "https://www.youtube.com/@Şeymamina-d9t"
-   },
-   {
-    "ad": "@incisavas1667",
-    "p": "yt",
-    "gun": 1,
-    "oy": 1,
-    "il": [
-     "Trabzon"
-    ],
-    "link": "https://www.youtube.com/@incisavas1667"
    }
   ]
  },
