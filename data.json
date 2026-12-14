@@ -1,6 +1,6 @@
 {
- "toplam_oy": 158,
- "youtube_oy": 154,
+ "toplam_oy": 160,
+ "youtube_oy": 156,
  "tiktok_oy": 4,
  "oy_alan_il": 55,
  "lider": "Mardin",
@@ -246,7 +246,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 9
+   "sira": 10
   },
   {
    "plaka": 28,
@@ -272,10 +272,10 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 4,
-   "youtube": 3,
+   "oy": 6,
+   "youtube": 5,
    "tiktok": 1,
-   "sira": 10
+   "sira": 7
   },
   {
    "plaka": 32,
@@ -331,7 +331,7 @@
    "oy": 5,
    "youtube": 5,
    "tiktok": 0,
-   "sira": 7
+   "sira": 8
   },
   {
    "plaka": 39,
@@ -545,7 +545,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 67,
@@ -687,14 +687,14 @@
    },
    {
     "sira": 4,
-    "plaka": 21,
-    "il": "Diyarbakır",
+    "plaka": 31,
+    "il": "Hatay",
     "oy": 2
    },
    {
     "sira": 5,
-    "plaka": 44,
-    "il": "Malatya",
+    "plaka": 21,
+    "il": "Diyarbakır",
     "oy": 2
    }
   ],
@@ -733,7 +733,7 @@
     2,
     2,
     0,
-    4
+    5
    ],
    "22": [
     1,
@@ -751,13 +751,13 @@
     2,
     2,
     0,
-    6
+    7
    ],
    "31": [
     2,
     2,
     0,
-    7
+    4
    ],
    "34": [
     3,
@@ -805,7 +805,7 @@
     2,
     2,
     0,
-    5
+    6
    ],
    "46": [
     1,
@@ -903,8 +903,8 @@
  "bugun": {
   "gun": "2026-12-14",
   "gun_metin": "14.12.2026",
-  "toplam_oy": 52,
-  "oy_alan_il": 34,
+  "toplam_oy": 54,
+  "oy_alan_il": 35,
   "sampiyon": "Afyonkarahisar",
   "ilk5": [
    {
@@ -949,7 +949,7 @@
     1,
     1,
     0,
-    28
+    29
    ],
    "3": [
     4,
@@ -967,85 +967,91 @@
     1,
     1,
     0,
-    23
+    24
    ],
    "7": [
     2,
     2,
     0,
-    11
+    12
    ],
    "9": [
     1,
     1,
     0,
-    33
+    34
    ],
    "10": [
     1,
     1,
     0,
-    20
+    21
    ],
    "14": [
     1,
     1,
     0,
-    25
+    26
    ],
    "19": [
     1,
     1,
     0,
-    30
+    31
    ],
    "20": [
     1,
     1,
     0,
-    34
+    35
    ],
    "21": [
     1,
     1,
     0,
-    13
+    14
    ],
    "23": [
     2,
     2,
     0,
-    9
-   ],
-   "33": [
-    1,
-    1,
-    0,
-    22
-   ],
-   "35": [
-    2,
-    2,
-    0,
     10
    ],
-   "36": [
-    1,
-    1,
-    0,
-    16
-   ],
-   "38": [
+   "31": [
     2,
     2,
     0,
     8
    ],
-   "43": [
+   "33": [
+    1,
+    1,
+    0,
+    23
+   ],
+   "35": [
+    2,
+    2,
+    0,
+    11
+   ],
+   "36": [
     1,
     1,
     0,
     17
+   ],
+   "38": [
+    2,
+    2,
+    0,
+    9
+   ],
+   "43": [
+    1,
+    1,
+    0,
+    18
    ],
    "44": [
     3,
@@ -1057,7 +1063,7 @@
     1,
     1,
     0,
-    21
+    22
    ],
    "47": [
     2,
@@ -1069,49 +1075,49 @@
     1,
     1,
     0,
-    19
+    20
    ],
    "52": [
     1,
     1,
     0,
-    24
+    25
    ],
    "55": [
     1,
     1,
     0,
-    18
+    19
    ],
    "57": [
     1,
     1,
     0,
-    15
+    16
    ],
    "58": [
     1,
     1,
     0,
-    26
+    27
    ],
    "60": [
     1,
     1,
     0,
-    14
+    15
    ],
    "61": [
     1,
     1,
     0,
-    12
+    13
    ],
    "63": [
     1,
     1,
     0,
-    29
+    30
    ],
    "65": [
     3,
@@ -1123,13 +1129,13 @@
     1,
     1,
     0,
-    27
+    28
    ],
    "68": [
     1,
     1,
     0,
-    32
+    33
    ],
    "72": [
     3,
@@ -1141,7 +1147,7 @@
     1,
     1,
     0,
-    31
+    32
    ]
   },
   "yorum": "Bugün şu ana kadar Afyonkarahisar 4 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
@@ -1247,6 +1253,21 @@
       "ad": "@ayaztuana00",
       "p": "yt",
       "link": "https://www.youtube.com/@ayaztuana00"
+     }
+    ],
+    "fazla": 0
+   },
+   "Hatay": {
+    "adlar": [
+     {
+      "ad": "@YarenGüzel-f8m",
+      "p": "yt",
+      "link": "https://www.youtube.com/@YarenGüzel-f8m"
+     },
+     {
+      "ad": "@ÖmerCGN31",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ÖmerCGN31"
      }
     ],
     "fazla": 0
@@ -1584,8 +1605,8 @@
   "artis": 4
  },
  "gun": "2026-12-14",
- "guncelleme": "2026-12-14T21:59:13+03:00",
- "guncelleme_metin": "14.12.2026 21:59",
+ "guncelleme": "2026-12-14T22:45:43+03:00",
+ "guncelleme_metin": "14.12.2026 22:45",
  "yorum": "Mardin 10 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 4 oy topladı! Daha 26 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1993,7 +2014,13 @@
     {
      "ad": "@YarenGüzel-f8m",
      "p": "yt",
-     "link": "https://www.youtube.com/@YarenGüzel-f8m"
+     "link": "https://www.youtube.com/@YarenGüzel-f8m",
+     "oy": 2
+    },
+    {
+     "ad": "@ÖmerCGN31",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ÖmerCGN31"
     }
    ],
    "fazla": 0
@@ -2662,6 +2689,16 @@
      "link": "https://www.youtube.com/@Aral-e4x"
     },
     {
+     "ad": "@YarenGüzel-f8m",
+     "p": "yt",
+     "gun": 2,
+     "oy": 2,
+     "il": [
+      "Hatay"
+     ],
+     "link": "https://www.youtube.com/@YarenGüzel-f8m"
+    },
+    {
      "ad": "@emirberksavas",
      "p": "yt",
      "gun": 1,
@@ -2701,16 +2738,6 @@
       "Yozgat"
      ],
      "link": "https://www.youtube.com/@RantEleştiri-66"
-    },
-    {
-     "ad": "@EmirBerk2019",
-     "p": "yt",
-     "gun": 1,
-     "oy": 1,
-     "il": [
-      "Trabzon"
-     ],
-     "link": "https://www.youtube.com/@EmirBerk2019"
     }
    ]
   },
