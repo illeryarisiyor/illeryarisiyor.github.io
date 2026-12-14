@@ -1,6 +1,6 @@
 {
- "toplam_oy": 107,
- "youtube_oy": 103,
+ "toplam_oy": 108,
+ "youtube_oy": 104,
  "tiktok_oy": 4,
  "oy_alan_il": 47,
  "lider": "Mardin",
@@ -126,7 +126,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 10
+   "sira": 11
   },
   {
    "plaka": 13,
@@ -326,7 +326,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 11
+   "sira": 12
   },
   {
    "plaka": 39,
@@ -370,10 +370,10 @@
   {
    "plaka": 44,
    "il": "Malatya",
-   "oy": 3,
-   "youtube": 3,
+   "oy": 4,
+   "youtube": 4,
    "tiktok": 0,
-   "sira": 13
+   "sira": 10
   },
   {
    "plaka": 45,
@@ -494,7 +494,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 12
+   "sira": 13
   },
   {
    "plaka": 61,
@@ -895,12 +895,18 @@
  "bugun": {
   "gun": "2026-12-14",
   "gun_metin": "14.12.2026",
-  "toplam_oy": 1,
-  "oy_alan_il": 1,
-  "sampiyon": "Adıyaman",
+  "toplam_oy": 2,
+  "oy_alan_il": 2,
+  "sampiyon": "Malatya",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 44,
+    "il": "Malatya",
+    "oy": 1
+   },
+   {
+    "sira": 2,
     "plaka": 2,
     "il": "Adıyaman",
     "oy": 1
@@ -911,11 +917,27 @@
     1,
     1,
     0,
+    2
+   ],
+   "44": [
+    1,
+    1,
+    0,
     1
    ]
   },
-  "yorum": "Bugün şu ana kadar Adıyaman 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Malatya 1 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Malatya": {
+    "adlar": [
+     {
+      "ad": "@ferhatfirat",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ferhatfirat"
+     }
+    ],
+    "fazla": 0
+   },
    "Adıyaman": {
     "adlar": [
      {
@@ -934,8 +956,8 @@
   "artis": 4
  },
  "gun": "2026-12-14",
- "guncelleme": "2026-12-14T08:40:40+03:00",
- "guncelleme_metin": "14.12.2026 08:40",
+ "guncelleme": "2026-12-14T10:11:05+03:00",
+ "guncelleme_metin": "14.12.2026 10:11",
  "yorum": "Mardin 8 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 4 oy topladı! Daha 34 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1412,7 +1434,7 @@
      "ad": "@ferhatfirat",
      "p": "yt",
      "link": "https://www.youtube.com/@ferhatfirat",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@İkraÖkten-t1i",
@@ -1700,6 +1722,16 @@
    "metin": "13 Aralık - 19 Aralık",
    "liste": [
     {
+     "ad": "@ferhatfirat",
+     "p": "yt",
+     "gun": 2,
+     "oy": 2,
+     "il": [
+      "Malatya"
+     ],
+     "link": "https://www.youtube.com/@ferhatfirat"
+    },
+    {
      "ad": "@emirberksavas",
      "p": "yt",
      "gun": 1,
@@ -1761,16 +1793,6 @@
      "link": "https://www.youtube.com/@NedenOluyor-h1q"
     },
     {
-     "ad": "@ferhatfirat",
-     "p": "yt",
-     "gun": 1,
-     "oy": 1,
-     "il": [
-      "Malatya"
-     ],
-     "link": "https://www.youtube.com/@ferhatfirat"
-    },
-    {
      "ad": "@EylülelifYaman",
      "p": "yt",
      "gun": 1,
@@ -1804,6 +1826,16 @@
   },
   "tum": [
    {
+    "ad": "@ferhatfirat",
+    "p": "yt",
+    "gun": 3,
+    "oy": 3,
+    "il": [
+     "Malatya"
+    ],
+    "link": "https://www.youtube.com/@ferhatfirat"
+   },
+   {
     "ad": "@emirberksavas",
     "p": "yt",
     "gun": 2,
@@ -1834,16 +1866,6 @@
      "Gaziantep"
     ],
     "link": "https://www.youtube.com/@Mertdefne-r1i"
-   },
-   {
-    "ad": "@ferhatfirat",
-    "p": "yt",
-    "gun": 2,
-    "oy": 2,
-    "il": [
-     "Malatya"
-    ],
-    "link": "https://www.youtube.com/@ferhatfirat"
    },
    {
     "ad": "@EylülelifYaman",
