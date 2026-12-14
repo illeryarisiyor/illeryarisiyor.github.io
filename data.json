@@ -934,8 +934,8 @@
   "artis": 4
  },
  "gun": "2026-12-14",
- "guncelleme": "2026-12-14T04:40:39+03:00",
- "guncelleme_metin": "14.12.2026 04:40",
+ "guncelleme": "2026-12-14T08:01:03+03:00",
+ "guncelleme_metin": "14.12.2026 08:01",
  "yorum": "Mardin 8 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 4 oy topladı! Daha 34 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1910,11 +1910,13 @@
   ]
  },
  "lider_video": {
-  "url": "https://youtu.be/rL8dFsfVLpQ",
+  "url": "https://youtu.be/-8YB-HuA3Mg",
   "tur": "video",
-  "zaman": "2026-12-13T08:00"
+  "zaman": "2026-12-14T08:00"
  },
- "bugun_bolum": null,
+ "bugun_bolum": {
+  "zaman": "2026-12-14T19:00:00+03:00"
+ },
  "listeler": {
   "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
