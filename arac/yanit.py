@@ -168,7 +168,7 @@ def calis(deneme=False):
             cevap, tur = efsane_cevabi(metin, ust['id'], kisi, t, ham), 'efsane11'
         else:
             cevap, tur = il_cevabi(metin, ust['id'], kisi, gecmis.get(kisi, frozenset())), 'il'
-        if not cevap:
+        if not cevap or not H.cevap_temiz_mi(cevap):
             atlanan += 1
             continue
         if deneme:

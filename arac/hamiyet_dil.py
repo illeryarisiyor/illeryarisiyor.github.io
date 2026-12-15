@@ -8,12 +8,12 @@ ILLER_LEZZET = {
     'Balıkesir': 'höşmerimi gibi tatlı', 'Bilecik': 'tarihi gibi köklü', 'Bingöl': 'balı gibi tatlı',
     'Bitlis': 'büryanı gibi bereketli', 'Bolu': 'dağ havası gibi taze', 'Burdur': 'şiş köftesi gibi lezzetli',
     'Bursa': 'İskender\'i gibi doyurucu', 'Çanakkale': 'peynir helvası gibi tatlı', 'Çankırı': 'tuz mağarası gibi şifalı',
-    'Çorum': 'leblebisi gibi çıtır', 'Denizli': 'horozu gibi gür', 'Diyarbakır': 'karpuzu gibi kocaman',
+    'Çorum': 'leblebisi gibi bereketli', 'Denizli': 'horozu gibi gür', 'Diyarbakır': 'karpuzu gibi kocaman',
     'Edirne': 'ciğeri gibi meşhur', 'Elazığ': 'orciği gibi tatlı', 'Erzincan': 'tulum peyniri gibi sağlam',
     'Erzurum': 'cağ kebabı gibi sıcacık', 'Eskişehir': 'çibörek gibi sıcacık', 'Gaziantep': 'baklavası gibi tatlı',
-    'Giresun': 'fındığı gibi sağlam', 'Gümüşhane': 'pestili gibi tatlı', 'Hakkari': 'dağları gibi yüce',
+    'Giresun': 'fındığı gibi sağlam', 'Gümüşhane': 'pestili gibi tatlı', 'Hakkari': 'yaylaları gibi ferah',
     'Hatay': 'künefesi gibi tatlı', 'Isparta': 'gülü gibi mis kokulu', 'Mersin': 'cezeryesi gibi tatlı',
-    'İstanbul': 'Boğaz havası gibi ferah', 'İzmir': 'boyozu gibi taze', 'Kars': 'karı gibi tertemiz',
+    'İstanbul': 'Boğaz havası gibi ferah', 'İzmir': 'boyozu gibi taze', 'Kars': 'Ani Harabeleri gibi köklü',
     'Kastamonu': 'banduması gibi doyurucu', 'Kayseri': 'mantısı gibi minicik ama kıymetli', 'Kırklareli': 'köftesi gibi sıcacık',
     'Kırşehir': 'bozkırı gibi geniş gönüllü', 'Kocaeli': 'pişmaniyesi gibi tatlı', 'Konya': 'etli ekmeği gibi uzun soluklu',
     'Kütahya': 'çinisi gibi zarif', 'Malatya': 'kayısısı gibi tatlı', 'Manisa': 'mesir macunu gibi şifalı',
@@ -24,11 +24,11 @@ ILLER_LEZZET = {
     'Sivas': 'köftesi gibi sıcacık', 'Tekirdağ': 'köftesi gibi sıcacık', 'Tokat': 'kebabı gibi sıcacık',
     'Trabzon': 'hamsisi gibi taze', 'Tunceli': 'Munzur suyu gibi berrak', 'Şanlıurfa': 'çiğ köftesi gibi bereketli',
     'Uşak': 'tarhanası gibi sıcacık', 'Van': 'otlu peyniri gibi lezzetli', 'Yozgat': 'testi kebabı gibi dolu dolu',
-    'Zonguldak': 'madencisi gibi emektar', 'Aksaray': 'Hasandağı gibi heybetli', 'Bayburt': 'tava dolması gibi doyurucu',
+    'Zonguldak': 'yeşil kıyıları gibi ferah', 'Aksaray': 'Hasandağı gibi heybetli', 'Bayburt': 'tava dolması gibi doyurucu',
     'Karaman': 'divle obruğu peyniri gibi kıymetli', 'Kırıkkale': 'gönlü gibi geniş', 'Batman': 'Hasankeyf\'i gibi köklü',
-    'Şırnak': 'dağları gibi yüce', 'Bartın': 'Amasra\'sı gibi şirin', 'Ardahan': 'kaz eti gibi bereketli',
+    'Şırnak': 'misafirperverliği gibi sıcacık', 'Bartın': 'Amasra\'sı gibi şirin', 'Ardahan': 'kaz eti gibi bereketli',
     'Iğdır': 'kayısısı gibi tatlı', 'Yalova': 'kaplıcası gibi sıcacık', 'Karabük': 'Safranbolu\'su gibi zarif',
-    'Kilis': 'tavası gibi lezzetli', 'Osmaniye': 'yer fıstığı gibi çıtır', 'Düzce': 'yeşilliği gibi taze',
+    'Kilis': 'tavası gibi lezzetli', 'Osmaniye': 'Karatepe\'si gibi köklü', 'Düzce': 'yeşilliği gibi taze',
 }
 
 _UNLU = 'aeıioöuüAEIİOÖUÜ'
@@ -96,3 +96,18 @@ EFSANE_TEKRAR = [
     "İlk oyun {ad} için sayıldı evladım ⚽ Haftada bir oy hakkın var, gelecek hafta yeni sandıkta görüşürüz!",
 ]
 ABONE = ["", "", " Abone olmayı da unutma evladım! 🔔", " Bildirimleri açarsan yeni bölümleri kaçırmazsın 🔔"]
+
+
+# Cevabın İÇİNDE geçmemesi gereken, argoya ya da yanlış anlaşılmaya açık kelimeler (cihan, 15 Ara: "kaşar argo, bizi zora sokar").
+# Bir cevap bunlardan birini içerirse GÖNDERİLMEZ.
+CEVAPTA_KOK = ['kaşar', 'orospu', 'kaltak', 'kevaşe', 'yarak', 'taşak', 'amcık', 'fıstık', 'piliç', 'çıtır', 'manita', 'seksi',
+               'sapık', 'azgın', 'kudur', 'ateşli', 'hatun', 'öküz', 'domuz', 'salak', 'aptal', 'hayvan']  # ekli hali de yasak
+CEVAPTA_TAM = ['karı', 'karısı', 'mal', 'sik', 'göt', 'meme', 'deli', 'eşek', 'bebek', 'yavru', 'oğlan']  # yalnız tam kelime
+
+
+def cevap_temiz_mi(c):
+    import re
+    for w in re.findall(r"[a-zçğıöşü]+", c.replace('İ', 'i').replace('I', 'ı').lower()):
+        if w in CEVAPTA_TAM or any(w.startswith(k) for k in CEVAPTA_KOK):
+            return False
+    return True
