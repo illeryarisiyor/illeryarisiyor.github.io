@@ -2,32 +2,32 @@
 Kural: yazanın adı ve sözü cevaba yazılmaz, link yok, argoya kaçabilecek kelime yok."""
 
 ILLER_LEZZET = {
-    'Adana': 'kebabı gibi sıcacık', 'Adıyaman': 'Nemrut güneşi gibi parlak', 'Afyonkarahisar': 'kaymağı gibi bembeyaz',
-    'Ağrı': 'Ağrı Dağı gibi heybetli', 'Amasya': 'elması gibi tatlı', 'Ankara': 'başkent gibi ağırbaşlı',
-    'Antalya': 'portakalı gibi tatlı', 'Artvin': 'yaylaları gibi taze', 'Aydın': 'inciri gibi tatlı',
+    'Adana': 'kebabı gibi sıcacık', 'Adıyaman': 'Nemrut güneşi gibi parlak', 'Afyonkarahisar': 'termal suyu gibi şifalı',
+    'Ağrı': 'Ağrı Dağı gibi heybetli', 'Amasya': 'Yeşilırmak\'ı gibi huzurlu', 'Ankara': 'başkent gibi ağırbaşlı',
+    'Antalya': 'güneşi gibi sıcacık', 'Artvin': 'yaylaları gibi taze', 'Aydın': 'Didim\'i gibi güneşli',
     'Balıkesir': 'höşmerimi gibi tatlı', 'Bilecik': 'tarihi gibi köklü', 'Bingöl': 'balı gibi tatlı',
     'Bitlis': 'büryanı gibi bereketli', 'Bolu': 'dağ havası gibi taze', 'Burdur': 'şiş köftesi gibi lezzetli',
     'Bursa': 'İskender\'i gibi doyurucu', 'Çanakkale': 'peynir helvası gibi tatlı', 'Çankırı': 'tuz mağarası gibi şifalı',
-    'Çorum': 'leblebisi gibi bereketli', 'Denizli': 'horozu gibi gür', 'Diyarbakır': 'karpuzu gibi kocaman',
+    'Çorum': 'leblebisi gibi bereketli', 'Denizli': 'horozu gibi gür', 'Diyarbakır': 'surları gibi köklü',
     'Edirne': 'ciğeri gibi meşhur', 'Elazığ': 'orciği gibi tatlı', 'Erzincan': 'tulum peyniri gibi sağlam',
     'Erzurum': 'cağ kebabı gibi sıcacık', 'Eskişehir': 'çibörek gibi sıcacık', 'Gaziantep': 'baklavası gibi tatlı',
-    'Giresun': 'fındığı gibi sağlam', 'Gümüşhane': 'pestili gibi tatlı', 'Hakkari': 'yaylaları gibi ferah',
+    'Giresun': 'adası gibi şirin', 'Gümüşhane': 'pestili gibi tatlı', 'Hakkari': 'yaylaları gibi ferah',
     'Hatay': 'künefesi gibi tatlı', 'Isparta': 'gülü gibi mis kokulu', 'Mersin': 'cezeryesi gibi tatlı',
     'İstanbul': 'Boğaz havası gibi ferah', 'İzmir': 'boyozu gibi taze', 'Kars': 'Ani Harabeleri gibi köklü',
-    'Kastamonu': 'banduması gibi doyurucu', 'Kayseri': 'mantısı gibi minicik ama kıymetli', 'Kırklareli': 'köftesi gibi sıcacık',
+    'Kastamonu': 'banduması gibi doyurucu', 'Kayseri': 'Erciyes\'i gibi heybetli', 'Kırklareli': 'köftesi gibi sıcacık',
     'Kırşehir': 'bozkırı gibi geniş gönüllü', 'Kocaeli': 'pişmaniyesi gibi tatlı', 'Konya': 'etli ekmeği gibi uzun soluklu',
-    'Kütahya': 'çinisi gibi zarif', 'Malatya': 'kayısısı gibi tatlı', 'Manisa': 'mesir macunu gibi şifalı',
+    'Kütahya': 'çinisi gibi zarif', 'Malatya': 'Arslantepe\'si gibi köklü', 'Manisa': 'mesir macunu gibi şifalı',
     'Kahramanmaraş': 'dövme dondurması gibi sağlam', 'Mardin': 'taş evleri gibi zarif', 'Muğla': 'mavisi gibi güzel',
     'Muş': 'lalesi gibi nadide', 'Nevşehir': 'balonları gibi havalı', 'Niğde': 'gazozu gibi ferah',
-    'Ordu': 'fındığı gibi sağlam', 'Rize': 'çayı gibi demli', 'Sakarya': 'ıslama köftesi gibi lezzetli',
-    'Samsun': 'pidesi gibi doyurucu', 'Siirt': 'büryanı gibi bereketli', 'Sinop': 'mantısı gibi incecik ama kıymetli',
+    'Ordu': 'Boztepe\'si gibi ferah', 'Rize': 'çayı gibi demli', 'Sakarya': 'ıslama köftesi gibi lezzetli',
+    'Samsun': 'pidesi gibi doyurucu', 'Siirt': 'büryanı gibi bereketli', 'Sinop': 'denizi gibi berrak',
     'Sivas': 'köftesi gibi sıcacık', 'Tekirdağ': 'köftesi gibi sıcacık', 'Tokat': 'kebabı gibi sıcacık',
     'Trabzon': 'hamsisi gibi taze', 'Tunceli': 'Munzur suyu gibi berrak', 'Şanlıurfa': 'çiğ köftesi gibi bereketli',
     'Uşak': 'tarhanası gibi sıcacık', 'Van': 'otlu peyniri gibi lezzetli', 'Yozgat': 'testi kebabı gibi dolu dolu',
     'Zonguldak': 'yeşil kıyıları gibi ferah', 'Aksaray': 'Hasandağı gibi heybetli', 'Bayburt': 'tava dolması gibi doyurucu',
     'Karaman': 'divle obruğu peyniri gibi kıymetli', 'Kırıkkale': 'gönlü gibi geniş', 'Batman': 'Hasankeyf\'i gibi köklü',
     'Şırnak': 'misafirperverliği gibi sıcacık', 'Bartın': 'Amasra\'sı gibi şirin', 'Ardahan': 'kaz eti gibi bereketli',
-    'Iğdır': 'kayısısı gibi tatlı', 'Yalova': 'kaplıcası gibi sıcacık', 'Karabük': 'Safranbolu\'su gibi zarif',
+    'Iğdır': 'ovası gibi bereketli', 'Yalova': 'kaplıcası gibi sıcacık', 'Karabük': 'Safranbolu\'su gibi zarif',
     'Kilis': 'tavası gibi lezzetli', 'Osmaniye': 'Karatepe\'si gibi köklü', 'Düzce': 'yeşilliği gibi taze',
 }
 
@@ -98,9 +98,11 @@ EFSANE_TEKRAR = [
 ABONE = ["", "", " Abone olmayı da unutma evladım! 🔔", " Bildirimleri açarsan yeni bölümleri kaçırmazsın 🔔"]
 
 
+# cihan 23:49: 'muz patlıcan kayısı vs bazen müstehcen oluyor' -> şekil/meyve/sebze çağrışımlı kelimeler de yasak.
 # Cevabın İÇİNDE geçmemesi gereken, argoya ya da yanlış anlaşılmaya açık kelimeler (cihan, 15 Ara: "kaşar argo, bizi zora sokar").
 # Bir cevap bunlardan birini içerirse GÖNDERİLMEZ.
-CEVAPTA_KOK = ['kaşar', 'orospu', 'kaltak', 'kevaşe', 'yarak', 'taşak', 'amcık', 'fıstık', 'piliç', 'çıtır', 'manita', 'seksi',
+CEVAPTA_KOK = ['muz', 'patlıcan', 'kayısı', 'karpuz', 'incir', 'kaymak', 'salatalık', 'hıyar', 'şeftali', 'kiraz',
+               'elma', 'armut', 'fındık', 'sucuk', 'kavun', 'yumurta', 'sosis', 'havuç', 'kabak', 'pamuk', 'kaşar', 'orospu', 'kaltak', 'kevaşe', 'yarak', 'taşak', 'amcık', 'fıstık', 'piliç', 'çıtır', 'manita', 'seksi',
                'sapık', 'azgın', 'kudur', 'ateşli', 'hatun', 'öküz', 'domuz', 'salak', 'aptal', 'hayvan']  # ekli hali de yasak
 CEVAPTA_TAM = ['karı', 'karısı', 'mal', 'sik', 'göt', 'meme', 'deli', 'eşek', 'bebek', 'yavru', 'oğlan']  # yalnız tam kelime
 
