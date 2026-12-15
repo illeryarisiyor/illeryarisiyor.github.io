@@ -118,6 +118,18 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
     return sec(H.EFSANE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e')
 
 
+def kendi_mi(sn):
+    """Kanalın (Hamiyet'in) kendi yazdığı hiçbir şeye cevap verilmez (cihan 23:52). Kanal kimliği eksik gelse bile
+    ad ya da Hamiyet'in imza cümleleri yakalanır."""
+    if (sn.get('authorChannelId') or {}).get('value') == KANAL:
+        return True
+    ad = G.kat((sn.get('authorDisplayName') or '').lstrip('@'))
+    if ad.replace(' ', '') in ('illeryarisiyor', 'illeryarisiyor'):
+        return True
+    m = G.kat(sn.get('textOriginal') or sn.get('textDisplay') or '')
+    return any(x in m for x in ('kaydettim, yarinki iller bulusuyor', 'adin olacak', 'evladim', 'hamiyet teyze'))
+
+
 def calis(deneme=False):
     tok = token()
     if not tok:
@@ -151,7 +163,7 @@ def calis(deneme=False):
         ust = th['snippet']['topLevelComment']
         sn = ust['snippet']
         t = zaman(sn['publishedAt'])
-        if t < esik or (sn.get('authorChannelId') or {}).get('value') == KANAL:
+        if t < esik or kendi_mi(sn):
             continue
         cevaplar = (th.get('replies') or {}).get('comments', [])
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
