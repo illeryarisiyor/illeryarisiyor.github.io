@@ -74,7 +74,10 @@ def _da(kelime):
 def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     if len(metin) > 90 or '?' in metin:
         return None
-    iller = G.iller_bul(metin)
+    iller, tahmin = G.iller_bul_esnek(metin)
+    if tahmin:
+        il = iller[0]
+        return sec(H.TAHMIN, cid).format(il=il, il_in=H.tamlayan(il)) + sec(H.ABONE, cid, 'a')
     if len(iller) == 2:
         a, b = iller
         ta, tb = H.tamlayan(a), H.tamlayan(b)
@@ -161,7 +164,7 @@ def calis(deneme=False):
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in (th.get('replies') or {}).get('comments', [])) \
                 or th['snippet'].get('totalReplyCount', 0) > len((th.get('replies') or {}).get('comments', [])):
             verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
-                         tuple(G.iller_bul(sn0.get('textOriginal') or '')), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
+                         tuple(G.iller_bul_esnek(sn0.get('textOriginal') or '')[0]), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
     yapilan, atlanan = [], 0
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt']):
         if len(yapilan) >= AZAMI:
@@ -190,7 +193,7 @@ def calis(deneme=False):
             cevap, tur = efsane_cevabi(metin, ust['id'], kisi, t, ham), 'efsane11'
         else:
             g = t.strftime('%Y-%m-%d')
-            iller = G.iller_bul(metin)
+            iller = G.iller_bul_esnek(metin)[0]
             anahtar = (kisi, tuple(iller), g)
             if anahtar in verilen:
                 continue  # aynı kişi aynı gün aynı ili tekrar yazmış: bir cevap yeter
