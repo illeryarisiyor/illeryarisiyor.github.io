@@ -152,10 +152,10 @@ def calis(deneme=False):
             baslik[v['id']] = v['snippet']['title']
     ham = E.oku()
     bugun = simdi.strftime('%Y-%m-%d')
-    gecmis = {}  # kişi -> daha önceki günlerde oy verdiği iller ("yine geldin" için)
+    gunler = {}  # (kişi, il) -> oy verdiği günler ("yine geldin": bu yorumun gününden ÖNCE oy vermişse)
     for r in G.oku(G.O / 'pc.csv') + G.oku(G.O / 'yt-api.csv'):
-        if r.get('zaman', '')[:10] < bugun:
-            gecmis.setdefault(r['kisi'], set()).add(r['il'])
+        gunler.setdefault((r['kisi'], r['il']), set()).add(r.get('zaman', '')[:10])
+    verilen = set()  # aynı kişiye aynı gün aynı il için tek cevap
     yapilan, atlanan = [], 0
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt']):
         if len(yapilan) >= AZAMI:
@@ -168,20 +168,34 @@ def calis(deneme=False):
         cevaplar = (th.get('replies') or {}).get('comments', [])
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
             continue
-        if th['snippet'].get('totalReplyCount', 0) > len(cevaplar):
-            continue  # uzun dizi: elle bakılır
         metin = sn.get('textOriginal') or sn.get('textDisplay') or ''
+        if th['snippet'].get('totalReplyCount', 0) > len(cevaplar):
+            if deneme:
+                print(f'[ELLE] uzun dizi | {t:%d.%m %H:%M} | {metin[:80]!r}')
+            continue  # uzun dizi: elle bakılır
         if not temiz_mi(metin):
             atlanan += 1
+            if deneme:
+                print(f'[ELLE] hassas kelime | {t:%d.%m %H:%M} | {metin[:80]!r}')
             continue
         vid = th['snippet'].get('videoId', '')
         kisi = G.ozet((sn.get('authorDisplayName') or '').strip())
         if E.efsane_mi(baslik.get(vid, '')):
             cevap, tur = efsane_cevabi(metin, ust['id'], kisi, t, ham), 'efsane11'
         else:
-            cevap, tur = il_cevabi(metin, ust['id'], kisi, gecmis.get(kisi, frozenset())), 'il'
+            g = t.strftime('%Y-%m-%d')
+            iller = G.iller_bul(metin)
+            anahtar = (kisi, tuple(iller), g)
+            if anahtar in verilen:
+                continue  # aynı kişi aynı gün aynı ili tekrar yazmış: bir cevap yeter
+            once = {il for il in iller if any(d < g for d in gunler.get((kisi, il), ()))}
+            cevap, tur = il_cevabi(metin, ust['id'], kisi, once), 'il'
+            if cevap:
+                verilen.add(anahtar)
         if not cevap or not H.cevap_temiz_mi(cevap):
             atlanan += 1
+            if deneme:
+                print(f'[ELLE] otomatik cevap yok | {t:%d.%m %H:%M} | {metin[:80]!r}')
             continue
         if deneme:
             print(f'[DENEME] {tur} | {vid} | yorum: {metin[:60]!r}\n          -> {cevap}')
