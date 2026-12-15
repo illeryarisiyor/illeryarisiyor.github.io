@@ -22,6 +22,8 @@ jobs:
       - name: Yorumlari oku ve haritayi guncelle
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
         run: python arac/guncelle.py --yt-cek
       - name: Kaydet
         run: |

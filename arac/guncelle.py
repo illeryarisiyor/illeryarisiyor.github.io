@@ -183,6 +183,50 @@ def yt_cek():
         print('efsane11 kayıt hatası (harita etkilenmez):', e)
 
 
+def ig_cek():
+    """Instagram (@illeryarisiyor.ai) Reels yorumları ve yanıtları (cihan 16 Ara: 'Instagram oyları da sayılsın').
+    Aynı kurallar: il yazan -> harita oyu (platform 'instagram'); başlığında Efsane 11 geçen Reels -> Efsane sandığı.
+    Kanalın kendi yorumları sayılmaz. Gizli anahtarlar: IG_TOKEN (sayfa izni), IG_ID."""
+    tok, igid = os.environ.get('IG_TOKEN'), os.environ.get('IG_ID')
+    if not tok or not igid:
+        print('IG_TOKEN yok: Instagram okuması atlandı'); return
+    G_ = 'https://graph.facebook.com/v22.0/'
+    def g(yol, **p):
+        p['access_token'] = tok
+        return json.loads(urllib.request.urlopen(G_ + yol + '?' + urllib.parse.urlencode(p), timeout=60).read())
+    yeni, adlar, efs = [], [], []
+    kendi = (g(igid, fields='username').get('username') or '').lower()
+    medya = g(f'{igid}/media', fields='id,caption,timestamp', limit=50).get('data', [])
+    for m in medya:
+        ef = efsane11.efsane_mi((m.get('caption') or '').split('\n')[0])
+        yorumlar = []
+        try:
+            r = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,text,username,timestamp}', limit=100)
+        except Exception:
+            continue
+        for c in r.get('data', []):
+            yorumlar.append(c); yorumlar += (c.get('replies') or {}).get('data', [])
+        for c in yorumlar:
+            ad = (c.get('username') or '').strip()
+            if not ad or ad.lower() == kendi:
+                continue
+            t = datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ).strftime('%Y-%m-%dT%H:%M:%S')
+            if ef:
+                efs.append({'cid': 'ig' + c['id'], 'video': 'ig' + m['id'], 'kisi': ozet(ad), 'ad': ad, 'zaman': t, 'metin': c.get('text') or ''})
+                continue
+            for il in iller_bul_esnek(c.get('text') or '')[0]:
+                yeni.append({'platform': 'instagram', 'il': il, 'kisi': ozet(ad), 'zaman': t})
+                adlar.append({'il': il, 'ad': ad, 'p': 'ig'})
+    eski = oku(O / 'ig-api.csv')
+    yaz(O / 'ig-api.csv', birlestir(eski + yeni))
+    ad_ekle(adlar)
+    try:
+        n = efsane11.kaydet(efs)
+    except Exception as e:
+        n = f'hata {e}'
+    print(f'instagram: {len(medya)} reels, {len(yeni)} il eşleşmesi, efsane11 {len(efs)} yorum / {n} yeni oy')
+
+
 # ---------------- hesap ----------------
 GUNLUK_OY = '2026-12-13'  # bu günden itibaren aynı kişi her yeni gün ilini yazarak bir oy daha ekler
 
@@ -259,11 +303,11 @@ def isteyenler(rows, hepsi=True):
     """İl -> adlar; her ad bir kez, 'oy' = o ile verdiği oy (1'den fazlaysa yazılır, site '(2 oy)' gösterir; cihan, 13 Ara).
     hepsi=False: yalnızca rows içinde oyu olanlar (Bugün sekmesi: sadece bugün yazanlar)."""
     g = gizli()
-    say = Counter(('tt' if r['platform'].strip().lower() == 'tiktok' else 'yt', r['il'].strip(), r['kisi'].strip()) for r in rows)
+    say = Counter(({'tiktok': 'tt', 'instagram': 'ig'}.get(r['platform'].strip().lower(), 'yt'), r['il'].strip(), r['kisi'].strip()) for r in rows)
     d = json.loads((O / 'adlar.json').read_text(encoding='utf-8')) if (O / 'adlar.json').exists() else {}
     out = {}
     for il, lst in d.items():
-        v = [{'ad': '@' + x['ad'], 'p': x['p'], 'link': (f"https://www.tiktok.com/@{x['ad']}" if x['p'] == 'tt' else f"https://www.youtube.com/@{x['ad']}"),
+        v = [{'ad': '@' + x['ad'], 'p': x['p'], 'link': (f"https://www.tiktok.com/@{x['ad']}" if x['p'] == 'tt' else f"https://www.instagram.com/{x['ad']}" if x['p'] == 'ig' else f"https://www.youtube.com/@{x['ad']}"),
               **({'oy': n} if (n := say[(x['p'], il, ozet(x['ad']))]) > 1 else {})}
              for x in lst if ozet(x['ad']) not in g and (hepsi or (x['p'], il, ozet(x['ad'])) in say)]
         if v:
@@ -450,7 +494,7 @@ def kazananlar_yaz():
 def guncelle():
     now = datetime.datetime.now(TZ)
     gun = now.strftime('%Y-%m-%d')
-    rows = birlestir(oku(O / 'pc.csv') + oku(O / 'yt-api.csv'))
+    rows = birlestir(oku(O / 'pc.csv') + oku(O / 'yt-api.csv') + oku(O / 'ig-api.csv'))
     v = hesapla(rows)
     dun = (now.date() - datetime.timedelta(days=1)).isoformat()
     g = hesapla(rows, dun, toplam={x['il']: x['oy'] for x in v['iller']})
@@ -504,6 +548,10 @@ if __name__ == '__main__':
             yt_cek()
         else:
             print('YT_API_KEY yok: YouTube API okuması atlandı')
+        try:
+            ig_cek()
+        except Exception as e:
+            print('instagram okuma hatası (harita etkilenmez):', e)
     if '--sadece-kazananlar' in sys.argv:
         kazananlar_yaz()
     else:
