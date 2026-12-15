@@ -954,8 +954,8 @@
   "artis": 4
  },
  "gun": "2026-12-15",
- "guncelleme": "2026-12-15T04:40:45+03:00",
- "guncelleme_metin": "15.12.2026 04:40",
+ "guncelleme": "2026-12-15T08:01:03+03:00",
+ "guncelleme_metin": "15.12.2026 08:01",
  "yorum": "Mardin 10 oyla zirvede, tacı takmış! Dünün yıldızı Afyonkarahisar, bir günde 4 oy topladı! Daha 26 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2197,11 +2197,13 @@
   ]
  },
  "lider_video": {
-  "url": "https://youtu.be/-8YB-HuA3Mg",
+  "url": "https://youtu.be/ROR03Ub_8yY",
   "tur": "video",
-  "zaman": "2026-12-14T08:00"
+  "zaman": "2026-12-15T08:00"
  },
- "bugun_bolum": null,
+ "bugun_bolum": {
+  "zaman": "2026-12-15T19:00:00+03:00"
+ },
  "listeler": {
   "Şive Düellosu": "https://www.youtube.com/playlist?list=PLLv5gk6tgfJI",
   "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
