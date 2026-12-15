@@ -1,6 +1,6 @@
 {
- "toplam_oy": 161,
- "youtube_oy": 157,
+ "toplam_oy": 162,
+ "youtube_oy": 158,
  "tiktok_oy": 4,
  "oy_alan_il": 55,
  "lider": "Mardin",
@@ -64,10 +64,10 @@
   {
    "plaka": 4,
    "il": "Ağrı",
-   "oy": 3,
-   "youtube": 3,
+   "oy": 4,
+   "youtube": 4,
    "tiktok": 0,
-   "sira": 20
+   "sira": 17
   },
   {
    "plaka": 5,
@@ -129,7 +129,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 17
+   "sira": 18
   },
   {
    "plaka": 13,
@@ -160,7 +160,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 18
+   "sira": 19
   },
   {
    "plaka": 17,
@@ -476,7 +476,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 19
+   "sira": 20
   },
   {
    "plaka": 58,
@@ -693,8 +693,8 @@
    },
    {
     "sira": 5,
-    "plaka": 72,
-    "il": "Batman",
+    "plaka": 4,
+    "il": "Ağrı",
     "oy": 3
    }
   ],
@@ -721,7 +721,7 @@
     3,
     3,
     0,
-    6
+    5
    ],
    "6": [
     1,
@@ -901,7 +901,7 @@
     3,
     3,
     0,
-    5
+    6
    ],
    "75": [
     1,
@@ -915,26 +915,38 @@
  "bugun": {
   "gun": "2026-12-15",
   "gun_metin": "15.12.2026",
-  "toplam_oy": 1,
-  "oy_alan_il": 1,
-  "sampiyon": "Ankara",
+  "toplam_oy": 2,
+  "oy_alan_il": 2,
+  "sampiyon": "Ağrı",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 4,
+    "il": "Ağrı",
+    "oy": 1
+   },
+   {
+    "sira": 2,
     "plaka": 6,
     "il": "Ankara",
     "oy": 1
    }
   ],
   "oylar": {
-   "6": [
+   "4": [
     1,
     1,
     0,
     1
+   ],
+   "6": [
+    1,
+    1,
+    0,
+    2
    ]
   },
-  "yorum": "Bugün şu ana kadar Ankara 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Ağrı 1 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Ankara": {
     "adlar": [
@@ -942,6 +954,16 @@
       "ad": "@HilalEcemZararsız-m9q",
       "p": "yt",
       "link": "https://www.youtube.com/@HilalEcemZararsız-m9q"
+     }
+    ],
+    "fazla": 0
+   },
+   "Ağrı": {
+    "adlar": [
+     {
+      "ad": "@kuzenfutbol123",
+      "p": "yt",
+      "link": "https://www.youtube.com/@kuzenfutbol123"
      }
     ],
     "fazla": 0
@@ -954,8 +976,8 @@
   "artis": 4
  },
  "gun": "2026-12-15",
- "guncelleme": "2026-12-15T08:01:03+03:00",
- "guncelleme_metin": "15.12.2026 08:01",
+ "guncelleme": "2026-12-15T08:40:42+03:00",
+ "guncelleme_metin": "15.12.2026 08:40",
  "yorum": "Mardin 10 oyla zirvede, tacı takmış! Dünün yıldızı Afyonkarahisar, bir günde 4 oy topladı! Daha 26 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1891,7 +1913,8 @@
     {
      "ad": "@kuzenfutbol123",
      "p": "yt",
-     "link": "https://www.youtube.com/@kuzenfutbol123"
+     "link": "https://www.youtube.com/@kuzenfutbol123",
+     "oy": 2
     }
    ],
    "fazla": 0
@@ -2059,6 +2082,16 @@
      "link": "https://www.youtube.com/@HilalEcemZararsız-m9q"
     },
     {
+     "ad": "@kuzenfutbol123",
+     "p": "yt",
+     "gun": 2,
+     "oy": 2,
+     "il": [
+      "Ağrı"
+     ],
+     "link": "https://www.youtube.com/@kuzenfutbol123"
+    },
+    {
      "ad": "@emirberksavas",
      "p": "yt",
      "gun": 1,
@@ -2078,16 +2111,6 @@
       "Gaziantep"
      ],
      "link": "https://www.youtube.com/@Mertdefne-r1i"
-    },
-    {
-     "ad": "@MustafaEfe-66M",
-     "p": "yt",
-     "gun": 1,
-     "oy": 1,
-     "il": [
-      "Yozgat"
-     ],
-     "link": "https://www.youtube.com/@MustafaEfe-66M"
     }
    ]
   },
