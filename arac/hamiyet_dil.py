@@ -79,10 +79,11 @@ TEKRAR = [
     "{den} yine geldin evladım, {lezzet} bir sevgi bu!",
     "{il_in} sadık evladı yine burada maşallah!",
 ]
-KAPANIS = "Kaydettim, yarınki İller Buluşuyor videosunda {il_in} altında adın{yine} olacak."
+# Zaman vaadi YOK (eski yoruma "yarınki video" demek yanlış olur): genel ama sıcak kapanış.
+KAPANIS = "Kaydettim evladım, adın {il_in} altında{yine} yerini alacak."
 IKI_IL = [
-    "İki il birden mi evladım, gönlün geniş maşallah! {a_in} da {b_in} da hatırı büyük. Oyunu kaydettim, yarınki İller Buluşuyor videosunda adını göreceksin.",
-    "Hem {a} hem {b}, gönlün geniş maşallah! 😊 İkisinin de oyunu kaydettim, yarınki İller Buluşuyor videosunda adını göreceksin.",
+    "İki il birden mi evladım, gönlün geniş maşallah! {a_in} da {b_in} da hatırı büyük. Oyunu kaydettim, adın ikisinin altında da yerini alacak.",
+    "Hem {a} hem {b}, gönlün geniş maşallah! 😊 İkisinin de oyunu kaydettim evladım.",
 ]
 EFSANE = [
     "{no} numara, {ad}! ⚽ Oyunu sandığa attım evladım. Cumartesi sandık açılınca adın videoda olacak.",
