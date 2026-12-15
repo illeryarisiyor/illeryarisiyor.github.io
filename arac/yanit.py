@@ -155,7 +155,13 @@ def calis(deneme=False):
     gunler = {}  # (kişi, il) -> oy verdiği günler ("yine geldin": bu yorumun gününden ÖNCE oy vermişse)
     for r in G.oku(G.O / 'pc.csv') + G.oku(G.O / 'yt-api.csv'):
         gunler.setdefault((r['kisi'], r['il']), set()).add(r.get('zaman', '')[:10])
-    verilen = set()  # aynı kişiye aynı gün aynı il için tek cevap
+    verilen = set()  # aynı kişiye aynı gün aynı il için tek cevap (daha önceki turlarda cevaplananlar dahil)
+    for th in threads:
+        sn0 = th['snippet']['topLevelComment']['snippet']
+        if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in (th.get('replies') or {}).get('comments', [])) \
+                or th['snippet'].get('totalReplyCount', 0) > len((th.get('replies') or {}).get('comments', [])):
+            verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
+                         tuple(G.iller_bul(sn0.get('textOriginal') or '')), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
     yapilan, atlanan = [], 0
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt']):
         if len(yapilan) >= AZAMI:
