@@ -1,6 +1,6 @@
 {
- "toplam_oy": 163,
- "youtube_oy": 159,
+ "toplam_oy": 164,
+ "youtube_oy": 160,
  "tiktok_oy": 4,
  "oy_alan_il": 55,
  "lider": "Mardin",
@@ -88,10 +88,10 @@
   {
    "plaka": 7,
    "il": "Antalya",
-   "oy": 3,
-   "youtube": 3,
+   "oy": 4,
+   "youtube": 4,
    "tiktok": 0,
-   "sira": 24
+   "sira": 18
   },
   {
    "plaka": 8,
@@ -129,7 +129,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 18
+   "sira": 19
   },
   {
    "plaka": 13,
@@ -160,7 +160,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 19
+   "sira": 20
   },
   {
    "plaka": 17,
@@ -315,7 +315,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 21
+   "sira": 22
   },
   {
    "plaka": 37,
@@ -370,7 +370,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 22
+   "sira": 23
   },
   {
    "plaka": 44,
@@ -461,7 +461,7 @@
    "oy": 3,
    "youtube": 2,
    "tiktok": 1,
-   "sira": 23
+   "sira": 24
   },
   {
    "plaka": 56,
@@ -476,7 +476,7 @@
    "oy": 3,
    "youtube": 3,
    "tiktok": 0,
-   "sira": 20
+   "sira": 21
   },
   {
    "plaka": 58,
@@ -915,8 +915,8 @@
  "bugun": {
   "gun": "2026-12-15",
   "gun_metin": "15.12.2026",
-  "toplam_oy": 3,
-  "oy_alan_il": 3,
+  "toplam_oy": 4,
+  "oy_alan_il": 4,
   "sampiyon": "Diyarbakır",
   "ilk5": [
    {
@@ -933,6 +933,12 @@
    },
    {
     "sira": 3,
+    "plaka": 7,
+    "il": "Antalya",
+    "oy": 1
+   },
+   {
+    "sira": 4,
     "plaka": 6,
     "il": "Ankara",
     "oy": 1
@@ -949,6 +955,12 @@
     1,
     1,
     0,
+    4
+   ],
+   "7": [
+    1,
+    1,
+    0,
     3
    ],
    "21": [
@@ -958,7 +970,7 @@
     1
    ]
   },
-  "yorum": "Bugün şu ana kadar Diyarbakır 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Diyarbakır 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Diyarbakır": {
     "adlar": [
@@ -976,6 +988,16 @@
       "ad": "@HilalEcemZararsız-m9q",
       "p": "yt",
       "link": "https://www.youtube.com/@HilalEcemZararsız-m9q"
+     }
+    ],
+    "fazla": 0
+   },
+   "Antalya": {
+    "adlar": [
+     {
+      "ad": "@eminedurucan4972",
+      "p": "yt",
+      "link": "https://www.youtube.com/@eminedurucan4972"
      }
     ],
     "fazla": 0
@@ -998,8 +1020,8 @@
   "artis": 4
  },
  "gun": "2026-12-15",
- "guncelleme": "2026-12-15T10:01:08+03:00",
- "guncelleme_metin": "15.12.2026 10:01",
+ "guncelleme": "2026-12-15T12:40:44+03:00",
+ "guncelleme_metin": "15.12.2026 12:40",
  "yorum": "Mardin 10 oyla zirvede, tacı takmış! Dünün yıldızı Afyonkarahisar, bir günde 4 oy topladı! Daha 26 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1750,6 +1772,11 @@
      "ad": "@ayseinceoglu5120",
      "p": "yt",
      "link": "https://www.youtube.com/@ayseinceoglu5120"
+    },
+    {
+     "ad": "@eminedurucan4972",
+     "p": "yt",
+     "link": "https://www.youtube.com/@eminedurucan4972"
     }
    ],
    "fazla": 0
