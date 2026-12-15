@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Instagram bağlantısı · İller Yarışıyor</title>
+<style>body{font-family:system-ui,sans-serif;background:#1C1236;color:#F4EEFF;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}</style></head>
+<body><div><h2>Instagram bağlantısı tamamlanıyor…</h2><p id="m">Kanalın bilgisayarına aktarılıyor.</p></div>
+<script>
+// Instagram izni sonrası dönüş: kod yalnızca kanal sahibinin kendi bilgisayarındaki geçici dinleyiciye (127.0.0.1) iletilir.
+var q = location.search;
+if (q.indexOf('code=') >= 0 || q.indexOf('error') >= 0) { location.replace('http://127.0.0.1:8791/' + q); }
+else { document.getElementById('m').textContent = 'Bu sayfa yalnızca Instagram bağlantısı içindir.'; }
+</script></body></html>
