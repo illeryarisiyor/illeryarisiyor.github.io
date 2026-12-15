@@ -17,7 +17,8 @@ import csv, datetime, hashlib, json, os, re, sys, unicodedata, urllib.parse, url
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import efsane11  # Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # başka klasörden yüklense de (bulusuyor, kutu) efsane11 bulunsun
+import efsane11  # noqa: E402  Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
 
 K = Path(__file__).resolve().parent.parent          # site kökü
 O = K / 'oylar'
