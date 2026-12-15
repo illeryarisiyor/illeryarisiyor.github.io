@@ -64,6 +64,41 @@ def iller_bul(metin):
     return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(tekle(kat(metin)))})
 
 
+def _mesafe(a, b):
+    d = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        o, d[0] = d[0], i
+        for j, cb in enumerate(b, 1):
+            o, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, o + (ca != cb))
+    return d[-1]
+
+
+def il_tahmin(metin):
+    """Yazımı bozuk TEK il (cihan 16 Ara: 'çıkarım yapabilirsin, düzeltip kabul edelim'): 'anasya'->Amasya, 'TEKİRDğğğ'/'tekir dağğğ'
+    ->Tekirdağ. Güvenli olsun diye: yorum en fazla 2 kelime, birleşik hali >= 5 harf, en yakın il TEK ve 1 harf farklı
+    (8+ harfte 2), il bir eksiyle başlıyorsa ek atılır. Kısa iller (Van, Muş, Kars...) ve sıradan kelimeler tahmin edilmez."""
+    k = re.sub(r'[^a-z ]', '', kat(metin)).split()
+    if not 1 <= len(k) <= 2:
+        return None
+    w = tekle(''.join(k))
+    if len(w) < 5:
+        return None
+    skor = sorted((_mesafe(w, ad), il) for ad, il in ADLAR.items() if len(ad) >= 5)
+    sinir = 2 if len(w) >= 8 else 1
+    if skor and skor[0][0] <= sinir and (len(skor) == 1 or skor[1][0] > skor[0][0]):
+        return skor[0][1]
+    return None
+
+
+def iller_bul_esnek(metin):
+    """(iller, tahmin_mi): önce kesin eşleşme, yoksa tek il tahmini."""
+    b = iller_bul(metin)
+    if b:
+        return b, False
+    t = il_tahmin(metin)
+    return ([t], True) if t else ([], False)
+
+
 def oku(f):
     return [r for r in csv.DictReader(open(f, encoding='utf-8-sig'))] if f.exists() else []
 
@@ -107,7 +142,7 @@ def yt_cek():
             efs_yeni.append({'cid': cid, 'video': v, 'kisi': ozet(ad), 'ad': ad.lstrip('@'), 'zaman': t,
                              'metin': sn.get('textOriginal') or sn.get('textDisplay') or ''})
             return
-        for il in iller_bul(sn.get('textOriginal') or sn.get('textDisplay') or ''):
+        for il in iller_bul_esnek(sn.get('textOriginal') or sn.get('textDisplay') or '')[0]:
             yeni.append({'platform': 'youtube', 'il': il, 'kisi': ozet(ad), 'zaman': t})
             adlar.append({'il': il, 'ad': ad.lstrip('@'), 'p': 'yt'})
 

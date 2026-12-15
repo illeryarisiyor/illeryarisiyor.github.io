@@ -96,6 +96,11 @@ EFSANE_TEKRAR = [
     "Senin oyun zaten sandıkta evladım: {ad}! 😊 Kural böyle, haftada bir kişi bir oy. Arkadaşlarını çağırmayı unutma!",
     "İlk oyun {ad} için sayıldı evladım ⚽ Haftada bir oy hakkın var, gelecek hafta yeni sandıkta görüşürüz!",
 ]
+TAHMIN = [
+    "{il} olarak kabul ettim evladım 😊 Oyun sayıldı, adın {il_in} altında yerini alacak.",
+    "Yazım biraz kaçmış ama ben anladım: {il}! 😊 Kaydettim, adın {il_in} altında yerini alacak.",
+    "Parmağın kaymış ama ben anladım evladım, {il} olarak kabul ettim! Kaydettim, adın {il_in} altında yerini alacak.",
+]
 ABONE = ["", "", " Abone olmayı da unutma evladım! 🔔", " Bildirimleri açarsan yeni bölümleri kaçırmazsın 🔔"]
 
 
