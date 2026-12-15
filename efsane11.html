@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkiye'nin Efsane 11'i · İller Yarışıyor</title>
+<meta name="description" content="Türkiye'nin Efsane 11'ini sen kuruyorsun! Her hafta bir mevki, 10 aday sandıkta. Numaranı yorumlara yaz, sandıktaki oyları burada canlı izle.">
+<meta property="og:title" content="Türkiye'nin Efsane 11'i · İller Yarışıyor">
+<meta property="og:description" content="Her hafta bir mevki, 10 aday. Numaranı yaz, adın sandıkta!">
+<meta property="og:image" content="hamiyet.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="ortak.css">
+<style>
+header{text-align:center;padding:8px 0 4px}
+header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink);line-height:1.05}
+.sub{color:var(--mut);font-size:15px;margin-top:8px}
+.sub b{color:var(--txt)}
+.durum{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#1E7A3A;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:16px;color:#fff}
+.durum .nok{width:12px;height:12px;border-radius:50%;background:#7CFF9B;box-shadow:0 0 8px #7CFF9B;animation:yan 1.4s infinite}
+@keyframes yan{50%{opacity:.35}}
+.grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.sahacard{padding:12px}
+.saha{position:relative;width:100%;aspect-ratio:68/100;border-radius:16px;border:4px solid var(--ink);overflow:hidden;
+ background:repeating-linear-gradient(180deg,#2F9E4A 0 10%,#2A8F43 10% 20%)}
+.saha svg.cizgi{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;
+ background:none;border:0;padding:0;color:#fff;font:inherit;width:27%}
+.forma{width:46px;height:46px;display:grid;place-items:center;position:relative}
+.forma svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.forma span{position:relative;font-family:Fredoka,sans-serif;font-weight:700;font-size:13px;color:#fff;margin-top:6px;-webkit-text-stroke:.5px var(--ink)}
+.slot .et{font-family:Fredoka,sans-serif;font-weight:700;font-size:12px;background:rgba(20,11,40,.85);border:2px solid var(--ink);border-radius:999px;
+ padding:1px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.slot.bekliyor .forma{opacity:.55}
+.slot.bekliyor .et{color:var(--mut)}
+.slot.acik .forma:before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(124,255,155,1) 0,rgba(60,255,120,.75) 35%,rgba(60,255,120,0) 70%);animation:nabiz 1.4s ease-in-out infinite}
+@keyframes nabiz{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.slot.acik .et{background:#1E7A3A;color:#fff}
+.slot.kapandi .et{background:var(--gold);color:var(--ink)}
+.slot.sec .forma{outline:3px solid var(--yel);outline-offset:4px;border-radius:50%}
+.slot:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.yedek{display:flex;justify-content:center;margin-top:10px}
+.yedek .slot{position:static;transform:none;width:auto;flex-direction:row;gap:8px;background:rgba(20,11,40,.6);border:3px solid var(--ink);border-radius:999px;padding:4px 12px 4px 4px}
+.yedek .forma{width:38px;height:38px}
+.ipucu{text-align:center;color:var(--mut);font-size:13px;margin-top:8px}
+.panel{padding:16px 18px}
+.panel h2{margin:0;color:var(--yel);font-size:30px}
+.panel .meta{color:var(--mut);font-size:14px;margin:2px 0 12px}
+.panel .meta b{color:var(--txt)}
+.sandiklar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sandik{background:#3C2660;border:3px solid var(--ink);border-radius:16px;padding:10px;cursor:pointer;position:relative;text-align:left;color:var(--txt);font:inherit}
+.sandik:hover{filter:brightness(1.12)}
+.sandik .ust2{display:flex;align-items:center;gap:8px}
+.sandik .no{flex:none;width:34px;height:34px;border-radius:9px;background:#B5651D;border:3px solid var(--ink);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;color:#FFE7B8;font-size:17px}
+.sandik .ad{font-weight:700;font-size:15px;line-height:1.15}
+.sandik .oy{font-family:Fredoka,sans-serif;font-weight:700;color:var(--yel);font-size:24px;margin-top:6px}
+.sandik .oy small{font-size:13px;color:var(--mut);font-family:system-ui,sans-serif;font-weight:400}
+.sandik .bar{height:8px;border-radius:5px;background:#24163F;border:2px solid var(--ink);margin-top:4px;overflow:hidden}
+.sandik .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD23F,#FF9F1C)}
+.sandik.l1{background:#7A5408;border-color:var(--gold)}
+.sandik.l1 .no{background:var(--gold);color:var(--ink)}
+.sandik .rozet{position:absolute;top:-11px;right:10px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:10px;font-size:11px;padding:0 8px;font-weight:700}
+.sandik.sec{outline:3px solid #fff;outline-offset:2px}
+#adlar{margin-top:14px;display:none}
+#adlar.on{display:block}
+#adlar h3{margin:0 0 6px;font-size:20px;color:var(--yel)}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.names span{background:#3C2660;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:14px}
+.bos{color:var(--mut);font-size:15px;padding:10px 0}
+.nasil{padding:16px 18px;margin-top:18px;line-height:1.5}
+.nasil h2{margin:0 0 6px;color:var(--yel);font-size:24px}
+.nasil ol{margin:6px 0 0;padding-left:20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.sahacard{max-width:460px;margin:0 auto;width:100%}}
+@media (max-width:420px){.forma{width:38px;height:38px}.slot .et{font-size:11px;padding:1px 6px}}
+@media (prefers-reduced-motion:reduce){.slot.acik .forma:before,.durum .nok{animation:none}}
+</style>
+</head>
+<body>
+<nav class="ust">
+  <div class="ust-ic">
+    <a class="logo h" href="./">İller Yarışıyor</a>
+    <div class="menu">
+      <a href="./">Harita</a>
+      <a href="efsane11.html" aria-current="page">Efsane 11</a>
+      <a href="hakkinda.html#seriler">Seriler</a>
+      <a href="./#kazananlar">Yıldızlar</a>
+      <a href="hakkinda.html#yayin-akisi">Yayın akışı</a>
+      <a href="hakkinda.html">Hakkında</a>
+      <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header>
+    <h1 class="h">TÜRKİYE'NİN<br>EFSANE 11'İ</h1>
+    <div class="sub">Takımı <b>sen</b> kuruyorsun! Her hafta bir mevki, 10 aday sandıkta.</div>
+    <div id="durum"></div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="card sahacard">
+        <div class="saha" id="saha">
+          <svg class="cizgi" viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.8)" stroke-width=".5">
+            <rect x="2" y="2" width="64" height="96"/>
+            <line x1="2" y1="50" x2="66" y2="50"/>
+            <circle cx="34" cy="50" r="8.5"/>
+            <circle cx="34" cy="50" r=".7" fill="rgba(255,255,255,.8)"/>
+            <rect x="14" y="2" width="40" height="15"/><rect x="24" y="2" width="20" height="5.5"/>
+            <rect x="14" y="83" width="40" height="15"/><rect x="24" y="92.5" width="20" height="5.5"/>
+          </svg>
+        </div>
+        <div class="yedek" id="yedek"></div>
+        <div class="ipucu">Bir mevkiye dokun, sandıklar açılsın.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card panel" id="panel"><div class="bos">Yükleniyor…</div></div>
+      <div class="card nasil">
+        <h2 class="h">Nasıl oy verilir?</h2>
+        <ol>
+          <li>Haftanın <b>Efsane 11</b> videosunu aç.</li>
+          <li>Yorumlara sadece adayın <b>sandık numarasını</b> yaz (1–10). Örnek: <b>5</b></li>
+          <li><b>1 kişi, 1 oy:</b> o haftaki ilk yazdığın numara sayılır.</li>
+          <li>Sandık <b>cuma gece 24:00</b>'te kapanır. <b>Cumartesi</b> sandıklar tek tek açılır, en çok oyu alan sahaya girer, oy verenlerin adı videoda görünür.</li>
+        </ol>
+        <div class="cta">
+          <a class="btn yt" id="videoBtn" href="https://www.youtube.com/@illeryarisiyor/shorts" target="_blank" rel="noopener">▶ Videoya git, oyunu ver</a>
+          <a class="btn y" href="./">🗺️ İl haritası</a>
+        </div>
+        <p style="color:var(--mut);font-size:13px;margin:12px 0 0">Bu sandık il haritasından ayrıdır: Efsane 11 videolarına yazılan yorumlar haritaya sayılmaz. Sayılar birkaç saatte bir güncellenir.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="alt">
+  <div class="alt-ic">
+    <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
+    <div><a href="./">Harita</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html#seriler">Seriler</a> · <a href="hakkinda.html">Hakkında</a></div>
+    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a></div>
+  </div>
+  <div class="telif">© 2026 İller Yarışıyor · Adaylar yalnızca adlarıyla anılır; kulüp adı, arma ve görsel kullanılmaz.</div>
+</footer>
+<script>
+const FORMA='<svg viewBox="0 0 46 46"><path d="M15 4l-11 7 5 10 5-3v24h18V18l5 3 5-10-11-7c-1 4-5 6-8 6s-7-2-8-6z" fill="#D7261E" stroke="#1E122E" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,secili=null;
+function hafta(n){return D.haftalar.find(h=>h.hafta===n)}
+function slotHTML(m){
+  const h=hafta(m.hafta)||{durum:'bekliyor'};let et=m.ad;
+  if(h.durum==='acik'){const o=(h.onde||[])[m.sira];et=o?'Önde: '+o.ad:'Sandık açık!'}
+  else if(h.durum==='kapandi'){const o=(h.onde||[])[m.sira];et=o?o.ad:m.ad}
+  return `<button class="slot ${h.durum}" data-h="${m.hafta}" ${m.x!=null?`style="left:${m.x}%;top:${m.y}%${m.x==50?';width:44%':''}"`:''} aria-label="${esc(m.ad)}"><span class="forma">${FORMA}<span>${esc(m.kisa)}</span></span><span class="et">${esc(et)}</span></button>`
+}
+function ciz(){
+  const saha=document.getElementById('saha');saha.querySelectorAll('.slot').forEach(e=>e.remove());
+  saha.insertAdjacentHTML('beforeend',D.mevkiler.filter(m=>m.x!=null).map(slotHTML).join(''));
+  document.getElementById('yedek').innerHTML=D.mevkiler.filter(m=>m.x==null).map(slotHTML).join('');
+  document.querySelectorAll('.slot').forEach(b=>{b.onclick=()=>sec(+b.dataset.h);b.classList.toggle('sec',+b.dataset.h===secili)});
+}
+function sec(n){
+  secili=n;ciz();const h=hafta(n),p=document.getElementById('panel');
+  if(h.durum==='bekliyor'){p.innerHTML=`<h2 class="h">${esc(h.mevki)}</h2><div class="meta">${h.hafta}. hafta</div><div class="bos">Bu sandık henüz açılmadı. Sırası gelince 10 aday burada olacak! 🗳️</div>`;return}
+  const max=Math.max(1,...h.adaylar.map(a=>a.oy)),lider=new Set((h.onde||[]).slice(0,h.kac).map(o=>o.no));
+  const ust=h.durum==='acik'?`Sandık <b>açık</b> · kapanış <b>${esc(h.kapanis_metin)}</b>`:`Sandık <b>kapandı</b> · kazanan sahada`;
+  p.innerHTML=`<h2 class="h">${esc(h.mevki)}${h.kac>1?` <small style="font-size:16px;color:var(--mut)">(ilk ${h.kac} sahaya)</small>`:''}</h2>
+   <div class="meta">${h.hafta}. hafta · ${ust} · toplam <b>${h.toplam}</b> oy</div>
+   <div class="sandiklar">${h.adaylar.map(a=>`<button class="sandik ${lider.has(a.no)&&a.oy?'l1':''}" data-no="${a.no}">
+     ${lider.has(a.no)&&a.oy?`<span class="rozet">${h.durum==='acik'?'ÖNDE':'SAHADA'}</span>`:''}
+     <div class="ust2"><span class="no">${a.no}</span><span class="ad">${esc(a.ad)}</span></div>
+     <div class="oy">${a.oy} <small>oy</small></div><div class="bar"><i style="width:${a.oy/max*100}%"></i></div></button>`).join('')}</div>
+   <div id="adlar"></div>`;
+  p.querySelectorAll('.sandik').forEach(b=>b.onclick=()=>adlar(h,+b.dataset.no));
+  const v=document.getElementById('videoBtn');if(h.video)v.href=h.video;
+}
+function adlar(h,no){
+  const a=h.adaylar[no-1],k=document.getElementById('adlar');
+  document.querySelectorAll('.sandik').forEach(b=>b.classList.toggle('sec',+b.dataset.no===no));
+  k.className='on';
+  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:`<div class="bos">Bu sandığa henüz oy yok. İlk oyu sen ver!</div>`);
+}
+fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
+  D=d;const a=d.aktif?hafta(d.aktif):null;
+  document.getElementById('durum').innerHTML=a?`<span class="durum h"><span class="nok"></span>Sandık açık: ${esc(a.mevki.toLocaleUpperCase('tr'))} · ${esc(a.kapanis_metin)} kapanır</span><div class="sub">Son güncelleme: ${esc(d.guncelleme_metin)}</div>`:`<div class="sub">Son güncelleme: ${esc(d.guncelleme_metin)}</div>`;
+  const ilk=d.aktif||([...d.haftalar].reverse().find(h=>h.durum==='kapandi')||d.haftalar[0]).hafta;sec(ilk);
+}).catch(()=>{document.getElementById('panel').innerHTML='<div class="bos">Sandık bilgisi yüklenemedi, biraz sonra tekrar dene.</div>'});
+</script>
+</body>
+</html>
