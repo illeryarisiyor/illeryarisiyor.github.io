@@ -1,0 +1,98 @@
+"""Hamiyet Teyze'nin cevap dili: kanalın 261 gerçek cevabından çıkarıldı (15 Ara). Ek uyumu + il lezzetleri + cümle havuzları.
+Kural: yazanın adı ve sözü cevaba yazılmaz, link yok, argoya kaçabilecek kelime yok."""
+
+ILLER_LEZZET = {
+    'Adana': 'kebabı gibi sıcacık', 'Adıyaman': 'Nemrut güneşi gibi parlak', 'Afyonkarahisar': 'kaymağı gibi bembeyaz',
+    'Ağrı': 'Ağrı Dağı gibi heybetli', 'Amasya': 'elması gibi tatlı', 'Ankara': 'başkent gibi ağırbaşlı',
+    'Antalya': 'portakalı gibi tatlı', 'Artvin': 'yaylaları gibi taze', 'Aydın': 'inciri gibi tatlı',
+    'Balıkesir': 'höşmerimi gibi tatlı', 'Bilecik': 'tarihi gibi köklü', 'Bingöl': 'balı gibi tatlı',
+    'Bitlis': 'büryanı gibi bereketli', 'Bolu': 'dağ havası gibi taze', 'Burdur': 'şiş köftesi gibi lezzetli',
+    'Bursa': 'İskender\'i gibi doyurucu', 'Çanakkale': 'peynir helvası gibi tatlı', 'Çankırı': 'tuz mağarası gibi şifalı',
+    'Çorum': 'leblebisi gibi çıtır', 'Denizli': 'horozu gibi gür', 'Diyarbakır': 'karpuzu gibi kocaman',
+    'Edirne': 'ciğeri gibi meşhur', 'Elazığ': 'orciği gibi tatlı', 'Erzincan': 'tulum peyniri gibi sağlam',
+    'Erzurum': 'cağ kebabı gibi sıcacık', 'Eskişehir': 'çibörek gibi sıcacık', 'Gaziantep': 'baklavası gibi tatlı',
+    'Giresun': 'fındığı gibi sağlam', 'Gümüşhane': 'pestili gibi tatlı', 'Hakkari': 'dağları gibi yüce',
+    'Hatay': 'künefesi gibi tatlı', 'Isparta': 'gülü gibi mis kokulu', 'Mersin': 'cezeryesi gibi tatlı',
+    'İstanbul': 'Boğaz havası gibi ferah', 'İzmir': 'boyozu gibi taze', 'Kars': 'karı gibi tertemiz',
+    'Kastamonu': 'banduması gibi doyurucu', 'Kayseri': 'mantısı gibi minicik ama kıymetli', 'Kırklareli': 'köftesi gibi sıcacık',
+    'Kırşehir': 'bozkırı gibi geniş gönüllü', 'Kocaeli': 'pişmaniyesi gibi tatlı', 'Konya': 'etli ekmeği gibi uzun soluklu',
+    'Kütahya': 'çinisi gibi zarif', 'Malatya': 'kayısısı gibi tatlı', 'Manisa': 'mesir macunu gibi şifalı',
+    'Kahramanmaraş': 'dövme dondurması gibi sağlam', 'Mardin': 'taş evleri gibi zarif', 'Muğla': 'mavisi gibi güzel',
+    'Muş': 'lalesi gibi nadide', 'Nevşehir': 'balonları gibi havalı', 'Niğde': 'gazozu gibi ferah',
+    'Ordu': 'fındığı gibi sağlam', 'Rize': 'çayı gibi demli', 'Sakarya': 'ıslama köftesi gibi lezzetli',
+    'Samsun': 'pidesi gibi doyurucu', 'Siirt': 'büryanı gibi bereketli', 'Sinop': 'mantısı gibi incecik ama kıymetli',
+    'Sivas': 'köftesi gibi sıcacık', 'Tekirdağ': 'köftesi gibi sıcacık', 'Tokat': 'kebabı gibi sıcacık',
+    'Trabzon': 'hamsisi gibi taze', 'Tunceli': 'Munzur suyu gibi berrak', 'Şanlıurfa': 'çiğ köftesi gibi bereketli',
+    'Uşak': 'tarhanası gibi sıcacık', 'Van': 'otlu peyniri gibi lezzetli', 'Yozgat': 'testi kebabı gibi dolu dolu',
+    'Zonguldak': 'madencisi gibi emektar', 'Aksaray': 'Hasandağı gibi heybetli', 'Bayburt': 'tava dolması gibi doyurucu',
+    'Karaman': 'divle obruğu peyniri gibi kıymetli', 'Kırıkkale': 'gönlü gibi geniş', 'Batman': 'Hasankeyf\'i gibi köklü',
+    'Şırnak': 'dağları gibi yüce', 'Bartın': 'Amasra\'sı gibi şirin', 'Ardahan': 'kaz eti gibi bereketli',
+    'Iğdır': 'kayısısı gibi tatlı', 'Yalova': 'kaplıcası gibi sıcacık', 'Karabük': 'Safranbolu\'su gibi zarif',
+    'Kilis': 'tavası gibi lezzetli', 'Osmaniye': 'yer fıstığı gibi çıtır', 'Düzce': 'yeşilliği gibi taze',
+}
+
+_UNLU = 'aeıioöuüAEIİOÖUÜ'
+_SERT = 'fstkçşhpFSTKÇŞHP'
+
+
+def _son_unlu(k):
+    for ch in reversed(k):
+        if ch in _UNLU:
+            return ch.lower().replace('İ', 'i')
+    return 'e'
+
+
+def _ek(k, kalin, ince):
+    return kalin if _son_unlu(k) in 'aıou' else ince
+
+
+def tamlayan(il):
+    """Ankara'nın, Kars'ın, Ordu'nun, Rize'nin, Iğdır'ın, Düzce'nin"""
+    v = _son_unlu(il)
+    ek = {'a': 'ın', 'ı': 'ın', 'e': 'in', 'i': 'in', 'o': 'un', 'u': 'un', 'ö': 'ün', 'ü': 'ün'}[v]
+    return f"{il}'{'n' + ek if il[-1] in _UNLU else ek}"
+
+
+def cikma(il):
+    """Ankara'dan, Kars'tan, Bilecik'ten, Rize'den"""
+    d = 't' if il[-1] in _SERT else 'd'
+    return f"{il}'{d}{_ek(il, 'an', 'en')}"
+
+
+BASLANGIC = [
+    "{den} {lezzet} bir oy geldi!",
+    "{den} {lezzet} bir oy daha!",
+    "{il} bugün coştu maşallah, {lezzet} bir oy!",
+    "Gözüm aydın, {den} {lezzet} bir oy geldi evladım!",
+    "{den} ses geldi, {lezzet} bir oy, gönlüm ısındı!",
+]
+UZATMA = [
+    "{il} diye öyle uzattın ki sesin buraya kadar geldi evladım 😊",
+    "{il} diye uzattın, yankısı buraya kadar ulaştı!",
+]
+BAGIRMA = [
+    "{IL} diye seslendin, sesin buraya kadar geldi evladım!",
+    "{IL} diye bağırdın, {lezzet} bir oy!",
+]
+TEKRAR = [
+    "Sen yine geldin, {il_in} hakkını veriyorsun maşallah!",
+    "{den} yine geldin evladım, {lezzet} bir sevgi bu!",
+    "{il_in} sadık evladı yine burada maşallah!",
+]
+KAPANIS = "Kaydettim, yarınki İller Buluşuyor videosunda {il_in} altında adın{yine} olacak."
+IKI_IL = [
+    "İki il birden mi evladım, gönlün geniş maşallah! {a_in} da {b_in} da hatırı büyük. Oyunu kaydettim, yarınki İller Buluşuyor videosunda adını göreceksin.",
+    "Hem {a} hem {b}, gönlün geniş maşallah! 😊 İkisinin de oyunu kaydettim, yarınki İller Buluşuyor videosunda adını göreceksin.",
+]
+EFSANE = [
+    "{no} numara, {ad}! ⚽ Oyunu sandığa attım evladım. Cumartesi sandık açılınca adın videoda olacak.",
+    "{ad} diyorsun ha, güzel seçim maşallah! 😊 Oyunu sandığa koydum, cumartesi sonuçları birlikte göreceğiz.",
+    "Sandığa bir oy düştü: {no} numara {ad}! 🗳️ {kapanis} kadar arkadaşlarını da çağır evladım.",
+    "Oyun kayda geçti evladım, {ad} için bir oy daha! ⚽ Bakalım {mevki} kim olacak, cumartesi hep birlikte göreceğiz.",
+    "Gözüm aydın, {ad} sandığına bir oy daha! 🧡 Cumartesi sandık açılınca adını videoda arayacağım.",
+]
+EFSANE_TEKRAR = [
+    "Senin oyun zaten sandıkta evladım: {ad}! 😊 Kural böyle, haftada bir kişi bir oy. Arkadaşlarını çağırmayı unutma!",
+    "İlk oyun {ad} için sayıldı evladım ⚽ Haftada bir oy hakkın var, gelecek hafta yeni sandıkta görüşürüz!",
+]
+ABONE = ["", "", " Abone olmayı da unutma evladım! 🔔", " Bildirimleri açarsan yeni bölümleri kaçırmazsın 🔔"]
