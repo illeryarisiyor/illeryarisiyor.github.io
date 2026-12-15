@@ -1,0 +1,207 @@
+{
+ "guncelleme": "2026-12-15T23:00:25+03:00",
+ "guncelleme_metin": "15.12.2026 23:00",
+ "aktif": null,
+ "mevkiler": [
+  {
+   "kod": "kl",
+   "kisa": "KL",
+   "ad": "Kaleci",
+   "hafta": 1,
+   "sira": 0,
+   "x": 50,
+   "y": 91
+  },
+  {
+   "kod": "sgb",
+   "kisa": "SĞB",
+   "ad": "Sağ bek",
+   "hafta": 2,
+   "sira": 0,
+   "x": 86,
+   "y": 70
+  },
+  {
+   "kod": "slb",
+   "kisa": "SLB",
+   "ad": "Sol bek",
+   "hafta": 3,
+   "sira": 0,
+   "x": 14,
+   "y": 70
+  },
+  {
+   "kod": "stp1",
+   "kisa": "STP",
+   "ad": "Stoper",
+   "hafta": 4,
+   "sira": 0,
+   "x": 36,
+   "y": 75
+  },
+  {
+   "kod": "stp2",
+   "kisa": "STP",
+   "ad": "Stoper",
+   "hafta": 4,
+   "sira": 1,
+   "x": 64,
+   "y": 75
+  },
+  {
+   "kod": "ol1",
+   "kisa": "ÖL",
+   "ad": "Ön libero",
+   "hafta": 5,
+   "sira": 0,
+   "x": 36,
+   "y": 56
+  },
+  {
+   "kod": "ol2",
+   "kisa": "ÖL",
+   "ad": "Ön libero",
+   "hafta": 5,
+   "sira": 1,
+   "x": 64,
+   "y": 56
+  },
+  {
+   "kod": "on",
+   "kisa": "10",
+   "ad": "On numara",
+   "hafta": 6,
+   "sira": 0,
+   "x": 50,
+   "y": 38
+  },
+  {
+   "kod": "sgk",
+   "kisa": "SĞK",
+   "ad": "Sağ kanat",
+   "hafta": 7,
+   "sira": 0,
+   "x": 84,
+   "y": 33
+  },
+  {
+   "kod": "slk",
+   "kisa": "SLK",
+   "ad": "Sol kanat",
+   "hafta": 8,
+   "sira": 0,
+   "x": 16,
+   "y": 33
+  },
+  {
+   "kod": "snt",
+   "kisa": "SNT",
+   "ad": "Santrfor",
+   "hafta": 9,
+   "sira": 0,
+   "x": 50,
+   "y": 15
+  },
+  {
+   "kod": "td",
+   "kisa": "TD",
+   "ad": "Teknik direktör",
+   "hafta": 10,
+   "sira": 0,
+   "x": null,
+   "y": null
+  }
+ ],
+ "haftalar": [
+  {
+   "hafta": 1,
+   "mevki": "Kaleci",
+   "kac": 1,
+   "acilis": "2026-12-16T00:00:00",
+   "kapanis": "2026-12-18T23:59:59",
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 2,
+   "mevki": "Sağ bek",
+   "kac": 1,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 3,
+   "mevki": "Sol bek",
+   "kac": 1,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 4,
+   "mevki": "Stoper",
+   "kac": 2,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 5,
+   "mevki": "Ön libero",
+   "kac": 2,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 6,
+   "mevki": "On numara",
+   "kac": 1,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 7,
+   "mevki": "Sağ kanat",
+   "kac": 1,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 8,
+   "mevki": "Sol kanat",
+   "kac": 1,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 9,
+   "mevki": "Santrfor",
+   "kac": 1,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  },
+  {
+   "hafta": 10,
+   "mevki": "Teknik direktör",
+   "kac": 1,
+   "acilis": null,
+   "kapanis": null,
+   "video": null,
+   "durum": "bekliyor"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+"""Türkiye'nin Efsane 11'i - sandık sayımı (harita sayımından TAMAMEN AYRI).
+
+Kurallar (cihan, 15 Ara):
+  - Sadece başlığında "Efsane 11" geçen videoların yorumları ve yanıtları okunur. Bu videolar haritaya SAYILMAZ
+    (guncelle.py yt_cek bunları il oyundan çıkarır).
+  - Geçerli oy: yorumdaki ilk 1-10 numarası (1️⃣..🔟 dahil). Numara yoksa ve yorum o haftanın TEK bir adayının adını
+    içeriyorsa o adayın numarası sayılır.
+  - Kişi başına hafta başına 1 oy: kişinin o haftaki İLK geçerli oyu sayılır.
+  - Oy, yorum zamanı hangi haftanın [acilis, kapanis] aralığındaysa o haftaya gider. Aralık dışındakiler sayılmaz.
+  - Eşitlikte o sayıya İLK ulaşan aday önde.
+  - Kanalın kendi yorumları sayılmaz. Gizli listedeki (oylar/gizli-ad.txt) kişilerin oyu sayılır, adı gösterilmez.
+  - Kapanıştan sonra o haftanın sonucu efsane11/kesin-<hafta>.json olarak dondurulur; sonradan silinen ya da
+    düzenlenen yorumlar sonucu değiştirmez.
+
+Dosyalar:
+  efsane11/ayar.json     : mevkiler, haftalar (acilis, kapanis, adaylar) - elle yazılır
+  oylar/efsane11-yt.csv  : ham oy kayıtları (cid, video, hafta, no, kisi=özet, ad, zaman)
+  efsane11/sonuc.json    : sitenin okuduğu sonuç
+"""
+import csv, datetime, json, re
+from collections import defaultdict
+from pathlib import Path
+
+K = Path(__file__).resolve().parent.parent
+O = K / 'oylar'
+E = K / 'efsane11'
+TZ = datetime.timezone(datetime.timedelta(hours=3))
+HAM = O / 'efsane11-yt.csv'
+ALAN = ['cid', 'video', 'hafta', 'no', 'kisi', 'ad', 'zaman']
+KEYCAP = {'🔟': ' 10 '}
+KEYCAP.update({f'{i}️⃣': f' {i} ' for i in range(10)})
+KEYCAP.update({f'{i}⃣': f' {i} ' for i in range(10)})
+NO_RE = re.compile(r'(?<![0-9])(10|[1-9])(?![0-9]|[.,:/-][0-9])')
+
+
+def _kat(s):
+    import unicodedata
+    s = s.replace('İ', 'i').replace('I', 'ı').lower()
+    s = s.translate(str.maketrans('çğıöşüâîû', 'cgiosuaiu'))
+    return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+
+
+def efsane_mi(baslik):
+    return 'efsane 11' in _kat(baslik or '').replace("'", ' ')
+
+
+def ayar():
+    return json.loads((E / 'ayar.json').read_text(encoding='utf-8'))
+
+
+def hafta_bul(a, zaman):
+    for h in a['haftalar']:
+        if h.get('acilis') and h['acilis'] <= zaman <= h['kapanis']:
+            return h
+    return None
+
+
+def oy_coz(metin, adaylar):
+    """Yorumdan numara (1-10) çıkarır; yoksa tek bir aday adından numara. Bulamazsa None."""
+    t = metin or ''
+    for k, v in KEYCAP.items():
+        t = t.replace(k, v)
+    m = NO_RE.search(t)
+    if m:
+        return int(m.group(1))
+    kt = ' ' + re.sub(r'[^a-z0-9]+', ' ', _kat(t)) + ' '
+    bulunan = set()
+    for i, ad in enumerate(adaylar, 1):
+        parca = _kat(ad).split()
+        anahtarlar = {' '.join(parca), parca[-1]}
+        # ilk ad sadece bu listede tekse anahtar olur (iki "Volkan" varsa "volkan" kimseyi seçmez)
+        if sum(1 for x in adaylar if _kat(x).split()[0] == parca[0]) == 1:
+            anahtarlar.add(parca[0])
+        if any(f' {a} ' in kt for a in anahtarlar if len(a) >= 3):
+            bulunan.add(i)
+    return bulunan.pop() if len(bulunan) == 1 else None
+
+
+def oku():
+    return list(csv.DictReader(open(HAM, encoding='utf-8-sig'))) if HAM.exists() else []
+
+
+def kaydet(yeni):
+    """yeni: [{cid, video, kisi, ad, zaman, metin}] -> çözülüp ham dosyaya eklenir (cid tekil; eski kayıt korunur)."""
+    a = ayar()
+    eski = {r['cid']: r for r in oku()}
+    n = 0
+    for y in yeni:
+        if y['cid'] in eski:
+            continue
+        h = hafta_bul(a, y['zaman'])
+        if not h:
+            continue
+        no = oy_coz(y.get('metin', ''), h.get('adaylar', []))
+        if not no:
+            continue
+        eski[y['cid']] = {'cid': y['cid'], 'video': y['video'], 'hafta': h['hafta'], 'no': no,
+                          'kisi': y['kisi'], 'ad': y['ad'], 'zaman': y['zaman']}
+        n += 1
+    O.mkdir(exist_ok=True)
+    with open(HAM, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=ALAN)
+        w.writeheader()
+        w.writerows(sorted(eski.values(), key=lambda r: r['zaman']))
+    return n
+
+
+def _gizli():
+    f = O / 'gizli-ad.txt'
+    return {x.strip() for x in f.read_text(encoding='utf-8').splitlines() if x.strip()} if f.exists() else set()
+
+
+def hafta_hesapla(h, rows, gizli):
+    ilk = {}
+    for r in sorted((r for r in rows if str(r['hafta']) == str(h['hafta'])), key=lambda r: r['zaman']):
+        if r['kisi'] not in ilk:
+            ilk[r['kisi']] = r
+    oy = defaultdict(list)
+    for r in ilk.values():
+        oy[int(r['no'])].append(r)
+    adaylar = []
+    for i, ad in enumerate(h.get('adaylar', []), 1):
+        rs = sorted(oy.get(i, []), key=lambda r: r['zaman'])
+        adaylar.append({'no': i, 'ad': ad, 'oy': len(rs), '_son': rs[-1]['zaman'] if rs else '9',
+                        'adlar': [r['ad'] for r in rs if r['kisi'] not in gizli and r['ad']],
+                        'gunluk': _gunluk(rs)})
+    sira = sorted([x for x in adaylar if x['oy']], key=lambda x: (-x['oy'], x['_son'], x['no']))
+    for x in adaylar:
+        x.pop('_son')
+    return {'toplam': len(ilk), 'adaylar': adaylar,
+            'onde': [{'no': x['no'], 'ad': x['ad'], 'oy': x['oy']} for x in sira[:max(h.get('kac', 1), 3)]]}
+
+
+def _gunluk(rs):
+    g = defaultdict(int)
+    for r in rs:
+        g[r['zaman'][:10]] += 1
+    return dict(sorted(g.items()))
+
+
+def hesapla_yaz(now=None):
+    now = now or datetime.datetime.now(TZ)
+    simdi = now.strftime('%Y-%m-%dT%H:%M:%S')
+    a = ayar()
+    rows, gizli = oku(), _gizli()
+    haftalar, aktif = [], None
+    for h in a['haftalar']:
+        d = {k: h.get(k) for k in ('hafta', 'mevki', 'kac', 'acilis', 'kapanis', 'video')}
+        if not h.get('acilis') or simdi < h['acilis']:
+            d['durum'] = 'bekliyor'
+        elif simdi <= h['kapanis']:
+            d['durum'] = 'acik'
+            aktif = h['hafta']
+        else:
+            d['durum'] = 'kapandi'
+        if d['durum'] != 'bekliyor':
+            kf = E / f"kesin-{h['hafta']}.json"
+            if d['durum'] == 'kapandi' and kf.exists():
+                d.update(json.loads(kf.read_text(encoding='utf-8')))
+            else:
+                d.update(hafta_hesapla(h, rows, gizli))
+                if d['durum'] == 'kapandi':
+                    kf.write_text(json.dumps({k: d[k] for k in ('toplam', 'adaylar', 'onde')}, ensure_ascii=False, indent=1),
+                                  encoding='utf-8')
+            gun_ad = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
+            kp = datetime.datetime.fromisoformat(h['kapanis'])
+            d['kapanis_metin'] = f"{kp.day} {a['aylar'][kp.month - 1]} {gun_ad[kp.weekday()]} gece 24:00"
+        haftalar.append(d)
+    out = {'guncelleme': now.strftime('%Y-%m-%dT%H:%M:%S+03:00'), 'guncelleme_metin': now.strftime('%d.%m.%Y %H:%M'),
+           'aktif': aktif, 'mevkiler': a['mevkiler'], 'haftalar': haftalar}
+    (E / 'sonuc.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f"efsane11: aktif hafta {aktif}, ham oy {len(rows)}")
+    return out

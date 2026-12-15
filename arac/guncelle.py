@@ -17,6 +17,8 @@ import csv, datetime, hashlib, json, os, re, sys, unicodedata, urllib.parse, url
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import efsane11  # Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
+
 K = Path(__file__).resolve().parent.parent          # site kökü
 O = K / 'oylar'
 TZ = datetime.timezone(datetime.timedelta(hours=3))
@@ -83,22 +85,28 @@ def api(yol, **p):
 
 def yt_cek():
     """Kanalın herkese açık tüm videolarındaki yorum ve yanıtlardan il oylarını toplar (kanalın kendi yorumları hariç)."""
-    vids, tok = [], None
+    vids, tok, efs = [], None, set()
     while True:
-        r = api('playlistItems', part='contentDetails', playlistId='UU' + KANAL[2:], maxResults=50, **({'pageToken': tok} if tok else {}))
+        r = api('playlistItems', part='contentDetails,snippet', playlistId='UU' + KANAL[2:], maxResults=50, **({'pageToken': tok} if tok else {}))
         vids += [i['contentDetails']['videoId'] for i in r.get('items', [])]
+        # başlığında "Efsane 11" geçen videolar haritaya SAYILMAZ; yorumları Efsane 11 sandığına gider (cihan, 15 Ara)
+        efs |= {i['contentDetails']['videoId'] for i in r.get('items', []) if efsane11.efsane_mi(i['snippet'].get('title'))}
         tok = r.get('nextPageToken')
         if not tok:
             break
-    yeni, adlar = [], []
+    yeni, adlar, efs_yeni = [], [], []
 
-    def ekle(sn):
+    def ekle(sn, cid='', v=''):
         if (sn.get('authorChannelId') or {}).get('value') == KANAL:
             return
         ad = (sn.get('authorDisplayName') or '').strip()
         if not ad:
             return
         t = datetime.datetime.fromisoformat(sn['publishedAt'].replace('Z', '+00:00')).astimezone(TZ).strftime('%Y-%m-%dT%H:%M:%S')
+        if v in efs:
+            efs_yeni.append({'cid': cid, 'video': v, 'kisi': ozet(ad), 'ad': ad.lstrip('@'), 'zaman': t,
+                             'metin': sn.get('textOriginal') or sn.get('textDisplay') or ''})
+            return
         for il in iller_bul(sn.get('textOriginal') or sn.get('textDisplay') or ''):
             yeni.append({'platform': 'youtube', 'il': il, 'kisi': ozet(ad), 'zaman': t})
             adlar.append({'il': il, 'ad': ad.lstrip('@'), 'p': 'yt'})
@@ -113,7 +121,7 @@ def yt_cek():
                 break  # yorumu kapalı ya da erişilemeyen video
             for th in r.get('items', []):
                 ust = th['snippet']['topLevelComment']['snippet']
-                ekle(ust)
+                ekle(ust, th['snippet']['topLevelComment']['id'], v)
                 yan = (th.get('replies') or {}).get('comments', [])
                 if th['snippet'].get('totalReplyCount', 0) > len(yan):
                     t2, yan = None, []
@@ -125,7 +133,7 @@ def yt_cek():
                         if not t2:
                             break
                 for c in yan:
-                    ekle(c['snippet'])
+                    ekle(c['snippet'], c['id'], v)
             tok = r.get('nextPageToken')
             if not tok:
                 break
@@ -133,6 +141,10 @@ def yt_cek():
     yaz(O / 'yt-api.csv', birlestir(eski + yeni))
     ad_ekle(adlar)
     print(f'youtube api: {len(vids)} video, {len(yeni)} il eşleşmesi')
+    try:
+        print(f'efsane11: {len(efs)} video, {len(efs_yeni)} yorum, {efsane11.kaydet(efs_yeni)} yeni oy')
+    except Exception as e:
+        print('efsane11 kayıt hatası (harita etkilenmez):', e)
 
 
 # ---------------- hesap ----------------
@@ -442,6 +454,10 @@ def guncelle():
     v['listeler'] = ls if ls is not None else eski.get('listeler', {})
     (K / 'data.json').write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding='utf-8')
     kazananlar_yaz()
+    try:
+        efsane11.hesapla_yaz(now)
+    except Exception as e:
+        print('efsane11 hesap hatası (harita etkilenmez):', e)
     print(f"data.json: {v['toplam_oy']} oy, lider {v['lider']}, dünün yıldızı {v['gunluk']['sampiyon']}")
     return v
 
