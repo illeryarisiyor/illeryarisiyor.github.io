@@ -1,6 +1,6 @@
 {
- "toplam_oy": 219,
- "youtube_oy": 215,
+ "toplam_oy": 220,
+ "youtube_oy": 216,
  "tiktok_oy": 4,
  "oy_alan_il": 60,
  "lider": "Trabzon",
@@ -83,7 +83,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 23
+   "sira": 24
   },
   {
    "plaka": 7,
@@ -131,7 +131,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 21
+   "sira": 22
   },
   {
    "plaka": 13,
@@ -309,7 +309,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 22
+   "sira": 23
   },
   {
    "plaka": 36,
@@ -361,10 +361,10 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 4,
-   "youtube": 4,
+   "oy": 5,
+   "youtube": 5,
    "tiktok": 0,
-   "sira": 24
+   "sira": 20
   },
   {
    "plaka": 43,
@@ -549,7 +549,7 @@
    "oy": 4,
    "youtube": 4,
    "tiktok": 0,
-   "sira": 20
+   "sira": 21
   },
   {
    "plaka": 67,
@@ -726,7 +726,7 @@
     2,
     2,
     0,
-    11
+    12
    ],
    "7": [
     2,
@@ -816,7 +816,7 @@
     2,
     2,
     0,
-    12
+    11
    ],
    "43": [
     1,
@@ -908,18 +908,43 @@
  "bugun": {
   "gun": "2026-12-16",
   "gun_metin": "16.12.2026",
-  "toplam_oy": 0,
-  "oy_alan_il": 0,
-  "sampiyon": null,
-  "ilk5": [],
-  "oylar": {},
-  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol! Abone olmayı da unutma evladım! 🔔",
-  "isteyenler": {}
+  "toplam_oy": 1,
+  "oy_alan_il": 1,
+  "sampiyon": "Konya",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "42": [
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Konya 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Konya": {
+    "adlar": [
+     {
+      "ad": "@EylülelifYaman",
+      "p": "yt",
+      "link": "https://www.youtube.com/@EylülelifYaman"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": null,
  "gun": "2026-12-16",
- "guncelleme": "2026-12-16T00:03:21+03:00",
- "guncelleme_metin": "16.12.2026 00:03",
+ "guncelleme": "2026-12-16T00:40:43+03:00",
+ "guncelleme_metin": "16.12.2026 00:40",
  "yorum": "Trabzon 13 oyla zirvede, tacı takmış! Dünün yıldızı da yine Trabzon! Daha 21 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -943,7 +968,7 @@
      "ad": "@EylülelifYaman",
      "p": "yt",
      "link": "https://www.youtube.com/@EylülelifYaman",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@Xyloryxbs",
@@ -2365,6 +2390,16 @@
     "link": "https://www.youtube.com/@ŞengülÇiçek-p5k"
    },
    {
+    "ad": "@EylülelifYaman",
+    "p": "yt",
+    "gun": 3,
+    "oy": 3,
+    "il": [
+     "Konya"
+    ],
+    "link": "https://www.youtube.com/@EylülelifYaman"
+   },
+   {
     "ad": "@emirberksavas",
     "p": "yt",
     "gun": 2,
@@ -2386,16 +2421,6 @@
     "link": "https://www.youtube.com/@Mertdefne-r1i"
    },
    {
-    "ad": "@EylülelifYaman",
-    "p": "yt",
-    "gun": 2,
-    "oy": 2,
-    "il": [
-     "Konya"
-    ],
-    "link": "https://www.youtube.com/@EylülelifYaman"
-   },
-   {
     "ad": "@KaanGüler-s3m",
     "p": "yt",
     "gun": 2,
@@ -2415,6 +2440,7 @@
  "bugun_bolum": null,
  "listeler": {
   "Şive Düellosu": "https://www.youtube.com/playlist?list=PLLv5gk6tgfJI",
+  "İl Sesi": "https://www.youtube.com/playlist?list=PLfib6VYypNeI",
   "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",
   "İller Yarışıyor": "https://www.youtube.com/playlist?list=PLSdAkY5939vU",
   "İller Kapışıyor": "https://www.youtube.com/playlist?list=PLMEZ2S98BX1I"
