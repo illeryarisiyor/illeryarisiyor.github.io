@@ -32,36 +32,7 @@ TAM = ['amk', 'aq', 'amq', 'mk', 'sik', 'sikim', 'pic', 'got', 'oc', 'lan', 'ula
        'pkk', 'kurt', 'olum', 'kaza', 'spam']
 YASAK_RE = re.compile(r'(?<![a-z])(?:' + '|'.join(map(re.escape, KOK)) + r')|(?<![a-z])(?:' + '|'.join(map(re.escape, TAM)) + r')(?![a-z])')
 
-IL_CUMLE = [
-    "{il} için oyun sayıldı evladım, eline sağlık! 🧡 Harita birkaç saat içinde güncellenir.",
-    "Aldım oyunu, {il} bir adım daha öne çıktı! 💪 Haritada yerini görürsün evladım.",
-    "{il} sevdalısı gelmiş, hoş geldin! 🌸 Oyun sayıldı, yarın yine yaz ki {il} zirveye yürüsün.",
-    "Ne güzel, {il} yine sahada! Oyunu deftere yazdım evladım. 🗺️",
-    "Hamiyet Teyzen {il} için oyunu not etti! ✍️ Her gün yazarsan her gün bir oy daha.",
-    "{il} için bir oy daha! Sağ olasın evladım, haritada yerini görürsün. 😊",
-    "Oyun geldi, {il} sevindi! 🎉 Haritada adın {il} altında görünecek.",
-    "Gözüm aydın, {il} desteği tamam! 💛 Arkadaşlarına da söyle, {il} öne geçsin.",
-    "Bak sen, {il} yine iş başında! 🙌 Oyun sayıldı evladım, yarın da bekliyorum.",
-    "{il} için gelen oya bayıldım! 🌷 Haritada nasıl renklendiğini birlikte göreceğiz.",
-]
-IKI_IL_CUMLE = [
-    "{il} ve {il2} için oylarını aldım evladım! 🧡 İkisi de haritada yerini bulacak.",
-    "Hem {il} hem {il2}, gönlün geniş maşallah! 😊 İkisine de oyun sayıldı.",
-    "{il} ile {il2} desteği deftere yazıldı! ✍️ Harita birkaç saat içinde güncellenir.",
-]
-EFS_CUMLE = [
-    "{no} numara, {ad}! 🗳️ Oyun sandığa girdi evladım. Cumartesi sandık açılınca adın videoda!",
-    "Aldım oyunu: {ad} için sandığa bir oy! ⚽ {kapanis} kadar arkadaşlarını da çağır.",
-    "{ad} diyorsun ha, güzel seçim! 😊 Oyun sayıldı, cumartesi sonuçları birlikte göreceğiz.",
-    "Sandığa attım evladım: {no} numara {ad}! 🗳️ Cuma gecesine kadar sandık açık.",
-    "Oyun kayda geçti! {ad} için bir oy daha. 🧡 Cumartesi sandık açılınca adını videoda arayacağım.",
-    "{ad} sandığına bir oy düştü! ⚽ Bakalım {mevki} kim olacak, cumartesi hep birlikte göreceğiz.",
-]
-EFS_TEKRAR = [
-    "İlk oyun {ad} için sayıldı evladım 😊 Kural böyle: bir kişi, bir oy. Arkadaşlarını çağırmayı unutma!",
-    "Senin oyun zaten sandıkta: {ad}! ⚽ Her hafta bir oy hakkın var evladım.",
-]
-ABONE = [" Abone olmayı da unutma evladım! 🔔", " Bildirimleri açarsan yeni bölümleri kaçırmazsın! 🔔", ""]
+import hamiyet_dil as H  # noqa: E402  (kanalın 261 gerçek cevabından çıkarılan üslup)
 
 
 def sec(liste, cid, tuz=''):
@@ -96,17 +67,36 @@ def temiz_mi(metin):
     return not YASAK_RE.search(' ' + G.kat(metin) + ' ')
 
 
-def il_cevabi(metin, cid):
+def _da(kelime):
+    return 'da' if H._son_unlu(kelime) in 'aıou' else 'de'
+
+
+def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     if len(metin) > 90 or '?' in metin:
         return None
     iller = G.iller_bul(metin)
-    if len(iller) == 1:
-        c = sec(IL_CUMLE, cid).format(il=iller[0])
-    elif len(iller) == 2:
-        c = sec(IKI_IL_CUMLE, cid).format(il=iller[0], il2=iller[1])
-    else:
+    if len(iller) == 2:
+        a, b = iller
+        c = sec(H.IKI_IL, cid).format(a=a, b=b, a_in=H.tamlayan(a), b_in=H.tamlayan(b) + ' ' + _da(H.tamlayan(b)))
+        c = c.replace(H.tamlayan(a) + ' da', H.tamlayan(a) + ' ' + _da(H.tamlayan(a)))
+        return c + sec(H.ABONE, cid, 'a')
+    if len(iller) != 1:
         return None
-    return c + sec(ABONE, cid, 'a')
+    il = iller[0]
+    v = dict(il=il, IL=il.replace('i', 'İ').upper(), den=H.cikma(il), il_in=H.tamlayan(il),
+             lezzet=H.ILLER_LEZZET.get(il, 'gönlü gibi geniş'))
+    harfler = [ch for ch in metin if ch.isalpha()]
+    yine = il in onceki_iller
+    if yine:
+        bas = sec(H.TEKRAR, cid)
+    elif re.search(r'([^\W\d_])\1\1', metin):
+        bas = sec(H.UZATMA, cid)
+    elif len(harfler) >= 4 and all(ch.isupper() for ch in harfler):
+        bas = sec(H.BAGIRMA, cid)
+    else:
+        bas = sec(H.BASLANGIC, cid)
+    return (bas.format(**v) + ' ' + H.KAPANIS.format(il_in=H.tamlayan(il), yine=' yine' if yine else '')
+            + sec(H.ABONE, cid, 'a'))
 
 
 def efsane_cevabi(metin, cid, kisi, t, ham):
@@ -122,10 +112,10 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
     onceki = sorted((r for r in ham if r['kisi'] == kisi and str(r['hafta']) == str(h['hafta'])), key=lambda r: r['zaman'])
     if onceki and onceki[0]['cid'] != cid:
         ilk = int(onceki[0]['no'])
-        return sec(EFS_TEKRAR, cid).format(ad=h['adaylar'][ilk - 1])
+        return sec(H.EFSANE_TEKRAR, cid).format(ad=h['adaylar'][ilk - 1])
     kp = datetime.datetime.fromisoformat(h['kapanis'])
     gun = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'][kp.weekday()]
-    return sec(EFS_CUMLE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e')
+    return sec(H.EFSANE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e')
 
 
 def calis(deneme=False):
@@ -149,6 +139,11 @@ def calis(deneme=False):
         for v in yt(tok, 'videos', part='snippet', id=','.join(vids[i:i + 50])).get('items', []):
             baslik[v['id']] = v['snippet']['title']
     ham = E.oku()
+    bugun = simdi.strftime('%Y-%m-%d')
+    gecmis = {}  # kişi -> daha önceki günlerde oy verdiği iller ("yine geldin" için)
+    for r in G.oku(G.O / 'pc.csv') + G.oku(G.O / 'yt-api.csv'):
+        if r.get('zaman', '')[:10] < bugun:
+            gecmis.setdefault(r['kisi'], set()).add(r['il'])
     yapilan, atlanan = [], 0
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt']):
         if len(yapilan) >= AZAMI:
@@ -172,7 +167,7 @@ def calis(deneme=False):
         if E.efsane_mi(baslik.get(vid, '')):
             cevap, tur = efsane_cevabi(metin, ust['id'], kisi, t, ham), 'efsane11'
         else:
-            cevap, tur = il_cevabi(metin, ust['id']), 'il'
+            cevap, tur = il_cevabi(metin, ust['id'], kisi, gecmis.get(kisi, frozenset())), 'il'
         if not cevap:
             atlanan += 1
             continue
