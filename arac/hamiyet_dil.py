@@ -80,9 +80,9 @@ TEKRAR = [
     "{il_in} sadık evladı yine burada maşallah!",
 ]
 # Zaman vaadi YOK (eski yoruma "yarınki video" demek yanlış olur): genel ama sıcak kapanış.
-KAPANIS = "Kaydettim evladım, adın {il_in} altında{yine} yerini alacak."
+KAPANIS = "Kaydettim, adın {il_in} altında{yine} yerini alacak."
 IKI_IL = [
-    "İki il birden mi evladım, gönlün geniş maşallah! {a_in} da {b_in} da hatırı büyük. Oyunu kaydettim, adın ikisinin altında da yerini alacak.",
+    "İki il birden mi evladım, gönlün geniş maşallah! {a_da} {b_da} hatırı büyük. Oyunu kaydettim, adın ikisinin altında da yerini alacak.",
     "Hem {a} hem {b}, gönlün geniş maşallah! 😊 İkisinin de oyunu kaydettim evladım.",
 ]
 EFSANE = [

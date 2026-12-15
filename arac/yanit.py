@@ -77,8 +77,8 @@ def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     iller = G.iller_bul(metin)
     if len(iller) == 2:
         a, b = iller
-        c = sec(H.IKI_IL, cid).format(a=a, b=b, a_in=H.tamlayan(a), b_in=H.tamlayan(b) + ' ' + _da(H.tamlayan(b)))
-        c = c.replace(H.tamlayan(a) + ' da', H.tamlayan(a) + ' ' + _da(H.tamlayan(a)))
+        ta, tb = H.tamlayan(a), H.tamlayan(b)
+        c = sec(H.IKI_IL, cid).format(a=a, b=b, a_da=f'{ta} {_da(ta)}', b_da=f'{tb} {_da(tb)}')
         return c + sec(H.ABONE, cid, 'a')
     if len(iller) != 1:
         return None
