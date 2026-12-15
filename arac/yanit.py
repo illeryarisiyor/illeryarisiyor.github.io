@@ -34,12 +34,12 @@ YASAK_RE = re.compile(r'(?<![a-z])(?:' + '|'.join(map(re.escape, KOK)) + r')|(?<
 
 IL_CUMLE = [
     "{il} için oyun sayıldı evladım, eline sağlık! 🧡 Harita birkaç saat içinde güncellenir.",
-    "Aldım oyunu, {il} bir adım daha öne çıktı! 💪 Haritaya bakmayı unutma: illeryarisiyor.github.io",
+    "Aldım oyunu, {il} bir adım daha öne çıktı! 💪 Haritada yerini görürsün evladım.",
     "{il} sevdalısı gelmiş, hoş geldin! 🌸 Oyun sayıldı, yarın yine yaz ki {il} zirveye yürüsün.",
     "Ne güzel, {il} yine sahada! Oyunu deftere yazdım evladım. 🗺️",
     "Hamiyet Teyzen {il} için oyunu not etti! ✍️ Her gün yazarsan her gün bir oy daha.",
     "{il} için bir oy daha! Sağ olasın evladım, haritada yerini görürsün. 😊",
-    "Oyun geldi, {il} sevindi! 🎉 Haritada adını görmek için: illeryarisiyor.github.io",
+    "Oyun geldi, {il} sevindi! 🎉 Haritada adın {il} altında görünecek.",
     "Gözüm aydın, {il} desteği tamam! 💛 Arkadaşlarına da söyle, {il} öne geçsin.",
     "Bak sen, {il} yine iş başında! 🙌 Oyun sayıldı evladım, yarın da bekliyorum.",
     "{il} için gelen oya bayıldım! 🌷 Haritada nasıl renklendiğini birlikte göreceğiz.",
@@ -53,7 +53,7 @@ EFS_CUMLE = [
     "{no} numara, {ad}! 🗳️ Oyun sandığa girdi evladım. Cumartesi sandık açılınca adın videoda!",
     "Aldım oyunu: {ad} için sandığa bir oy! ⚽ {kapanis} kadar arkadaşlarını da çağır.",
     "{ad} diyorsun ha, güzel seçim! 😊 Oyun sayıldı, cumartesi sonuçları birlikte göreceğiz.",
-    "Sandığa attım evladım: {no} numara {ad}! Canlı sonuçlar: illeryarisiyor.github.io/efsane11.html",
+    "Sandığa attım evladım: {no} numara {ad}! 🗳️ Cuma gecesine kadar sandık açık.",
     "Oyun kayda geçti! {ad} için bir oy daha. 🧡 Cumartesi sandık açılınca adını videoda arayacağım.",
     "{ad} sandığına bir oy düştü! ⚽ Bakalım {mevki} kim olacak, cumartesi hep birlikte göreceğiz.",
 ]
