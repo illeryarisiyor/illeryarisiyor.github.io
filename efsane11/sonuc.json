@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T00:40:43+03:00",
- "guncelleme_metin": "16.12.2026 00:40",
+ "guncelleme": "2026-12-16T02:12:45+03:00",
+ "guncelleme_metin": "16.12.2026 02:12",
  "aktif": 1,
  "mevkiler": [
   {
@@ -119,7 +119,7 @@
    "kac": 1,
    "acilis": "2026-12-16T00:00:00",
    "kapanis": "2026-12-18T23:59:59",
-   "video": null,
+   "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
    "toplam": 0,
    "adaylar": [
