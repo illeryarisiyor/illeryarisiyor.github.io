@@ -142,7 +142,17 @@ def hafta_hesapla(h, rows, gizli):
     sira = sorted([x for x in adaylar if x['oy']], key=lambda x: (-x['oy'], x['_son'], x['no']))
     for x in adaylar:
         x.pop('_son')
-    return {'toplam': len(ilk), 'adaylar': adaylar,
+    # Gün gün sonuç (cihan 16 Ara: oylar tarihe göre tutulur, her gün sonuç videosu yapılır)
+    gun_gun = {}
+    for r in sorted(ilk.values(), key=lambda r: r['zaman']):
+        g = gun_gun.setdefault(r['zaman'][:10], {'toplam': 0, 'oy': defaultdict(int), 'adlar': defaultdict(list)})
+        g['toplam'] += 1
+        g['oy'][int(r['no'])] += 1
+        g['adlar'][int(r['no'])].append(r)
+    for g in gun_gun.values():
+        g['oy'] = {str(k): v for k, v in sorted(g['oy'].items())}
+        g['adlar'] = {str(k): _adlar(v, gizli) for k, v in sorted(g['adlar'].items())}
+    return {'toplam': len(ilk), 'adaylar': adaylar, 'gun_gun': dict(sorted(gun_gun.items())),
             'onde': [{'no': x['no'], 'ad': x['ad'], 'oy': x['oy']} for x in sira[:max(h.get('kac', 1), 3)]]}
 
 
