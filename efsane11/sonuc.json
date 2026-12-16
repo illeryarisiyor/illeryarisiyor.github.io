@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T22:17:43+03:00",
- "guncelleme_metin": "16.12.2026 22:17",
+ "guncelleme": "2026-12-16T23:17:46+03:00",
+ "guncelleme_metin": "16.12.2026 23:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 80,
+   "toplam": 81,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 49,
+     "oy": 50,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -372,10 +372,15 @@
        "ad": "@FirdevsKaya-wy3gv",
        "p": "yt",
        "link": "https://www.youtube.com/@FirdevsKaya-wy3gv"
+      },
+      {
+       "ad": "@mirackuzeyycc",
+       "p": "yt",
+       "link": "https://www.youtube.com/@mirackuzeyycc"
       }
      ],
      "gunluk": {
-      "2026-12-16": 49
+      "2026-12-16": 50
      }
     },
     {
@@ -611,9 +616,9 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 80,
+     "toplam": 81,
      "oy": {
-      "1": 49,
+      "1": 50,
       "2": 12,
       "4": 1,
       "5": 16,
@@ -865,6 +870,11 @@
         "ad": "@FirdevsKaya-wy3gv",
         "p": "yt",
         "link": "https://www.youtube.com/@FirdevsKaya-wy3gv"
+       },
+       {
+        "ad": "@mirackuzeyycc",
+        "p": "yt",
+        "link": "https://www.youtube.com/@mirackuzeyycc"
        }
       ],
       "2": [
@@ -1037,7 +1047,7 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 49
+     "oy": 50
     },
     {
      "no": 5,
