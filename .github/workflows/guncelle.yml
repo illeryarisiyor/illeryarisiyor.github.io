@@ -5,8 +5,9 @@ name: Harita guncelle
 # Gece yarisi kapanisi icin ayrica 00:05 TSI. Saatler UTC (TSI = UTC+3).
 # Not: ayri "Yorum cevapla" (yanit.yml) zamanlamasi hic tetiklenmedi; cevap adimi bu ise tasindi (16 Ara 08:25).
 on:
+  # Saatlik tetik: cron-job.org (her saat :17, Europe/Istanbul) -> workflow_dispatch. GitHub'in kendi zamanlayicisi bu depoda guvenilmez.
+  # Yedek olarak sadece gece kapanisi (00:05 TSI) GitHub zamanlamasinda kalir.
   schedule:
-    - cron: '17 * * * *'
     - cron: '5 21 * * *'
   workflow_dispatch:
 permissions:
