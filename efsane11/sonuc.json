@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T13:17:31+03:00",
- "guncelleme_metin": "16.12.2026 13:17",
+ "guncelleme": "2026-12-16T14:17:34+03:00",
+ "guncelleme_metin": "16.12.2026 14:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 30,
+   "toplam": 32,
    "adaylar": [
     {
      "no": 1,
@@ -241,7 +241,7 @@
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 3,
+     "oy": 4,
      "adlar": [
       {
        "ad": "@MR_ARAZ21",
@@ -257,10 +257,15 @@
        "ad": "@wearecrushboysFAN-k6b",
        "p": "yt",
        "link": "https://www.youtube.com/@wearecrushboysFAN-k6b"
+      },
+      {
+       "ad": "@SevdiyeÇağlayan",
+       "p": "yt",
+       "link": "https://www.youtube.com/@SevdiyeÇağlayan"
       }
      ],
      "gunluk": {
-      "2026-12-16": 3
+      "2026-12-16": 4
      }
     },
     {
@@ -280,7 +285,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 6,
+     "oy": 7,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -311,10 +316,15 @@
        "ad": "@Sucukluhiyarlar",
        "p": "yt",
        "link": "https://www.youtube.com/@Sucukluhiyarlar"
+      },
+      {
+       "ad": "@ƏliyevGülşən",
+       "p": "yt",
+       "link": "https://www.youtube.com/@ƏliyevGülşən"
       }
      ],
      "gunluk": {
-      "2026-12-16": 6
+      "2026-12-16": 7
      }
     },
     {
@@ -355,11 +365,11 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 30,
+     "toplam": 32,
      "oy": {
       "1": 21,
-      "2": 3,
-      "5": 6
+      "2": 4,
+      "5": 7
      },
      "adlar": {
       "1": [
@@ -484,6 +494,11 @@
         "ad": "@wearecrushboysFAN-k6b",
         "p": "yt",
         "link": "https://www.youtube.com/@wearecrushboysFAN-k6b"
+       },
+       {
+        "ad": "@SevdiyeÇağlayan",
+        "p": "yt",
+        "link": "https://www.youtube.com/@SevdiyeÇağlayan"
        }
       ],
       "5": [
@@ -516,6 +531,11 @@
         "ad": "@Sucukluhiyarlar",
         "p": "yt",
         "link": "https://www.youtube.com/@Sucukluhiyarlar"
+       },
+       {
+        "ad": "@ƏliyevGülşən",
+        "p": "yt",
+        "link": "https://www.youtube.com/@ƏliyevGülşən"
        }
       ]
      }
@@ -530,12 +550,12 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 6
+     "oy": 7
     },
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 3
+     "oy": 4
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
