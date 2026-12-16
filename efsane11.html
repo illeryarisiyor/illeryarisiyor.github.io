@@ -64,7 +64,9 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
 #adlar.on{display:block}
 #adlar h3{margin:0 0 6px;font-size:20px;color:var(--yel)}
 .names{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.names span{background:#3C2660;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:14px}
+.names span,.names a{background:#3C2660;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:14px;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.names a:hover{border-color:var(--yel)}
+.names small{font-size:11px;opacity:.75;font-weight:700}
 .bos{color:var(--mut);font-size:15px;padding:10px 0}
 .nasil{padding:16px 18px;margin-top:18px;line-height:1.5}
 .nasil h2{margin:0 0 6px;color:var(--yel);font-size:24px}
@@ -177,7 +179,7 @@ function adlar(h,no){
   const a=h.adaylar[no-1],k=document.getElementById('adlar');
   document.querySelectorAll('.sandik').forEach(b=>b.classList.toggle('sec',+b.dataset.no===no));
   k.className='on';
-  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:`<div class="bos">Bu sandığa henüz oy yok. İlk oyu sen ver!</div>`);
+  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':'▶'} ${esc(x.ad)} <small>${x.p==='ig'?'Instagram':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa henüz oy yok. İlk oyu sen ver!</div>`);
 }
 fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;const a=d.aktif?hafta(d.aktif):null;

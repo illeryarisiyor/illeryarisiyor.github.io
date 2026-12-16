@@ -27,7 +27,7 @@ O = K / 'oylar'
 E = K / 'efsane11'
 TZ = datetime.timezone(datetime.timedelta(hours=3))
 HAM = O / 'efsane11-yt.csv'
-ALAN = ['cid', 'video', 'hafta', 'no', 'kisi', 'ad', 'zaman']
+ALAN = ['cid', 'video', 'hafta', 'no', 'kisi', 'ad', 'zaman', 'p']   # p: yt / ig (platform)
 KEYCAP = {'🔟': ' 10 '}
 KEYCAP.update({f'{i}️⃣': f' {i} ' for i in range(10)})
 KEYCAP.update({f'{i}⃣': f' {i} ' for i in range(10)})
@@ -109,7 +109,8 @@ def kaydet(yeni):
         if not no:
             continue
         eski[y['cid']] = {'cid': y['cid'], 'video': y['video'], 'hafta': h['hafta'], 'no': no,
-                          'kisi': y['kisi'], 'ad': y['ad'], 'zaman': y['zaman']}
+                          'kisi': y['kisi'], 'ad': y['ad'], 'zaman': y['zaman'],
+                          'p': y.get('p') or ('ig' if str(y['cid']).startswith('ig') else 'yt')}
         n += 1
     O.mkdir(exist_ok=True)
     with open(HAM, 'w', encoding='utf-8', newline='') as f:
@@ -136,13 +137,32 @@ def hafta_hesapla(h, rows, gizli):
     for i, ad in enumerate(h.get('adaylar', []), 1):
         rs = sorted(oy.get(i, []), key=lambda r: r['zaman'])
         adaylar.append({'no': i, 'ad': ad, 'oy': len(rs), '_son': rs[-1]['zaman'] if rs else '9',
-                        'adlar': list(dict.fromkeys(r['ad'] for r in rs if r['kisi'] not in gizli and r['ad'])),
+                        'adlar': _adlar(rs, gizli),
                         'gunluk': _gunluk(rs)})
     sira = sorted([x for x in adaylar if x['oy']], key=lambda x: (-x['oy'], x['_son'], x['no']))
     for x in adaylar:
         x.pop('_son')
     return {'toplam': len(ilk), 'adaylar': adaylar,
             'onde': [{'no': x['no'], 'ad': x['ad'], 'oy': x['oy']} for x in sira[:max(h.get('kac', 1), 3)]]}
+
+
+def _platform(r):
+    return r.get('p') or ('ig' if str(r.get('cid', '')).startswith('ig') else 'yt')
+
+
+def _adlar(rs, gizli):
+    """Sitede gösterilecek oy verenler: @ad + platform + profil linki (aynı kişi bir kez)."""
+    out, gor = [], set()
+    for r in rs:
+        if r['kisi'] in gizli or not r.get('ad'):
+            continue
+        p, ad = _platform(r), r['ad'].lstrip('@')
+        if (p, ad) in gor:
+            continue
+        gor.add((p, ad))
+        link = f'https://www.instagram.com/{ad}' if p == 'ig' else f'https://www.youtube.com/@{ad}'
+        out.append({'ad': '@' + ad, 'p': p, 'link': link})
+    return out
 
 
 def _gunluk(rs):
