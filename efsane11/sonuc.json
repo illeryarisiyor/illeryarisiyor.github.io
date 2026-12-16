@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T18:17:49+03:00",
- "guncelleme_metin": "16.12.2026 18:17",
+ "guncelleme": "2026-12-16T19:17:44+03:00",
+ "guncelleme_metin": "16.12.2026 19:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 41,
+   "toplam": 45,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 25,
+     "oy": 27,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -252,16 +252,26 @@
        "ad": "@cabirmaqsudov",
        "p": "yt",
        "link": "https://www.youtube.com/@cabirmaqsudov"
+      },
+      {
+       "ad": "@Ahmet-l6g1z",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Ahmet-l6g1z"
+      },
+      {
+       "ad": "@ZeynepÖzkan-q8c",
+       "p": "yt",
+       "link": "https://www.youtube.com/@ZeynepÖzkan-q8c"
       }
      ],
      "gunluk": {
-      "2026-12-16": 25
+      "2026-12-16": 27
      }
     },
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 5,
+     "oy": 6,
      "adlar": [
       {
        "ad": "@MR_ARAZ21",
@@ -287,10 +297,15 @@
        "ad": "@YusufAltan-g1i",
        "p": "yt",
        "link": "https://www.youtube.com/@YusufAltan-g1i"
+      },
+      {
+       "ad": "@TheAykul",
+       "p": "yt",
+       "link": "https://www.youtube.com/@TheAykul"
       }
      ],
      "gunluk": {
-      "2026-12-16": 5
+      "2026-12-16": 6
      }
     },
     {
@@ -370,16 +385,21 @@
     {
      "no": 6,
      "ad": "Mert Günok",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@tRaktörtekeriRL",
        "p": "yt",
        "link": "https://www.youtube.com/@tRaktörtekeriRL"
+      },
+      {
+       "ad": "@BEŞİKTAŞ-n3ı",
+       "p": "yt",
+       "link": "https://www.youtube.com/@BEŞİKTAŞ-n3ı"
       }
      ],
      "gunluk": {
-      "2026-12-16": 1
+      "2026-12-16": 2
      }
     },
     {
@@ -413,12 +433,12 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 41,
+     "toplam": 45,
      "oy": {
-      "1": 25,
-      "2": 5,
+      "1": 27,
+      "2": 6,
       "5": 10,
-      "6": 1
+      "6": 2
      },
      "adlar": {
       "1": [
@@ -546,6 +566,16 @@
         "ad": "@cabirmaqsudov",
         "p": "yt",
         "link": "https://www.youtube.com/@cabirmaqsudov"
+       },
+       {
+        "ad": "@Ahmet-l6g1z",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Ahmet-l6g1z"
+       },
+       {
+        "ad": "@ZeynepÖzkan-q8c",
+        "p": "yt",
+        "link": "https://www.youtube.com/@ZeynepÖzkan-q8c"
        }
       ],
       "2": [
@@ -573,6 +603,11 @@
         "ad": "@YusufAltan-g1i",
         "p": "yt",
         "link": "https://www.youtube.com/@YusufAltan-g1i"
+       },
+       {
+        "ad": "@TheAykul",
+        "p": "yt",
+        "link": "https://www.youtube.com/@TheAykul"
        }
       ],
       "5": [
@@ -632,6 +667,11 @@
         "ad": "@tRaktörtekeriRL",
         "p": "yt",
         "link": "https://www.youtube.com/@tRaktörtekeriRL"
+       },
+       {
+        "ad": "@BEŞİKTAŞ-n3ı",
+        "p": "yt",
+        "link": "https://www.youtube.com/@BEŞİKTAŞ-n3ı"
        }
       ]
      }
@@ -641,7 +681,7 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 25
+     "oy": 27
     },
     {
      "no": 5,
@@ -651,7 +691,7 @@
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 5
+     "oy": 6
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
