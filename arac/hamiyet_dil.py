@@ -93,8 +93,8 @@ EFSANE = [
     "Gözüm aydın, {ad} sandığına bir oy daha! 🧡 Cumartesi sandık açılınca adını videoda arayacağım.",
 ]
 EFSANE_TEKRAR = [
-    "Senin oyun zaten sandıkta evladım: {ad}! 😊 Kural böyle, haftada bir kişi bir oy. Arkadaşlarını çağırmayı unutma!",
-    "İlk oyun {ad} için sayıldı evladım ⚽ Haftada bir oy hakkın var, gelecek hafta yeni sandıkta görüşürüz!",
+    "Bugünkü oyun zaten sandıkta evladım: {ad}! 😊 Her gün bir oy hakkın var, yarın yine yaz!",
+    "Bugün ilk oyun {ad} için sayıldı evladım ⚽ Yarın yeni gün, yeni oy! Sandık kapanana kadar her gün yazabilirsin.",
 ]
 TAHMIN = [
     "{il} olarak kabul ettim evladım 😊 Oyun sayıldı, adın {il_in} altında yerini alacak.",

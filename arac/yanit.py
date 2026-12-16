@@ -112,7 +112,9 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
     no = E.oy_coz(metin, h.get('adaylar', []))
     if not no:
         return None
-    onceki = sorted((r for r in ham if r['kisi'] == kisi and str(r['hafta']) == str(h['hafta'])), key=lambda r: r['zaman'])
+    gun_ = t.strftime('%Y-%m-%d')   # günde 1 oy (16 Ara): aynı gün önceki oyu varsa tekrar
+    onceki = sorted((r for r in ham if r['kisi'] == kisi and str(r['hafta']) == str(h['hafta']) and r['zaman'][:10] == gun_),
+                    key=lambda r: r['zaman'])
     if onceki and onceki[0]['cid'] != cid:
         ilk = int(onceki[0]['no'])
         return sec(H.EFSANE_TEKRAR, cid).format(ad=h['adaylar'][ilk - 1])

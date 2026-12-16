@@ -5,7 +5,8 @@ Kurallar (cihan, 15 Ara):
     (guncelle.py yt_cek bunları il oyundan çıkarır).
   - Geçerli oy: yorumdaki ilk 1-10 numarası (1️⃣..🔟 dahil). Numara yoksa ve yorum o haftanın TEK bir adayının adını
     içeriyorsa o adayın numarası sayılır.
-  - Kişi başına hafta başına 1 oy: kişinin o haftaki İLK geçerli oyu sayılır.
+  - Kişi başına GÜNDE 1 oy (cihan, 16 Ara 08:13: "her gün yeni yorum yeni oy"): kişinin o gün (TSİ) İLK geçerli oyu sayılır.
+    Haritadaki kuralla aynı. Sandık açık kaldığı her gün yeniden oy verilebilir.
   - Oy, yorum zamanı hangi haftanın [acilis, kapanis] aralığındaysa o haftaya gider. Aralık dışındakiler sayılmaz.
   - Eşitlikte o sayıya İLK ulaşan aday önde.
   - Kanalın kendi yorumları sayılmaz. Gizli listedeki (oylar/gizli-ad.txt) kişilerin oyu sayılır, adı gösterilmez.
@@ -111,10 +112,10 @@ def _gizli():
 
 
 def hafta_hesapla(h, rows, gizli):
-    ilk = {}
+    ilk = {}   # (kişi, gün) -> o günün ilk geçerli oyu
     for r in sorted((r for r in rows if str(r['hafta']) == str(h['hafta'])), key=lambda r: r['zaman']):
-        if r['kisi'] not in ilk:
-            ilk[r['kisi']] = r
+        if (r['kisi'], r['zaman'][:10]) not in ilk:
+            ilk[(r['kisi'], r['zaman'][:10])] = r
     oy = defaultdict(list)
     for r in ilk.values():
         oy[int(r['no'])].append(r)
@@ -122,7 +123,7 @@ def hafta_hesapla(h, rows, gizli):
     for i, ad in enumerate(h.get('adaylar', []), 1):
         rs = sorted(oy.get(i, []), key=lambda r: r['zaman'])
         adaylar.append({'no': i, 'ad': ad, 'oy': len(rs), '_son': rs[-1]['zaman'] if rs else '9',
-                        'adlar': [r['ad'] for r in rs if r['kisi'] not in gizli and r['ad']],
+                        'adlar': list(dict.fromkeys(r['ad'] for r in rs if r['kisi'] not in gizli and r['ad'])),
                         'gunluk': _gunluk(rs)})
     sira = sorted([x for x in adaylar if x['oy']], key=lambda x: (-x['oy'], x['_son'], x['no']))
     for x in adaylar:
