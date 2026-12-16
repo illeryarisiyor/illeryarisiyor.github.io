@@ -68,6 +68,12 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
 .names a:hover{border-color:var(--yel)}
 .names small{font-size:11px;opacity:.75;font-weight:700}
 .bos{color:var(--mut);font-size:15px;padding:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tab{background:#3C2660;color:var(--txt);border:4px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:16px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tab.on{background:var(--yel);color:var(--ink)}
+.champ{background:rgba(122,84,8,.92);border:4px solid var(--gold);border-radius:18px;padding:8px 14px;margin-bottom:12px;font-size:16px}
+.champ b{color:var(--yel)}
+.champ .dun{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .nasil{padding:16px 18px;margin-top:18px;line-height:1.5}
 .nasil h2{margin:0 0 6px;color:var(--yel);font-size:24px}
 .nasil ol{margin:6px 0 0;padding-left:20px}
@@ -146,7 +152,12 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
 <script>
 const FORMA='<svg viewBox="0 0 46 46"><path d="M15 4l-11 7 5 10 5-3v24h18V18l5 3 5-10-11-7c-1 4-5 6-8 6s-7-2-8-6z" fill="#D7261E" stroke="#1E122E" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D=null,secili=null;
+let D=null,secili=null,mod='tum';
+const BUGUN=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
+const gunMetin=g=>g.split('-').reverse().join('.');
+// Gunun yildizi: o gun en cok oy alan aday (esitlikte kucuk numara)
+function gunYildizi(h,g){const o=((h.gun_gun||{})[g]||{}).oy||{};let en=null;
+  h.adaylar.forEach(a=>{const v=o[a.no]||0;if(v&&(!en||v>en.oy))en={no:a.no,ad:a.ad,oy:v}});return en}
 function hafta(n){return D.haftalar.find(h=>h.hafta===n)}
 function slotHTML(m){
   const h=hafta(m.hafta)||{durum:'bekliyor'};let et=m.ad;
@@ -163,23 +174,36 @@ function ciz(){
 function sec(n){
   secili=n;ciz();const h=hafta(n),p=document.getElementById('panel');
   if(h.durum==='bekliyor'){p.innerHTML=`<h2 class="h">${esc(h.mevki)}</h2><div class="meta">${h.hafta}. hafta</div><div class="bos">Bu sandık henüz açılmadı. Sırası gelince 10 aday burada olacak! 🗳️</div>`;return}
-  const max=Math.max(1,...h.adaylar.map(a=>a.oy)),lider=new Set((h.onde||[]).slice(0,h.kac).map(o=>o.no));
+  const gunVar=h.durum==='acik'&&!!h.gun_gun;if(!gunVar)mod='tum';const gm=mod==='gun';
+  const go=gm?(((h.gun_gun||{})[BUGUN]||{}).oy||{}):null,ga=gm?(((h.gun_gun||{})[BUGUN]||{}).adlar||{}):null;
+  const L=h.adaylar.map(a=>gm?{...a,oy:go[a.no]||0,adlar:ga[a.no]||[]}:a);h._L=L;
+  const gy=gm?gunYildizi(h,BUGUN):null,top=L.reduce((s,a)=>s+a.oy,0);
+  const max=Math.max(1,...L.map(a=>a.oy)),lider=gm?new Set(gy?[gy.no]:[]):new Set((h.onde||[]).slice(0,h.kac).map(o=>o.no));
+  const gunler=Object.keys(h.gun_gun||{}).filter(g=>g<BUGUN||h.durum!=='acik').sort();
+  const dunler=gunler.map(g=>{const y=gunYildizi(h,g);return y?`${gunMetin(g).slice(0,5)}: <b>${esc(y.ad)}</b> (${y.oy})`:''}).filter(Boolean);
+  const o1=(h.onde||[])[0];
+  let champ='';
+  if(gm)champ=(gy?`⭐ Bugün şu an önde: <b>${esc(gy.ad)}</b> (${gy.oy} oy) · günün yıldızı gece 00:00'da belli olur`:`⭐ Bugün henüz oy yok, <b>ilk sen ol!</b> Numaranı yorumlara yaz.`)+(dunler.length?`<span class="dun">Önceki günlerin yıldızları: ${dunler.join(' · ')}</span>`:'');
+  else if(o1&&o1.oy)champ=`${h.durum==='acik'?'👑 Toplamda önde':'👑 Kazanan'}: <b>${esc(o1.ad)}</b> (${o1.oy} oy)`+(dunler.length?`<span class="dun">Günlerin yıldızları: ${dunler.join(' · ')}</span>`:'');
   const ust=h.durum==='acik'?`Sandık <b>açık</b> · kapanış <b>${esc(h.kapanis_metin)}</b>`:`Sandık <b>kapandı</b> · kazanan sahada`;
   p.innerHTML=`<h2 class="h">${esc(h.mevki)}${h.kac>1?` <small style="font-size:16px;color:var(--mut)">(ilk ${h.kac} sahaya)</small>`:''}</h2>
-   <div class="meta">${h.hafta}. hafta · ${ust} · toplam <b>${h.toplam}</b> oy</div>
-   <div class="sandiklar">${h.adaylar.map(a=>`<button class="sandik ${lider.has(a.no)&&a.oy?'l1':''}" data-no="${a.no}">
-     ${lider.has(a.no)&&a.oy?`<span class="rozet">${h.durum==='acik'?'ÖNDE':'SAHADA'}</span>`:''}
+   <div class="meta">${h.hafta}. hafta · ${ust} · ${gm?`bugün (${gunMetin(BUGUN)}) <b>${top}</b> oy`:`toplam <b>${h.toplam}</b> oy`}</div>
+   ${gunVar?`<div class="tabs"><button class="tab h ${gm?'':'on'}" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h ${gm?'on':''}" data-m="gun">⭐ Günün yıldızı · Bugün</button></div>`:''}
+   ${champ?`<div class="champ">${champ}</div>`:''}
+   <div class="sandiklar">${L.map(a=>`<button class="sandik ${lider.has(a.no)&&a.oy?'l1':''}" data-no="${a.no}">
+     ${lider.has(a.no)&&a.oy?`<span class="rozet">${gm?'BUGÜN ÖNDE':h.durum==='acik'?'ÖNDE':'SAHADA'}</span>`:''}
      <div class="ust2"><span class="no">${a.no}</span><span class="ad">${esc(a.ad)}</span></div>
      <div class="oy">${a.oy} <small>oy</small></div><div class="bar"><i style="width:${a.oy/max*100}%"></i></div></button>`).join('')}</div>
    <div id="adlar"></div>`;
   p.querySelectorAll('.sandik').forEach(b=>b.onclick=()=>adlar(h,+b.dataset.no));
+  p.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mod=b.dataset.m;sec(n)});
   const v=document.getElementById('videoBtn');if(h.video)v.href=h.video;
 }
 function adlar(h,no){
-  const a=h.adaylar[no-1],k=document.getElementById('adlar');
+  const a=(h._L||h.adaylar).find(x=>x.no===no),k=document.getElementById('adlar');
   document.querySelectorAll('.sandik').forEach(b=>b.classList.toggle('sec',+b.dataset.no===no));
   k.className='on';
-  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa henüz oy yok. İlk oyu sen ver!</div>`);
+  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${mod==='gun'?'bugün ':''}${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa ${mod==='gun'?'bugün ':''}henüz oy yok. İlk oyu sen ver!</div>`);
 }
 fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;const a=d.aktif?hafta(d.aktif):null;
