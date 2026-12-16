@@ -251,14 +251,15 @@ def birlestir(rows):
 def hesapla(rows, gun=None, toplam=None):
     if gun:
         rows = [r for r in rows if r.get('zaman', '')[:10] == gun]
-    yt, tt, zaman = defaultdict(int), defaultdict(int), defaultdict(list)
-    for r in rows:
-        (tt if r['platform'].strip().lower() == 'tiktok' else yt)[r['il']] += 1
+    yt, tt, ig, zaman = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(list)
+    for r in rows:   # 16 Ara: TikTok bırakıldı (eski 4 oy sayılır), Instagram ayrı sayılır
+        pl = r['platform'].strip().lower()
+        (tt if pl == 'tiktok' else ig if pl == 'instagram' else yt)[r['il']] += 1
         zaman[r['il']].append(r.get('zaman', ''))
     iller = []
     for p, il in enumerate(ILLER, 1):
-        n = yt[il] + tt[il]
-        iller.append({'plaka': p, 'il': il, 'oy': n, 'youtube': yt[il], 'tiktok': tt[il],
+        n = yt[il] + tt[il] + ig[il]
+        iller.append({'plaka': p, 'il': il, 'oy': n, 'youtube': yt[il], 'tiktok': tt[il], 'instagram': ig[il],
                       '_u': sorted(zaman[il])[n - 1] if n else ''})
     # eşitlikte: (günlük hesapta) TOPLAM oyu fazla olan il (sahibin kuralı, 12 Ara), o da eşitse o sayıya önce ulaşan
     t = toplam or {}
@@ -268,7 +269,7 @@ def hesapla(rows, gun=None, toplam=None):
     for x in iller:
         x.pop('_u')
     return {'toplam_oy': sum(x['oy'] for x in iller), 'youtube_oy': sum(x['youtube'] for x in iller),
-            'tiktok_oy': sum(x['tiktok'] for x in iller), 'oy_alan_il': len(sirali),
+            'tiktok_oy': sum(x['tiktok'] for x in iller), 'instagram_oy': sum(x['instagram'] for x in iller), 'oy_alan_il': len(sirali),
             'lider': sirali[0]['il'] if sirali else None,
             'ilk5': [{'sira': x['sira'], 'plaka': x['plaka'], 'il': x['il'], 'oy': x['oy']} for x in sirali[:5]],
             'iller': iller}
@@ -323,7 +324,7 @@ def destekciler(rows, n=10):
     ad = {(x['p'], ozet(x['ad'])): x['ad'] for l in d.values() for x in l}
     K_ = defaultdict(list)
     for r in rows:
-        k = ('tt' if r['platform'].strip().lower() == 'tiktok' else 'yt', r['kisi'].strip())
+        k = ({'tiktok': 'tt', 'instagram': 'ig'}.get(r['platform'].strip().lower(), 'yt'), r['kisi'].strip())
         if k in ad and k[1] not in g:
             K_[k].append(r)
     out = []
@@ -334,7 +335,7 @@ def destekciler(rows, n=10):
         il = Counter(r['il'] for r in sorted(rs, key=lambda r: r.get('zaman', '')))
         out.append(((-len(ilk), -len(rs), max(ilk.values())), {
             'ad': '@' + ad[k], 'p': k[0], 'gun': len(ilk), 'oy': len(rs), 'il': [x for x, _ in il.most_common(3)],
-            'link': ('https://www.tiktok.com/@' if k[0] == 'tt' else 'https://www.youtube.com/@') + ad[k]}))
+            'link': {'tt': 'https://www.tiktok.com/@', 'ig': 'https://www.instagram.com/'}.get(k[0], 'https://www.youtube.com/@') + ad[k]}))
     return [x for _, x in sorted(out, key=lambda t: t[0])[:n]]
 
 
@@ -501,13 +502,13 @@ def guncelle():
     elle_sec(g, dun)
     v['gunluk'] = {'gun': dun, 'gun_metin': datetime.date.fromisoformat(dun).strftime('%d.%m.%Y'),
                    'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
-                   'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in g['iller'] if x['oy']}}
+                   'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira'), x.get('instagram', 0)] for x in g['iller'] if x['oy']}}
     v['gunluk']['yorum'] = gun_yorumu(v['gunluk'], now)
     # BUGÜN (canlı): sahibin isteği 12 Ara - "Günün yıldızı" sekmesi bugünün 00:00'dan beri gelen oylarını gösterir
     b = hesapla(rows, gun, toplam={x['il']: x['oy'] for x in v['iller']})
     v['bugun'] = {'gun': gun, 'gun_metin': now.strftime('%d.%m.%Y'), 'toplam_oy': b['toplam_oy'], 'oy_alan_il': b['oy_alan_il'],
                   'sampiyon': b['lider'], 'ilk5': b['ilk5'],
-                  'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira')] for x in b['iller'] if x['oy']}}
+                  'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira'), x.get('instagram', 0)] for x in b['iller'] if x['oy']}}
     v['bugun']['yorum'] = bugun_yorumu(v['bugun'])
     v['bugun']['isteyenler'] = isteyenler([r for r in rows if r.get('zaman', '')[:10] == gun], hepsi=False)
     sampiyon_kaydet(v['gunluk'])

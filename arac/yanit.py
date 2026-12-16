@@ -222,5 +222,78 @@ def calis(deneme=False):
           f'{atlanan} yorum elle bakılmak üzere atlandı')
 
 
+def ig_calis(deneme=False, azami=10, sure_saat=None):
+    """Instagram (@illeryarisiyor.ai) Reels yorumları: YouTube ile AYNI kurallar ve AYNI Hamiyet dili (cihan 16 Ara 06:52).
+    Kimlik: IG_TOKEN + IG_ID (GitHub gizli anahtarları) ya da IG_TOKEN_DOSYA (bilgisayardaki token.json)."""
+    tok, igid = os.environ.get('IG_TOKEN'), os.environ.get('IG_ID')
+    if not tok and os.environ.get('IG_TOKEN_DOSYA'):
+        t = json.loads(Path(os.environ['IG_TOKEN_DOSYA']).read_text(encoding='utf-8'))
+        if t.get('ig_kullanici', '').startswith('illeryarisiyor'):
+            tok, igid = t['access_token'], t['ig_id']
+    if not tok or not igid:
+        print('IG kimliği yok: Instagram cevabı atlandı'); return
+    G_ = 'https://graph.facebook.com/v22.0/'
+
+    def g(yol, veri=None, **p):
+        p['access_token'] = tok
+        req = urllib.request.Request(G_ + yol + '?' + urllib.parse.urlencode(p),
+                                     data=urllib.parse.urlencode(veri).encode() if veri else None)
+        return json.loads(urllib.request.urlopen(req, timeout=60).read())
+    kendi = (g(igid, fields='username').get('username') or '').lower()
+    if not kendi.startswith('illeryarisiyor'):
+        print('YANLIŞ HESAP, Instagram cevabı yapılmadı:', kendi); return
+    simdi = datetime.datetime.now(TZ)
+    esik = simdi - datetime.timedelta(hours=sure_saat or SURE_SAAT)
+    ham = E.oku()
+    gunler = {}
+    for r in G.oku(G.O / 'ig-api.csv'):
+        gunler.setdefault((r['kisi'], r['il']), set()).add(r.get('zaman', '')[:10])
+    verilen, yapilan, atlanan = set(), 0, 0
+    for m in g(f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
+        ef = E.efsane_mi((m.get('caption') or '').split('\n')[0])
+        try:
+            yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username}', limit=100).get('data', [])
+        except Exception as e:
+            print('yorumlar okunamadı', m['id'], e); continue
+        for c in sorted(yorumlar, key=lambda c: c['timestamp']):
+            if yapilan >= azami:
+                break
+            ad = (c.get('username') or '').strip()
+            if not ad or ad.lower() == kendi:
+                continue
+            if any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])):
+                continue   # zaten cevaplanmış
+            t = datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
+            metin = c.get('text') or ''
+            if t < esik or kendi_mi({'textOriginal': metin, 'authorDisplayName': ad}):
+                continue
+            if not temiz_mi(metin):
+                atlanan += 1; print(f'[ELLE] hassas | {metin[:60]!r}') if deneme else None; continue
+            kisi = G.ozet(ad)
+            if ef:
+                cevap = efsane_cevabi(metin, 'ig' + c['id'], kisi, t, ham)
+            else:
+                gg = t.strftime('%Y-%m-%d')
+                iller = G.iller_bul_esnek(metin)[0]
+                if (kisi, tuple(iller), gg) in verilen:
+                    continue
+                once = {il for il in iller if any(d < gg for d in gunler.get((kisi, il), ()))}
+                cevap = il_cevabi(metin, 'ig' + c['id'], kisi, once)
+                if cevap:
+                    verilen.add((kisi, tuple(iller), gg))
+            if not cevap or not H.cevap_temiz_mi(cevap):
+                atlanan += 1; print(f'[ELLE] cevap yok | {metin[:60]!r}') if deneme else None; continue
+            if deneme:
+                print(f'[DENEME-IG] {metin[:60]!r}\n          -> {cevap}')
+            else:
+                g(f"{c['id']}/replies", {'message': cevap})
+            yapilan += 1
+    print(f'instagram yanıt: {yapilan} cevap {"(deneme)" if deneme else "gönderildi"}, {atlanan} elle bakılacak')
+
+
 if __name__ == '__main__':
     calis('--deneme' in sys.argv)
+    try:
+        ig_calis('--deneme' in sys.argv)
+    except Exception as e:
+        print('instagram cevap hatası (YouTube etkilenmez):', e)
