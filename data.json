@@ -1,8 +1,8 @@
 {
- "toplam_oy": 257,
+ "toplam_oy": 258,
  "youtube_oy": 218,
  "tiktok_oy": 4,
- "instagram_oy": 35,
+ "instagram_oy": 36,
  "oy_alan_il": 66,
  "lider": "Mardin",
  "ilk5": [
@@ -32,9 +32,9 @@
   },
   {
    "sira": 5,
-   "plaka": 31,
-   "il": "Hatay",
-   "oy": 8
+   "plaka": 42,
+   "il": "Konya",
+   "oy": 9
   }
  ],
  "iller": [
@@ -312,7 +312,7 @@
    "youtube": 7,
    "tiktok": 1,
    "instagram": 0,
-   "sira": 5
+   "sira": 6
   },
   {
    "plaka": 32,
@@ -406,11 +406,11 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 8,
+   "oy": 9,
    "youtube": 5,
    "tiktok": 0,
-   "instagram": 3,
-   "sira": 7
+   "instagram": 4,
+   "sira": 5
   },
   {
    "plaka": 43,
@@ -428,7 +428,7 @@
    "youtube": 7,
    "tiktok": 0,
    "instagram": 1,
-   "sira": 6
+   "sira": 7
   },
   {
    "plaka": 45,
@@ -1029,7 +1029,7 @@
  "bugun": {
   "gun": "2026-12-16",
   "gun_metin": "16.12.2026",
-  "toplam_oy": 38,
+  "toplam_oy": 39,
   "oy_alan_il": 26,
   "sampiyon": "Konya",
   "ilk5": [
@@ -1037,7 +1037,7 @@
     "sira": 1,
     "plaka": 42,
     "il": "Konya",
-    "oy": 4
+    "oy": 5
    },
    {
     "sira": 2,
@@ -1157,11 +1157,11 @@
     0
    ],
    "42": [
-    4,
+    5,
     1,
     0,
     1,
-    3
+    4
    ],
    "43": [
     1,
@@ -1248,7 +1248,7 @@
     2
    ]
   },
-  "yorum": "Bugün şu ana kadar Konya 4 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Konya 5 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Konya": {
     "adlar": [
@@ -1271,6 +1271,11 @@
       "ad": "@tograa_124",
       "p": "ig",
       "link": "https://www.instagram.com/tograa_124"
+     },
+     {
+      "ad": "@erennyasaa",
+      "p": "ig",
+      "link": "https://www.instagram.com/erennyasaa"
      }
     ],
     "fazla": 0
@@ -1578,8 +1583,8 @@
   "artis": 5
  },
  "gun": "2026-12-16",
- "guncelleme": "2026-12-16T12:17:32+03:00",
- "guncelleme_metin": "16.12.2026 12:17",
+ "guncelleme": "2026-12-16T12:28:11+03:00",
+ "guncelleme_metin": "16.12.2026 12:28",
  "yorum": "Mardin 14 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 15 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1629,6 +1634,11 @@
      "ad": "@tograa_124",
      "p": "ig",
      "link": "https://www.instagram.com/tograa_124"
+    },
+    {
+     "ad": "@erennyasaa",
+     "p": "ig",
+     "link": "https://www.instagram.com/erennyasaa"
     }
    ],
    "fazla": 0
