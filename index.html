@@ -71,6 +71,7 @@ header h1{margin:0;font-size:clamp(34px,6vw,64px);color:var(--yel);-webkit-text-
 .btn.yt{background:var(--red);color:#fff}
 .btn.tt{background:#111;color:#fff}
 .btn.ig{background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff}
+.btn.fb{background:#1877F2;color:#fff}
 .btn.y{background:var(--yel);color:var(--ink)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .how{padding:16px 18px;margin-top:18px;line-height:1.5;color:var(--txt)}
@@ -173,6 +174,7 @@ footer a{color:var(--mut)}
         <div class="cta abone">
           <a class="btn yt" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube'da abone ol</a>
           <a class="btn ig" href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">📸 Instagram'da takip et</a>
+          <a class="btn fb" href="https://www.facebook.com/1509286022266889" target="_blank" rel="noopener">👍 Facebook'ta takip et</a>
         </div>
       </div>
       <div class="card top5">
@@ -180,7 +182,7 @@ footer a{color:var(--mut)}
         <div id="top5"></div>
         <a id="bolum" class="btn yt" style="display:none;width:100%;margin-top:10px" target="_blank" rel="noopener"></a>
         <a id="rakip" class="btn y" style="display:none;width:100%;margin-top:10px" target="_blank" rel="noopener">🎁 Günün kutusu</a>
-        <div class="total" id="t5n">Toplam oy = YouTube + Instagram yorumları</div>
+        <div class="total" id="t5n">Toplam oy = YouTube + Instagram + Facebook yorumları</div>
       </div>
     </div>
   </div>
@@ -213,7 +215,7 @@ footer a{color:var(--mut)}
   <div class="card how">
     <h2 class="h">İlini nasıl öne çıkarırsın?</h2>
     <ol>
-      <li><b>İller Yarışıyor</b> videolarından birinin altına (YouTube ya da Instagram) <b>ilinin adını</b> yorum olarak yaz.</li>
+      <li><b>İller Yarışıyor</b> videolarından birinin altına (YouTube, Instagram ya da Facebook) <b>ilinin adını</b> yorum olarak yaz.</li>
       <li><b>Her gün yaz, her gün katkı ver:</b> her kişi her il için platform başına <b>günde 1 oy</b> ekler. Yarın yine yaz, ilin bir oy daha kazansın! Listede adının yanında toplam oyun yazar.</li>
       <li>Harita <b>her saat</b> güncellenir. Günün yıldızı her gece <b>00:00</b>'da belli olur; eşitlikte toplam oyu fazla olan il kazanır. En çok oy alan iller yeni bölümlerde yarışır.</li>
     </ol>
@@ -227,7 +229,7 @@ footer a{color:var(--mut)}
   <div class="alt-ic">
     <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
     <div><a href="./">Harita</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html#seriler">Seriler</a> · <a href="hakkinda.html#yayin-akisi">Yayın akışı</a> · <a href="hakkinda.html#oneri">Öneri</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a></div>
-    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/1509286022266889" target="_blank" rel="noopener">Facebook</a></div>
   </div>
   <div class="telif">© 2026 İller Yarışıyor · Harita sınırları: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> / © OpenStreetMap katkıcıları (CC BY-SA)</div>
 </footer>
@@ -289,7 +291,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
       bg.setAttribute('x',cx-w/2);bg.setAttribute('y',ly-hh/2);bg.setAttribute('width',w);bg.setAttribute('height',hh);bg.setAttribute('rx',hh/2);
       bg.setAttribute('fill',ld?'#FFD000':'#fff');bg.setAttribute('stroke',ld?'#fff':'#1E122E');bg.setAttribute('stroke-width',ld?'2.5':'2');c.insertBefore(bg,t)});
     document.getElementById('t5h').textContent=M.baslik;
-    document.getElementById('t5n').textContent=`${M.not}: ${M.toplam} oy (YouTube + Instagram)`;
+    document.getElementById('t5n').textContent=`${M.not}: ${M.toplam} oy (YouTube + Instagram + Facebook)`;
     document.getElementById('tot').textContent=mode==='gun'?`Bugün ${M.toplam} oy · ${M.renkli} il`:`${M.toplam} oy · ${M.renkli}/81 il renkli`;
     document.getElementById('top5').innerHTML=M.ilk5.length?M.ilk5.map(r=>`<div class="row h ${r.sira===1?'l1':''}" data-p="${r.plaka}">${r.sira===1?`<span class="badge">${M.etiket}</span>`:''}<span class="n">${r.sira}. ${esc(up(r.il))}</span><span class="v">${r.oy} oy</span></div>`).join(''):'<div class="row">Bugün henüz yazan yok, ilk sen ol!</div>';
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
