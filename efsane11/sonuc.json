@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T17:17:54+03:00",
- "guncelleme_metin": "16.12.2026 17:17",
+ "guncelleme": "2026-12-16T18:17:49+03:00",
+ "guncelleme_metin": "16.12.2026 18:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 36,
+   "toplam": 41,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 23,
+     "oy": 25,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -242,10 +242,20 @@
        "ad": "@kuzenfutbol123",
        "p": "yt",
        "link": "https://www.youtube.com/@kuzenfutbol123"
+      },
+      {
+       "ad": "@Robloxcutugra",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Robloxcutugra"
+      },
+      {
+       "ad": "@cabirmaqsudov",
+       "p": "yt",
+       "link": "https://www.youtube.com/@cabirmaqsudov"
       }
      ],
      "gunluk": {
-      "2026-12-16": 23
+      "2026-12-16": 25
      }
     },
     {
@@ -300,7 +310,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 8,
+     "oy": 10,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -341,18 +351,36 @@
        "ad": "@İftiharŞen-k7u",
        "p": "yt",
        "link": "https://www.youtube.com/@İftiharŞen-k7u"
+      },
+      {
+       "ad": "@PoyrazKaya-t2v",
+       "p": "yt",
+       "link": "https://www.youtube.com/@PoyrazKaya-t2v"
+      },
+      {
+       "ad": "@yunusduman-z2s",
+       "p": "yt",
+       "link": "https://www.youtube.com/@yunusduman-z2s"
       }
      ],
      "gunluk": {
-      "2026-12-16": 8
+      "2026-12-16": 10
      }
     },
     {
      "no": 6,
      "ad": "Mert Günok",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@tRaktörtekeriRL",
+       "p": "yt",
+       "link": "https://www.youtube.com/@tRaktörtekeriRL"
+      }
+     ],
+     "gunluk": {
+      "2026-12-16": 1
+     }
     },
     {
      "no": 7,
@@ -385,11 +413,12 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 36,
+     "toplam": 41,
      "oy": {
-      "1": 23,
+      "1": 25,
       "2": 5,
-      "5": 8
+      "5": 10,
+      "6": 1
      },
      "adlar": {
       "1": [
@@ -507,6 +536,16 @@
         "ad": "@kuzenfutbol123",
         "p": "yt",
         "link": "https://www.youtube.com/@kuzenfutbol123"
+       },
+       {
+        "ad": "@Robloxcutugra",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Robloxcutugra"
+       },
+       {
+        "ad": "@cabirmaqsudov",
+        "p": "yt",
+        "link": "https://www.youtube.com/@cabirmaqsudov"
        }
       ],
       "2": [
@@ -576,6 +615,23 @@
         "ad": "@İftiharŞen-k7u",
         "p": "yt",
         "link": "https://www.youtube.com/@İftiharŞen-k7u"
+       },
+       {
+        "ad": "@PoyrazKaya-t2v",
+        "p": "yt",
+        "link": "https://www.youtube.com/@PoyrazKaya-t2v"
+       },
+       {
+        "ad": "@yunusduman-z2s",
+        "p": "yt",
+        "link": "https://www.youtube.com/@yunusduman-z2s"
+       }
+      ],
+      "6": [
+       {
+        "ad": "@tRaktörtekeriRL",
+        "p": "yt",
+        "link": "https://www.youtube.com/@tRaktörtekeriRL"
        }
       ]
      }
@@ -585,12 +641,12 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 23
+     "oy": 25
     },
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 8
+     "oy": 10
     },
     {
      "no": 2,
