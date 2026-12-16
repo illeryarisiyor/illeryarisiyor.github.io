@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T08:29:38+03:00",
- "guncelleme_metin": "16.12.2026 08:29",
+ "guncelleme": "2026-12-16T08:34:34+03:00",
+ "guncelleme_metin": "16.12.2026 08:34",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,20 +121,41 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 4,
+   "toplam": 5,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 4,
+     "oy": 5,
      "adlar": [
-      "YusufAltinisik-b4s",
-      "MustafaSoğukpınar-q3u",
-      "nimetdemir3994",
-      "yusuf_y3tr"
+      {
+       "ad": "@YusufAltinisik-b4s",
+       "p": "yt",
+       "link": "https://www.youtube.com/@YusufAltinisik-b4s"
+      },
+      {
+       "ad": "@MustafaSoğukpınar-q3u",
+       "p": "yt",
+       "link": "https://www.youtube.com/@MustafaSoğukpınar-q3u"
+      },
+      {
+       "ad": "@nimetdemir3994",
+       "p": "yt",
+       "link": "https://www.youtube.com/@nimetdemir3994"
+      },
+      {
+       "ad": "@yusuf_y3tr",
+       "p": "ig",
+       "link": "https://www.instagram.com/yusuf_y3tr"
+      },
+      {
+       "ad": "@beratinho107",
+       "p": "ig",
+       "link": "https://www.instagram.com/beratinho107"
+      }
      ],
      "gunluk": {
-      "2026-12-16": 4
+      "2026-12-16": 5
      }
     },
     {
@@ -205,7 +226,7 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 4
+     "oy": 5
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
