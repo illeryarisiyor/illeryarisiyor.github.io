@@ -1,0 +1,29 @@
+{
+ "olculdu": "2026-12-16T20:33",
+ "bugun_oy": 95,
+ "dun_oy": 57,
+ "bugun_platform": {
+  "youtube": 50,
+  "instagram": 39,
+  "efsane": 6
+ },
+ "en_yogun_saat": [
+  "2026-12-15T15",
+  19
+ ],
+ "son7gun": {
+  "2026-12-10": 23,
+  "2026-12-11": 11,
+  "2026-12-12": 70,
+  "2026-12-13": 50,
+  "2026-12-14": 57,
+  "2026-12-15": 57,
+  "2026-12-16": 95
+ },
+ "youtube_kota_bugun": 0,
+ "youtube_kota_yuzde": 0,
+ "data_json_kb": 73,
+ "hatalar": [],
+ "elle_bekleyen": 0,
+ "riskler": []
+}

@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guncelle as G  # noqa: E402
+import kota as K  # noqa: E402
 import efsane11 as E  # noqa: E402
 
 KANAL = G.KANAL
@@ -52,6 +53,7 @@ def token():
 
 
 def yt(tok, yol, govde=None, **p):
+    K.ekle(50 if govde else 1)   # cevap yazmak 50, okumak 1 birim
     url = f'https://www.googleapis.com/youtube/v3/{yol}?' + urllib.parse.urlencode(p)
     req = urllib.request.Request(url, data=json.dumps(govde).encode() if govde else None,
                                  headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'})
@@ -405,3 +407,4 @@ if __name__ == '__main__':
         fb_calis('--deneme' in sys.argv)
     except Exception as e:
         print('facebook cevap hatası (YouTube/Instagram etkilenmez):', e)
+    K.yaz()

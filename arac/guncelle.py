@@ -18,7 +18,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # başka klasörden yüklense de (bulusuyor, kutu) efsane11 bulunsun
-import efsane11  # noqa: E402  Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
+import efsane11  # noqa: E402
+import kota  # noqa: E402  YouTube kota sayacı (izleme)  Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
 
 K = Path(__file__).resolve().parent.parent          # site kökü
 O = K / 'oylar'
@@ -114,6 +115,7 @@ def yaz(f, rows):
 
 # ---------------- YouTube Data API ----------------
 def api(yol, **p):
+    kota.ekle(1)   # okuma: 1 birim
     p['key'] = os.environ['YT_API_KEY']
     with urllib.request.urlopen(f'https://www.googleapis.com/youtube/v3/{yol}?' + urllib.parse.urlencode(p), timeout=30) as r:
         return json.loads(r.read().decode())
@@ -643,6 +645,7 @@ if __name__ == '__main__':
             fb_cek()
         except Exception as e:
             print('facebook okuma hatası (harita etkilenmez):', e)
+        kota.yaz()
     if '--sadece-kazananlar' in sys.argv:
         kazananlar_yaz()
     else:
