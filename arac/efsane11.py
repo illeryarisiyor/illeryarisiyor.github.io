@@ -27,7 +27,7 @@ O = K / 'oylar'
 E = K / 'efsane11'
 TZ = datetime.timezone(datetime.timedelta(hours=3))
 HAM = O / 'efsane11-yt.csv'
-ALAN = ['cid', 'video', 'hafta', 'no', 'kisi', 'ad', 'zaman', 'p']   # p: yt / ig (platform)
+ALAN = ['cid', 'video', 'hafta', 'no', 'kisi', 'ad', 'zaman', 'p', 'link']   # p: yt / ig / fb; link: Facebook'ta yorumun adresi
 KEYCAP = {'🔟': ' 10 '}
 KEYCAP.update({f'{i}️⃣': f' {i} ' for i in range(10)})
 KEYCAP.update({f'{i}⃣': f' {i} ' for i in range(10)})
@@ -110,7 +110,7 @@ def kaydet(yeni):
             continue
         eski[y['cid']] = {'cid': y['cid'], 'video': y['video'], 'hafta': h['hafta'], 'no': no,
                           'kisi': y['kisi'], 'ad': y['ad'], 'zaman': y['zaman'],
-                          'p': y.get('p') or ('ig' if str(y['cid']).startswith('ig') else 'yt')}
+                          'p': y.get('p') or _platform(y), 'link': y.get('link', '')}
         n += 1
     O.mkdir(exist_ok=True)
     with open(HAM, 'w', encoding='utf-8', newline='') as f:
@@ -157,7 +157,8 @@ def hafta_hesapla(h, rows, gizli):
 
 
 def _platform(r):
-    return r.get('p') or ('ig' if str(r.get('cid', '')).startswith('ig') else 'yt')
+    c = str(r.get('cid', ''))
+    return r.get('p') or ('ig' if c.startswith('ig') else 'fb' if c.startswith('fb') else 'yt')
 
 
 def _adlar(rs, gizli):
@@ -167,9 +168,12 @@ def _adlar(rs, gizli):
         if r['kisi'] in gizli or not r.get('ad'):
             continue
         p, ad = _platform(r), r['ad'].lstrip('@')
-        if (p, ad) in gor:
+        if (p, r['kisi']) in gor:
             continue
-        gor.add((p, ad))
+        gor.add((p, r['kisi']))
+        if p == 'fb':   # Facebook kullanıcı adı vermez: ad soyad + yorumun linki
+            out.append({'ad': r['ad'], 'p': p, 'link': r.get('link') or 'https://www.facebook.com/'})
+            continue
         link = f'https://www.instagram.com/{ad}' if p == 'ig' else f'https://www.youtube.com/@{ad}'
         out.append({'ad': '@' + ad, 'p': p, 'link': link})
     return out

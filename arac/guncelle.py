@@ -227,6 +227,87 @@ def ig_cek():
     print(f'instagram: {len(medya)} reels, {len(yeni)} il eşleşmesi, efsane11 {len(efs)} yorum / {n} yeni oy')
 
 
+def fb_cek():
+    """Facebook sayfası "İller Yarışıyor" Reels/video yorumları (cihan 16 Ara: Facebook'ta da yayınlayalım).
+    Instagram'la aynı kurallar: il yazan -> harita oyu (platform 'facebook'); açıklamasında Efsane 11 geçen video -> Efsane sandığı.
+    Anahtar: Instagram'la aynı sayfa anahtarı (FB_TOKEN ya da IG_TOKEN). Güvenlik: sayfanın bağlı Instagram'ı IG_ID değilse okumaz.
+    Gereken sayfa izinleri: pages_read_engagement + pages_read_user_content (yorum yazanın adı için). İzin yoksa yorumlar atlanır.
+    Facebook kullanıcı adı/profil linki vermez: listede ad soyad görünür, link yorumun kendisine gider."""
+    tok, igid = os.environ.get('FB_TOKEN') or os.environ.get('IG_TOKEN'), os.environ.get('IG_ID')
+    if not tok:
+        print('FB anahtarı yok: Facebook okuması atlandı'); return
+    G_ = 'https://graph.facebook.com/v22.0/'
+    def g(yol, **p):
+        p['access_token'] = tok
+        return json.loads(urllib.request.urlopen(G_ + yol + '?' + urllib.parse.urlencode(p), timeout=60).read())
+    me = g('me', fields='id,name,instagram_business_account')
+    if igid and (me.get('instagram_business_account') or {}).get('id') != igid:
+        print('YANLIŞ SAYFA, Facebook okuması yapılmadı'); return
+    sayfa = me['id']
+    vids, gor = [], set()
+    for yol in (f'{sayfa}/video_reels', f'{sayfa}/videos'):
+        try:
+            for v in g(yol, fields='id,description,created_time', limit=50).get('data', []):
+                if v['id'] not in gor:
+                    gor.add(v['id']); vids.append(v)
+        except Exception as e:
+            print('facebook', yol.split('/')[-1], 'okunamadı:', str(e)[:150])
+    yeni, adlar, efs, izinsiz = [], [], [], 0
+    for v in vids:
+        ef = efsane11.efsane_mi((v.get('description') or '').split('\n')[0])
+        try:
+            r = g(f"{v['id']}/comments", filter='toplevel', limit=100,
+                  fields='id,message,created_time,permalink_url,from{id,name},comments{id,message,created_time,permalink_url,from{id,name}}')
+        except Exception as e:
+            print('facebook yorumlar okunamadı:', str(e)[:150]); continue
+        ys = []
+        for c in r.get('data', []):
+            ys.append(c); ys += (c.get('comments') or {}).get('data', [])
+        for c in ys:
+            fr = c.get('from') or {}
+            if not fr.get('id'):
+                izinsiz += 1; continue
+            if fr['id'] == sayfa:
+                continue
+            ad, k = (fr.get('name') or '').strip(), ozet('fb:' + fr['id'])
+            t = datetime.datetime.strptime(c['created_time'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ).strftime('%Y-%m-%dT%H:%M:%S')
+            link = c.get('permalink_url') or f"https://www.facebook.com/{v['id']}"
+            if ef:
+                efs.append({'cid': 'fb' + c['id'], 'video': 'fb' + v['id'], 'kisi': k, 'ad': ad, 'p': 'fb', 'link': link, 'zaman': t,
+                            'metin': c.get('message') or ''})
+                continue
+            for il in iller_bul_esnek(c.get('message') or '')[0]:
+                yeni.append({'platform': 'facebook', 'il': il, 'kisi': k, 'zaman': t})
+                adlar.append({'il': il, 'ad': ad, 'p': 'fb', 'k': k, 'link': link})
+    yaz(O / 'fb-api.csv', birlestir(oku(O / 'fb-api.csv') + yeni))
+    ad_ekle(adlar)
+    try:
+        n = efsane11.kaydet(efs)
+    except Exception as e:
+        n = f'hata {e}'
+    print(f'facebook: {len(vids)} video, {len(yeni)} il eşleşmesi, efsane11 {len(efs)} yorum / {n} yeni oy'
+          + (f', {izinsiz} yorumda yazan bilgisi yok (pages_read_user_content izni gerekli)' if izinsiz else ''))
+
+
+PLATFORM = {'tiktok': 'tt', 'instagram': 'ig', 'facebook': 'fb'}
+
+
+def pk(platform):
+    return PLATFORM.get((platform or '').strip().lower(), 'yt')
+
+
+def gorunen(x):
+    """Sitede görünen ad: YouTube/Instagram/TikTok '@kullanıcı', Facebook ad soyad."""
+    return x['ad'] if x['p'] == 'fb' else '@' + x['ad']
+
+
+def profil(x):
+    if x.get('link'):
+        return x['link']
+    return {'tt': 'https://www.tiktok.com/@', 'ig': 'https://www.instagram.com/',
+            'fb': 'https://www.facebook.com/'}.get(x['p'], 'https://www.youtube.com/@') + x['ad']
+
+
 # ---------------- hesap ----------------
 GUNLUK_OY = '2026-12-13'  # bu günden itibaren aynı kişi her yeni gün ilini yazarak bir oy daha ekler
 
@@ -251,15 +332,15 @@ def birlestir(rows):
 def hesapla(rows, gun=None, toplam=None):
     if gun:
         rows = [r for r in rows if r.get('zaman', '')[:10] == gun]
-    yt, tt, ig, zaman = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(list)
-    for r in rows:   # 16 Ara: TikTok bırakıldı (eski 4 oy sayılır), Instagram ayrı sayılır
+    yt, tt, ig, fb, zaman = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(list)
+    for r in rows:   # 16 Ara: TikTok bırakıldı (eski 4 oy sayılır), Instagram ve Facebook ayrı sayılır
         pl = r['platform'].strip().lower()
-        (tt if pl == 'tiktok' else ig if pl == 'instagram' else yt)[r['il']] += 1
+        (tt if pl == 'tiktok' else ig if pl == 'instagram' else fb if pl == 'facebook' else yt)[r['il']] += 1
         zaman[r['il']].append(r.get('zaman', ''))
     iller = []
     for p, il in enumerate(ILLER, 1):
-        n = yt[il] + tt[il] + ig[il]
-        iller.append({'plaka': p, 'il': il, 'oy': n, 'youtube': yt[il], 'tiktok': tt[il], 'instagram': ig[il],
+        n = yt[il] + tt[il] + ig[il] + fb[il]
+        iller.append({'plaka': p, 'il': il, 'oy': n, 'youtube': yt[il], 'tiktok': tt[il], 'instagram': ig[il], 'facebook': fb[il],
                       '_u': sorted(zaman[il])[n - 1] if n else ''})
     # eşitlikte: (günlük hesapta) TOPLAM oyu fazla olan il (sahibin kuralı, 12 Ara), o da eşitse o sayıya önce ulaşan
     t = toplam or {}
@@ -269,7 +350,8 @@ def hesapla(rows, gun=None, toplam=None):
     for x in iller:
         x.pop('_u')
     return {'toplam_oy': sum(x['oy'] for x in iller), 'youtube_oy': sum(x['youtube'] for x in iller),
-            'tiktok_oy': sum(x['tiktok'] for x in iller), 'instagram_oy': sum(x['instagram'] for x in iller), 'oy_alan_il': len(sirali),
+            'tiktok_oy': sum(x['tiktok'] for x in iller), 'instagram_oy': sum(x['instagram'] for x in iller),
+            'facebook_oy': sum(x['facebook'] for x in iller), 'oy_alan_il': len(sirali),
             'lider': sirali[0]['il'] if sirali else None,
             'ilk5': [{'sira': x['sira'], 'plaka': x['plaka'], 'il': x['il'], 'oy': x['oy']} for x in sirali[:5]],
             'iller': iller}
@@ -292,11 +374,14 @@ def ad_ekle(yeni):
     d = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
     g = gizli()
     for x in yeni:
-        if ozet(x['ad']) in g:
+        if ozet(x['ad']) in g or (x.get('k') and x['k'] in g):
             continue
         lst = d.setdefault(x['il'], [])
-        if not any(y['ad'].lower() == x['ad'].lower() and y['p'] == x['p'] for y in lst):
-            lst.append({'ad': x['ad'], 'p': x['p']})
+        ayni = [y for y in lst if y['p'] == x['p'] and ((y.get('k') or ozet(y['ad'])) == (x.get('k') or ozet(x['ad'])))]
+        if not ayni:
+            lst.append({'ad': x['ad'], 'p': x['p'], **({'k': x['k']} if x.get('k') else {}), **({'link': x['link']} if x.get('link') else {})})
+        elif x.get('link'):
+            ayni[0]['link'], ayni[0]['ad'] = x['link'], x['ad']
     f.write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding='utf-8')
 
 
@@ -304,13 +389,14 @@ def isteyenler(rows, hepsi=True):
     """İl -> adlar; her ad bir kez, 'oy' = o ile verdiği oy (1'den fazlaysa yazılır, site '(2 oy)' gösterir; cihan, 13 Ara).
     hepsi=False: yalnızca rows içinde oyu olanlar (Bugün sekmesi: sadece bugün yazanlar)."""
     g = gizli()
-    say = Counter(({'tiktok': 'tt', 'instagram': 'ig'}.get(r['platform'].strip().lower(), 'yt'), r['il'].strip(), r['kisi'].strip()) for r in rows)
+    say = Counter((pk(r['platform']), r['il'].strip(), r['kisi'].strip()) for r in rows)
     d = json.loads((O / 'adlar.json').read_text(encoding='utf-8')) if (O / 'adlar.json').exists() else {}
     out = {}
     for il, lst in d.items():
-        v = [{'ad': '@' + x['ad'], 'p': x['p'], 'link': (f"https://www.tiktok.com/@{x['ad']}" if x['p'] == 'tt' else f"https://www.instagram.com/{x['ad']}" if x['p'] == 'ig' else f"https://www.youtube.com/@{x['ad']}"),
-              **({'oy': n} if (n := say[(x['p'], il, ozet(x['ad']))]) > 1 else {})}
-             for x in lst if ozet(x['ad']) not in g and (hepsi or (x['p'], il, ozet(x['ad'])) in say)]
+        v = [{'ad': gorunen(x), 'p': x['p'], 'link': profil(x),
+              **({'oy': n} if (n := say[(x['p'], il, x.get('k') or ozet(x['ad']))]) > 1 else {})}
+             for x in lst if ozet(x['ad']) not in g and (x.get('k') or '') not in g
+             and (hepsi or (x['p'], il, x.get('k') or ozet(x['ad'])) in say)]
         if v:
             out[il] = {'adlar': v, 'fazla': 0}
     return out
@@ -321,10 +407,10 @@ def destekciler(rows, n=10):
     1 gün). Eşitlikte toplam oyu çok olan, sonra o sayıya önce ulaşan. Gizlenecek adlar listelenmez."""
     g = gizli()
     d = json.loads((O / 'adlar.json').read_text(encoding='utf-8')) if (O / 'adlar.json').exists() else {}
-    ad = {(x['p'], ozet(x['ad'])): x['ad'] for l in d.values() for x in l}
+    ad = {(x['p'], x.get('k') or ozet(x['ad'])): x for l in d.values() for x in l}
     K_ = defaultdict(list)
     for r in rows:
-        k = ({'tiktok': 'tt', 'instagram': 'ig'}.get(r['platform'].strip().lower(), 'yt'), r['kisi'].strip())
+        k = (pk(r['platform']), r['kisi'].strip())
         if k in ad and k[1] not in g:
             K_[k].append(r)
     out = []
@@ -334,8 +420,8 @@ def destekciler(rows, n=10):
             z = r.get('zaman', ''); ilk[z[:10]] = min(z, ilk.get(z[:10], z))
         il = Counter(r['il'] for r in sorted(rs, key=lambda r: r.get('zaman', '')))
         out.append(((-len(ilk), -len(rs), max(ilk.values())), {
-            'ad': '@' + ad[k], 'p': k[0], 'gun': len(ilk), 'oy': len(rs), 'il': [x for x, _ in il.most_common(3)],
-            'link': {'tt': 'https://www.tiktok.com/@', 'ig': 'https://www.instagram.com/'}.get(k[0], 'https://www.youtube.com/@') + ad[k]}))
+            'ad': gorunen(ad[k]), 'p': k[0], 'gun': len(ilk), 'oy': len(rs), 'il': [x for x, _ in il.most_common(3)],
+            'link': profil(ad[k])}))
     return [x for _, x in sorted(out, key=lambda t: t[0])[:n]]
 
 
@@ -495,20 +581,20 @@ def kazananlar_yaz():
 def guncelle():
     now = datetime.datetime.now(TZ)
     gun = now.strftime('%Y-%m-%d')
-    rows = birlestir(oku(O / 'pc.csv') + oku(O / 'yt-api.csv') + oku(O / 'ig-api.csv'))
+    rows = birlestir(oku(O / 'pc.csv') + oku(O / 'yt-api.csv') + oku(O / 'ig-api.csv') + oku(O / 'fb-api.csv'))
     v = hesapla(rows)
     dun = (now.date() - datetime.timedelta(days=1)).isoformat()
     g = hesapla(rows, dun, toplam={x['il']: x['oy'] for x in v['iller']})
     elle_sec(g, dun)
     v['gunluk'] = {'gun': dun, 'gun_metin': datetime.date.fromisoformat(dun).strftime('%d.%m.%Y'),
                    'toplam_oy': g['toplam_oy'], 'oy_alan_il': g['oy_alan_il'], 'sampiyon': g['lider'], 'ilk5': g['ilk5'],
-                   'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira'), x.get('instagram', 0)] for x in g['iller'] if x['oy']}}
+                   'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira'), x.get('instagram', 0), x.get('facebook', 0)] for x in g['iller'] if x['oy']}}
     v['gunluk']['yorum'] = gun_yorumu(v['gunluk'], now)
     # BUGÜN (canlı): sahibin isteği 12 Ara - "Günün yıldızı" sekmesi bugünün 00:00'dan beri gelen oylarını gösterir
     b = hesapla(rows, gun, toplam={x['il']: x['oy'] for x in v['iller']})
     v['bugun'] = {'gun': gun, 'gun_metin': now.strftime('%d.%m.%Y'), 'toplam_oy': b['toplam_oy'], 'oy_alan_il': b['oy_alan_il'],
                   'sampiyon': b['lider'], 'ilk5': b['ilk5'],
-                  'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira'), x.get('instagram', 0)] for x in b['iller'] if x['oy']}}
+                  'oylar': {x['plaka']: [x['oy'], x['youtube'], x['tiktok'], x.get('sira'), x.get('instagram', 0), x.get('facebook', 0)] for x in b['iller'] if x['oy']}}
     v['bugun']['yorum'] = bugun_yorumu(v['bugun'])
     v['bugun']['isteyenler'] = isteyenler([r for r in rows if r.get('zaman', '')[:10] == gun], hepsi=False)
     sampiyon_kaydet(v['gunluk'])
@@ -553,6 +639,10 @@ if __name__ == '__main__':
             ig_cek()
         except Exception as e:
             print('instagram okuma hatası (harita etkilenmez):', e)
+        try:
+            fb_cek()
+        except Exception as e:
+            print('facebook okuma hatası (harita etkilenmez):', e)
     if '--sadece-kazananlar' in sys.argv:
         kazananlar_yaz()
     else:

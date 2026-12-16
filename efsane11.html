@@ -179,7 +179,7 @@ function adlar(h,no){
   const a=h.adaylar[no-1],k=document.getElementById('adlar');
   document.querySelectorAll('.sandik').forEach(b=>b.classList.toggle('sec',+b.dataset.no===no));
   k.className='on';
-  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':'▶'} ${esc(x.ad)} <small>${x.p==='ig'?'Instagram':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa henüz oy yok. İlk oyu sen ver!</div>`);
+  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa henüz oy yok. İlk oyu sen ver!</div>`);
 }
 fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;const a=d.aktif?hafta(d.aktif):null;
