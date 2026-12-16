@@ -296,11 +296,16 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     document.getElementById('top5').innerHTML=M.ilk5.length?M.ilk5.map(r=>`<div class="row h ${r.sira===1?'l1':''}" data-p="${r.plaka}">${r.sira===1?`<span class="badge">${M.etiket}</span>`:''}<span class="n">${r.sira}. ${esc(up(r.il))}</span><span class="v">${r.oy} oy</span></div>`).join(''):'<div class="row">Bugün henüz yazan yok, ilk sen ol!</div>';
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
     document.getElementById('yorum').textContent=(mode==='gun'&&gl&&gl.yorum)?gl.yorum:(d.yorum||'');
+    champ();
     if(sel)show(sel);}
+  function champ(){const sp=document.getElementById('sampiyon');let h='';
+    if(mode==='gun'&&gl){h=gl.sampiyon?`⭐ Bugün şu an önde: <b>${esc(gl.sampiyon)}</b> (${gl.ilk5[0].oy} oy) · bugünün yıldızı gece 00:00'da belli olur`:'⭐ Bugün henüz yazan yok, <b>ilk sen ol!</b> İlini yorumlara yaz, bugünün yıldızı sen ol.';const dn=d.gunluk;if(dn&&dn.sampiyon)h+=`<span class="dun">Dünün yıldızı (${esc(dn.gun_metin)}): <b>${esc(dn.sampiyon)}</b></span>`}
+    else if(d.ilk5&&d.ilk5[0]){const l=d.ilk5[0];h=`👑 Tüm zamanların lideri: <b>${esc(l.il)}</b> (${l.oy} oy) · tacı korumak için ilini yorumlara yaz`}
+    sp.innerHTML=h;sp.style.display=h?'block':'none'}
   const tabs=document.getElementById('tabs');
   if(gl){tabs.innerHTML=`<button class="tab h" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h" data-m="gun">⭐ Günün yıldızı · Bugün</button>`;
     tabs.onclick=e=>{const b=e.target.closest('.tab');if(b){mode=b.dataset.m;paint();const l=V[mode].ilk5[0];if(l)konfeti(paths[l.plaka])}};
-    const sp=document.getElementById('sampiyon');sp.innerHTML=gl.sampiyon?`⭐ Bugün şu an önde: <b>${esc(gl.sampiyon)}</b> (${gl.ilk5[0].oy} oy) · bugünün yıldızı gece 00:00'da belli olur`:'⭐ Bugün henüz yazan yok, <b>ilk sen ol!</b> İlini yorumlara yaz, bugünün yıldızı sen ol.';const dn=d.gunluk;if(dn&&dn.sampiyon)sp.innerHTML+=`<span class="dun">Dünün yıldızı (${esc(dn.gun_metin)}): <b>${esc(dn.sampiyon)}</b></span>`;sp.style.display='block'}
+}
   if(d.lider_video){const a=document.getElementById('rakip');a.href=d.lider_video.url;a.style.display='flex';a.title='Hamiyet Teyze kutuyu açıyor';}
   if(d.bugun_bolum){const a=document.getElementById('bolum'),T=new Date(d.bugun_bolum.zaman).getTime();a.style.display='flex';
     const tik=()=>{const k=T-Date.now();if(k<=0){a.href=d.bugun_bolum.url||'https://www.youtube.com/@illeryarisiyor/'+(d.bugun_bolum.zaman.slice(11,13)==='17'?'videos':'shorts');a.textContent='▶ Bugünün yeni bölümü yayında, izle!';a.classList.remove('pasif');return}
