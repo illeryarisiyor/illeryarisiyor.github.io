@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T23:17:46+03:00",
- "guncelleme_metin": "16.12.2026 23:17",
+ "guncelleme": "2026-12-17T00:17:55+03:00",
+ "guncelleme_metin": "17.12.2026 00:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 81,
+   "toplam": 82,
    "adaylar": [
     {
      "no": 1,
@@ -588,9 +588,17 @@
     {
      "no": 7,
      "ad": "Altay Bayındır",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@Alperentürker-8hw",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Alperentürker-8hw"
+      }
+     ],
+     "gunluk": {
+      "2026-12-16": 1
+     }
     },
     {
      "no": 8,
@@ -616,13 +624,14 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 81,
+     "toplam": 82,
      "oy": {
       "1": 50,
       "2": 12,
       "4": 1,
       "5": 16,
-      "6": 2
+      "6": 2,
+      "7": 1
      },
      "adlar": {
       "1": [
@@ -1038,6 +1047,13 @@
         "ad": "@BEŞİKTAŞ-n3ı",
         "p": "yt",
         "link": "https://www.youtube.com/@BEŞİKTAŞ-n3ı"
+       }
+      ],
+      "7": [
+       {
+        "ad": "@Alperentürker-8hw",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Alperentürker-8hw"
        }
       ]
      }
