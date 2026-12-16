@@ -140,7 +140,7 @@ def yt_cek():
             return
         t = datetime.datetime.fromisoformat(sn['publishedAt'].replace('Z', '+00:00')).astimezone(TZ).strftime('%Y-%m-%dT%H:%M:%S')
         if v in efs:
-            efs_yeni.append({'cid': cid, 'video': v, 'kisi': ozet(ad), 'ad': ad.lstrip('@'), 'zaman': t,
+            efs_yeni.append({'cid': cid, 'video': v, 'kisi': ozet(ad), 'ad': ad.lstrip('@'), 'p': 'yt', 'zaman': t,
                              'metin': sn.get('textOriginal') or sn.get('textDisplay') or ''})
             return
         for il in iller_bul_esnek(sn.get('textOriginal') or sn.get('textDisplay') or '')[0]:
@@ -212,7 +212,7 @@ def ig_cek():
                 continue
             t = datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ).strftime('%Y-%m-%dT%H:%M:%S')
             if ef:
-                efs.append({'cid': 'ig' + c['id'], 'video': 'ig' + m['id'], 'kisi': ozet(ad), 'ad': ad, 'zaman': t, 'metin': c.get('text') or ''})
+                efs.append({'cid': 'ig' + c['id'], 'video': 'ig' + m['id'], 'kisi': ozet(ad), 'ad': ad, 'p': 'ig', 'zaman': t, 'metin': c.get('text') or ''})
                 continue
             for il in iller_bul_esnek(c.get('text') or '')[0]:
                 yeni.append({'platform': 'instagram', 'il': il, 'kisi': ozet(ad), 'zaman': t})
