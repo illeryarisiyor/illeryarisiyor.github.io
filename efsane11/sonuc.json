@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T08:36:01+03:00",
- "guncelleme_metin": "16.12.2026 08:36",
+ "guncelleme": "2026-12-16T09:17:51+03:00",
+ "guncelleme_metin": "16.12.2026 09:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 6,
+   "toplam": 18,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 6,
+     "oy": 16,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -157,10 +157,60 @@
        "ad": "@beratt.inozu",
        "p": "ig",
        "link": "https://www.instagram.com/beratt.inozu"
+      },
+      {
+       "ad": "@bateristberk",
+       "p": "ig",
+       "link": "https://www.instagram.com/bateristberk"
+      },
+      {
+       "ad": "@akin.cemall",
+       "p": "ig",
+       "link": "https://www.instagram.com/akin.cemall"
+      },
+      {
+       "ad": "@ahmet_cihan_g",
+       "p": "ig",
+       "link": "https://www.instagram.com/ahmet_cihan_g"
+      },
+      {
+       "ad": "@emir.akin61",
+       "p": "ig",
+       "link": "https://www.instagram.com/emir.akin61"
+      },
+      {
+       "ad": "@HüseyinDuran-u8q",
+       "p": "yt",
+       "link": "https://www.youtube.com/@HüseyinDuran-u8q"
+      },
+      {
+       "ad": "@demir_kaan4161",
+       "p": "ig",
+       "link": "https://www.instagram.com/demir_kaan4161"
+      },
+      {
+       "ad": "@yagizmcc",
+       "p": "ig",
+       "link": "https://www.instagram.com/yagizmcc"
+      },
+      {
+       "ad": "@akgunlu_kadir1903",
+       "p": "ig",
+       "link": "https://www.instagram.com/akgunlu_kadir1903"
+      },
+      {
+       "ad": "@er_demaltun6674",
+       "p": "ig",
+       "link": "https://www.instagram.com/er_demaltun6674"
+      },
+      {
+       "ad": "@SELİMGS195",
+       "p": "yt",
+       "link": "https://www.youtube.com/@SELİMGS195"
       }
      ],
      "gunluk": {
-      "2026-12-16": 6
+      "2026-12-16": 16
      }
     },
     {
@@ -187,9 +237,22 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 2,
+     "adlar": [
+      {
+       "ad": "@buseredzheb2014",
+       "p": "ig",
+       "link": "https://www.instagram.com/buseredzheb2014"
+      },
+      {
+       "ad": "@TalatDemirbaş-r1w",
+       "p": "yt",
+       "link": "https://www.youtube.com/@TalatDemirbaş-r1w"
+      }
+     ],
+     "gunluk": {
+      "2026-12-16": 2
+     }
     },
     {
      "no": 6,
@@ -229,9 +292,10 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 6,
+     "toplam": 18,
      "oy": {
-      "1": 6
+      "1": 16,
+      "5": 2
      },
      "adlar": {
       "1": [
@@ -264,6 +328,68 @@
         "ad": "@beratt.inozu",
         "p": "ig",
         "link": "https://www.instagram.com/beratt.inozu"
+       },
+       {
+        "ad": "@bateristberk",
+        "p": "ig",
+        "link": "https://www.instagram.com/bateristberk"
+       },
+       {
+        "ad": "@akin.cemall",
+        "p": "ig",
+        "link": "https://www.instagram.com/akin.cemall"
+       },
+       {
+        "ad": "@ahmet_cihan_g",
+        "p": "ig",
+        "link": "https://www.instagram.com/ahmet_cihan_g"
+       },
+       {
+        "ad": "@emir.akin61",
+        "p": "ig",
+        "link": "https://www.instagram.com/emir.akin61"
+       },
+       {
+        "ad": "@HüseyinDuran-u8q",
+        "p": "yt",
+        "link": "https://www.youtube.com/@HüseyinDuran-u8q"
+       },
+       {
+        "ad": "@demir_kaan4161",
+        "p": "ig",
+        "link": "https://www.instagram.com/demir_kaan4161"
+       },
+       {
+        "ad": "@yagizmcc",
+        "p": "ig",
+        "link": "https://www.instagram.com/yagizmcc"
+       },
+       {
+        "ad": "@akgunlu_kadir1903",
+        "p": "ig",
+        "link": "https://www.instagram.com/akgunlu_kadir1903"
+       },
+       {
+        "ad": "@er_demaltun6674",
+        "p": "ig",
+        "link": "https://www.instagram.com/er_demaltun6674"
+       },
+       {
+        "ad": "@SELİMGS195",
+        "p": "yt",
+        "link": "https://www.youtube.com/@SELİMGS195"
+       }
+      ],
+      "5": [
+       {
+        "ad": "@buseredzheb2014",
+        "p": "ig",
+        "link": "https://www.instagram.com/buseredzheb2014"
+       },
+       {
+        "ad": "@TalatDemirbaş-r1w",
+        "p": "yt",
+        "link": "https://www.youtube.com/@TalatDemirbaş-r1w"
        }
       ]
      }
@@ -273,7 +399,12 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 6
+     "oy": 16
+    },
+    {
+     "no": 5,
+     "ad": "Uğurcan Çakır",
+     "oy": 2
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
