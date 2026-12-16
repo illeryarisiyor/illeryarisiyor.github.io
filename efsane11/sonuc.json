@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T19:17:44+03:00",
- "guncelleme_metin": "16.12.2026 19:17",
+ "guncelleme": "2026-12-16T20:18:01+03:00",
+ "guncelleme_metin": "16.12.2026 20:18",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 45,
+   "toplam": 68,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 27,
+     "oy": 42,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -262,16 +262,91 @@
        "ad": "@ZeynepÖzkan-q8c",
        "p": "yt",
        "link": "https://www.youtube.com/@ZeynepÖzkan-q8c"
+      },
+      {
+       "ad": "@mehmetsaimakta-ş",
+       "p": "yt",
+       "link": "https://www.youtube.com/@mehmetsaimakta-ş"
+      },
+      {
+       "ad": "@ozlemkarabuber5975",
+       "p": "yt",
+       "link": "https://www.youtube.com/@ozlemkarabuber5975"
+      },
+      {
+       "ad": "@Mehmet-s5",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Mehmet-s5"
+      },
+      {
+       "ad": "@MCD_edit",
+       "p": "yt",
+       "link": "https://www.youtube.com/@MCD_edit"
+      },
+      {
+       "ad": "@arasspro",
+       "p": "yt",
+       "link": "https://www.youtube.com/@arasspro"
+      },
+      {
+       "ad": "@beratatmn65",
+       "p": "ig",
+       "link": "https://www.instagram.com/beratatmn65"
+      },
+      {
+       "ad": "@erdem_grcn114",
+       "p": "ig",
+       "link": "https://www.instagram.com/erdem_grcn114"
+      },
+      {
+       "ad": "@samed_akdogmus.13",
+       "p": "ig",
+       "link": "https://www.instagram.com/samed_akdogmus.13"
+      },
+      {
+       "ad": "@mustafatac6789",
+       "p": "ig",
+       "link": "https://www.instagram.com/mustafatac6789"
+      },
+      {
+       "ad": "@_ali_furkan_krc.38",
+       "p": "ig",
+       "link": "https://www.instagram.com/_ali_furkan_krc.38"
+      },
+      {
+       "ad": "@sulo_gdkl61",
+       "p": "ig",
+       "link": "https://www.instagram.com/sulo_gdkl61"
+      },
+      {
+       "ad": "@emocxox",
+       "p": "ig",
+       "link": "https://www.instagram.com/emocxox"
+      },
+      {
+       "ad": "@72kemal_tnrsvn72",
+       "p": "ig",
+       "link": "https://www.instagram.com/72kemal_tnrsvn72"
+      },
+      {
+       "ad": "@kaan.akkus1903",
+       "p": "ig",
+       "link": "https://www.instagram.com/kaan.akkus1903"
+      },
+      {
+       "ad": "@safacanepcan5433",
+       "p": "ig",
+       "link": "https://www.instagram.com/safacanepcan5433"
       }
      ],
      "gunluk": {
-      "2026-12-16": 27
+      "2026-12-16": 42
      }
     },
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 6,
+     "oy": 10,
      "adlar": [
       {
        "ad": "@MR_ARAZ21",
@@ -302,10 +377,30 @@
        "ad": "@TheAykul",
        "p": "yt",
        "link": "https://www.youtube.com/@TheAykul"
+      },
+      {
+       "ad": "@harunyusufUnal-q4k",
+       "p": "yt",
+       "link": "https://www.youtube.com/@harunyusufUnal-q4k"
+      },
+      {
+       "ad": "@HavvaBaran-cm7gv",
+       "p": "yt",
+       "link": "https://www.youtube.com/@HavvaBaran-cm7gv"
+      },
+      {
+       "ad": "@egenem65",
+       "p": "yt",
+       "link": "https://www.youtube.com/@egenem65"
+      },
+      {
+       "ad": "@unsal_ugur01",
+       "p": "ig",
+       "link": "https://www.instagram.com/unsal_ugur01"
       }
      ],
      "gunluk": {
-      "2026-12-16": 6
+      "2026-12-16": 10
      }
     },
     {
@@ -318,14 +413,22 @@
     {
      "no": 4,
      "ad": "Şenol Güneş",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@hiranureryigit3025",
+       "p": "yt",
+       "link": "https://www.youtube.com/@hiranureryigit3025"
+      }
+     ],
+     "gunluk": {
+      "2026-12-16": 1
+     }
     },
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 10,
+     "oy": 13,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -376,10 +479,25 @@
        "ad": "@yunusduman-z2s",
        "p": "yt",
        "link": "https://www.youtube.com/@yunusduman-z2s"
+      },
+      {
+       "ad": "@GÜNƏŞ.ƏLƏKBƏROVA",
+       "p": "yt",
+       "link": "https://www.youtube.com/@GÜNƏŞ.ƏLƏKBƏROVA"
+      },
+      {
+       "ad": "@ibrahimbadilibeyaz",
+       "p": "ig",
+       "link": "https://www.instagram.com/ibrahimbadilibeyaz"
+      },
+      {
+       "ad": "@erdogan_x59",
+       "p": "ig",
+       "link": "https://www.instagram.com/erdogan_x59"
       }
      ],
      "gunluk": {
-      "2026-12-16": 10
+      "2026-12-16": 13
      }
     },
     {
@@ -433,11 +551,12 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 45,
+     "toplam": 68,
      "oy": {
-      "1": 27,
-      "2": 6,
-      "5": 10,
+      "1": 42,
+      "2": 10,
+      "4": 1,
+      "5": 13,
       "6": 2
      },
      "adlar": {
@@ -576,6 +695,81 @@
         "ad": "@ZeynepÖzkan-q8c",
         "p": "yt",
         "link": "https://www.youtube.com/@ZeynepÖzkan-q8c"
+       },
+       {
+        "ad": "@mehmetsaimakta-ş",
+        "p": "yt",
+        "link": "https://www.youtube.com/@mehmetsaimakta-ş"
+       },
+       {
+        "ad": "@ozlemkarabuber5975",
+        "p": "yt",
+        "link": "https://www.youtube.com/@ozlemkarabuber5975"
+       },
+       {
+        "ad": "@Mehmet-s5",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Mehmet-s5"
+       },
+       {
+        "ad": "@MCD_edit",
+        "p": "yt",
+        "link": "https://www.youtube.com/@MCD_edit"
+       },
+       {
+        "ad": "@arasspro",
+        "p": "yt",
+        "link": "https://www.youtube.com/@arasspro"
+       },
+       {
+        "ad": "@beratatmn65",
+        "p": "ig",
+        "link": "https://www.instagram.com/beratatmn65"
+       },
+       {
+        "ad": "@erdem_grcn114",
+        "p": "ig",
+        "link": "https://www.instagram.com/erdem_grcn114"
+       },
+       {
+        "ad": "@samed_akdogmus.13",
+        "p": "ig",
+        "link": "https://www.instagram.com/samed_akdogmus.13"
+       },
+       {
+        "ad": "@mustafatac6789",
+        "p": "ig",
+        "link": "https://www.instagram.com/mustafatac6789"
+       },
+       {
+        "ad": "@_ali_furkan_krc.38",
+        "p": "ig",
+        "link": "https://www.instagram.com/_ali_furkan_krc.38"
+       },
+       {
+        "ad": "@sulo_gdkl61",
+        "p": "ig",
+        "link": "https://www.instagram.com/sulo_gdkl61"
+       },
+       {
+        "ad": "@emocxox",
+        "p": "ig",
+        "link": "https://www.instagram.com/emocxox"
+       },
+       {
+        "ad": "@72kemal_tnrsvn72",
+        "p": "ig",
+        "link": "https://www.instagram.com/72kemal_tnrsvn72"
+       },
+       {
+        "ad": "@kaan.akkus1903",
+        "p": "ig",
+        "link": "https://www.instagram.com/kaan.akkus1903"
+       },
+       {
+        "ad": "@safacanepcan5433",
+        "p": "ig",
+        "link": "https://www.instagram.com/safacanepcan5433"
        }
       ],
       "2": [
@@ -608,6 +802,33 @@
         "ad": "@TheAykul",
         "p": "yt",
         "link": "https://www.youtube.com/@TheAykul"
+       },
+       {
+        "ad": "@harunyusufUnal-q4k",
+        "p": "yt",
+        "link": "https://www.youtube.com/@harunyusufUnal-q4k"
+       },
+       {
+        "ad": "@HavvaBaran-cm7gv",
+        "p": "yt",
+        "link": "https://www.youtube.com/@HavvaBaran-cm7gv"
+       },
+       {
+        "ad": "@egenem65",
+        "p": "yt",
+        "link": "https://www.youtube.com/@egenem65"
+       },
+       {
+        "ad": "@unsal_ugur01",
+        "p": "ig",
+        "link": "https://www.instagram.com/unsal_ugur01"
+       }
+      ],
+      "4": [
+       {
+        "ad": "@hiranureryigit3025",
+        "p": "yt",
+        "link": "https://www.youtube.com/@hiranureryigit3025"
        }
       ],
       "5": [
@@ -660,6 +881,21 @@
         "ad": "@yunusduman-z2s",
         "p": "yt",
         "link": "https://www.youtube.com/@yunusduman-z2s"
+       },
+       {
+        "ad": "@GÜNƏŞ.ƏLƏKBƏROVA",
+        "p": "yt",
+        "link": "https://www.youtube.com/@GÜNƏŞ.ƏLƏKBƏROVA"
+       },
+       {
+        "ad": "@ibrahimbadilibeyaz",
+        "p": "ig",
+        "link": "https://www.instagram.com/ibrahimbadilibeyaz"
+       },
+       {
+        "ad": "@erdogan_x59",
+        "p": "ig",
+        "link": "https://www.instagram.com/erdogan_x59"
        }
       ],
       "6": [
@@ -681,17 +917,17 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 27
+     "oy": 42
     },
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 10
+     "oy": 13
     },
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 6
+     "oy": 10
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
