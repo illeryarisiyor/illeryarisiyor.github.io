@@ -1,8 +1,8 @@
 {
- "toplam_oy": 256,
+ "toplam_oy": 257,
  "youtube_oy": 218,
  "tiktok_oy": 4,
- "instagram_oy": 34,
+ "instagram_oy": 35,
  "oy_alan_il": 66,
  "lider": "Mardin",
  "ilk5": [
@@ -45,7 +45,7 @@
    "youtube": 7,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 7
+   "sira": 8
   },
   {
    "plaka": 2,
@@ -278,7 +278,7 @@
    "youtube": 5,
    "tiktok": 0,
    "instagram": 2,
-   "sira": 11
+   "sira": 12
   },
   {
    "plaka": 28,
@@ -357,7 +357,7 @@
    "youtube": 7,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 37,
@@ -375,7 +375,7 @@
    "youtube": 6,
    "tiktok": 0,
    "instagram": 1,
-   "sira": 9
+   "sira": 10
   },
   {
    "plaka": 39,
@@ -406,11 +406,11 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 7,
+   "oy": 8,
    "youtube": 5,
    "tiktok": 0,
-   "instagram": 2,
-   "sira": 12
+   "instagram": 3,
+   "sira": 7
   },
   {
    "plaka": 43,
@@ -570,7 +570,7 @@
    "youtube": 6,
    "tiktok": 0,
    "instagram": 1,
-   "sira": 10
+   "sira": 11
   },
   {
    "plaka": 61,
@@ -894,7 +894,7 @@
     2,
     2,
     0,
-    7,
+    8,
     0
    ],
    "34": [
@@ -922,7 +922,7 @@
     2,
     2,
     0,
-    9,
+    7,
     0
    ],
    "43": [
@@ -978,7 +978,7 @@
     2,
     2,
     0,
-    8,
+    9,
     0
    ],
    "61": [
@@ -1029,26 +1029,26 @@
  "bugun": {
   "gun": "2026-12-16",
   "gun_metin": "16.12.2026",
-  "toplam_oy": 37,
+  "toplam_oy": 38,
   "oy_alan_il": 26,
-  "sampiyon": "Mardin",
+  "sampiyon": "Konya",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 4
+   },
+   {
+    "sira": 2,
     "plaka": 47,
     "il": "Mardin",
     "oy": 3
    },
    {
-    "sira": 2,
+    "sira": 3,
     "plaka": 21,
     "il": "Diyarbakır",
-    "oy": 3
-   },
-   {
-    "sira": 3,
-    "plaka": 42,
-    "il": "Konya",
     "oy": 3
    },
    {
@@ -1090,7 +1090,7 @@
     3,
     0,
     0,
-    2,
+    3,
     3
    ],
    "24": [
@@ -1157,11 +1157,11 @@
     0
    ],
    "42": [
-    3,
+    4,
     1,
     0,
-    3,
-    2
+    1,
+    3
    ],
    "43": [
     1,
@@ -1188,7 +1188,7 @@
     3,
     0,
     0,
-    1,
+    2,
     3
    ],
    "48": [
@@ -1248,7 +1248,7 @@
     2
    ]
   },
-  "yorum": "Bugün şu ana kadar Mardin 3 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Konya 4 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Konya": {
     "adlar": [
@@ -1266,6 +1266,11 @@
       "ad": "@baby_190717",
       "p": "ig",
       "link": "https://www.instagram.com/baby_190717"
+     },
+     {
+      "ad": "@tograa_124",
+      "p": "ig",
+      "link": "https://www.instagram.com/tograa_124"
      }
     ],
     "fazla": 0
@@ -1573,8 +1578,8 @@
   "artis": 5
  },
  "gun": "2026-12-16",
- "guncelleme": "2026-12-16T11:17:37+03:00",
- "guncelleme_metin": "16.12.2026 11:17",
+ "guncelleme": "2026-12-16T12:17:32+03:00",
+ "guncelleme_metin": "16.12.2026 12:17",
  "yorum": "Mardin 14 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 15 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1619,6 +1624,11 @@
      "ad": "@baby_190717",
      "p": "ig",
      "link": "https://www.instagram.com/baby_190717"
+    },
+    {
+     "ad": "@tograa_124",
+     "p": "ig",
+     "link": "https://www.instagram.com/tograa_124"
     }
    ],
    "fazla": 0

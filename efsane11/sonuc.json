@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T11:17:37+03:00",
- "guncelleme_metin": "16.12.2026 11:17",
+ "guncelleme": "2026-12-16T12:17:32+03:00",
+ "guncelleme_metin": "16.12.2026 12:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 25,
+   "toplam": 29,
    "adaylar": [
     {
      "no": 1,
@@ -241,9 +241,22 @@
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 2,
+     "adlar": [
+      {
+       "ad": "@MR_ARAZ21",
+       "p": "yt",
+       "link": "https://www.youtube.com/@MR_ARAZ21"
+      },
+      {
+       "ad": "@ferhatfirat",
+       "p": "yt",
+       "link": "https://www.youtube.com/@ferhatfirat"
+      }
+     ],
+     "gunluk": {
+      "2026-12-16": 2
+     }
     },
     {
      "no": 3,
@@ -262,7 +275,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 4,
+     "oy": 6,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -283,10 +296,20 @@
        "ad": "@TAYZYY",
        "p": "yt",
        "link": "https://www.youtube.com/@TAYZYY"
+      },
+      {
+       "ad": "@قلبمجروح-ث5ه2و",
+       "p": "yt",
+       "link": "https://www.youtube.com/@قلبمجروح-ث5ه2و"
+      },
+      {
+       "ad": "@Sucukluhiyarlar",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Sucukluhiyarlar"
       }
      ],
      "gunluk": {
-      "2026-12-16": 4
+      "2026-12-16": 6
      }
     },
     {
@@ -327,10 +350,11 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 25,
+     "toplam": 29,
      "oy": {
       "1": 21,
-      "5": 4
+      "2": 2,
+      "5": 6
      },
      "adlar": {
       "1": [
@@ -440,6 +464,18 @@
         "link": "https://www.youtube.com/@efe.hacker"
        }
       ],
+      "2": [
+       {
+        "ad": "@MR_ARAZ21",
+        "p": "yt",
+        "link": "https://www.youtube.com/@MR_ARAZ21"
+       },
+       {
+        "ad": "@ferhatfirat",
+        "p": "yt",
+        "link": "https://www.youtube.com/@ferhatfirat"
+       }
+      ],
       "5": [
        {
         "ad": "@buseredzheb2014",
@@ -460,6 +496,16 @@
         "ad": "@TAYZYY",
         "p": "yt",
         "link": "https://www.youtube.com/@TAYZYY"
+       },
+       {
+        "ad": "@قلبمجروح-ث5ه2و",
+        "p": "yt",
+        "link": "https://www.youtube.com/@قلبمجروح-ث5ه2و"
+       },
+       {
+        "ad": "@Sucukluhiyarlar",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Sucukluhiyarlar"
        }
       ]
      }
@@ -474,7 +520,12 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 4
+     "oy": 6
+    },
+    {
+     "no": 2,
+     "ad": "Volkan Demirel",
+     "oy": 2
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
