@@ -248,14 +248,23 @@ def ig_calis(deneme=False, azami=10, sure_saat=None):
     gunler = {}
     for r in G.oku(G.O / 'ig-api.csv'):
         gunler.setdefault((r['kisi'], r['il']), set()).add(r.get('zaman', '')[:10])
-    verilen, yapilan, atlanan = set(), 0, 0
+    def ig_zaman(c):
+        return datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
+    hepsi = []   # (yorum, efsane_mi) — tüm Reels'lerden
     for m in g(f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
         ef = E.efsane_mi((m.get('caption') or '').split('\n')[0])
         try:
             yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username}', limit=100).get('data', [])
         except Exception as e:
             print('yorumlar okunamadı', m['id'], e); continue
-        for c in sorted(yorumlar, key=lambda c: c['timestamp']):
+        hepsi += [(c, ef) for c in yorumlar]
+    # Daha önce cevapladıklarımız: aynı kişiye aynı gün aynı il için tekrar cevap verilmez
+    verilen, yapilan, atlanan = set(), 0, 0
+    for c, ef in hepsi:
+        if any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])):
+            verilen.add((G.ozet((c.get('username') or '').strip()), tuple(G.iller_bul_esnek(c.get('text') or '')[0]),
+                         ig_zaman(c).strftime('%Y-%m-%d')))
+    for c, ef in sorted(hepsi, key=lambda x: x[0]['timestamp']):
             if yapilan >= azami:
                 break
             ad = (c.get('username') or '').strip()
@@ -263,7 +272,7 @@ def ig_calis(deneme=False, azami=10, sure_saat=None):
                 continue
             if any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])):
                 continue   # zaten cevaplanmış
-            t = datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
+            t = ig_zaman(c)
             metin = c.get('text') or ''
             if t < esik or kendi_mi({'textOriginal': metin, 'authorDisplayName': ad}):
                 continue
