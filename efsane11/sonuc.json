@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T21:18:03+03:00",
- "guncelleme_metin": "16.12.2026 21:18",
+ "guncelleme": "2026-12-16T22:17:43+03:00",
+ "guncelleme_metin": "16.12.2026 22:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 79,
+   "toplam": 80,
    "adaylar": [
     {
      "no": 1,
@@ -473,7 +473,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 15,
+     "oy": 16,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -549,10 +549,15 @@
        "ad": "@oyunuc",
        "p": "yt",
        "link": "https://www.youtube.com/@oyunuc"
+      },
+      {
+       "ad": "@Erhannbayar",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Erhannbayar"
       }
      ],
      "gunluk": {
-      "2026-12-16": 15
+      "2026-12-16": 16
      }
     },
     {
@@ -606,12 +611,12 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 79,
+     "toplam": 80,
      "oy": {
       "1": 49,
       "2": 12,
       "4": 1,
-      "5": 15,
+      "5": 16,
       "6": 2
      },
      "adlar": {
@@ -1006,6 +1011,11 @@
         "ad": "@oyunuc",
         "p": "yt",
         "link": "https://www.youtube.com/@oyunuc"
+       },
+       {
+        "ad": "@Erhannbayar",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Erhannbayar"
        }
       ],
       "6": [
@@ -1032,7 +1042,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 15
+     "oy": 16
     },
     {
      "no": 2,
