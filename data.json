@@ -1,6 +1,6 @@
 {
- "toplam_oy": 258,
- "youtube_oy": 218,
+ "toplam_oy": 259,
+ "youtube_oy": 219,
  "tiktok_oy": 4,
  "instagram_oy": 36,
  "oy_alan_il": 66,
@@ -28,7 +28,7 @@
    "sira": 4,
    "plaka": 65,
    "il": "Van",
-   "oy": 11
+   "oy": 12
   },
   {
    "sira": 5,
@@ -609,8 +609,8 @@
   {
    "plaka": 65,
    "il": "Van",
-   "oy": 11,
-   "youtube": 11,
+   "oy": 12,
+   "youtube": 12,
    "tiktok": 0,
    "instagram": 0,
    "sira": 4
@@ -1029,8 +1029,8 @@
  "bugun": {
   "gun": "2026-12-16",
   "gun_metin": "16.12.2026",
-  "toplam_oy": 39,
-  "oy_alan_il": 26,
+  "toplam_oy": 40,
+  "oy_alan_il": 27,
   "sampiyon": "Konya",
   "ilk5": [
    {
@@ -1069,21 +1069,21 @@
     1,
     0,
     0,
-    12,
+    13,
     1
    ],
    "15": [
     1,
     0,
     0,
-    22,
+    23,
     1
    ],
    "18": [
     1,
     0,
     0,
-    17,
+    18,
     1
    ],
    "21": [
@@ -1097,14 +1097,14 @@
     1,
     0,
     0,
-    25,
+    26,
     1
    ],
    "26": [
     1,
     0,
     0,
-    15,
+    16,
     1
    ],
    "27": [
@@ -1118,14 +1118,14 @@
     1,
     0,
     0,
-    26,
+    27,
     1
    ],
    "33": [
     1,
     0,
     0,
-    16,
+    17,
     1
    ],
    "35": [
@@ -1139,21 +1139,21 @@
     1,
     0,
     0,
-    19,
+    20,
     1
    ],
    "38": [
     1,
     0,
     0,
-    10,
+    11,
     1
    ],
    "41": [
     1,
     1,
     0,
-    20,
+    21,
     0
    ],
    "42": [
@@ -1167,21 +1167,21 @@
     1,
     0,
     0,
-    13,
+    14,
     1
    ],
    "44": [
     1,
     0,
     0,
-    9,
+    10,
     1
    ],
    "45": [
     1,
     0,
     0,
-    24,
+    25,
     1
    ],
    "47": [
@@ -1195,14 +1195,14 @@
     1,
     0,
     0,
-    14,
+    15,
     1
    ],
    "53": [
     1,
     0,
     0,
-    21,
+    22,
     1
    ],
    "55": [
@@ -1216,21 +1216,21 @@
     1,
     0,
     0,
-    23,
+    24,
     1
    ],
    "59": [
     1,
     0,
     0,
-    18,
+    19,
     1
    ],
    "60": [
     1,
     0,
     0,
-    11,
+    12,
     1
    ],
    "63": [
@@ -1239,6 +1239,13 @@
     0,
     6,
     2
+   ],
+   "65": [
+    1,
+    1,
+    0,
+    9,
+    0
    ],
    "81": [
     2,
@@ -1316,6 +1323,16 @@
       "ad": "@ahmet_can_1992",
       "p": "ig",
       "link": "https://www.instagram.com/ahmet_can_1992"
+     }
+    ],
+    "fazla": 0
+   },
+   "Van": {
+    "adlar": [
+     {
+      "ad": "@muhammedaliaslan433",
+      "p": "yt",
+      "link": "https://www.youtube.com/@muhammedaliaslan433"
      }
     ],
     "fazla": 0
@@ -1583,8 +1600,8 @@
   "artis": 5
  },
  "gun": "2026-12-16",
- "guncelleme": "2026-12-16T12:28:11+03:00",
- "guncelleme_metin": "16.12.2026 12:28",
+ "guncelleme": "2026-12-16T13:17:31+03:00",
+ "guncelleme_metin": "16.12.2026 13:17",
  "yorum": "Mardin 14 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 15 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1929,6 +1946,11 @@
      "ad": "@AhmetcanKiyat",
      "p": "yt",
      "link": "https://www.youtube.com/@AhmetcanKiyat"
+    },
+    {
+     "ad": "@muhammedaliaslan433",
+     "p": "yt",
+     "link": "https://www.youtube.com/@muhammedaliaslan433"
     }
    ],
    "fazla": 0
