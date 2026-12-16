@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-16T09:17:51+03:00",
- "guncelleme_metin": "16.12.2026 09:17",
+ "guncelleme": "2026-12-16T10:17:37+03:00",
+ "guncelleme_metin": "16.12.2026 10:17",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 18,
+   "toplam": 21,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 16,
+     "oy": 18,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -207,10 +207,20 @@
        "ad": "@SELİMGS195",
        "p": "yt",
        "link": "https://www.youtube.com/@SELİMGS195"
+      },
+      {
+       "ad": "@Nar-h3d",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Nar-h3d"
+      },
+      {
+       "ad": "@MürselEfeKüçük",
+       "p": "yt",
+       "link": "https://www.youtube.com/@MürselEfeKüçük"
       }
      ],
      "gunluk": {
-      "2026-12-16": 16
+      "2026-12-16": 18
      }
     },
     {
@@ -237,7 +247,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 2,
+     "oy": 3,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -248,10 +258,15 @@
        "ad": "@TalatDemirbaş-r1w",
        "p": "yt",
        "link": "https://www.youtube.com/@TalatDemirbaş-r1w"
+      },
+      {
+       "ad": "@nuriyeyavuzsar2405",
+       "p": "yt",
+       "link": "https://www.youtube.com/@nuriyeyavuzsar2405"
       }
      ],
      "gunluk": {
-      "2026-12-16": 2
+      "2026-12-16": 3
      }
     },
     {
@@ -292,10 +307,10 @@
    ],
    "gun_gun": {
     "2026-12-16": {
-     "toplam": 18,
+     "toplam": 21,
      "oy": {
-      "1": 16,
-      "5": 2
+      "1": 18,
+      "5": 3
      },
      "adlar": {
       "1": [
@@ -378,6 +393,16 @@
         "ad": "@SELİMGS195",
         "p": "yt",
         "link": "https://www.youtube.com/@SELİMGS195"
+       },
+       {
+        "ad": "@Nar-h3d",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Nar-h3d"
+       },
+       {
+        "ad": "@MürselEfeKüçük",
+        "p": "yt",
+        "link": "https://www.youtube.com/@MürselEfeKüçük"
        }
       ],
       "5": [
@@ -390,6 +415,11 @@
         "ad": "@TalatDemirbaş-r1w",
         "p": "yt",
         "link": "https://www.youtube.com/@TalatDemirbaş-r1w"
+       },
+       {
+        "ad": "@nuriyeyavuzsar2405",
+        "p": "yt",
+        "link": "https://www.youtube.com/@nuriyeyavuzsar2405"
        }
       ]
      }
@@ -399,12 +429,12 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 16
+     "oy": 18
     },
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 2
+     "oy": 3
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
