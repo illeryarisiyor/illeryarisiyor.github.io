@@ -1,8 +1,8 @@
 {
- "toplam_oy": 254,
- "youtube_oy": 217,
+ "toplam_oy": 256,
+ "youtube_oy": 218,
  "tiktok_oy": 4,
- "instagram_oy": 33,
+ "instagram_oy": 34,
  "oy_alan_il": 66,
  "lider": "Mardin",
  "ilk5": [
@@ -20,14 +20,14 @@
   },
   {
    "sira": 3,
-   "plaka": 65,
-   "il": "Van",
-   "oy": 11
+   "plaka": 21,
+   "il": "Diyarbakır",
+   "oy": 12
   },
   {
    "sira": 4,
-   "plaka": 21,
-   "il": "Diyarbakır",
+   "plaka": 65,
+   "il": "Van",
    "oy": 11
   },
   {
@@ -220,11 +220,11 @@
   {
    "plaka": 21,
    "il": "Diyarbakır",
-   "oy": 11,
+   "oy": 12,
    "youtube": 9,
    "tiktok": 0,
-   "instagram": 2,
-   "sira": 4
+   "instagram": 3,
+   "sira": 3
   },
   {
    "plaka": 22,
@@ -233,7 +233,7 @@
    "youtube": 1,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 51
+   "sira": 52
   },
   {
    "plaka": 23,
@@ -397,11 +397,11 @@
   {
    "plaka": 41,
    "il": "Kocaeli",
-   "oy": 1,
-   "youtube": 1,
+   "oy": 2,
+   "youtube": 2,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 53
+   "sira": 51
   },
   {
    "plaka": 42,
@@ -613,7 +613,7 @@
    "youtube": 11,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 3
+   "sira": 4
   },
   {
    "plaka": 66,
@@ -725,7 +725,7 @@
    "youtube": 1,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 52
+   "sira": 53
   },
   {
    "plaka": 79,
@@ -1029,8 +1029,8 @@
  "bugun": {
   "gun": "2026-12-16",
   "gun_metin": "16.12.2026",
-  "toplam_oy": 35,
-  "oy_alan_il": 25,
+  "toplam_oy": 37,
+  "oy_alan_il": 26,
   "sampiyon": "Mardin",
   "ilk5": [
    {
@@ -1041,15 +1041,15 @@
    },
    {
     "sira": 2,
-    "plaka": 42,
-    "il": "Konya",
+    "plaka": 21,
+    "il": "Diyarbakır",
     "oy": 3
    },
    {
     "sira": 3,
-    "plaka": 21,
-    "il": "Diyarbakır",
-    "oy": 2
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 3
    },
    {
     "sira": 4,
@@ -1076,7 +1076,7 @@
     1,
     0,
     0,
-    21,
+    22,
     1
    ],
    "18": [
@@ -1087,17 +1087,17 @@
     1
    ],
    "21": [
-    2,
-    0,
-    0,
     3,
-    2
+    0,
+    0,
+    2,
+    3
    ],
    "24": [
     1,
     0,
     0,
-    24,
+    25,
     1
    ],
    "26": [
@@ -1118,7 +1118,7 @@
     1,
     0,
     0,
-    25,
+    26,
     1
    ],
    "33": [
@@ -1149,11 +1149,18 @@
     10,
     1
    ],
+   "41": [
+    1,
+    1,
+    0,
+    20,
+    0
+   ],
    "42": [
     3,
     1,
     0,
-    2,
+    3,
     2
    ],
    "43": [
@@ -1174,7 +1181,7 @@
     1,
     0,
     0,
-    23,
+    24,
     1
    ],
    "47": [
@@ -1195,7 +1202,7 @@
     1,
     0,
     0,
-    20,
+    21,
     1
    ],
    "55": [
@@ -1209,7 +1216,7 @@
     1,
     0,
     0,
-    22,
+    23,
     1
    ],
    "59": [
@@ -1241,7 +1248,7 @@
     2
    ]
   },
-  "yorum": "Bugün şu ana kadar Mardin 3 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Mardin 3 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Konya": {
     "adlar": [
@@ -1284,6 +1291,11 @@
       "ad": "@eren.ekim123",
       "p": "ig",
       "link": "https://www.instagram.com/eren.ekim123"
+     },
+     {
+      "ad": "@suleyman18183",
+      "p": "ig",
+      "link": "https://www.instagram.com/suleyman18183"
      }
     ],
     "fazla": 0
@@ -1443,6 +1455,16 @@
     ],
     "fazla": 0
    },
+   "Kocaeli": {
+    "adlar": [
+     {
+      "ad": "@Cihangirpro",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Cihangirpro"
+     }
+    ],
+    "fazla": 0
+   },
    "Şanlıurfa": {
     "adlar": [
      {
@@ -1551,8 +1573,8 @@
   "artis": 5
  },
  "gun": "2026-12-16",
- "guncelleme": "2026-12-16T10:17:37+03:00",
- "guncelleme_metin": "16.12.2026 10:17",
+ "guncelleme": "2026-12-16T11:17:37+03:00",
+ "guncelleme_metin": "16.12.2026 11:17",
  "yorum": "Mardin 14 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 15 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1663,6 +1685,11 @@
      "ad": "@eren.ekim123",
      "p": "ig",
      "link": "https://www.instagram.com/eren.ekim123"
+    },
+    {
+     "ad": "@suleyman18183",
+     "p": "ig",
+     "link": "https://www.instagram.com/suleyman18183"
     }
    ],
    "fazla": 0
@@ -2750,6 +2777,11 @@
      "ad": "@kabaklichar15kabak",
      "p": "yt",
      "link": "https://www.youtube.com/@kabaklichar15kabak"
+    },
+    {
+     "ad": "@Cihangirpro",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Cihangirpro"
     }
    ],
    "fazla": 0
