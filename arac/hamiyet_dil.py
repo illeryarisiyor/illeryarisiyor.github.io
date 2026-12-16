@@ -92,6 +92,10 @@ EFSANE = [
     "Oyun kayda geçti evladım, {ad} için bir oy daha! ⚽ Bakalım {mevki} kim olacak, cumartesi hep birlikte göreceğiz.",
     "Gözüm aydın, {ad} sandığına bir oy daha! 🧡 Cumartesi sandık açılınca adını videoda arayacağım.",
 ]
+EFSANE_BELIRSIZ = [
+    "Hangisini dedin evladım, {secenek}? 😊 Karışıklık olmasın, adayının sadece sandık numarasını yazıver, oyun hemen sayılsın!",
+    "Birden fazla isim gördüm evladım: {secenek}? ⚽ Sandığa doğru girsin diye sadece numarasını yazman yeterli.",
+]
 EFSANE_TEKRAR = [
     "Bugünkü oyun zaten sandıkta evladım: {ad}! 😊 Her gün bir oy hakkın var, yarın yine yaz!",
     "Bugün ilk oyun {ad} için sayıldı evladım ⚽ Yarın yeni gün, yeni oy! Sandık kapanana kadar her gün yazabilirsin.",

@@ -111,6 +111,11 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
         return None
     no = E.oy_coz(metin, h.get('adaylar', []))
     if not no:
+        # cihan 16 Ara: isim tekse kabul; birden çok adaya uyuyorsa karışıklık olmasın, rakam yazmasını iste
+        es = sorted(E.isim_eslesen(metin, h.get('adaylar', [])))
+        if len(es) > 1:
+            secenek = ' mi, '.join(f"{h['adaylar'][i - 1]} ({i})" for i in es[:3]) + ' mi'
+            return sec(H.EFSANE_BELIRSIZ, cid).format(secenek=secenek)
         return None
     gun_ = t.strftime('%Y-%m-%d')   # günde 1 oy (16 Ara): aynı gün önceki oyu varsa tekrar
     onceki = sorted((r for r in ham if r['kisi'] == kisi and str(r['hafta']) == str(h['hafta']) and r['zaman'][:10] == gun_),

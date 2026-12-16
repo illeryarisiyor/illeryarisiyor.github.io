@@ -64,7 +64,13 @@ def oy_coz(metin, adaylar):
     m = NO_RE.search(t)
     if m:
         return int(m.group(1))
-    kt = ' ' + re.sub(r'[^a-z0-9]+', ' ', _kat(t)) + ' '
+    bulunan = isim_eslesen(t, adaylar)
+    return bulunan.pop() if len(bulunan) == 1 else None
+
+
+def isim_eslesen(metin, adaylar):
+    """Yorumda adı geçen adayların numaraları (küme). Tekse oy sayılır; birden çoksa belirsizdir (rakam istenir)."""
+    kt = ' ' + re.sub(r'[^a-z0-9]+', ' ', _kat(metin or '')) + ' '
     bulunan = set()
     for i, ad in enumerate(adaylar, 1):
         parca = _kat(ad).split()
@@ -74,7 +80,14 @@ def oy_coz(metin, adaylar):
             anahtarlar.add(parca[0])
         if any(f' {a} ' in kt for a in anahtarlar if len(a) >= 3):
             bulunan.add(i)
-    return bulunan.pop() if len(bulunan) == 1 else None
+    # ortak ilk ad (ör. iki "Volkan"): tek başına yazılmışsa ikisi de aday sayılır -> belirsiz
+    for i, ad in enumerate(adaylar, 1):
+        ilk = _kat(ad).split()[0]
+        if len(ilk) >= 3 and f' {ilk} ' in kt and sum(1 for x in adaylar if _kat(x).split()[0] == ilk) > 1:
+            ayni = [j for j, x in enumerate(adaylar, 1) if _kat(x).split()[0] == ilk]
+            if not any(j in bulunan for j in ayni):
+                bulunan.update(ayni)
+    return bulunan
 
 
 def oku():
