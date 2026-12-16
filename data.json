@@ -1,6 +1,6 @@
 {
- "toplam_oy": 327,
- "youtube_oy": 281,
+ "toplam_oy": 328,
+ "youtube_oy": 282,
  "tiktok_oy": 4,
  "instagram_oy": 42,
  "facebook_oy": 0,
@@ -47,7 +47,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 7
+   "sira": 8
   },
   {
    "plaka": 2,
@@ -340,12 +340,12 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 9,
-   "youtube": 8,
+   "oy": 10,
+   "youtube": 9,
    "tiktok": 1,
    "instagram": 0,
    "facebook": 0,
-   "sira": 9
+   "sira": 7
   },
   {
    "plaka": 32,
@@ -633,7 +633,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 61,
@@ -996,7 +996,7 @@
     2,
     2,
     0,
-    10,
+    9,
     0,
     0
    ],
@@ -1092,7 +1092,7 @@
     2,
     2,
     0,
-    9,
+    10,
     0,
     0
    ],
@@ -1150,7 +1150,7 @@
  "bugun": {
   "gun": "2026-12-16",
   "gun_metin": "16.12.2026",
-  "toplam_oy": 104,
+  "toplam_oy": 105,
   "oy_alan_il": 55,
   "sampiyon": "Konya",
   "ilk5": [
@@ -1190,7 +1190,7 @@
     2,
     2,
     0,
-    14,
+    15,
     0,
     0
    ],
@@ -1326,7 +1326,7 @@
     2,
     1,
     0,
-    17,
+    18,
     1,
     0
    ],
@@ -1334,7 +1334,7 @@
     2,
     0,
     0,
-    15,
+    16,
     2,
     0
    ],
@@ -1342,15 +1342,15 @@
     2,
     1,
     0,
-    23,
+    24,
     1,
     0
    ],
    "31": [
-    1,
-    1,
+    2,
+    2,
     0,
-    27,
+    14,
     0,
     0
    ],
@@ -1358,7 +1358,7 @@
     2,
     1,
     0,
-    19,
+    20,
     1,
     0
    ],
@@ -1446,7 +1446,7 @@
     2,
     0,
     0,
-    25,
+    26,
     2,
     0
    ],
@@ -1454,7 +1454,7 @@
     2,
     2,
     0,
-    16,
+    17,
     0,
     0
    ],
@@ -1486,7 +1486,7 @@
     2,
     2,
     0,
-    18,
+    19,
     0,
     0
    ],
@@ -1518,7 +1518,7 @@
     2,
     1,
     0,
-    22,
+    23,
     1,
     0
    ],
@@ -1534,7 +1534,7 @@
     2,
     1,
     0,
-    21,
+    22,
     1,
     0
    ],
@@ -1550,7 +1550,7 @@
     1,
     1,
     0,
-    26,
+    27,
     0,
     0
    ],
@@ -1574,7 +1574,7 @@
     2,
     2,
     0,
-    24,
+    25,
     0,
     0
    ],
@@ -1622,7 +1622,7 @@
     2,
     0,
     0,
-    20,
+    21,
     2,
     0
    ]
@@ -1901,6 +1901,11 @@
    },
    "Hatay": {
     "adlar": [
+     {
+      "ad": "@YarenGüzel-f8m",
+      "p": "yt",
+      "link": "https://www.youtube.com/@YarenGüzel-f8m"
+     },
      {
       "ad": "@Futbol_1-fc26",
       "p": "yt",
@@ -2432,8 +2437,8 @@
   "artis": 5
  },
  "gun": "2026-12-16",
- "guncelleme": "2026-12-16T21:18:03+03:00",
- "guncelleme_metin": "16.12.2026 21:18",
+ "guncelleme": "2026-12-16T22:17:43+03:00",
+ "guncelleme_metin": "16.12.2026 22:17",
  "yorum": "Mardin 20 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 9 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3098,7 +3103,7 @@
      "ad": "@YarenGüzel-f8m",
      "p": "yt",
      "link": "https://www.youtube.com/@YarenGüzel-f8m",
-     "oy": 3
+     "oy": 4
     },
     {
      "ad": "@ÖmerCGN31",
@@ -4229,6 +4234,16 @@
      "link": "https://www.youtube.com/@Aral-e4x"
     },
     {
+     "ad": "@YarenGüzel-f8m",
+     "p": "yt",
+     "gun": 4,
+     "oy": 4,
+     "il": [
+      "Hatay"
+     ],
+     "link": "https://www.youtube.com/@YarenGüzel-f8m"
+    },
+    {
      "ad": "@Ghfgfdv",
      "p": "yt",
      "gun": 3,
@@ -4247,16 +4262,6 @@
       "Malatya"
      ],
      "link": "https://www.youtube.com/@ferhatfirat"
-    },
-    {
-     "ad": "@YarenGüzel-f8m",
-     "p": "yt",
-     "gun": 3,
-     "oy": 3,
-     "il": [
-      "Hatay"
-     ],
-     "link": "https://www.youtube.com/@YarenGüzel-f8m"
     },
     {
      "ad": "@ŞengülÇiçek-p5k",
@@ -4354,6 +4359,16 @@
     "link": "https://www.youtube.com/@Aral-e4x"
    },
    {
+    "ad": "@YarenGüzel-f8m",
+    "p": "yt",
+    "gun": 4,
+    "oy": 4,
+    "il": [
+     "Hatay"
+    ],
+    "link": "https://www.youtube.com/@YarenGüzel-f8m"
+   },
+   {
     "ad": "@Ghfgfdv",
     "p": "yt",
     "gun": 3,
@@ -4362,16 +4377,6 @@
      "Mardin"
     ],
     "link": "https://www.youtube.com/@Ghfgfdv"
-   },
-   {
-    "ad": "@YarenGüzel-f8m",
-    "p": "yt",
-    "gun": 3,
-    "oy": 3,
-    "il": [
-     "Hatay"
-    ],
-    "link": "https://www.youtube.com/@YarenGüzel-f8m"
    },
    {
     "ad": "@ŞengülÇiçek-p5k",
