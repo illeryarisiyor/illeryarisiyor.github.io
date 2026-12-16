@@ -1,8 +1,8 @@
 {
- "toplam_oy": 265,
- "youtube_oy": 224,
+ "toplam_oy": 276,
+ "youtube_oy": 233,
  "tiktok_oy": 4,
- "instagram_oy": 37,
+ "instagram_oy": 39,
  "oy_alan_il": 68,
  "lider": "Mardin",
  "ilk5": [
@@ -10,7 +10,7 @@
    "sira": 1,
    "plaka": 47,
    "il": "Mardin",
-   "oy": 14
+   "oy": 20
   },
   {
    "sira": 2,
@@ -86,11 +86,11 @@
   {
    "plaka": 6,
    "il": "Ankara",
-   "oy": 4,
-   "youtube": 4,
+   "oy": 5,
+   "youtube": 5,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 27
+   "sira": 26
   },
   {
    "plaka": 7,
@@ -122,8 +122,8 @@
   {
    "plaka": 10,
    "il": "Balıkesir",
-   "oy": 6,
-   "youtube": 5,
+   "oy": 7,
+   "youtube": 6,
    "tiktok": 0,
    "instagram": 1,
    "sira": 13
@@ -144,7 +144,7 @@
    "youtube": 4,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 26
+   "sira": 29
   },
   {
    "plaka": 13,
@@ -176,11 +176,11 @@
   {
    "plaka": 16,
    "il": "Bursa",
-   "oy": 3,
-   "youtube": 3,
+   "oy": 5,
+   "youtube": 5,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 30
+   "sira": 25
   },
   {
    "plaka": 17,
@@ -265,11 +265,11 @@
   {
    "plaka": 26,
    "il": "Eskişehir",
-   "oy": 4,
-   "youtube": 3,
+   "oy": 5,
+   "youtube": 4,
    "tiktok": 0,
    "instagram": 1,
-   "sira": 29
+   "sira": 27
   },
   {
    "plaka": 27,
@@ -452,10 +452,10 @@
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 14,
-   "youtube": 11,
+   "oy": 20,
+   "youtube": 15,
    "tiktok": 0,
-   "instagram": 3,
+   "instagram": 5,
    "sira": 1
   },
   {
@@ -465,7 +465,7 @@
    "youtube": 2,
    "tiktok": 1,
    "instagram": 1,
-   "sira": 28
+   "sira": 30
   },
   {
    "plaka": 49,
@@ -623,7 +623,7 @@
    "youtube": 4,
    "tiktok": 0,
    "instagram": 0,
-   "sira": 25
+   "sira": 28
   },
   {
    "plaka": 67,
@@ -758,7 +758,7 @@
  "gunluk": {
   "gun": "2026-12-15",
   "gun_metin": "15.12.2026",
-  "toplam_oy": 56,
+  "toplam_oy": 57,
   "oy_alan_il": 33,
   "sampiyon": "Trabzon",
   "ilk5": [
@@ -798,14 +798,14 @@
     1,
     1,
     0,
-    23,
+    24,
     0
    ],
    "4": [
     2,
     2,
     0,
-    11,
+    13,
     0
    ],
    "5": [
@@ -819,14 +819,14 @@
     2,
     2,
     0,
-    13,
+    12,
     0
    ],
    "7": [
     2,
     2,
     0,
-    12,
+    14,
     0
    ],
    "8": [
@@ -861,14 +861,14 @@
     2,
     2,
     0,
-    6,
+    7,
     0
    ],
    "23": [
     1,
     1,
     0,
-    24,
+    25,
     0
    ],
    "25": [
@@ -882,7 +882,7 @@
     1,
     1,
     0,
-    25,
+    21,
     0
    ],
    "27": [
@@ -896,7 +896,7 @@
     2,
     2,
     0,
-    8,
+    9,
     0
    ],
    "34": [
@@ -924,14 +924,14 @@
     2,
     2,
     0,
-    7,
+    8,
     0
    ],
    "43": [
     1,
     1,
     0,
-    22,
+    23,
     0
    ],
    "44": [
@@ -949,10 +949,10 @@
     0
    ],
    "47": [
-    1,
-    1,
+    2,
+    2,
     0,
-    16,
+    6,
     0
    ],
    "52": [
@@ -966,7 +966,7 @@
     2,
     2,
     0,
-    15,
+    16,
     0
    ],
    "59": [
@@ -980,7 +980,7 @@
     2,
     2,
     0,
-    9,
+    10,
     0
    ],
    "61": [
@@ -994,7 +994,7 @@
     2,
     2,
     0,
-    10,
+    11,
     0
    ],
    "65": [
@@ -1008,14 +1008,14 @@
     2,
     2,
     0,
-    14,
+    15,
     0
    ],
    "72": [
     1,
     1,
     0,
-    21,
+    22,
     0
    ],
    "81": [
@@ -1031,27 +1031,27 @@
  "bugun": {
   "gun": "2026-12-16",
   "gun_metin": "16.12.2026",
-  "toplam_oy": 46,
-  "oy_alan_il": 30,
-  "sampiyon": "Diyarbakır",
+  "toplam_oy": 54,
+  "oy_alan_il": 32,
+  "sampiyon": "Mardin",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 47,
+    "il": "Mardin",
+    "oy": 6
+   },
+   {
+    "sira": 2,
     "plaka": 21,
     "il": "Diyarbakır",
     "oy": 5
    },
    {
-    "sira": 2,
+    "sira": 3,
     "plaka": 42,
     "il": "Konya",
     "oy": 5
-   },
-   {
-    "sira": 3,
-    "plaka": 47,
-    "il": "Mardin",
-    "oy": 3
    },
    {
     "sira": 4,
@@ -1067,46 +1067,60 @@
    }
   ],
   "oylar": {
-   "10": [
+   "6": [
+    1,
     1,
     0,
+    17,
+    0
+   ],
+   "10": [
+    2,
+    1,
     0,
-    13,
+    6,
     1
    ],
    "15": [
     1,
     0,
     0,
-    24,
+    26,
     1
+   ],
+   "16": [
+    2,
+    2,
+    0,
+    10,
+    0
    ],
    "18": [
     1,
     0,
     0,
-    19,
+    21,
     1
    ],
    "21": [
     5,
     2,
     0,
-    1,
+    2,
     3
    ],
    "24": [
     1,
     0,
     0,
-    27,
+    29,
     1
    ],
    "26": [
+    2,
     1,
     0,
-    0,
-    16,
+    11,
     1
    ],
    "27": [
@@ -1120,140 +1134,140 @@
     1,
     0,
     0,
-    28,
+    30,
     1
    ],
    "33": [
     1,
     0,
     0,
-    17,
+    19,
     1
    ],
    "35": [
     2,
     0,
     0,
-    6,
+    7,
     2
    ],
    "37": [
     1,
     0,
     0,
-    21,
+    23,
     1
    ],
    "38": [
     1,
     0,
     0,
-    11,
+    14,
     1
    ],
    "39": [
     1,
     1,
     0,
-    30,
+    32,
     0
    ],
    "41": [
     1,
     1,
     0,
-    22,
+    24,
     0
    ],
    "42": [
     5,
     1,
     0,
-    2,
+    3,
     4
    ],
    "43": [
     1,
     0,
     0,
-    14,
+    16,
     1
    ],
    "44": [
     1,
     0,
     0,
-    10,
+    13,
     1
    ],
    "45": [
     1,
     0,
     0,
-    26,
+    28,
     1
    ],
    "47": [
-    3,
+    6,
+    1,
     0,
-    0,
-    3,
-    3
+    1,
+    5
    ],
    "48": [
     1,
     0,
     0,
-    15,
+    18,
     1
    ],
    "49": [
     1,
     1,
     0,
-    18,
+    20,
     0
    ],
    "53": [
     1,
     0,
     0,
-    23,
+    25,
     1
    ],
    "55": [
     2,
     1,
     0,
-    8,
+    9,
     1
    ],
    "56": [
     1,
     0,
     0,
-    25,
+    27,
     1
    ],
    "59": [
     1,
     0,
     0,
-    20,
+    22,
     1
    ],
    "60": [
     1,
     0,
     0,
-    12,
+    15,
     1
    ],
    "63": [
     2,
     0,
     0,
-    7,
+    8,
     2
    ],
    "65": [
@@ -1267,18 +1281,18 @@
     1,
     1,
     0,
-    29,
+    31,
     0
    ],
    "81": [
     2,
     0,
     0,
-    9,
+    12,
     2
    ]
   },
-  "yorum": "Bugün şu ana kadar Diyarbakır 5 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Mardin 6 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Konya": {
     "adlar": [
@@ -1350,6 +1364,21 @@
     ],
     "fazla": 0
    },
+   "Bursa": {
+    "adlar": [
+     {
+      "ad": "@HAMZAjsuwnsiss",
+      "p": "yt",
+      "link": "https://www.youtube.com/@HAMZAjsuwnsiss"
+     },
+     {
+      "ad": "@ayıcıkklar",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ayıcıkklar"
+     }
+    ],
+    "fazla": 0
+   },
    "Mersin": {
     "adlar": [
      {
@@ -1416,6 +1445,21 @@
       "ad": "@alimesken_47",
       "p": "ig",
       "link": "https://www.instagram.com/alimesken_47"
+     },
+     {
+      "ad": "@msgrhdhbd",
+      "p": "yt",
+      "link": "https://www.youtube.com/@msgrhdhbd"
+     },
+     {
+      "ad": "@roj019283",
+      "p": "ig",
+      "link": "https://www.instagram.com/roj019283"
+     },
+     {
+      "ad": "@heviyadilemin00",
+      "p": "ig",
+      "link": "https://www.instagram.com/heviyadilemin00"
      }
     ],
     "fazla": 0
@@ -1491,12 +1535,32 @@
       "ad": "@kadriyebbicr",
       "p": "ig",
       "link": "https://www.instagram.com/kadriyebbicr"
+     },
+     {
+      "ad": "@GoktugataPek",
+      "p": "yt",
+      "link": "https://www.youtube.com/@GoktugataPek"
+     }
+    ],
+    "fazla": 0
+   },
+   "Ankara": {
+    "adlar": [
+     {
+      "ad": "@EliyevaEmine-c3d3n",
+      "p": "yt",
+      "link": "https://www.youtube.com/@EliyevaEmine-c3d3n"
      }
     ],
     "fazla": 0
    },
    "Balıkesir": {
     "adlar": [
+     {
+      "ad": "@ÜmmüGülsümNar-q2k",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ÜmmüGülsümNar-q2k"
+     },
      {
       "ad": "@rubikup218",
       "p": "ig",
@@ -1668,9 +1732,9 @@
   "artis": 5
  },
  "gun": "2026-12-16",
- "guncelleme": "2026-12-16T14:17:34+03:00",
- "guncelleme_metin": "16.12.2026 14:17",
- "yorum": "Mardin 14 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 13 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-16T15:17:43+03:00",
+ "guncelleme_metin": "16.12.2026 15:17",
+ "yorum": "Mardin 20 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 13 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -1825,6 +1889,16 @@
      "ad": "@ErcanTurhan-cx1ks",
      "p": "yt",
      "link": "https://www.youtube.com/@ErcanTurhan-cx1ks"
+    },
+    {
+     "ad": "@HAMZAjsuwnsiss",
+     "p": "yt",
+     "link": "https://www.youtube.com/@HAMZAjsuwnsiss"
+    },
+    {
+     "ad": "@ayıcıkklar",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ayıcıkklar"
     }
    ],
    "fazla": 0
@@ -2155,6 +2229,22 @@
      "ad": "@alimesken_47",
      "p": "ig",
      "link": "https://www.instagram.com/alimesken_47"
+    },
+    {
+     "ad": "@msgrhdhbd",
+     "p": "yt",
+     "link": "https://www.youtube.com/@msgrhdhbd",
+     "oy": 4
+    },
+    {
+     "ad": "@roj019283",
+     "p": "ig",
+     "link": "https://www.instagram.com/roj019283"
+    },
+    {
+     "ad": "@heviyadilemin00",
+     "p": "ig",
+     "link": "https://www.instagram.com/heviyadilemin00"
     }
    ],
    "fazla": 0
@@ -2593,6 +2683,11 @@
      "ad": "@kadriyebbicr",
      "p": "ig",
      "link": "https://www.instagram.com/kadriyebbicr"
+    },
+    {
+     "ad": "@GoktugataPek",
+     "p": "yt",
+     "link": "https://www.youtube.com/@GoktugataPek"
     }
    ],
    "fazla": 0
@@ -2644,6 +2739,11 @@
      "ad": "@NaylonKumanda",
      "p": "yt",
      "link": "https://www.youtube.com/@NaylonKumanda"
+    },
+    {
+     "ad": "@EliyevaEmine-c3d3n",
+     "p": "yt",
+     "link": "https://www.youtube.com/@EliyevaEmine-c3d3n"
     }
    ],
    "fazla": 0
@@ -2654,7 +2754,7 @@
      "ad": "@ÜmmüGülsümNar-q2k",
      "p": "yt",
      "link": "https://www.youtube.com/@ÜmmüGülsümNar-q2k",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@angelboymurat",
@@ -3210,6 +3310,16 @@
    "metin": "13 Aralık - 19 Aralık",
    "liste": [
     {
+     "ad": "@msgrhdhbd",
+     "p": "yt",
+     "gun": 4,
+     "oy": 4,
+     "il": [
+      "Mardin"
+     ],
+     "link": "https://www.youtube.com/@msgrhdhbd"
+    },
+    {
      "ad": "@Ghfgfdv",
      "p": "yt",
      "gun": 3,
@@ -3260,6 +3370,16 @@
      "link": "https://www.youtube.com/@ŞengülÇiçek-p5k"
     },
     {
+     "ad": "@ÜmmüGülsümNar-q2k",
+     "p": "yt",
+     "gun": 3,
+     "oy": 3,
+     "il": [
+      "Balıkesir"
+     ],
+     "link": "https://www.youtube.com/@ÜmmüGülsümNar-q2k"
+    },
+    {
      "ad": "@KaanGüler-s3m",
      "p": "yt",
      "gun": 2,
@@ -3289,26 +3409,6 @@
       "Ankara"
      ],
      "link": "https://www.youtube.com/@HilalEcemZararsız-m9q"
-    },
-    {
-     "ad": "@kuzenfutbol123",
-     "p": "yt",
-     "gun": 2,
-     "oy": 2,
-     "il": [
-      "Ağrı"
-     ],
-     "link": "https://www.youtube.com/@kuzenfutbol123"
-    },
-    {
-     "ad": "@SevdaMustafa-v2h",
-     "p": "yt",
-     "gun": 2,
-     "oy": 2,
-     "il": [
-      "Şanlıurfa"
-     ],
-     "link": "https://www.youtube.com/@SevdaMustafa-v2h"
     }
    ]
   },
@@ -3334,6 +3434,16 @@
      "Malatya"
     ],
     "link": "https://www.youtube.com/@ferhatfirat"
+   },
+   {
+    "ad": "@msgrhdhbd",
+    "p": "yt",
+    "gun": 4,
+    "oy": 4,
+    "il": [
+     "Mardin"
+    ],
+    "link": "https://www.youtube.com/@msgrhdhbd"
    },
    {
     "ad": "@Ghfgfdv",
@@ -3386,6 +3496,16 @@
     "link": "https://www.youtube.com/@EylülelifYaman"
    },
    {
+    "ad": "@ÜmmüGülsümNar-q2k",
+    "p": "yt",
+    "gun": 3,
+    "oy": 3,
+    "il": [
+     "Balıkesir"
+    ],
+    "link": "https://www.youtube.com/@ÜmmüGülsümNar-q2k"
+   },
+   {
     "ad": "@emirberksavas",
     "p": "yt",
     "gun": 2,
@@ -3395,26 +3515,6 @@
      "İstanbul"
     ],
     "link": "https://www.youtube.com/@emirberksavas"
-   },
-   {
-    "ad": "@Mertdefne-r1i",
-    "p": "yt",
-    "gun": 2,
-    "oy": 2,
-    "il": [
-     "Gaziantep"
-    ],
-    "link": "https://www.youtube.com/@Mertdefne-r1i"
-   },
-   {
-    "ad": "@KaanGüler-s3m",
-    "p": "yt",
-    "gun": 2,
-    "oy": 2,
-    "il": [
-     "Sinop"
-    ],
-    "link": "https://www.youtube.com/@KaanGüler-s3m"
    }
   ]
  },
