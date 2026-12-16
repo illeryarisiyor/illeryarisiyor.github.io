@@ -264,10 +264,10 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
   const gl=d.bugun||null; // Günün yıldızı sekmesi: BUGÜNÜN canlı oyları (sahibin isteği 12 Ara)
   // iki gorunum: 'tum' (varsayilan, tum zamanlar) ve 'gun' (son tamamlanan gunun oylari)
   const V={tum:{baslik:'İLK 5 İL',etiket:'LİDER',ilk5:d.ilk5,toplam:d.toplam_oy,renkli:d.oy_alan_il,
-             oy:p=>{const x=base[p];return {oy:x.oy,yt:x.youtube,tt:x.tiktok,ig:x.instagram||0,sira:x.sira}},
+             oy:p=>{const x=base[p];return {oy:x.oy,yt:x.youtube,tt:x.tiktok,ig:x.instagram||0,fb:x.facebook||0,sira:x.sira}},
              not:'Tüm zamanların toplamı'}};
   if(gl)V.gun={baslik:'BUGÜNÜN YARIŞI',etiket:'BUGÜN ÖNDE',ilk5:gl.ilk5,toplam:gl.toplam_oy,renkli:gl.oy_alan_il,
-             oy:p=>{const o=gl.oylar[p];return o?{oy:o[0],yt:o[1],tt:o[2],sira:o[3],ig:o[4]||0}:{oy:0,yt:0,tt:0,ig:0,sira:null}},
+             oy:p=>{const o=gl.oylar[p];return o?{oy:o[0],yt:o[1],tt:o[2],sira:o[3],ig:o[4]||0,fb:o[5]||0}:{oy:0,yt:0,tt:0,ig:0,fb:0,sira:null}},
              not:`Bugün (${gl.gun_metin}) şu ana kadar gelen oylar`};
   let mode='tum',sel=null;
   function paint(){const M=V[mode],mx=Math.max(1,...Object.keys(paths).map(p=>M.oy(p).oy)),lead=M.ilk5[0];
@@ -305,7 +305,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
       a.removeAttribute('href');a.classList.add('pasif');const h=Math.floor(k/36e5),m=Math.floor(k%36e5/6e4),sn=Math.floor(k%6e4/1e3);
       a.textContent=`⏰ Yeni bölüm bugün ${d.bugun_bolum.zaman.slice(11,16)}'da · ${h?h+' sa ':''}${m} dk ${sn} sn`;setTimeout(tik,1000)};tik();}
   document.getElementById('upd').textContent=d.guncelleme_metin;
-  const DS=d.destekci||{},ds=(id,L)=>{document.getElementById(id).innerHTML=(L||[]).map((k,i)=>`<li class="${i?'':'ilk'}"><span class="s h">${['🥇','🥈','🥉'][i]||i+1}</span><span class="k"><a href="${esc(k.link)}" target="_blank" rel="noopener nofollow">${esc(k.ad)}</a><small>${esc(k.il.join(', '))} · ${k.p==='tt'?'TikTok':k.p==='ig'?'Instagram':'YouTube'}</small></span><span class="g h">${k.gun} gün</span></li>`).join('')||'<li class="bos">Bu hafta henüz yazan yok, ilk sen ol!</li>'};
+  const DS=d.destekci||{},ds=(id,L)=>{document.getElementById(id).innerHTML=(L||[]).map((k,i)=>`<li class="${i?'':'ilk'}"><span class="s h">${['🥇','🥈','🥉'][i]||i+1}</span><span class="k"><a href="${esc(k.link)}" target="_blank" rel="noopener nofollow">${esc(k.ad)}</a><small>${esc(k.il.join(', '))} · ${k.p==='tt'?'TikTok':k.p==='ig'?'Instagram':k.p==='fb'?'Facebook':'YouTube'}</small></span><span class="g h">${k.gun} gün</span></li>`).join('')||'<li class="bos">Bu hafta henüz yazan yok, ilk sen ol!</li>'};
   if(DS.hafta){document.getElementById('ds-hafta').textContent=DS.hafta.metin;ds('ds-h',DS.hafta.liste)}ds('ds-t',DS.tum);
   document.getElementById('yorum').textContent=d.yorum||'';
   const tip=document.getElementById('tip'),info=document.getElementById('info');
@@ -316,13 +316,13 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     const ek=mode==='gun'?`<div class="more">Tüm zamanlar: ${all.oy} oy${all.sira?`, ${all.sira}. sırada`:''}</div>`:'';
     info.innerHTML=`<button class="close" aria-label="Kapat">×</button><h3 class="h">${String(x.plaka).padStart(2,'0')} ${esc(up(x.il))}</h3>
       <div class="meta">${mode==='gun'?esc(V.gun.not)+' · ':''}${rank}</div>
-      <div class="big h">${o.oy} oy <span class="more" style="font-family:system-ui">(YouTube ${o.yt} · Instagram ${o.ig}${o.tt?` · TikTok ${o.tt}`:''})</span></div>${ek}
+      <div class="big h">${o.oy} oy <span class="more" style="font-family:system-ui">(YouTube ${o.yt} · Instagram ${o.ig}${o.fb?` · Facebook ${o.fb}`:''}${o.tt?` · TikTok ${o.tt}`:''})</span></div>${ek}
       ${ist.adlar.length?`<div class="h" style="margin-top:12px;color:var(--yel)">★ ${esc(x.il)} için ${bug?'bugün ':''}yazanlar <span class="more" style="font-family:system-ui">(${ist.adlar.length} kişi)</span></div>${ist.adlar.length>SAY?'<input class="ara" type="search" placeholder="İsim ara…" aria-label="İsim ara">':''}<div class="names"></div><div class="pager"></div>`:`<p class="more">${esc(x.il)} için ${bug?'bugün ':''}henüz kimse yazmadı. İlk sen ol!</p>`}
       <div class="cta" style="justify-content:flex-start"><a class="btn y" href="https://www.youtube.com/@illeryarisiyor/shorts" target="_blank" rel="noopener">${all.oy?'İlini öne çıkar!':'İlini haritaya çıkar!'} Yorumlara “${esc(x.il)}” yaz</a></div>`;
     if(boom){const l=V[mode].ilk5[0];if(l&&l.plaka==p)konfeti(paths[p])}
     if(ist.adlar.length){let sayfa=0,q='';const box=info.querySelector('.names'),pg=info.querySelector('.pager'),ara=info.querySelector('.ara');
       const ciz=()=>{const L=ist.adlar.filter(a=>a.ad.toLocaleLowerCase('tr-TR').includes(q)),n=Math.max(1,Math.ceil(L.length/SAY));sayfa=Math.min(sayfa,n-1);
-        box.innerHTML=L.slice(sayfa*SAY,sayfa*SAY+SAY).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}${a.oy>1?` <b style="color:var(--yel)">(${a.oy} oy)</b>`:''}<span class="p">${a.p==='tt'?'TikTok':a.p==='ig'?'Instagram':'YouTube'}</span></a>`).join('')||'<span class="more">Bu isimde kimse yok.</span>';
+        box.innerHTML=L.slice(sayfa*SAY,sayfa*SAY+SAY).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}${a.oy>1?` <b style="color:var(--yel)">(${a.oy} oy)</b>`:''}<span class="p">${a.p==='tt'?'TikTok':a.p==='ig'?'Instagram':a.p==='fb'?'Facebook':'YouTube'}</span></a>`).join('')||'<span class="more">Bu isimde kimse yok.</span>';
         pg.innerHTML=n>1?`<button class="pb" data-d="-1" ${sayfa?'':'disabled'} aria-label="Önceki sayfa">‹ Önceki</button><span class="more">Sayfa ${sayfa+1} / ${n}</span><button class="pb" data-d="1" ${sayfa<n-1?'':'disabled'} aria-label="Sonraki sayfa">Sonraki ›</button>`:''};
       pg.onclick=e=>{const b=e.target.closest('.pb');if(b&&!b.disabled){sayfa+=+b.dataset.d;ciz()}};
       if(ara)ara.oninput=()=>{q=ara.value.trim().toLocaleLowerCase('tr-TR');sayfa=0;ciz()};ciz();}

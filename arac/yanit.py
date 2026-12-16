@@ -307,9 +307,101 @@ def ig_calis(deneme=False, azami=10, sure_saat=None):
     print(f'instagram yanıt: {yapilan} cevap {"(deneme)" if deneme else "gönderildi"}, {atlanan} elle bakılacak')
 
 
+def fb_calis(deneme=False, azami=10, sure_saat=None):
+    """Facebook sayfası "İller Yarışıyor" Reels yorumları: YouTube/Instagram ile AYNI kurallar ve AYNI Hamiyet dili (cihan 16 Ara).
+    Ada hitap yok, link yok, kişi+gün+il başına tek cevap, sayfanın kendi yorumlarına cevap yok.
+    Anahtar: FB_TOKEN ya da IG_TOKEN (aynı sayfa anahtarı). Cevap için pages_manage_engagement izni gerekir."""
+    tok, igid = os.environ.get('FB_TOKEN') or os.environ.get('IG_TOKEN'), os.environ.get('IG_ID')
+    if not tok and os.environ.get('IG_TOKEN_DOSYA'):
+        t = json.loads(Path(os.environ['IG_TOKEN_DOSYA']).read_text(encoding='utf-8'))
+        if t.get('ig_kullanici', '').startswith('illeryarisiyor'):
+            tok, igid = t['access_token'], t['ig_id']
+    if not tok:
+        print('FB kimliği yok: Facebook cevabı atlandı'); return
+    G_ = 'https://graph.facebook.com/v22.0/'
+
+    def g(yol, veri=None, **p):
+        p['access_token'] = tok
+        req = urllib.request.Request(G_ + yol + '?' + urllib.parse.urlencode(p),
+                                     data=urllib.parse.urlencode(veri).encode() if veri else None)
+        return json.loads(urllib.request.urlopen(req, timeout=60).read())
+    me = g('me', fields='id,name,instagram_business_account')
+    if igid and (me.get('instagram_business_account') or {}).get('id') != igid:
+        print('YANLIŞ SAYFA, Facebook cevabı yapılmadı'); return
+    sayfa = me['id']
+    simdi = datetime.datetime.now(TZ)
+    esik = simdi - datetime.timedelta(hours=sure_saat or SURE_SAAT)
+    ham = E.oku()
+    gunler = {}
+    for r in G.oku(G.O / 'fb-api.csv'):
+        gunler.setdefault((r['kisi'], r['il']), set()).add(r.get('zaman', '')[:10])
+
+    def fb_zaman(c):
+        return datetime.datetime.strptime(c['created_time'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
+    vids, gor = [], set()
+    for yol in (f'{sayfa}/video_reels', f'{sayfa}/videos'):
+        try:
+            for v in g(yol, fields='id,description', limit=30).get('data', []):
+                if v['id'] not in gor:
+                    gor.add(v['id']); vids.append(v)
+        except Exception as e:
+            print('facebook', yol.split('/')[-1], 'okunamadı:', str(e)[:150])
+    hepsi = []
+    for v in vids:
+        ef = E.efsane_mi((v.get('description') or '').split('\n')[0])
+        try:
+            r = g(f"{v['id']}/comments", filter='toplevel', limit=100, fields='id,message,created_time,from{id,name},comments{from{id}}')
+        except Exception as e:
+            print('facebook yorumlar okunamadı:', str(e)[:150]); continue
+        hepsi += [(c, ef) for c in r.get('data', [])]
+
+    def cevapli(c):
+        return any((x.get('from') or {}).get('id') == sayfa for x in (c.get('comments') or {}).get('data', []))
+    verilen, yapilan, atlanan = set(), 0, 0
+    for c, ef in hepsi:
+        fr = c.get('from') or {}
+        if fr.get('id') and cevapli(c):
+            verilen.add((G.ozet('fb:' + fr['id']), tuple(G.iller_bul_esnek(c.get('message') or '')[0]), fb_zaman(c).strftime('%Y-%m-%d')))
+    for c, ef in sorted(hepsi, key=lambda x: x[0]['created_time']):
+        if yapilan >= azami:
+            break
+        fr = c.get('from') or {}
+        if not fr.get('id') or fr['id'] == sayfa or cevapli(c):
+            continue
+        t, metin = fb_zaman(c), c.get('message') or ''
+        if t < esik or kendi_mi({'textOriginal': metin, 'authorDisplayName': fr.get('name') or ''}):
+            continue
+        if not temiz_mi(metin):
+            atlanan += 1; print(f'[ELLE] hassas | {metin[:60]!r}') if deneme else None; continue
+        kisi = G.ozet('fb:' + fr['id'])
+        if ef:
+            cevap = efsane_cevabi(metin, 'fb' + c['id'], kisi, t, ham)
+        else:
+            gg = t.strftime('%Y-%m-%d')
+            iller = G.iller_bul_esnek(metin)[0]
+            if (kisi, tuple(iller), gg) in verilen:
+                continue
+            once = {il for il in iller if any(d < gg for d in gunler.get((kisi, il), ()))}
+            cevap = il_cevabi(metin, 'fb' + c['id'], kisi, once)
+            if cevap:
+                verilen.add((kisi, tuple(iller), gg))
+        if not cevap or not H.cevap_temiz_mi(cevap):
+            atlanan += 1; print(f'[ELLE] cevap yok | {metin[:60]!r}') if deneme else None; continue
+        if deneme:
+            print(f'[DENEME-FB] {metin[:60]!r}\n          -> {cevap}')
+        else:
+            g(f"{c['id']}/comments", {'message': cevap})
+        yapilan += 1
+    print(f'facebook yanıt: {len(vids)} video, {yapilan} cevap {"(deneme)" if deneme else "gönderildi"}, {atlanan} elle bakılacak')
+
+
 if __name__ == '__main__':
     calis('--deneme' in sys.argv)
     try:
         ig_calis('--deneme' in sys.argv)
     except Exception as e:
         print('instagram cevap hatası (YouTube etkilenmez):', e)
+    try:
+        fb_calis('--deneme' in sys.argv)
+    except Exception as e:
+        print('facebook cevap hatası (YouTube/Instagram etkilenmez):', e)
