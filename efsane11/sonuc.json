@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-17T19:18:03+03:00",
- "guncelleme_metin": "17.12.2026 19:18",
+ "guncelleme": "2026-12-17T20:18:13+03:00",
+ "guncelleme_metin": "17.12.2026 20:18",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 99,
+   "toplam": 100,
    "adaylar": [
     {
      "no": 1,
@@ -637,7 +637,7 @@
     {
      "no": 6,
      "ad": "Mert Günok",
-     "oy": 4,
+     "oy": 5,
      "adlar": [
       {
        "ad": "@tRaktörtekeriRL",
@@ -653,11 +653,16 @@
        "ad": "@Dürdane-v4x",
        "p": "yt",
        "link": "https://www.youtube.com/@Dürdane-v4x"
+      },
+      {
+       "ad": "@Berkaygültekingd5os",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Berkaygültekingd5os"
       }
      ],
      "gunluk": {
       "2026-12-16": 2,
-      "2026-12-17": 2
+      "2026-12-17": 3
      }
     },
     {
@@ -1134,13 +1139,13 @@
      }
     },
     "2026-12-17": {
-     "toplam": 17,
+     "toplam": 18,
      "oy": {
       "1": 8,
       "2": 1,
       "4": 1,
       "5": 5,
-      "6": 2
+      "6": 3
      },
      "adlar": {
       "1": [
@@ -1236,6 +1241,11 @@
         "ad": "@Dürdane-v4x",
         "p": "yt",
         "link": "https://www.youtube.com/@Dürdane-v4x"
+       },
+       {
+        "ad": "@Berkaygültekingd5os",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Berkaygültekingd5os"
        }
       ]
      }

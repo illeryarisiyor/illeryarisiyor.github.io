@@ -1,11 +1,11 @@
 {
- "olculdu": "2026-12-17T19:18",
- "bugun_oy": 87,
+ "olculdu": "2026-12-17T20:18",
+ "bugun_oy": 103,
  "dun_oy": 200,
  "bugun_platform": {
-  "youtube": 49,
-  "instagram": 17,
-  "efsane": 21
+  "youtube": 63,
+  "instagram": 18,
+  "efsane": 22
  },
  "en_yogun_saat": [
   "2026-12-16T19",
@@ -18,14 +18,14 @@
   "2026-12-14": 57,
   "2026-12-15": 58,
   "2026-12-16": 200,
-  "2026-12-17": 87
+  "2026-12-17": 103
  },
- "youtube_kota_bugun": 1778,
- "youtube_kota_yuzde": 18,
- "data_json_kb": 73,
+ "youtube_kota_bugun": 2106,
+ "youtube_kota_yuzde": 21,
+ "data_json_kb": 77,
  "hatalar": [],
- "elle_bekleyen": 58,
+ "elle_bekleyen": 59,
  "riskler": [
-  "58 yorum elle cevap bekliyor."
+  "59 yorum elle cevap bekliyor."
  ]
 }
