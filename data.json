@@ -1,6 +1,6 @@
 {
- "toplam_oy": 348,
- "youtube_oy": 287,
+ "toplam_oy": 349,
+ "youtube_oy": 288,
  "tiktok_oy": 4,
  "instagram_oy": 57,
  "facebook_oy": 0,
@@ -340,12 +340,12 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 11,
-   "youtube": 10,
+   "oy": 12,
+   "youtube": 11,
    "tiktok": 1,
    "instagram": 0,
    "facebook": 0,
-   "sira": 7
+   "sira": 6
   },
   {
    "plaka": 32,
@@ -395,7 +395,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 6
+   "sira": 7
   },
   {
    "plaka": 37,
@@ -1327,7 +1327,7 @@
  "bugun": {
   "gun": "2026-12-17",
   "gun_metin": "17.12.2026",
-  "toplam_oy": 18,
+  "toplam_oy": 19,
   "oy_alan_il": 15,
   "sampiyon": "Bartın",
   "ilk5": [
@@ -1339,20 +1339,20 @@
    },
    {
     "sira": 2,
+    "plaka": 31,
+    "il": "Hatay",
+    "oy": 2
+   },
+   {
+    "sira": 3,
     "plaka": 65,
     "il": "Van",
     "oy": 1
    },
    {
-    "sira": 3,
+    "sira": 4,
     "plaka": 42,
     "il": "Konya",
-    "oy": 1
-   },
-   {
-    "sira": 4,
-    "plaka": 31,
-    "il": "Hatay",
     "oy": 1
    },
    {
@@ -1396,10 +1396,10 @@
     0
    ],
    "31": [
-    1,
-    1,
+    2,
+    2,
     0,
-    4,
+    2,
     0,
     0
    ],
@@ -1415,7 +1415,7 @@
     1,
     1,
     0,
-    3,
+    4,
     0,
     0
    ],
@@ -1455,7 +1455,7 @@
     1,
     0,
     0,
-    2,
+    3,
     1,
     0
    ],
@@ -1547,6 +1547,11 @@
       "ad": "@YarenGüzel-f8m",
       "p": "yt",
       "link": "https://www.youtube.com/@YarenGüzel-f8m"
+     },
+     {
+      "ad": "@Futbol_1-fc26",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Futbol_1-fc26"
      }
     ],
     "fazla": 0
@@ -1659,8 +1664,8 @@
   "artis": 7
  },
  "gun": "2026-12-17",
- "guncelleme": "2026-12-17T12:17:47+03:00",
- "guncelleme_metin": "17.12.2026 12:17",
+ "guncelleme": "2026-12-17T13:17:46+03:00",
+ "guncelleme_metin": "17.12.2026 13:17",
  "yorum": "Mardin 20 oyla zirvede, tacı takmış! Dünün yıldızı Konya, bir günde 7 oy topladı! Daha 8 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2366,7 +2371,7 @@
      "ad": "@Futbol_1-fc26",
      "p": "yt",
      "link": "https://www.youtube.com/@Futbol_1-fc26",
-     "oy": 2
+     "oy": 3
     }
    ],
    "fazla": 0
