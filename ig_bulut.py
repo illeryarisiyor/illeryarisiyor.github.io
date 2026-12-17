@@ -169,7 +169,11 @@ def yayin():
         bekle = (z - simdi()).total_seconds()
         if bekle > 0:
             log(kd, f'yayin saatine {int(bekle // 60)} dk var, bekleniyor'); time.sleep(bekle)
-        r = _istek(f'{G}/{IGID}/media_publish', {'creation_id': kap, 'access_token': TOK})
+        m = zaten_yayinda(p['aciklama'])   # beklerken baska yoldan (eski Windows gorevi, elle) yayinlandiysa ikinci kez yayinlama
+        if m:
+            durum[kd] = dict(durum.get(kd, {}), yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='baska yoldan yayinlanmis')
+            kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); continue
+        r =_istek(f'{G}/{IGID}/media_publish', {'creation_id': kap, 'access_token': TOK})
         m = al(r['id'], fields='permalink,timestamp')
         durum[kd] = dict(durum.get(kd, {}), yayin=m.get('timestamp'), media=r['id'], link=m.get('permalink'))
         kaydet(durum, 'ig: yayinlandi', sil=[p['dosya']])
