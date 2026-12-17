@@ -23,6 +23,8 @@ header{text-align:center;padding:8px 0 4px}
 header h1{margin:0;font-size:clamp(34px,6vw,64px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
 .sub{color:var(--mut);font-size:15px;margin-top:6px}
 .sub b{color:var(--txt)}
+.gunoy{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.45);color:var(--yel);font-size:15px;font-weight:600}
+.oynot{font-size:13px;margin:4px 0 8px;font-family:system-ui}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:18px}
 .card{background:rgba(36,21,68,.92);border:5px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 rgba(0,0,0,.35)}
 .mapcard{padding:12px;position:relative}
@@ -155,6 +157,7 @@ footer a{color:var(--mut)}
   <header>
     <h1 class="h">İL YARIŞI HARİTASI</h1>
     <div class="sub">Son güncelleme: <b id="upd">…</b> · her saat güncellenir · <b id="tot">…</b></div>
+    <div class="gunoy">🗳️ Her yeni gün, yeni bir oy! Her gün yorum yazıp ilini destekleyebilirsin.</div>
   </header>
 
   <div class="grid">
@@ -324,7 +327,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     info.innerHTML=`<button class="close" aria-label="Kapat">×</button><h3 class="h">${String(x.plaka).padStart(2,'0')} ${esc(up(x.il))}</h3>
       <div class="meta">${mode==='gun'?esc(V.gun.not)+' · ':''}${rank}</div>
       <div class="big h">${o.oy} oy <span class="more" style="font-family:system-ui">(YouTube ${o.yt} · Instagram ${o.ig}${o.fb?` · Facebook ${o.fb}`:''}${o.tt?` · TikTok ${o.tt}`:''})</span></div>${ek}
-      ${ist.adlar.length?`<div class="h" style="margin-top:12px;color:var(--yel)">★ ${esc(x.il)} için ${bug?'bugün ':''}yazanlar <span class="more" style="font-family:system-ui">(${ist.adlar.length} kişi)</span></div>${ist.adlar.length>SAY?'<input class="ara" type="search" placeholder="İsim ara…" aria-label="İsim ara">':''}<div class="names"></div><div class="pager"></div>`:`<p class="more">${esc(x.il)} için ${bug?'bugün ':''}henüz kimse yazmadı. İlk sen ol!</p>`}
+      ${ist.adlar.length?`<div class="h" style="margin-top:12px;color:var(--yel)">★ ${esc(x.il)} için ${bug?'bugün ':''}yazanlar <span class="more" style="font-family:system-ui">(${ist.adlar.length} kişi)</span></div><div class="more oynot">Her gün 1 oy hakkı var; &quot;(3 oy)&quot; o kişinin 3 farklı günde oy verdiğini gösterir.</div>${ist.adlar.length>SAY?'<input class="ara" type="search" placeholder="İsim ara…" aria-label="İsim ara">':''}<div class="names"></div><div class="pager"></div>`:`<p class="more">${esc(x.il)} için ${bug?'bugün ':''}henüz kimse yazmadı. İlk sen ol!</p>`}
       <div class="cta" style="justify-content:flex-start"><a class="btn y" href="https://www.youtube.com/@illeryarisiyor/shorts" target="_blank" rel="noopener">${all.oy?'İlini öne çıkar!':'İlini haritaya çıkar!'} Yorumlara “${esc(x.il)}” yaz</a></div>`;
     if(boom){const l=V[mode].ilk5[0];if(l&&l.plaka==p)konfeti(paths[p])}
     if(ist.adlar.length){let sayfa=0,q='';const box=info.querySelector('.names'),pg=info.querySelector('.pager'),ara=info.querySelector('.ara');
