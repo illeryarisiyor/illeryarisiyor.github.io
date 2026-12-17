@@ -105,7 +105,16 @@ TAHMIN = [
     "Yazım biraz kaçmış ama ben anladım: {il}! 😊 Kaydettim, adın {il_in} altında yerini alacak.",
     "Parmağın kaymış ama ben anladım evladım, {il} olarak kabul ettim! Kaydettim, adın {il_in} altında yerini alacak.",
 ]
-ABONE = ["", "", " Abone olmayı da unutma evladım! 🔔", " Bildirimleri açarsan yeni bölümleri kaçırmazsın 🔔"]
+# ABONE KANCASI (cihan 17 Ara: "herkes yorum yapıyor ama abone olmuyor"): her cevapta, çeşitli; link yok, isimle hitap yok,
+# zaman vaadi yok (eski yoruma 'yarın' demek yanlış olabilir). Gerekçe: insan kendi adını videoda görmek ister.
+ABONE = [
+    " Adın videoda uçarken kaçırmamak için abone ol, zili de aç evladım! 🔔",
+    " İline destek verdiğin gibi bana da destek olmayı unutma evladım, abone ol! 🔔",
+    " Adını ekranda görünce haberin olsun diye abone olup zili açıver 🔔",
+    " Abone olmayı da unutma evladım, adın videoya çıkınca ilk sen gör! 🔔",
+    " Zili açarsan adın ekrana geldiğinde haberin olur evladım 🔔",
+    " Sandık açılınca adını kaçırma, abone ol evladım! 🔔",
+]
 
 
 # cihan 23:49: 'muz patlıcan kayısı vs bazen müstehcen oluyor' -> şekil/meyve/sebze çağrışımlı kelimeler de yasak.
