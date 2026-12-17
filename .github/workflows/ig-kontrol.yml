@@ -1,0 +1,24 @@
+name: Instagram kuyruk kontrol
+# ig-kuyruk dalina bilgisayardan her gonderimde calisir: sifre, sha ve hesap kontrolu.
+# deneme.txt varsa kap hazirlar ama YAYINLAMAZ. Sonuc kontrol.json'a yazilir.
+on:
+  push:
+    branches: [ig-kuyruk]
+permissions:
+  contents: write
+concurrency:
+  group: ig-yayin
+  cancel-in-progress: false
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-kuyruk
+      - name: Kontrol
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python3 ig_bulut.py kontrol
