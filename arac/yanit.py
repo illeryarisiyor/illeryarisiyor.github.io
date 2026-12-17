@@ -127,7 +127,7 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
         return sec(H.EFSANE_TEKRAR, cid).format(ad=h['adaylar'][ilk - 1])
     kp = datetime.datetime.fromisoformat(h['kapanis'])
     gun = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'][kp.weekday()]
-    return sec(H.EFSANE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e')
+    return sec(H.EFSANE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e') + sec(H.ABONE, cid, 'a')
 
 
 def kendi_mi(sn):
