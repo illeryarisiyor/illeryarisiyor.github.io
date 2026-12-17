@@ -1,6 +1,6 @@
 {
- "toplam_oy": 413,
- "youtube_oy": 346,
+ "toplam_oy": 415,
+ "youtube_oy": 348,
  "tiktok_oy": 4,
  "instagram_oy": 63,
  "facebook_oy": 0,
@@ -390,8 +390,8 @@
   {
    "plaka": 36,
    "il": "Kars",
-   "oy": 12,
-   "youtube": 12,
+   "oy": 13,
+   "youtube": 13,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
@@ -460,8 +460,8 @@
   {
    "plaka": 43,
    "il": "Kütahya",
-   "oy": 5,
-   "youtube": 4,
+   "oy": 6,
+   "youtube": 5,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
@@ -918,7 +918,7 @@
     1,
     0,
     0,
-    37,
+    38,
     1,
     0
    ],
@@ -1126,7 +1126,7 @@
     1,
     0,
     0,
-    38,
+    36,
     1,
     0
    ],
@@ -1286,7 +1286,7 @@
     1,
     1,
     0,
-    36,
+    37,
     0,
     0
    ],
@@ -1328,8 +1328,8 @@
  "bugun": {
   "gun": "2026-12-17",
   "gun_metin": "17.12.2026",
-  "toplam_oy": 81,
-  "oy_alan_il": 48,
+  "toplam_oy": 83,
+  "oy_alan_il": 49,
   "sampiyon": "Bartın",
   "ilk5": [
    {
@@ -1368,7 +1368,7 @@
     2,
     2,
     0,
-    14,
+    15,
     0,
     0
    ],
@@ -1384,7 +1384,7 @@
     1,
     1,
     0,
-    39,
+    40,
     0,
     0
    ],
@@ -1392,7 +1392,7 @@
     2,
     2,
     0,
-    16,
+    17,
     0,
     0
    ],
@@ -1400,7 +1400,7 @@
     1,
     1,
     0,
-    46,
+    47,
     0,
     0
    ],
@@ -1416,7 +1416,7 @@
     1,
     0,
     0,
-    43,
+    44,
     1,
     0
    ],
@@ -1424,7 +1424,7 @@
     1,
     1,
     0,
-    35,
+    36,
     0,
     0
    ],
@@ -1432,7 +1432,7 @@
     2,
     2,
     0,
-    11,
+    12,
     0,
     0
    ],
@@ -1448,7 +1448,7 @@
     1,
     1,
     0,
-    45,
+    46,
     0,
     0
    ],
@@ -1456,7 +1456,7 @@
     1,
     1,
     0,
-    22,
+    23,
     0,
     0
    ],
@@ -1464,7 +1464,7 @@
     1,
     1,
     0,
-    44,
+    45,
     0,
     0
    ],
@@ -1472,7 +1472,7 @@
     2,
     2,
     0,
-    13,
+    14,
     0,
     0
    ],
@@ -1480,7 +1480,7 @@
     2,
     2,
     0,
-    17,
+    18,
     0,
     0
    ],
@@ -1504,7 +1504,7 @@
     1,
     0,
     0,
-    37,
+    38,
     1,
     0
    ],
@@ -1520,7 +1520,7 @@
     1,
     0,
     0,
-    33,
+    34,
     1,
     0
    ],
@@ -1541,10 +1541,10 @@
     0
    ],
    "36": [
-    1,
-    1,
+    2,
+    2,
     0,
-    23,
+    11,
     0,
     0
    ],
@@ -1560,7 +1560,7 @@
     1,
     1,
     0,
-    40,
+    41,
     0,
     0
    ],
@@ -1568,7 +1568,7 @@
     2,
     1,
     0,
-    20,
+    21,
     1,
     0
    ],
@@ -1577,6 +1577,14 @@
     4,
     0,
     2,
+    0,
+    0
+   ],
+   "43": [
+    1,
+    1,
+    0,
+    33,
     0,
     0
    ],
@@ -1592,7 +1600,7 @@
     2,
     2,
     0,
-    19,
+    20,
     0,
     0
    ],
@@ -1608,7 +1616,7 @@
     1,
     1,
     0,
-    21,
+    22,
     0,
     0
    ],
@@ -1616,7 +1624,7 @@
     1,
     0,
     0,
-    47,
+    48,
     1,
     0
    ],
@@ -1624,7 +1632,7 @@
     2,
     1,
     0,
-    15,
+    16,
     1,
     0
    ],
@@ -1632,7 +1640,7 @@
     1,
     1,
     0,
-    36,
+    37,
     0,
     0
    ],
@@ -1640,7 +1648,7 @@
     2,
     1,
     0,
-    12,
+    13,
     1,
     0
    ],
@@ -1688,7 +1696,7 @@
     1,
     1,
     0,
-    34,
+    35,
     0,
     0
    ],
@@ -1696,7 +1704,7 @@
     1,
     1,
     0,
-    38,
+    39,
     0,
     0
    ],
@@ -1712,7 +1720,7 @@
     2,
     2,
     0,
-    18,
+    19,
     0,
     0
    ],
@@ -1720,7 +1728,7 @@
     1,
     1,
     0,
-    48,
+    49,
     0,
     0
    ],
@@ -1736,7 +1744,7 @@
     1,
     1,
     0,
-    41,
+    42,
     0,
     0
    ],
@@ -1744,7 +1752,7 @@
     1,
     0,
     0,
-    42,
+    43,
     1,
     0
    ]
@@ -2169,9 +2177,24 @@
    "Kars": {
     "adlar": [
      {
+      "ad": "@ZehraYücedağ-h1q",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ZehraYücedağ-h1q"
+     },
+     {
       "ad": "@BARAN-u5l",
       "p": "yt",
       "link": "https://www.youtube.com/@BARAN-u5l"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kütahya": {
+    "adlar": [
+     {
+      "ad": "@GörkemTaşkın-u5k",
+      "p": "yt",
+      "link": "https://www.youtube.com/@GörkemTaşkın-u5k"
      }
     ],
     "fazla": 0
@@ -2404,8 +2427,8 @@
   "artis": 7
  },
  "gun": "2026-12-17",
- "guncelleme": "2026-12-17T20:18:13+03:00",
- "guncelleme_metin": "17.12.2026 20:18",
+ "guncelleme": "2026-12-17T21:18:12+03:00",
+ "guncelleme_metin": "17.12.2026 21:18",
  "yorum": "Mardin 21 oyla zirvede, tacı takmış! Dünün yıldızı Konya, bir günde 7 oy topladı! Daha 7 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3879,7 +3902,7 @@
      "ad": "@ZehraYücedağ-h1q",
      "p": "yt",
      "link": "https://www.youtube.com/@ZehraYücedağ-h1q",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@EymenBarlas-y8p",
@@ -3921,7 +3944,8 @@
     {
      "ad": "@GörkemTaşkın-u5k",
      "p": "yt",
-     "link": "https://www.youtube.com/@GörkemTaşkın-u5k"
+     "link": "https://www.youtube.com/@GörkemTaşkın-u5k",
+     "oy": 2
     },
     {
      "ad": "@nurcan.1543_",
@@ -4541,6 +4565,18 @@
      "link": "https://www.youtube.com/@ÜmmüGülsümNar-q2k"
     },
     {
+     "ad": "@ZehraYücedağ-h1q",
+     "p": "yt",
+     "gun": 3,
+     "oy": 5,
+     "il": [
+      "Kars",
+      "Bolu",
+      "Erzurum"
+     ],
+     "link": "https://www.youtube.com/@ZehraYücedağ-h1q"
+    },
+    {
      "ad": "@Ghfgfdv",
      "p": "yt",
      "gun": 3,
@@ -4579,16 +4615,6 @@
       "Ordu"
      ],
      "link": "https://www.youtube.com/@MustafaKendir-w2s"
-    },
-    {
-     "ad": "@angelboymurat",
-     "p": "yt",
-     "gun": 3,
-     "oy": 3,
-     "il": [
-      "Balıkesir"
-     ],
-     "link": "https://www.youtube.com/@angelboymurat"
     }
    ]
   },
@@ -4676,6 +4702,18 @@
     "link": "https://www.youtube.com/@ÜmmüGülsümNar-q2k"
    },
    {
+    "ad": "@ZehraYücedağ-h1q",
+    "p": "yt",
+    "gun": 3,
+    "oy": 5,
+    "il": [
+     "Kars",
+     "Bolu",
+     "Erzurum"
+    ],
+    "link": "https://www.youtube.com/@ZehraYücedağ-h1q"
+   },
+   {
     "ad": "@Ghfgfdv",
     "p": "yt",
     "gun": 3,
@@ -4684,16 +4722,6 @@
      "Mardin"
     ],
     "link": "https://www.youtube.com/@Ghfgfdv"
-   },
-   {
-    "ad": "@ŞengülÇiçek-p5k",
-    "p": "yt",
-    "gun": 3,
-    "oy": 3,
-    "il": [
-     "Diyarbakır"
-    ],
-    "link": "https://www.youtube.com/@ŞengülÇiçek-p5k"
    }
   ]
  },
