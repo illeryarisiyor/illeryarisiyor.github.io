@@ -1,0 +1,29 @@
+name: Instagram yayin
+# Bilgisayar kapaliyken Instagram Reels'i saatinde yayinlar (ig-kuyruk dali, ig_bulut.py).
+# Tetik: saatlik "Harita guncelle" (cron-job.org, her saat :17) biter bitmez calisir; 75 dk icinde saati gelen
+# ogeyi yukler, saatini bekleyip yayinlar. Yedek: GitHub zamanlayicisi 17:30 TSI.
+on:
+  workflow_run:
+    workflows: ["Harita guncelle"]
+    types: [completed]
+  schedule:
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ig-yayin
+  cancel-in-progress: false
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-kuyruk
+      - name: Saati gelen Reels'i yayinla
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python3 ig_bulut.py yayin
