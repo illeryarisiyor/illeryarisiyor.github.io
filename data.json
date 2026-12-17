@@ -1,8 +1,8 @@
 {
- "toplam_oy": 424,
+ "toplam_oy": 425,
  "youtube_oy": 357,
  "tiktok_oy": 4,
- "instagram_oy": 63,
+ "instagram_oy": 64,
  "facebook_oy": 0,
  "oy_alan_il": 74,
  "lider": "Mardin",
@@ -47,7 +47,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 13
+   "sira": 14
   },
   {
    "plaka": 2,
@@ -77,7 +77,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 15
+   "sira": 16
   },
   {
    "plaka": 5,
@@ -197,7 +197,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 14
+   "sira": 15
   },
   {
    "plaka": 17,
@@ -302,12 +302,12 @@
   {
    "plaka": 27,
    "il": "Gaziantep",
-   "oy": 9,
+   "oy": 10,
    "youtube": 7,
    "tiktok": 0,
-   "instagram": 2,
+   "instagram": 3,
    "facebook": 0,
-   "sira": 16
+   "sira": 13
   },
   {
    "plaka": 28,
@@ -950,7 +950,7 @@
     2,
     2,
     0,
-    13,
+    14,
     0,
     0
    ],
@@ -1014,7 +1014,7 @@
     2,
     2,
     0,
-    14,
+    13,
     0,
     0
    ],
@@ -1288,13 +1288,40 @@
  "bugun": {
   "gun": "2026-12-18",
   "gun_metin": "18.12.2026",
-  "toplam_oy": 0,
-  "oy_alan_il": 0,
-  "sampiyon": null,
-  "ilk5": [],
-  "oylar": {},
-  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol! Abone olmayı da unutma evladım! 🔔",
-  "isteyenler": {}
+  "toplam_oy": 1,
+  "oy_alan_il": 1,
+  "sampiyon": "Gaziantep",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 27,
+    "il": "Gaziantep",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "27": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Gaziantep 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Gaziantep": {
+    "adlar": [
+     {
+      "ad": "@betul27272026",
+      "p": "ig",
+      "link": "https://www.instagram.com/betul27272026"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": {
   "plaka": 36,
@@ -1302,8 +1329,8 @@
   "artis": 5
  },
  "gun": "2026-12-18",
- "guncelleme": "2026-12-18T00:00:47+03:00",
- "guncelleme_metin": "18.12.2026 00:00",
+ "guncelleme": "2026-12-18T00:17:47+03:00",
+ "guncelleme_metin": "18.12.2026 00:17",
  "yorum": "Mardin 21 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 5 oy topladı! Daha 7 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2168,6 +2195,11 @@
      "ad": "@zzz_emir",
      "p": "yt",
      "link": "https://www.youtube.com/@zzz_emir"
+    },
+    {
+     "ad": "@betul27272026",
+     "p": "ig",
+     "link": "https://www.instagram.com/betul27272026"
     }
    ],
    "fazla": 0
