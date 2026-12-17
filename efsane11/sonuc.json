@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-17T09:17:43+03:00",
- "guncelleme_metin": "17.12.2026 09:17",
+ "guncelleme": "2026-12-17T10:18:02+03:00",
+ "guncelleme_metin": "17.12.2026 10:18",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 83,
+   "toplam": 84,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 51,
+     "oy": 52,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -382,11 +382,16 @@
        "ad": "@abdullah_basaran32",
        "p": "ig",
        "link": "https://www.instagram.com/abdullah_basaran32"
+      },
+      {
+       "ad": "@susurluklu_10.3",
+       "p": "ig",
+       "link": "https://www.instagram.com/susurluklu_10.3"
       }
      ],
      "gunluk": {
       "2026-12-16": 50,
-      "2026-12-17": 1
+      "2026-12-17": 2
      }
     },
     {
@@ -1065,9 +1070,9 @@
      }
     },
     "2026-12-17": {
-     "toplam": 1,
+     "toplam": 2,
      "oy": {
-      "1": 1
+      "1": 2
      },
      "adlar": {
       "1": [
@@ -1075,6 +1080,11 @@
         "ad": "@abdullah_basaran32",
         "p": "ig",
         "link": "https://www.instagram.com/abdullah_basaran32"
+       },
+       {
+        "ad": "@susurluklu_10.3",
+        "p": "ig",
+        "link": "https://www.instagram.com/susurluklu_10.3"
        }
       ]
      }
@@ -1084,7 +1094,7 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 51
+     "oy": 52
     },
     {
      "no": 5,

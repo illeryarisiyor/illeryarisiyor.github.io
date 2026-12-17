@@ -1,8 +1,8 @@
 {
- "toplam_oy": 344,
- "youtube_oy": 284,
+ "toplam_oy": 346,
+ "youtube_oy": 285,
  "tiktok_oy": 4,
- "instagram_oy": 56,
+ "instagram_oy": 57,
  "facebook_oy": 0,
  "oy_alan_il": 73,
  "lider": "Mardin",
@@ -92,12 +92,12 @@
   {
    "plaka": 6,
    "il": "Ankara",
-   "oy": 5,
-   "youtube": 5,
+   "oy": 6,
+   "youtube": 6,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 29
+   "sira": 27
   },
   {
    "plaka": 7,
@@ -132,12 +132,12 @@
   {
    "plaka": 10,
    "il": "Balıkesir",
-   "oy": 8,
+   "oy": 9,
    "youtube": 7,
    "tiktok": 0,
-   "instagram": 1,
+   "instagram": 2,
    "facebook": 0,
-   "sira": 11
+   "sira": 10
   },
   {
    "plaka": 11,
@@ -465,7 +465,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 28
+   "sira": 29
   },
   {
    "plaka": 44,
@@ -475,7 +475,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 10
+   "sira": 11
   },
   {
    "plaka": 45,
@@ -752,7 +752,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 27
+   "sira": 28
   },
   {
    "plaka": 73,
@@ -893,7 +893,7 @@
     1,
     1,
     0,
-    33,
+    34,
     0,
     0
    ],
@@ -901,7 +901,7 @@
     1,
     1,
     0,
-    34,
+    35,
     0,
     0
    ],
@@ -909,7 +909,7 @@
     1,
     1,
     0,
-    37,
+    31,
     0,
     0
    ],
@@ -917,7 +917,7 @@
     1,
     0,
     0,
-    35,
+    36,
     1,
     0
    ],
@@ -997,7 +997,7 @@
     1,
     1,
     0,
-    31,
+    32,
     0,
     0
    ],
@@ -1061,7 +1061,7 @@
     1,
     1,
     0,
-    32,
+    33,
     0,
     0
    ],
@@ -1125,7 +1125,7 @@
     1,
     0,
     0,
-    36,
+    37,
     1,
     0
    ],
@@ -1327,8 +1327,8 @@
  "bugun": {
   "gun": "2026-12-17",
   "gun_metin": "17.12.2026",
-  "toplam_oy": 14,
-  "oy_alan_il": 11,
+  "toplam_oy": 16,
+  "oy_alan_il": 13,
   "sampiyon": "Bartın",
   "ilk5": [
    {
@@ -1351,23 +1351,39 @@
    },
    {
     "sira": 4,
-    "plaka": 46,
-    "il": "Kahramanmaraş",
+    "plaka": 10,
+    "il": "Balıkesir",
     "oy": 1
    },
    {
     "sira": 5,
-    "plaka": 55,
-    "il": "Samsun",
+    "plaka": 46,
+    "il": "Kahramanmaraş",
     "oy": 1
    }
   ],
   "oylar": {
+   "6": [
+    1,
+    1,
+    0,
+    8,
+    0,
+    0
+   ],
+   "10": [
+    1,
+    0,
+    0,
+    4,
+    1,
+    0
+   ],
    "11": [
     1,
     0,
     0,
-    10,
+    12,
     1,
     0
    ],
@@ -1375,7 +1391,7 @@
     1,
     0,
     0,
-    7,
+    9,
     1,
     0
    ],
@@ -1391,7 +1407,7 @@
     1,
     0,
     0,
-    4,
+    5,
     1,
     0
    ],
@@ -1399,7 +1415,7 @@
     1,
     0,
     0,
-    11,
+    13,
     1,
     0
    ],
@@ -1407,7 +1423,7 @@
     1,
     0,
     0,
-    6,
+    7,
     1,
     0
    ],
@@ -1415,7 +1431,7 @@
     1,
     0,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1431,7 +1447,7 @@
     1,
     1,
     0,
-    8,
+    10,
     0,
     0
    ],
@@ -1447,7 +1463,7 @@
     1,
     0,
     0,
-    9,
+    11,
     1,
     0
    ]
@@ -1515,6 +1531,26 @@
       "ad": "@_elif.ball_",
       "p": "ig",
       "link": "https://www.instagram.com/_elif.ball_"
+     }
+    ],
+    "fazla": 0
+   },
+   "Ankara": {
+    "adlar": [
+     {
+      "ad": "@Sucukluhiyarlar",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Sucukluhiyarlar"
+     }
+    ],
+    "fazla": 0
+   },
+   "Balıkesir": {
+    "adlar": [
+     {
+      "ad": "@susurluklu_10.3",
+      "p": "ig",
+      "link": "https://www.instagram.com/susurluklu_10.3"
      }
     ],
     "fazla": 0
@@ -1587,8 +1623,8 @@
   "artis": 7
  },
  "gun": "2026-12-17",
- "guncelleme": "2026-12-17T09:17:43+03:00",
- "guncelleme_metin": "17.12.2026 09:17",
+ "guncelleme": "2026-12-17T10:18:02+03:00",
+ "guncelleme_metin": "17.12.2026 10:18",
  "yorum": "Mardin 20 oyla zirvede, tacı takmış! Dünün yıldızı Konya, bir günde 7 oy topladı! Daha 8 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2721,6 +2757,11 @@
      "ad": "@EliyevaEmine-c3d3n",
      "p": "yt",
      "link": "https://www.youtube.com/@EliyevaEmine-c3d3n"
+    },
+    {
+     "ad": "@Sucukluhiyarlar",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Sucukluhiyarlar"
     }
    ],
    "fazla": 0
@@ -2748,6 +2789,11 @@
      "ad": "@rubikup218",
      "p": "ig",
      "link": "https://www.instagram.com/rubikup218"
+    },
+    {
+     "ad": "@susurluklu_10.3",
+     "p": "ig",
+     "link": "https://www.instagram.com/susurluklu_10.3"
     }
    ],
    "fazla": 0
