@@ -1,6 +1,6 @@
 {
- "toplam_oy": 353,
- "youtube_oy": 291,
+ "toplam_oy": 355,
+ "youtube_oy": 293,
  "tiktok_oy": 4,
  "instagram_oy": 58,
  "facebook_oy": 0,
@@ -35,7 +35,7 @@
    "sira": 5,
    "plaka": 42,
    "il": "Konya",
-   "oy": 12
+   "oy": 13
   }
  ],
  "iller": [
@@ -47,7 +47,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 8
+   "sira": 9
   },
   {
    "plaka": 2,
@@ -450,8 +450,8 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 12,
-   "youtube": 7,
+   "oy": 13,
+   "youtube": 8,
    "tiktok": 0,
    "instagram": 5,
    "facebook": 0,
@@ -629,12 +629,12 @@
   {
    "plaka": 60,
    "il": "Tokat",
-   "oy": 9,
-   "youtube": 8,
+   "oy": 10,
+   "youtube": 9,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 9
+   "sira": 8
   },
   {
    "plaka": 61,
@@ -1327,8 +1327,8 @@
  "bugun": {
   "gun": "2026-12-17",
   "gun_metin": "17.12.2026",
-  "toplam_oy": 23,
-  "oy_alan_il": 18,
+  "toplam_oy": 25,
+  "oy_alan_il": 19,
   "sampiyon": "Bartın",
   "ilk5": [
    {
@@ -1345,20 +1345,20 @@
    },
    {
     "sira": 3,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 2
+   },
+   {
+    "sira": 4,
     "plaka": 31,
     "il": "Hatay",
     "oy": 2
    },
    {
-    "sira": 4,
-    "plaka": 42,
-    "il": "Konya",
-    "oy": 1
-   },
-   {
     "sira": 5,
-    "plaka": 10,
-    "il": "Balıkesir",
+    "plaka": 60,
+    "il": "Tokat",
     "oy": 1
    }
   ],
@@ -1367,7 +1367,7 @@
     1,
     1,
     0,
-    12,
+    13,
     0,
     0
    ],
@@ -1375,7 +1375,7 @@
     1,
     0,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1383,7 +1383,7 @@
     1,
     0,
     0,
-    17,
+    18,
     1,
     0
    ],
@@ -1391,7 +1391,7 @@
     1,
     1,
     0,
-    10,
+    11,
     0,
     0
    ],
@@ -1399,7 +1399,7 @@
     1,
     0,
     0,
-    14,
+    15,
     1,
     0
    ],
@@ -1407,7 +1407,7 @@
     2,
     2,
     0,
-    3,
+    4,
     0,
     0
    ],
@@ -1415,15 +1415,15 @@
     1,
     1,
     0,
-    7,
+    8,
     0,
     0
    ],
    "42": [
-    1,
-    1,
+    2,
+    2,
     0,
-    4,
+    3,
     0,
     0
    ],
@@ -1431,7 +1431,7 @@
     1,
     0,
     0,
-    6,
+    7,
     1,
     0
    ],
@@ -1439,7 +1439,7 @@
     1,
     0,
     0,
-    18,
+    19,
     1,
     0
    ],
@@ -1447,7 +1447,7 @@
     1,
     0,
     0,
-    11,
+    12,
     1,
     0
    ],
@@ -1455,15 +1455,23 @@
     1,
     0,
     0,
-    8,
+    9,
     1,
+    0
+   ],
+   "60": [
+    1,
+    1,
+    0,
+    5,
+    0,
     0
    ],
    "63": [
     1,
     1,
     0,
-    9,
+    10,
     0,
     0
    ],
@@ -1479,7 +1487,7 @@
     1,
     1,
     0,
-    15,
+    16,
     0,
     0
    ],
@@ -1487,7 +1495,7 @@
     1,
     0,
     0,
-    13,
+    14,
     1,
     0
    ],
@@ -1503,7 +1511,7 @@
     1,
     0,
     0,
-    16,
+    17,
     1,
     0
    ]
@@ -1516,6 +1524,11 @@
       "ad": "@EylülelifYaman",
       "p": "yt",
       "link": "https://www.youtube.com/@EylülelifYaman"
+     },
+     {
+      "ad": "@ibrahimarslan5412",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ibrahimarslan5412"
      }
     ],
     "fazla": 0
@@ -1581,6 +1594,16 @@
       "ad": "@Futbol_1-fc26",
       "p": "yt",
       "link": "https://www.youtube.com/@Futbol_1-fc26"
+     }
+    ],
+    "fazla": 0
+   },
+   "Tokat": {
+    "adlar": [
+     {
+      "ad": "@AliYenil-m5u",
+      "p": "yt",
+      "link": "https://www.youtube.com/@AliYenil-m5u"
      }
     ],
     "fazla": 0
@@ -1723,8 +1746,8 @@
   "artis": 7
  },
  "gun": "2026-12-17",
- "guncelleme": "2026-12-17T14:17:37+03:00",
- "guncelleme_metin": "17.12.2026 14:17",
+ "guncelleme": "2026-12-17T15:17:52+03:00",
+ "guncelleme_metin": "17.12.2026 15:17",
  "yorum": "Mardin 20 oyla zirvede, tacı takmış! Dünün yıldızı Konya, bir günde 7 oy topladı! Daha 8 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1794,6 +1817,11 @@
      "ad": "@gulcan_sevgili75",
      "p": "ig",
      "link": "https://www.instagram.com/gulcan_sevgili75"
+    },
+    {
+     "ad": "@ibrahimarslan5412",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ibrahimarslan5412"
     }
    ],
    "fazla": 0
@@ -2539,7 +2567,7 @@
      "ad": "@AliYenil-m5u",
      "p": "yt",
      "link": "https://www.youtube.com/@AliYenil-m5u",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@hentus8093",
