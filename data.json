@@ -1,6 +1,6 @@
 {
- "toplam_oy": 346,
- "youtube_oy": 285,
+ "toplam_oy": 348,
+ "youtube_oy": 287,
  "tiktok_oy": 4,
  "instagram_oy": 57,
  "facebook_oy": 0,
@@ -35,7 +35,7 @@
    "sira": 5,
    "plaka": 42,
    "il": "Konya",
-   "oy": 11
+   "oy": 12
   }
  ],
  "iller": [
@@ -307,7 +307,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 14
+   "sira": 15
   },
   {
    "plaka": 28,
@@ -380,12 +380,12 @@
   {
    "plaka": 35,
    "il": "İzmir",
-   "oy": 7,
-   "youtube": 5,
+   "oy": 8,
+   "youtube": 6,
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 15
+   "sira": 13
   },
   {
    "plaka": 36,
@@ -415,7 +415,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 13
+   "sira": 14
   },
   {
    "plaka": 39,
@@ -450,8 +450,8 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 11,
-   "youtube": 6,
+   "oy": 12,
+   "youtube": 7,
    "tiktok": 0,
    "instagram": 5,
    "facebook": 0,
@@ -1327,8 +1327,8 @@
  "bugun": {
   "gun": "2026-12-17",
   "gun_metin": "17.12.2026",
-  "toplam_oy": 16,
-  "oy_alan_il": 13,
+  "toplam_oy": 18,
+  "oy_alan_il": 15,
   "sampiyon": "Bartın",
   "ilk5": [
    {
@@ -1345,20 +1345,20 @@
    },
    {
     "sira": 3,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 1
+   },
+   {
+    "sira": 4,
     "plaka": 31,
     "il": "Hatay",
     "oy": 1
    },
    {
-    "sira": 4,
+    "sira": 5,
     "plaka": 10,
     "il": "Balıkesir",
-    "oy": 1
-   },
-   {
-    "sira": 5,
-    "plaka": 46,
-    "il": "Kahramanmaraş",
     "oy": 1
    }
   ],
@@ -1367,7 +1367,7 @@
     1,
     1,
     0,
-    8,
+    10,
     0,
     0
    ],
@@ -1375,7 +1375,7 @@
     1,
     0,
     0,
-    4,
+    5,
     1,
     0
    ],
@@ -1383,7 +1383,7 @@
     1,
     0,
     0,
-    12,
+    14,
     1,
     0
    ],
@@ -1391,11 +1391,27 @@
     1,
     0,
     0,
-    9,
+    11,
     1,
     0
    ],
    "31": [
+    1,
+    1,
+    0,
+    4,
+    0,
+    0
+   ],
+   "35": [
+    1,
+    1,
+    0,
+    7,
+    0,
+    0
+   ],
+   "42": [
     1,
     1,
     0,
@@ -1407,7 +1423,7 @@
     1,
     0,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1415,7 +1431,7 @@
     1,
     0,
     0,
-    13,
+    15,
     1,
     0
    ],
@@ -1423,7 +1439,7 @@
     1,
     0,
     0,
-    7,
+    9,
     1,
     0
    ],
@@ -1431,7 +1447,7 @@
     1,
     0,
     0,
-    6,
+    8,
     1,
     0
    ],
@@ -1447,7 +1463,7 @@
     1,
     1,
     0,
-    10,
+    12,
     0,
     0
    ],
@@ -1463,13 +1479,23 @@
     1,
     0,
     0,
-    11,
+    13,
     1,
     0
    ]
   },
   "yorum": "Bugün şu ana kadar Bartın 4 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Konya": {
+    "adlar": [
+     {
+      "ad": "@EylülelifYaman",
+      "p": "yt",
+      "link": "https://www.youtube.com/@EylülelifYaman"
+     }
+    ],
+    "fazla": 0
+   },
    "Van": {
     "adlar": [
      {
@@ -1555,6 +1581,16 @@
     ],
     "fazla": 0
    },
+   "İzmir": {
+    "adlar": [
+     {
+      "ad": "@GASTREOYT",
+      "p": "yt",
+      "link": "https://www.youtube.com/@GASTREOYT"
+     }
+    ],
+    "fazla": 0
+   },
    "Ordu": {
     "adlar": [
      {
@@ -1623,8 +1659,8 @@
   "artis": 7
  },
  "gun": "2026-12-17",
- "guncelleme": "2026-12-17T11:17:49+03:00",
- "guncelleme_metin": "17.12.2026 11:17",
+ "guncelleme": "2026-12-17T12:17:47+03:00",
+ "guncelleme_metin": "17.12.2026 12:17",
  "yorum": "Mardin 20 oyla zirvede, tacı takmış! Dünün yıldızı Konya, bir günde 7 oy topladı! Daha 8 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1653,7 +1689,7 @@
      "ad": "@EylülelifYaman",
      "p": "yt",
      "link": "https://www.youtube.com/@EylülelifYaman",
-     "oy": 3
+     "oy": 4
     },
     {
      "ad": "@Xyloryxbs",
@@ -2878,7 +2914,8 @@
     {
      "ad": "@GASTREOYT",
      "p": "yt",
-     "link": "https://www.youtube.com/@GASTREOYT"
+     "link": "https://www.youtube.com/@GASTREOYT",
+     "oy": 2
     },
     {
      "ad": "@melikeakcay6299",
@@ -3641,6 +3678,16 @@
     "link": "https://www.youtube.com/@Aral-e4x"
    },
    {
+    "ad": "@EylülelifYaman",
+    "p": "yt",
+    "gun": 4,
+    "oy": 4,
+    "il": [
+     "Konya"
+    ],
+    "link": "https://www.youtube.com/@EylülelifYaman"
+   },
+   {
     "ad": "@Ghfgfdv",
     "p": "yt",
     "gun": 3,
@@ -3659,16 +3706,6 @@
      "Diyarbakır"
     ],
     "link": "https://www.youtube.com/@ŞengülÇiçek-p5k"
-   },
-   {
-    "ad": "@EylülelifYaman",
-    "p": "yt",
-    "gun": 3,
-    "oy": 3,
-    "il": [
-     "Konya"
-    ],
-    "link": "https://www.youtube.com/@EylülelifYaman"
    },
    {
     "ad": "@ÜmmüGülsümNar-q2k",
