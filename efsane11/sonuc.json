@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-18T17:18:26+03:00",
- "guncelleme_metin": "18.12.2026 17:18",
+ "guncelleme": "2026-12-18T18:18:11+03:00",
+ "guncelleme_metin": "18.12.2026 18:18",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,12 +121,12 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 108,
+   "toplam": 111,
    "adaylar": [
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 60,
+     "oy": 62,
      "adlar": [
       {
        "ad": "@YusufAltinisik-b4s",
@@ -417,12 +417,22 @@
        "ad": "@AdemOğuzal",
        "p": "yt",
        "link": "https://www.youtube.com/@AdemOğuzal"
+      },
+      {
+       "ad": "@BJKFAN-z4q",
+       "p": "yt",
+       "link": "https://www.youtube.com/@BJKFAN-z4q"
+      },
+      {
+       "ad": "@canansoner-q8z",
+       "p": "yt",
+       "link": "https://www.youtube.com/@canansoner-q8z"
       }
      ],
      "gunluk": {
       "2026-12-16": 50,
       "2026-12-17": 8,
-      "2026-12-18": 2
+      "2026-12-18": 4
      }
     },
     {
@@ -670,7 +680,7 @@
     {
      "no": 6,
      "ad": "Mert Günok",
-     "oy": 5,
+     "oy": 6,
      "adlar": [
       {
        "ad": "@tRaktörtekeriRL",
@@ -691,11 +701,17 @@
        "ad": "@Berkaygültekingd5os",
        "p": "yt",
        "link": "https://www.youtube.com/@Berkaygültekingd5os"
+      },
+      {
+       "ad": "@AlIeNgambitTr",
+       "p": "yt",
+       "link": "https://www.youtube.com/@AlIeNgambitTr"
       }
      ],
      "gunluk": {
       "2026-12-16": 2,
-      "2026-12-17": 3
+      "2026-12-17": 3,
+      "2026-12-18": 1
      }
     },
     {
@@ -1289,11 +1305,12 @@
      }
     },
     "2026-12-18": {
-     "toplam": 7,
+     "toplam": 10,
      "oy": {
-      "1": 2,
+      "1": 4,
       "2": 1,
-      "5": 4
+      "5": 4,
+      "6": 1
      },
      "adlar": {
       "1": [
@@ -1306,6 +1323,16 @@
         "ad": "@efe.hacker",
         "p": "yt",
         "link": "https://www.youtube.com/@efe.hacker"
+       },
+       {
+        "ad": "@BJKFAN-z4q",
+        "p": "yt",
+        "link": "https://www.youtube.com/@BJKFAN-z4q"
+       },
+       {
+        "ad": "@canansoner-q8z",
+        "p": "yt",
+        "link": "https://www.youtube.com/@canansoner-q8z"
        }
       ],
       "2": [
@@ -1336,6 +1363,13 @@
         "p": "yt",
         "link": "https://www.youtube.com/@KezbanBektas-y8d"
        }
+      ],
+      "6": [
+       {
+        "ad": "@AlIeNgambitTr",
+        "p": "yt",
+        "link": "https://www.youtube.com/@AlIeNgambitTr"
+       }
       ]
      }
     }
@@ -1344,7 +1378,7 @@
     {
      "no": 1,
      "ad": "Rüştü Reçber",
-     "oy": 60
+     "oy": 62
     },
     {
      "no": 5,
