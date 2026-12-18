@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-18T14:17:53+03:00",
- "guncelleme_metin": "18.12.2026 14:17",
+ "guncelleme": "2026-12-18T15:18:02+03:00",
+ "guncelleme_metin": "18.12.2026 15:18",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 101,
+   "toplam": 102,
    "adaylar": [
     {
      "no": 1,
@@ -526,7 +526,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 22,
+     "oy": 23,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -632,11 +632,17 @@
        "ad": "@servett00_4",
        "p": "ig",
        "link": "https://www.instagram.com/servett00_4"
+      },
+      {
+       "ad": "@MehmetsalihEsen-r5r1z",
+       "p": "yt",
+       "link": "https://www.youtube.com/@MehmetsalihEsen-r5r1z"
       }
      ],
      "gunluk": {
       "2026-12-16": 16,
-      "2026-12-17": 6
+      "2026-12-17": 6,
+      "2026-12-18": 1
      }
     },
     {
@@ -1259,6 +1265,21 @@
        }
       ]
      }
+    },
+    "2026-12-18": {
+     "toplam": 1,
+     "oy": {
+      "5": 1
+     },
+     "adlar": {
+      "5": [
+       {
+        "ad": "@MehmetsalihEsen-r5r1z",
+        "p": "yt",
+        "link": "https://www.youtube.com/@MehmetsalihEsen-r5r1z"
+       }
+      ]
+     }
     }
    },
    "onde": [
@@ -1270,7 +1291,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 22
+     "oy": 23
     },
     {
      "no": 2,
