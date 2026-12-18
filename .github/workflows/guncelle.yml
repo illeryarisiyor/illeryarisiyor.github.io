@@ -32,6 +32,15 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/yanit.py 2>&1 | tee /tmp/yanit.log
+      - name: Tas-Kagit-Makas EVET sayaci
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python arac/tkm_evet.py 2>&1 | tee /tmp/tkm.log
       - name: Yorumlari oku ve haritayi guncelle
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
@@ -46,7 +55,7 @@ jobs:
         run: |
           git config user.name "harita-bot"
           git config user.email "harita-bot@users.noreply.github.com"
-          git add data.json kazananlar.json oylar/ efsane11/ izleme/
+          git add data.json kazananlar.json oylar/ efsane11/ izleme/ tkm/
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 10; done

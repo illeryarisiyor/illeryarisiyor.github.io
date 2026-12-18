@@ -1,0 +1,182 @@
+"""TAŞ-KAĞIT-MAKAS "EVET" sayacı (cihan 18 Ara: "başlığa 100 yazarız, saatte bir güncelleriz"; "100 farklı kişi").
+Saatlik "Harita guncelle" işinde, yorum cevabından sonra çalışır (guncelle.yml).
+
+  - Tanıtım videosunun yorumlarında "evet" geçenleri sayar: YouTube (kanal kimliği), Facebook Reel (kullanıcı kimliği),
+    Instagram Reel (kullanıcı adı). Platform + kişi başına 1; kanalın/sayfanın kendi yorumu sayılmaz. Toplam tek sayı.
+  - YouTube başlığındaki "EVET x/100" kısmını YALNIZ sayı değişince günceller (başlık dışındaki alanlar okunup aynen geri yazılır).
+  - 100'e ulaşınca: tkm/EVET-100.txt bayrağı + başlık "EVET 100/100 ✅". İlk turu cihan başlatır (otomatik tur yok).
+  - EVET yazana Hamiyet ağzından kısa cevap (isimle hitap yok, link yok). Saatte toplam en fazla 6 cevap: yanit.py'nin bu saat
+    yazdığı cevaplar düşülür.
+Durum: tkm/evet.json (sayılan kişiler özetlenmiş kimlikle, ad yazılmaz).
+Kullanım: python arac/tkm_evet.py [--deneme]"""
+import datetime, hashlib, json, os, re, sys, urllib.parse, urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import guncelle as G  # noqa: E402
+import kota as K  # noqa: E402
+import yanit as Y  # noqa: E402
+
+YT_VIDEO = 'oVSYnVLQVAg'                 # 18 Ara 20:30 tanıtım
+FB_VIDEO = '4649917968660537'            # Facebook Reel (aynı video)
+IG_BASLIK = "ilin hamiyet'i yenebilir mi"  # Instagram gönderisi açıklamasının ilk satırı (kat() ile)
+HEDEF = 100
+D = Path(__file__).resolve().parent.parent / 'tkm'
+DURUM = D / 'evet.json'
+BAYRAK = D / 'EVET-100.txt'
+EVET_RE = re.compile(r'(?<![a-z])eve+t+(?![a-z])')
+SAAT_AZAMI = 6
+CEVAP = [
+    "Kaydını aldım evladım, 100 kişi olunca başlıyoruz! 🔔",
+    "Evetini yazdım evladım! Yüz kişi olunca iller yarışmaya başlıyor, zili açmayı unutma 🔔",
+    "Aldım evladım, sayaç bir arttı! Yüz kişiyi bulunca elimi açıyorum 🔔",
+    "Sayıldın evladım! Yüz kişi olalım, sonra bakalım hangi il beni yenecek 🔔",
+]
+
+
+def h(s):
+    return hashlib.sha256(s.encode()).hexdigest()[:16]
+
+
+def evet_mi(metin):
+    return bool(EVET_RE.search(G.kat(metin or '')))
+
+
+def sec(cid):
+    return CEVAP[int(hashlib.sha256(cid.encode()).hexdigest(), 16) % len(CEVAP)]
+
+
+def bu_saat_yanit():
+    """yanit.py'nin son 50 dakikada yazdığı cevap sayısı (saatte 6 sınırı ortak)."""
+    try:
+        sinir = (datetime.datetime.now(G.TZ) - datetime.timedelta(minutes=50)).strftime('%Y-%m-%dT%H:%M:%S')
+        return sum(1 for r in G.oku(Y.LOG) if r.get('zaman', '') >= sinir)
+    except Exception:
+        return 0
+
+
+def yt_yorumlar(tok):
+    out, pt = [], None
+    for _ in range(20):
+        r = Y.yt(tok, 'commentThreads', part='snippet,replies', videoId=YT_VIDEO, maxResults=100, textFormat='plainText',
+                 **({'pageToken': pt} if pt else {}))
+        out += r.get('items', [])
+        pt = r.get('nextPageToken')
+        if not pt:
+            break
+    return out
+
+
+def graph(tok, yol, veri=None, **p):
+    p['access_token'] = tok
+    req = urllib.request.Request('https://graph.facebook.com/v22.0/' + yol + '?' + urllib.parse.urlencode(p),
+                                 data=urllib.parse.urlencode(veri).encode() if veri else None)
+    return json.loads(urllib.request.urlopen(req, timeout=60).read())
+
+
+def calis(deneme=False):
+    D.mkdir(exist_ok=True)
+    d = json.loads(DURUM.read_text(encoding='utf-8')) if DURUM.exists() else {'kisiler': {}, 'cevaplanan': [], 'baslik_sayi': 0}
+    kisiler, cevaplanan = d['kisiler'], set(d.get('cevaplanan', []))
+    simdi = datetime.datetime.now(G.TZ).strftime('%Y-%m-%dT%H:%M:%S')
+    hak = max(0, SAAT_AZAMI - bu_saat_yanit())
+    adaylar = []   # (platform, yorum_id, cevap_fn)
+    tok = Y.token()
+    # ---- YouTube
+    if tok:
+        try:
+            for th in yt_yorumlar(tok):
+                sn = th['snippet']['topLevelComment']['snippet']
+                if Y.kendi_mi(sn) or not evet_mi(sn.get('textOriginal') or sn.get('textDisplay')):
+                    continue
+                kim = (sn.get('authorChannelId') or {}).get('value') or G.ozet(sn.get('authorDisplayName') or '')
+                k = 'yt:' + h(kim)
+                kisiler.setdefault(k, {'p': 'youtube', 'z': sn['publishedAt'][:19]})
+                cid = th['id']
+                bizim = any((c['snippet'].get('authorChannelId') or {}).get('value') == G.KANAL
+                            for c in (th.get('replies') or {}).get('comments', []))
+                if not bizim and cid not in cevaplanan:
+                    adaylar.append(('yt', cid, lambda cid=cid: Y.yt(tok, 'comments', govde={'snippet': {'parentId': cid, 'textOriginal': sec(cid)}}, part='snippet')))
+        except Exception as e:
+            print('tkm youtube okunamadı:', str(e)[:200])
+    else:
+        print('tkm: YT kimliği yok')
+    # ---- Facebook + Instagram (aynı sayfa anahtarı)
+    ftok, igid = os.environ.get('FB_TOKEN') or os.environ.get('IG_TOKEN'), os.environ.get('IG_ID')
+    if ftok:
+        try:
+            sayfa = graph(ftok, 'me', fields='id')['id']
+            for c in graph(ftok, f'{FB_VIDEO}/comments', filter='toplevel', limit=100,
+                           fields='id,message,from{id},comments{from{id}}').get('data', []):
+                fr = (c.get('from') or {}).get('id')
+                if not fr or fr == sayfa or not evet_mi(c.get('message')):
+                    continue
+                kisiler.setdefault('fb:' + h(fr), {'p': 'facebook', 'z': simdi})
+                if not any((x.get('from') or {}).get('id') == sayfa for x in (c.get('comments') or {}).get('data', [])) and c['id'] not in cevaplanan:
+                    adaylar.append(('fb', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/comments', {'message': sec(cid)})))
+        except Exception as e:
+            print('tkm facebook okunamadı:', str(e)[:200])
+        if igid:
+            try:
+                kendi = (graph(ftok, igid, fields='username').get('username') or '').lower()
+                for m in graph(ftok, f'{igid}/media', fields='id,caption', limit=30).get('data', []):
+                    if not G.kat((m.get('caption') or '').split('\n')[0]).startswith(G.kat(IG_BASLIK)):
+                        continue
+                    for c in graph(ftok, f"{m['id']}/comments", fields='id,text,username,replies{username}', limit=100).get('data', []):
+                        ad = (c.get('username') or '').lower()
+                        if not ad or ad == kendi or not evet_mi(c.get('text')):
+                            continue
+                        kisiler.setdefault('ig:' + h(ad), {'p': 'instagram', 'z': simdi})
+                        if not any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])) and c['id'] not in cevaplanan:
+                            adaylar.append(('ig', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/replies', {'message': sec(cid)})))
+            except Exception as e:
+                print('tkm instagram okunamadı:', str(e)[:200])
+    sayi = len(kisiler)
+    # ---- cevaplar (saatte toplam 6)
+    yazilan = 0
+    for p, cid, fn in adaylar[:hak]:
+        if deneme:
+            print(f'[DENEME] {p} {cid} -> {sec(cid)}')
+        else:
+            try:
+                fn(); cevaplanan.add(cid); yazilan += 1
+            except Exception as e:
+                print('tkm cevap hatası', p, str(e)[:150])
+    # ---- başlık (yalnız sayı değişince)
+    gos = min(sayi, HEDEF)
+    if tok and gos != d.get('baslik_sayi'):
+        try:
+            v = Y.yt(tok, 'videos', part='snippet', id=YT_VIDEO).get('items', [])
+            if v:
+                sn = v[0]['snippet']
+                yeni = re.sub(r'EVET \d+/100( ✅)?', f'EVET {gos}/100' + (' ✅' if gos >= HEDEF else ''), sn['title'])
+                if yeni != sn['title']:
+                    if deneme:
+                        print('[DENEME] başlık ->', yeni)
+                    else:
+                        govde = {'id': YT_VIDEO, 'snippet': {k: sn[k] for k in ('title', 'description', 'tags', 'categoryId',
+                                                                             'defaultLanguage', 'defaultAudioLanguage') if k in sn}}
+                        govde['snippet']['title'] = yeni
+                        K.ekle(50)
+                        urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/videos?part=snippet',
+                            data=json.dumps(govde).encode(), method='PUT', headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}), timeout=30).read()
+                        print('tkm başlık:', yeni)
+                if not deneme:
+                    d['baslik_sayi'] = gos
+        except Exception as e:
+            print('tkm başlık güncellenemedi:', str(e)[:200])
+    if sayi >= HEDEF and not BAYRAK.exists() and not deneme:
+        BAYRAK.write_text(f'{simdi} EVET {sayi}/100 - 100 FARKLI KİŞİ TAMAM. İlk turu cihan başlatır.\n', encoding='utf-8')
+        print('tkm: 100 EVET TAMAM! bayrak yazıldı')
+    if not deneme:
+        d.update(kisiler=kisiler, cevaplanan=sorted(cevaplanan), sayi=sayi, guncellendi=simdi)
+        DURUM.write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding='utf-8')
+    per = {}
+    for x in kisiler.values():
+        per[x['p']] = per.get(x['p'], 0) + 1
+    print(f'tkm EVET: {sayi}/100 farklı kişi {per} | {yazilan} cevap {"(deneme)" if deneme else ""} (hak {hak})')
+
+
+if __name__ == '__main__':
+    calis('--deneme' in sys.argv)
+    K.yaz()
