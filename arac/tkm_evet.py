@@ -26,6 +26,8 @@ DURUM = D / 'evet.json'
 BAYRAK = D / 'EVET-100.txt'
 EVET_RE = re.compile(r'(?<![a-z])eve+t+(?![a-z])')
 SAAT_AZAMI = 6
+# cihan 18 Ara 21:48: cevap yalnız paylaşım 24 saatten yeniyken; SAYIM her zaman sürer
+YAYIN = {'yt': '2026-12-18T19:00:00+03:00', 'fb': '2026-12-18T19:00:00+03:00', 'ig': '2026-12-18T20:45:00+03:00'}
 CEVAP = [
     "Kaydını aldım evladım, 100 kişi olunca başlıyoruz! 🔔",
     "Evetini yazdım evladım! Yüz kişi olunca iller yarışmaya başlıyor, zili açmayı unutma 🔔",
@@ -95,8 +97,7 @@ def calis(deneme=False):
                 cid = th['id']
                 bizim = any((c['snippet'].get('authorChannelId') or {}).get('value') == G.KANAL
                             for c in (th.get('replies') or {}).get('comments', []))
-                if not bizim and cid not in cevaplanan:
-                    adaylar.append(('yt', cid, lambda cid=cid: Y.yt(tok, 'comments', govde={'snippet': {'parentId': cid, 'textOriginal': sec(cid)}}, part='snippet')))
+                # YouTube EVET cevabı yanit.py'de (en yeni önce, ortak saatte 6); burada yalnız sayım
         except Exception as e:
             print('tkm youtube okunamadı:', str(e)[:200])
     else:
@@ -134,6 +135,8 @@ def calis(deneme=False):
     sayi = len(kisiler)
     # ---- cevaplar (saatte toplam 6)
     yazilan = 0
+    taze = lambda p: datetime.datetime.now(G.TZ) - datetime.datetime.fromisoformat(YAYIN[p]) < datetime.timedelta(hours=24)
+    adaylar = [x for x in adaylar if taze(x[0])]
     for p, cid, fn in adaylar[:hak]:
         if deneme:
             print(f'[DENEME] {p} {cid} -> {sec(cid)}')
