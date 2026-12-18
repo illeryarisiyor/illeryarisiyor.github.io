@@ -22,6 +22,7 @@ KANAL = G.KANAL
 TZ = G.TZ
 AZAMI = 6
 SURE_SAAT = 48
+PAYLASIM_SAAT = 24   # cihan 18 Ara 21:48: yalnız son 24 saatte yayınlanan paylaşımların yorumlarına cevap (sayım etkilenmez)
 LOG = G.O / 'yanit-log.csv'
 
 # Bunlar yorumda geçerse cevap verilmez (elle bakılır). KOK: kelime başı eşleşir; TAM: yalnız tam kelime.
@@ -158,10 +159,12 @@ def calis(deneme=False):
         if not pt or (threads and zaman(threads[-1]['snippet']['topLevelComment']['snippet']['publishedAt']) < esik):
             break
     vids = sorted({th['snippet'].get('videoId') for th in threads if th['snippet'].get('videoId')})
-    baslik = {}
+    baslik, yayin = {}, {}
     for i in range(0, len(vids), 50):
         for v in yt(tok, 'videos', part='snippet', id=','.join(vids[i:i + 50])).get('items', []):
             baslik[v['id']] = v['snippet']['title']
+            yayin[v['id']] = zaman(v['snippet']['publishedAt'])
+    pay_esik = simdi - datetime.timedelta(hours=PAYLASIM_SAAT)
     ham = E.oku()
     bugun = simdi.strftime('%Y-%m-%d')
     gunler = {}  # (kişi, il) -> oy verdiği günler ("yine geldin": bu yorumun gününden ÖNCE oy vermişse)
@@ -175,9 +178,12 @@ def calis(deneme=False):
             verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
                          tuple(G.iller_bul_esnek(sn0.get('textOriginal') or '')[0]), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
     yapilan, atlanan = [], 0
-    for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt']):
+    # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
+    for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
         if len(yapilan) >= AZAMI:
             break
+        if yayin.get(th['snippet'].get('videoId', ''), simdi) < pay_esik:
+            continue   # 24 saatten eski paylaşım: cevap yok
         ust = th['snippet']['topLevelComment']
         sn = ust['snippet']
         t = zaman(sn['publishedAt'])
@@ -210,6 +216,10 @@ def calis(deneme=False):
             cevap, tur = il_cevabi(metin, ust['id'], kisi, once), 'il'
             if cevap:
                 verilen.add(anahtar)
+            elif vid:   # 18 Ara TKM: EVET yorumu da aynı en-yeni-önce sırada cevaplanır (sayım tkm_evet.py'de)
+                import tkm_evet as TK
+                if vid == TK.YT_VIDEO and TK.evet_mi(metin):
+                    cevap, tur = TK.sec(ust['id']), 'tkm'
         if not cevap or not H.cevap_temiz_mi(cevap):
             atlanan += 1
             if deneme:
@@ -260,7 +270,10 @@ def ig_calis(deneme=False, azami=10, sure_saat=None):
     def ig_zaman(c):
         return datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
     hepsi = []   # (yorum, efsane_mi) — tüm Reels'lerden
+    pay_esik = simdi - datetime.timedelta(hours=PAYLASIM_SAAT)
     for m in g(f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
+        if ig_zaman(m) < pay_esik:
+            continue   # 24 saatten eski paylaşım: cevap yok, yorumu da çekilmez
         ef = E.efsane_mi((m.get('caption') or '').split('\n')[0])
         try:
             yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username}', limit=100).get('data', [])
@@ -273,7 +286,7 @@ def ig_calis(deneme=False, azami=10, sure_saat=None):
         if any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])):
             verilen.add((G.ozet((c.get('username') or '').strip()), tuple(G.iller_bul_esnek(c.get('text') or '')[0]),
                          ig_zaman(c).strftime('%Y-%m-%d')))
-    for c, ef in sorted(hepsi, key=lambda x: x[0]['timestamp']):
+    for c, ef in sorted(hepsi, key=lambda x: x[0]['timestamp'], reverse=True):
             if yapilan >= azami:
                 break
             ad = (c.get('username') or '').strip()
@@ -343,7 +356,10 @@ def fb_calis(deneme=False, azami=10, sure_saat=None):
     vids, gor = [], set()
     for yol in (f'{sayfa}/video_reels', f'{sayfa}/videos'):
         try:
-            for v in g(yol, fields='id,description', limit=30).get('data', []):
+            for v in g(yol, fields='id,description,created_time,status', limit=30).get('data', []):
+                pt = ((v.get('status') or {}).get('publishing_phase') or {}).get('publish_time') or v.get('created_time')
+                if not pt or datetime.datetime.strptime(pt[:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc) < simdi - datetime.timedelta(hours=PAYLASIM_SAAT):
+                    continue   # 24 saatten eski paylaşım: cevap yok
                 if v['id'] not in gor:
                     gor.add(v['id']); vids.append(v)
         except Exception as e:
@@ -364,7 +380,7 @@ def fb_calis(deneme=False, azami=10, sure_saat=None):
         fr = c.get('from') or {}
         if fr.get('id') and cevapli(c):
             verilen.add((G.ozet('fb:' + fr['id']), tuple(G.iller_bul_esnek(c.get('message') or '')[0]), fb_zaman(c).strftime('%Y-%m-%d')))
-    for c, ef in sorted(hepsi, key=lambda x: x[0]['created_time']):
+    for c, ef in sorted(hepsi, key=lambda x: x[0]['created_time'], reverse=True):
         if yapilan >= azami:
             break
         fr = c.get('from') or {}
