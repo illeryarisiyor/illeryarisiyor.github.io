@@ -1,7 +1,7 @@
 {
- "guncelleme": "2026-12-18T23:17:53+03:00",
- "guncelleme_metin": "18.12.2026 23:17",
- "aktif": 1,
+ "guncelleme": "2026-12-19T00:18:03+03:00",
+ "guncelleme_metin": "19.12.2026 00:18",
+ "aktif": null,
  "mevkiler": [
   {
    "kod": "kl",
@@ -120,7 +120,7 @@
    "acilis": "2026-12-16T00:00:00",
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
-   "durum": "acik",
+   "durum": "kapandi",
    "toplam": 113,
    "adaylar": [
     {
