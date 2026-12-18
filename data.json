@@ -1,6 +1,6 @@
 {
- "toplam_oy": 427,
- "youtube_oy": 359,
+ "toplam_oy": 428,
+ "youtube_oy": 360,
  "tiktok_oy": 4,
  "instagram_oy": 64,
  "facebook_oy": 0,
@@ -122,12 +122,12 @@
   {
    "plaka": 9,
    "il": "Aydın",
-   "oy": 2,
-   "youtube": 2,
+   "oy": 3,
+   "youtube": 3,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 64
+   "sira": 54
   },
   {
    "plaka": 10,
@@ -147,7 +147,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 61
+   "sira": 62
   },
   {
    "plaka": 12,
@@ -217,7 +217,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 56
+   "sira": 57
   },
   {
    "plaka": 19,
@@ -227,7 +227,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 63
+   "sira": 64
   },
   {
    "plaka": 20,
@@ -237,7 +237,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 59
+   "sira": 60
   },
   {
    "plaka": 21,
@@ -257,7 +257,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 62
+   "sira": 63
   },
   {
    "plaka": 23,
@@ -277,7 +277,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 60
+   "sira": 61
   },
   {
    "plaka": 25,
@@ -355,7 +355,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 54
+   "sira": 55
   },
   {
    "plaka": 33,
@@ -405,7 +405,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 57
+   "sira": 58
   },
   {
    "plaka": 38,
@@ -594,7 +594,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 58
+   "sira": 59
   },
   {
    "plaka": 57,
@@ -702,7 +702,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 55
+   "sira": 56
   },
   {
    "plaka": 68,
@@ -918,7 +918,7 @@
     1,
     1,
     0,
-    49,
+    46,
     0,
     0
    ],
@@ -934,7 +934,7 @@
     1,
     0,
     0,
-    46,
+    47,
     1,
     0
    ],
@@ -966,7 +966,7 @@
     1,
     1,
     0,
-    48,
+    49,
     0,
     0
    ],
@@ -982,7 +982,7 @@
     1,
     1,
     0,
-    47,
+    48,
     0,
     0
    ],
@@ -1288,8 +1288,8 @@
  "bugun": {
   "gun": "2026-12-18",
   "gun_metin": "18.12.2026",
-  "toplam_oy": 3,
-  "oy_alan_il": 3,
+  "toplam_oy": 4,
+  "oy_alan_il": 4,
   "sampiyon": "Kars",
   "ilk5": [
    {
@@ -1309,9 +1309,23 @@
     "plaka": 79,
     "il": "Kilis",
     "oy": 1
+   },
+   {
+    "sira": 4,
+    "plaka": 9,
+    "il": "Aydın",
+    "oy": 1
    }
   ],
   "oylar": {
+   "9": [
+    1,
+    1,
+    0,
+    4,
+    0,
+    0
+   ],
    "27": [
     1,
     0,
@@ -1337,7 +1351,7 @@
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Kars 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Kars 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Gaziantep": {
     "adlar": [
@@ -1355,6 +1369,16 @@
       "ad": "@MCD_edit",
       "p": "yt",
       "link": "https://www.youtube.com/@MCD_edit"
+     }
+    ],
+    "fazla": 0
+   },
+   "Aydın": {
+    "adlar": [
+     {
+      "ad": "@Berkaygültekingd5os",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Berkaygültekingd5os"
      }
     ],
     "fazla": 0
@@ -1377,8 +1401,8 @@
   "artis": 5
  },
  "gun": "2026-12-18",
- "guncelleme": "2026-12-18T11:17:48+03:00",
- "guncelleme_metin": "18.12.2026 11:17",
+ "guncelleme": "2026-12-18T12:18:11+03:00",
+ "guncelleme_metin": "18.12.2026 12:18",
  "yorum": "Mardin 21 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 5 oy topladı! Daha 7 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3184,7 +3208,8 @@
     {
      "ad": "@Berkaygültekingd5os",
      "p": "yt",
-     "link": "https://www.youtube.com/@Berkaygültekingd5os"
+     "link": "https://www.youtube.com/@Berkaygültekingd5os",
+     "oy": 2
     }
    ],
    "fazla": 0
