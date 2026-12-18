@@ -1,6 +1,6 @@
 {
- "toplam_oy": 425,
- "youtube_oy": 357,
+ "toplam_oy": 427,
+ "youtube_oy": 359,
  "tiktok_oy": 4,
  "instagram_oy": 64,
  "facebook_oy": 0,
@@ -21,20 +21,20 @@
   },
   {
    "sira": 3,
+   "plaka": 36,
+   "il": "Kars",
+   "oy": 17
+  },
+  {
+   "sira": 4,
    "plaka": 65,
    "il": "Van",
    "oy": 16
   },
   {
-   "sira": 4,
+   "sira": 5,
    "plaka": 21,
    "il": "Diyarbakır",
-   "oy": 16
-  },
-  {
-   "sira": 5,
-   "plaka": 36,
-   "il": "Kars",
    "oy": 16
   }
  ],
@@ -217,7 +217,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 55
+   "sira": 56
   },
   {
    "plaka": 19,
@@ -237,7 +237,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 58
+   "sira": 59
   },
   {
    "plaka": 21,
@@ -247,7 +247,7 @@
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
-   "sira": 4
+   "sira": 5
   },
   {
    "plaka": 22,
@@ -277,7 +277,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 59
+   "sira": 60
   },
   {
    "plaka": 25,
@@ -355,7 +355,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 53
+   "sira": 54
   },
   {
    "plaka": 33,
@@ -390,12 +390,12 @@
   {
    "plaka": 36,
    "il": "Kars",
-   "oy": 16,
-   "youtube": 16,
+   "oy": 17,
+   "youtube": 17,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 5
+   "sira": 3
   },
   {
    "plaka": 37,
@@ -405,7 +405,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 56
+   "sira": 57
   },
   {
    "plaka": 38,
@@ -594,7 +594,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 57
+   "sira": 58
   },
   {
    "plaka": 57,
@@ -682,7 +682,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 3
+   "sira": 4
   },
   {
    "plaka": 66,
@@ -702,7 +702,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 54
+   "sira": 55
   },
   {
    "plaka": 68,
@@ -815,12 +815,12 @@
   {
    "plaka": 79,
    "il": "Kilis",
-   "oy": 2,
-   "youtube": 1,
+   "oy": 3,
+   "youtube": 2,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 60
+   "sira": 53
   },
   {
    "plaka": 80,
@@ -902,7 +902,7 @@
     1,
     1,
     0,
-    42,
+    43,
     0,
     0
    ],
@@ -1078,7 +1078,7 @@
     1,
     1,
     0,
-    43,
+    44,
     0,
     0
    ],
@@ -1230,7 +1230,7 @@
     1,
     1,
     0,
-    41,
+    42,
     0,
     0
    ],
@@ -1270,7 +1270,7 @@
     1,
     1,
     0,
-    44,
+    45,
     0,
     0
    ],
@@ -1278,7 +1278,7 @@
     1,
     0,
     0,
-    45,
+    41,
     1,
     0
    ]
@@ -1288,14 +1288,26 @@
  "bugun": {
   "gun": "2026-12-18",
   "gun_metin": "18.12.2026",
-  "toplam_oy": 1,
-  "oy_alan_il": 1,
-  "sampiyon": "Gaziantep",
+  "toplam_oy": 3,
+  "oy_alan_il": 3,
+  "sampiyon": "Kars",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 36,
+    "il": "Kars",
+    "oy": 1
+   },
+   {
+    "sira": 2,
     "plaka": 27,
     "il": "Gaziantep",
+    "oy": 1
+   },
+   {
+    "sira": 3,
+    "plaka": 79,
+    "il": "Kilis",
     "oy": 1
    }
   ],
@@ -1304,12 +1316,28 @@
     1,
     0,
     0,
+    2,
+    1,
+    0
+   ],
+   "36": [
     1,
     1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "79": [
+    1,
+    1,
+    0,
+    3,
+    0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Gaziantep 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Kars 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Gaziantep": {
     "adlar": [
@@ -1317,6 +1345,26 @@
       "ad": "@betul27272026",
       "p": "ig",
       "link": "https://www.instagram.com/betul27272026"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kars": {
+    "adlar": [
+     {
+      "ad": "@MCD_edit",
+      "p": "yt",
+      "link": "https://www.youtube.com/@MCD_edit"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kilis": {
+    "adlar": [
+     {
+      "ad": "@Meryemözuçtu",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Meryemözuçtu"
      }
     ],
     "fazla": 0
@@ -1329,8 +1377,8 @@
   "artis": 5
  },
  "gun": "2026-12-18",
- "guncelleme": "2026-12-18T08:17:55+03:00",
- "guncelleme_metin": "18.12.2026 08:17",
+ "guncelleme": "2026-12-18T09:17:50+03:00",
+ "guncelleme_metin": "18.12.2026 09:17",
  "yorum": "Mardin 21 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 5 oy topladı! Daha 7 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2843,6 +2891,11 @@
      "ad": "@BARAN-u5l",
      "p": "yt",
      "link": "https://www.youtube.com/@BARAN-u5l"
+    },
+    {
+     "ad": "@MCD_edit",
+     "p": "yt",
+     "link": "https://www.youtube.com/@MCD_edit"
     }
    ],
    "fazla": 0
@@ -3361,6 +3414,11 @@
      "ad": "@abdulkadir.aydinlioglu.95",
      "p": "ig",
      "link": "https://www.instagram.com/abdulkadir.aydinlioglu.95"
+    },
+    {
+     "ad": "@Meryemözuçtu",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Meryemözuçtu"
     }
    ],
    "fazla": 0
