@@ -1,8 +1,8 @@
 {
- "toplam_oy": 485,
- "youtube_oy": 416,
+ "toplam_oy": 487,
+ "youtube_oy": 417,
  "tiktok_oy": 4,
- "instagram_oy": 65,
+ "instagram_oy": 66,
  "facebook_oy": 0,
  "oy_alan_il": 75,
  "lider": "Mardin",
@@ -17,7 +17,7 @@
    "sira": 2,
    "plaka": 61,
    "il": "Trabzon",
-   "oy": 21
+   "oy": 22
   },
   {
    "sira": 3,
@@ -365,7 +365,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 35
+   "sira": 36
   },
   {
    "plaka": 34,
@@ -639,8 +639,8 @@
   {
    "plaka": 61,
    "il": "Trabzon",
-   "oy": 21,
-   "youtube": 19,
+   "oy": 22,
+   "youtube": 20,
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
@@ -688,12 +688,12 @@
   {
    "plaka": 66,
    "il": "Yozgat",
-   "oy": 5,
+   "oy": 6,
    "youtube": 5,
    "tiktok": 0,
-   "instagram": 0,
+   "instagram": 1,
    "facebook": 0,
-   "sira": 36
+   "sira": 35
   },
   {
    "plaka": 67,
@@ -1039,7 +1039,7 @@
     1,
     0,
     0,
-    36,
+    37,
     1,
     0
    ],
@@ -1103,7 +1103,7 @@
     1,
     1,
     0,
-    35,
+    36,
     0,
     0
    ],
@@ -1223,7 +1223,7 @@
     1,
     1,
     0,
-    37,
+    35,
     0,
     0
    ],
@@ -1289,15 +1289,15 @@
  "bugun": {
   "gun": "2026-12-18",
   "gun_metin": "18.12.2026",
-  "toplam_oy": 61,
-  "oy_alan_il": 33,
+  "toplam_oy": 63,
+  "oy_alan_il": 34,
   "sampiyon": "Trabzon",
   "ilk5": [
    {
     "sira": 1,
     "plaka": 61,
     "il": "Trabzon",
-    "oy": 4
+    "oy": 5
    },
    {
     "sira": 2,
@@ -1337,7 +1337,7 @@
     1,
     1,
     0,
-    32,
+    33,
     0,
     0
    ],
@@ -1353,7 +1353,7 @@
     1,
     1,
     0,
-    30,
+    31,
     0,
     0
    ],
@@ -1377,7 +1377,7 @@
     1,
     1,
     0,
-    25,
+    26,
     0,
     0
    ],
@@ -1393,7 +1393,7 @@
     1,
     1,
     0,
-    31,
+    32,
     0,
     0
    ],
@@ -1497,7 +1497,7 @@
     1,
     1,
     0,
-    26,
+    27,
     0,
     0
    ],
@@ -1534,8 +1534,8 @@
     0
    ],
    "61": [
+    5,
     4,
-    3,
     0,
     1,
     1,
@@ -1545,7 +1545,7 @@
     1,
     1,
     0,
-    33,
+    34,
     0,
     0
    ],
@@ -1565,11 +1565,19 @@
     0,
     0
    ],
+   "66": [
+    1,
+    0,
+    0,
+    25,
+    1,
+    0
+   ],
    "69": [
     1,
     1,
     0,
-    28,
+    29,
     0,
     0
    ],
@@ -1577,7 +1585,7 @@
     1,
     1,
     0,
-    27,
+    28,
     0,
     0
    ],
@@ -1585,12 +1593,12 @@
     1,
     1,
     0,
-    29,
+    30,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Trabzon 4 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Trabzon 5 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bitlis": {
     "adlar": [
@@ -1689,6 +1697,11 @@
    },
    "Trabzon": {
     "adlar": [
+     {
+      "ad": "@emirberksavas",
+      "p": "yt",
+      "link": "https://www.youtube.com/@emirberksavas"
+     },
      {
       "ad": "@evrimnazi1594",
       "p": "yt",
@@ -1848,6 +1861,16 @@
       "ad": "@semihhh38",
       "p": "yt",
       "link": "https://www.youtube.com/@semihhh38"
+     }
+    ],
+    "fazla": 0
+   },
+   "Yozgat": {
+    "adlar": [
+     {
+      "ad": "@zokara_888",
+      "p": "ig",
+      "link": "https://www.instagram.com/zokara_888"
      }
     ],
     "fazla": 0
@@ -2070,8 +2093,8 @@
   "artis": 5
  },
  "gun": "2026-12-18",
- "guncelleme": "2026-12-18T21:18:06+03:00",
- "guncelleme_metin": "18.12.2026 21:18",
+ "guncelleme": "2026-12-18T22:18:00+03:00",
+ "guncelleme_metin": "18.12.2026 22:18",
  "yorum": "Mardin 22 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 5 oy topladı! Daha 6 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2442,7 +2465,7 @@
      "ad": "@emirberksavas",
      "p": "yt",
      "link": "https://www.youtube.com/@emirberksavas",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@ggg-61",
@@ -3262,6 +3285,11 @@
      "ad": "@blackpinkmissss",
      "p": "yt",
      "link": "https://www.youtube.com/@blackpinkmissss"
+    },
+    {
+     "ad": "@zokara_888",
+     "p": "ig",
+     "link": "https://www.instagram.com/zokara_888"
     }
    ],
    "fazla": 0
