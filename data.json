@@ -1,6 +1,6 @@
 {
- "toplam_oy": 481,
- "youtube_oy": 412,
+ "toplam_oy": 483,
+ "youtube_oy": 414,
  "tiktok_oy": 4,
  "instagram_oy": 65,
  "facebook_oy": 0,
@@ -107,7 +107,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 30
+   "sira": 31
   },
   {
    "plaka": 8,
@@ -162,12 +162,12 @@
   {
    "plaka": 13,
    "il": "Bitlis",
-   "oy": 6,
-   "youtube": 6,
+   "oy": 7,
+   "youtube": 7,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 33
+   "sira": 30
   },
   {
    "plaka": 14,
@@ -302,8 +302,8 @@
   {
    "plaka": 27,
    "il": "Gaziantep",
-   "oy": 11,
-   "youtube": 8,
+   "oy": 12,
+   "youtube": 9,
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
@@ -465,7 +465,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 32
+   "sira": 33
   },
   {
    "plaka": 44,
@@ -743,7 +743,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 31
+   "sira": 32
   },
   {
    "plaka": 72,
@@ -943,7 +943,7 @@
     1,
     1,
     0,
-    34,
+    33,
     0,
     0
    ],
@@ -951,7 +951,7 @@
     2,
     2,
     0,
-    13,
+    14,
     0,
     0
    ],
@@ -1007,7 +1007,7 @@
     1,
     1,
     0,
-    33,
+    34,
     0,
     0
    ],
@@ -1015,7 +1015,7 @@
     2,
     2,
     0,
-    14,
+    13,
     0,
     0
    ],
@@ -1289,7 +1289,7 @@
  "bugun": {
   "gun": "2026-12-18",
   "gun_metin": "18.12.2026",
-  "toplam_oy": 57,
+  "toplam_oy": 59,
   "oy_alan_il": 33,
   "sampiyon": "Trabzon",
   "ilk5": [
@@ -1345,7 +1345,7 @@
     2,
     2,
     0,
-    12,
+    13,
     0,
     0
    ],
@@ -1366,10 +1366,10 @@
     0
    ],
    "13": [
-    2,
-    2,
+    3,
+    3,
     0,
-    13,
+    9,
     0,
     0
    ],
@@ -1385,7 +1385,7 @@
     2,
     2,
     0,
-    11,
+    12,
     0,
     0
    ],
@@ -1401,7 +1401,7 @@
     2,
     2,
     0,
-    9,
+    11,
     0,
     0
    ],
@@ -1417,15 +1417,15 @@
     3,
     3,
     0,
-    7,
+    8,
     0,
     0
    ],
    "27": [
+    3,
     2,
-    1,
     0,
-    10,
+    7,
     1,
     0
    ],
@@ -1457,7 +1457,7 @@
     2,
     2,
     0,
-    8,
+    10,
     0,
     0
    ],
@@ -1603,6 +1603,11 @@
       "ad": "@AnhhahajHanals",
       "p": "yt",
       "link": "https://www.youtube.com/@AnhhahajHanals"
+     },
+     {
+      "ad": "@mirveymisisteaq09",
+      "p": "yt",
+      "link": "https://www.youtube.com/@mirveymisisteaq09"
      }
     ],
     "fazla": 0
@@ -1819,6 +1824,11 @@
    },
    "Gaziantep": {
     "adlar": [
+     {
+      "ad": "@babaprodevran02",
+      "p": "yt",
+      "link": "https://www.youtube.com/@babaprodevran02"
+     },
      {
       "ad": "@betul27272026",
       "p": "ig",
@@ -2050,8 +2060,8 @@
   "artis": 5
  },
  "gun": "2026-12-18",
- "guncelleme": "2026-12-18T18:18:11+03:00",
- "guncelleme_metin": "18.12.2026 18:18",
+ "guncelleme": "2026-12-18T19:18:08+03:00",
+ "guncelleme_metin": "18.12.2026 19:18",
  "yorum": "Mardin 22 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 5 oy topladı! Daha 6 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2076,6 +2086,11 @@
      "ad": "@AnhhahajHanals",
      "p": "yt",
      "link": "https://www.youtube.com/@AnhhahajHanals"
+    },
+    {
+     "ad": "@mirveymisisteaq09",
+     "p": "yt",
+     "link": "https://www.youtube.com/@mirveymisisteaq09"
     }
    ],
    "fazla": 0
@@ -2970,7 +2985,8 @@
     {
      "ad": "@babaprodevran02",
      "p": "yt",
-     "link": "https://www.youtube.com/@babaprodevran02"
+     "link": "https://www.youtube.com/@babaprodevran02",
+     "oy": 2
     },
     {
      "ad": "@ÇınarÖzaslan-p8h",
