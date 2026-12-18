@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-18T18:18:11+03:00",
- "guncelleme_metin": "18.12.2026 18:18",
+ "guncelleme": "2026-12-18T19:18:08+03:00",
+ "guncelleme_metin": "18.12.2026 19:18",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 111,
+   "toplam": 112,
    "adaylar": [
     {
      "no": 1,
@@ -717,16 +717,22 @@
     {
      "no": 7,
      "ad": "Altay Bayındır",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@Alperentürker-8hw",
        "p": "yt",
        "link": "https://www.youtube.com/@Alperentürker-8hw"
+      },
+      {
+       "ad": "@AliKavak-n4m",
+       "p": "yt",
+       "link": "https://www.youtube.com/@AliKavak-n4m"
       }
      ],
      "gunluk": {
-      "2026-12-16": 1
+      "2026-12-16": 1,
+      "2026-12-18": 1
      }
     },
     {
@@ -1305,12 +1311,13 @@
      }
     },
     "2026-12-18": {
-     "toplam": 10,
+     "toplam": 11,
      "oy": {
       "1": 4,
       "2": 1,
       "5": 4,
-      "6": 1
+      "6": 1,
+      "7": 1
      },
      "adlar": {
       "1": [
@@ -1369,6 +1376,13 @@
         "ad": "@AlIeNgambitTr",
         "p": "yt",
         "link": "https://www.youtube.com/@AlIeNgambitTr"
+       }
+      ],
+      "7": [
+       {
+        "ad": "@AliKavak-n4m",
+        "p": "yt",
+        "link": "https://www.youtube.com/@AliKavak-n4m"
        }
       ]
      }
