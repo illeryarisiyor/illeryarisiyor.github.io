@@ -1,5 +1,5 @@
 {
- "olculdu": "2026-12-18T10:17",
+ "olculdu": "2026-12-18T11:17",
  "bugun_oy": 3,
  "dun_oy": 118,
  "bugun_platform": {
@@ -19,12 +19,12 @@
   "2026-12-17": 118,
   "2026-12-18": 3
  },
- "youtube_kota_bugun": 4296,
- "youtube_kota_yuzde": 43,
+ "youtube_kota_bugun": 28,
+ "youtube_kota_yuzde": 0,
  "data_json_kb": 63,
  "hatalar": [],
- "elle_bekleyen": 54,
+ "elle_bekleyen": 51,
  "riskler": [
-  "54 yorum elle cevap bekliyor."
+  "51 yorum elle cevap bekliyor."
  ]
 }
