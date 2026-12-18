@@ -1,6 +1,6 @@
 {
- "toplam_oy": 483,
- "youtube_oy": 414,
+ "toplam_oy": 485,
+ "youtube_oy": 416,
  "tiktok_oy": 4,
  "instagram_oy": 65,
  "facebook_oy": 0,
@@ -67,7 +67,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 22
+   "sira": 23
   },
   {
    "plaka": 4,
@@ -375,17 +375,17 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 18
+   "sira": 19
   },
   {
    "plaka": 35,
    "il": "İzmir",
-   "oy": 9,
-   "youtube": 7,
+   "oy": 10,
+   "youtube": 8,
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 20
+   "sira": 18
   },
   {
    "plaka": 36,
@@ -495,7 +495,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 21
+   "sira": 22
   },
   {
    "plaka": 47,
@@ -584,7 +584,7 @@
    "tiktok": 1,
    "instagram": 2,
    "facebook": 0,
-   "sira": 19
+   "sira": 20
   },
   {
    "plaka": 56,
@@ -609,12 +609,12 @@
   {
    "plaka": 58,
    "il": "Sivas",
-   "oy": 8,
-   "youtube": 7,
+   "oy": 9,
+   "youtube": 8,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 24
+   "sira": 21
   },
   {
    "plaka": 59,
@@ -664,7 +664,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 23
+   "sira": 24
   },
   {
    "plaka": 64,
@@ -1055,7 +1055,7 @@
     1,
     1,
     0,
-    29,
+    27,
     0,
     0
    ],
@@ -1111,7 +1111,7 @@
     1,
     1,
     0,
-    28,
+    29,
     0,
     0
    ],
@@ -1127,7 +1127,7 @@
     1,
     0,
     0,
-    30,
+    31,
     1,
     0
    ],
@@ -1183,7 +1183,7 @@
     1,
     1,
     0,
-    32,
+    30,
     0,
     0
    ],
@@ -1191,7 +1191,7 @@
     1,
     1,
     0,
-    27,
+    28,
     0,
     0
    ],
@@ -1207,7 +1207,7 @@
     1,
     1,
     0,
-    31,
+    32,
     0,
     0
    ],
@@ -1289,7 +1289,7 @@
  "bugun": {
   "gun": "2026-12-18",
   "gun_metin": "18.12.2026",
-  "toplam_oy": 59,
+  "toplam_oy": 61,
   "oy_alan_il": 33,
   "sampiyon": "Trabzon",
   "ilk5": [
@@ -1361,7 +1361,7 @@
     1,
     1,
     0,
-    17,
+    19,
     0,
     0
    ],
@@ -1441,15 +1441,15 @@
     1,
     1,
     0,
-    19,
+    21,
     0,
     0
    ],
    "35": [
-    1,
-    1,
+    2,
+    2,
     0,
-    21,
+    14,
     0,
     0
    ],
@@ -1465,7 +1465,7 @@
     1,
     1,
     0,
-    18,
+    20,
     0,
     0
    ],
@@ -1481,7 +1481,7 @@
     2,
     2,
     0,
-    14,
+    16,
     0,
     0
    ],
@@ -1489,7 +1489,7 @@
     1,
     1,
     0,
-    16,
+    18,
     0,
     0
    ],
@@ -1513,15 +1513,15 @@
     1,
     1,
     0,
-    20,
+    22,
     0,
     0
    ],
    "58": [
-    1,
-    1,
+    2,
+    2,
     0,
-    23,
+    15,
     0,
     0
    ],
@@ -1529,7 +1529,7 @@
     2,
     2,
     0,
-    15,
+    17,
     0,
     0
    ],
@@ -1553,7 +1553,7 @@
     1,
     1,
     0,
-    22,
+    23,
     0,
     0
    ],
@@ -1888,6 +1888,11 @@
       "ad": "@Furkan-w9z7h",
       "p": "yt",
       "link": "https://www.youtube.com/@Furkan-w9z7h"
+     },
+     {
+      "ad": "@esmasirin4111",
+      "p": "yt",
+      "link": "https://www.youtube.com/@esmasirin4111"
      }
     ],
     "fazla": 0
@@ -1913,6 +1918,11 @@
       "ad": "@Gökhankaratay58",
       "p": "yt",
       "link": "https://www.youtube.com/@Gökhankaratay58"
+     },
+     {
+      "ad": "@Azragssahipsizler",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Azragssahipsizler"
      }
     ],
     "fazla": 0
@@ -2060,8 +2070,8 @@
   "artis": 5
  },
  "gun": "2026-12-18",
- "guncelleme": "2026-12-18T19:18:08+03:00",
- "guncelleme_metin": "18.12.2026 19:18",
+ "guncelleme": "2026-12-18T20:18:10+03:00",
+ "guncelleme_metin": "18.12.2026 20:18",
  "yorum": "Mardin 22 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 5 oy topladı! Daha 6 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3600,6 +3610,11 @@
      "ad": "@Furkan-w9z7h",
      "p": "yt",
      "link": "https://www.youtube.com/@Furkan-w9z7h"
+    },
+    {
+     "ad": "@esmasirin4111",
+     "p": "yt",
+     "link": "https://www.youtube.com/@esmasirin4111"
     }
    ],
    "fazla": 0
@@ -3753,6 +3768,11 @@
      "ad": "@Gökhankaratay58",
      "p": "yt",
      "link": "https://www.youtube.com/@Gökhankaratay58"
+    },
+    {
+     "ad": "@Azragssahipsizler",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Azragssahipsizler"
     }
    ],
    "fazla": 0
