@@ -149,7 +149,40 @@ def yt_cek():
             yeni.append({'platform': 'youtube', 'il': il, 'kisi': ozet(ad), 'zaman': t})
             adlar.append({'il': il, 'ad': ad.lstrip('@'), 'p': 'yt'})
 
-    for v in vids:
+    # 18 Ara (cihan onayı): ARTIMLI okuma. Her saat kanalın yorumları en yeniden eskiye okunur, bir önceki çalışmanın
+    # gördüğü en yeni yorumdan 2 saat öncesine gelince durulur (checkpoint oylar/yt-son.json). Gece 03:xx TSİ'de (ya da
+    # checkpoint yoksa / YT_TAM=1) eskisi gibi TAM tarama: eski yorumların altına sonradan yazılan cevaplar ve düzenlenen
+    # yorumlar ancak tam taramada görünür. Kayıtlar birleştirilerek tutulduğu için (birlestir/kaydet) sonuç aynıdır.
+    cp = O / 'yt-son.json'
+    son = json.loads(cp.read_text(encoding='utf-8')).get('son') if cp.exists() else None
+    tam = (not son) or os.environ.get('YT_TAM') == '1' or datetime.datetime.now(TZ).hour == 3
+    vset, en_yeni = set(vids), son or ''
+    if not tam:
+        sinir = (datetime.datetime.fromisoformat(son) - datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%S')
+        tok, sayfa = None, 0
+        while sayfa < 30:
+            r = api('commentThreads', part='snippet,replies', allThreadsRelatedToChannelId=KANAL, order='time', maxResults=100,
+                    textFormat='plainText', **({'pageToken': tok} if tok else {}))
+            sayfa += 1
+            bitti = False
+            for th in r.get('items', []):
+                v = th['snippet'].get('videoId', '')
+                ust = th['snippet']['topLevelComment']['snippet']
+                t = datetime.datetime.fromisoformat(ust['publishedAt'].replace('Z', '+00:00')).astimezone(TZ).strftime('%Y-%m-%dT%H:%M:%S')
+                en_yeni = max(en_yeni, t)
+                if t < sinir:
+                    bitti = True
+                    break
+                if v not in vset:
+                    continue
+                ekle(ust, th['snippet']['topLevelComment']['id'], v)
+                for c in (th.get('replies') or {}).get('comments', []):
+                    ekle(c['snippet'], c['id'], v)
+            tok = r.get('nextPageToken')
+            if bitti or not tok:
+                break
+        print(f'youtube artımlı: {sayfa} sayfa (sınır {sinir})')
+    for v in (vids if tam else []):
         tok = None
         while True:
             try:
@@ -175,8 +208,12 @@ def yt_cek():
             tok = r.get('nextPageToken')
             if not tok:
                 break
+    if tam:
+        print('youtube TAM tarama')
     eski = oku(O / 'yt-api.csv')
     yaz(O / 'yt-api.csv', birlestir(eski + yeni))
+    cp.write_text(json.dumps({'son': max([en_yeni] + [y['zaman'] for y in yeni] + [y['zaman'] for y in efs_yeni]), 'tam': tam,
+                              'zaman': datetime.datetime.now(TZ).strftime('%Y-%m-%dT%H:%M:%S')}), encoding='utf-8')
     ad_ekle(adlar)
     print(f'youtube api: {len(vids)} video, {len(yeni)} il eşleşmesi')
     try:
