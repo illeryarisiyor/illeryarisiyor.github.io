@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-18T15:18:02+03:00",
- "guncelleme_metin": "18.12.2026 15:18",
+ "guncelleme": "2026-12-18T16:18:15+03:00",
+ "guncelleme_metin": "18.12.2026 16:18",
  "aktif": 1,
  "mevkiler": [
   {
@@ -121,7 +121,7 @@
    "kapanis": "2026-12-18T23:59:59",
    "video": "https://youtube.com/shorts/8sz9Ba-D5Qw",
    "durum": "acik",
-   "toplam": 102,
+   "toplam": 105,
    "adaylar": [
     {
      "no": 1,
@@ -422,7 +422,7 @@
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 13,
+     "oy": 14,
      "adlar": [
       {
        "ad": "@MR_ARAZ21",
@@ -492,7 +492,8 @@
      ],
      "gunluk": {
       "2026-12-16": 12,
-      "2026-12-17": 1
+      "2026-12-17": 1,
+      "2026-12-18": 1
      }
     },
     {
@@ -526,7 +527,7 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 23,
+     "oy": 25,
      "adlar": [
       {
        "ad": "@buseredzheb2014",
@@ -637,12 +638,22 @@
        "ad": "@MehmetsalihEsen-r5r1z",
        "p": "yt",
        "link": "https://www.youtube.com/@MehmetsalihEsen-r5r1z"
+      },
+      {
+       "ad": "@Ayaz-y8c",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Ayaz-y8c"
+      },
+      {
+       "ad": "@ZehraYücedağ-h1q",
+       "p": "yt",
+       "link": "https://www.youtube.com/@ZehraYücedağ-h1q"
       }
      ],
      "gunluk": {
       "2026-12-16": 16,
       "2026-12-17": 6,
-      "2026-12-18": 1
+      "2026-12-18": 3
      }
     },
     {
@@ -1267,16 +1278,34 @@
      }
     },
     "2026-12-18": {
-     "toplam": 1,
+     "toplam": 4,
      "oy": {
-      "5": 1
+      "2": 1,
+      "5": 3
      },
      "adlar": {
+      "2": [
+       {
+        "ad": "@TheAykul",
+        "p": "yt",
+        "link": "https://www.youtube.com/@TheAykul"
+       }
+      ],
       "5": [
        {
         "ad": "@MehmetsalihEsen-r5r1z",
         "p": "yt",
         "link": "https://www.youtube.com/@MehmetsalihEsen-r5r1z"
+       },
+       {
+        "ad": "@Ayaz-y8c",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Ayaz-y8c"
+       },
+       {
+        "ad": "@ZehraYücedağ-h1q",
+        "p": "yt",
+        "link": "https://www.youtube.com/@ZehraYücedağ-h1q"
        }
       ]
      }
@@ -1291,12 +1320,12 @@
     {
      "no": 5,
      "ad": "Uğurcan Çakır",
-     "oy": 23
+     "oy": 25
     },
     {
      "no": 2,
      "ad": "Volkan Demirel",
-     "oy": 13
+     "oy": 14
     }
    ],
    "kapanis_metin": "18 Aralık Cuma gece 24:00"
