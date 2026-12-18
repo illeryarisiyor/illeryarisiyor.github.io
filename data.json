@@ -1,8 +1,8 @@
 {
- "toplam_oy": 478,
- "youtube_oy": 410,
+ "toplam_oy": 481,
+ "youtube_oy": 412,
  "tiktok_oy": 4,
- "instagram_oy": 64,
+ "instagram_oy": 65,
  "facebook_oy": 0,
  "oy_alan_il": 75,
  "lider": "Mardin",
@@ -17,7 +17,7 @@
    "sira": 2,
    "plaka": 61,
    "il": "Trabzon",
-   "oy": 20
+   "oy": 21
   },
   {
    "sira": 3,
@@ -42,12 +42,12 @@
   {
    "plaka": 1,
    "il": "Adana",
-   "oy": 11,
-   "youtube": 11,
+   "oy": 12,
+   "youtube": 12,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 11
+   "sira": 10
   },
   {
    "plaka": 2,
@@ -307,7 +307,7 @@
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
-   "sira": 10
+   "sira": 11
   },
   {
    "plaka": 28,
@@ -317,7 +317,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 49
+   "sira": 50
   },
   {
    "plaka": 29,
@@ -604,7 +604,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 46
+   "sira": 47
   },
   {
    "plaka": 58,
@@ -639,10 +639,10 @@
   {
    "plaka": 61,
    "il": "Trabzon",
-   "oy": 20,
+   "oy": 21,
    "youtube": 19,
    "tiktok": 0,
-   "instagram": 1,
+   "instagram": 2,
    "facebook": 0,
    "sira": 2
   },
@@ -713,17 +713,17 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 47
+   "sira": 48
   },
   {
    "plaka": 69,
    "il": "Bayburt",
-   "oy": 3,
-   "youtube": 3,
+   "oy": 4,
+   "youtube": 4,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 50
+   "sira": 46
   },
   {
    "plaka": 70,
@@ -841,7 +841,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 48
+   "sira": 49
   }
  ],
  "gunluk": {
@@ -1023,7 +1023,7 @@
     1,
     0,
     0,
-    41,
+    42,
     1,
     0
    ],
@@ -1167,7 +1167,7 @@
     1,
     1,
     0,
-    39,
+    40,
     0,
     0
    ],
@@ -1231,7 +1231,7 @@
     1,
     1,
     0,
-    43,
+    39,
     0,
     0
    ],
@@ -1271,7 +1271,7 @@
     1,
     1,
     0,
-    40,
+    41,
     0,
     0
    ],
@@ -1279,7 +1279,7 @@
     1,
     0,
     0,
-    42,
+    43,
     1,
     0
    ]
@@ -1289,21 +1289,21 @@
  "bugun": {
   "gun": "2026-12-18",
   "gun_metin": "18.12.2026",
-  "toplam_oy": 54,
-  "oy_alan_il": 32,
-  "sampiyon": "Konya",
+  "toplam_oy": 57,
+  "oy_alan_il": 33,
+  "sampiyon": "Trabzon",
   "ilk5": [
    {
     "sira": 1,
-    "plaka": 42,
-    "il": "Konya",
+    "plaka": 61,
+    "il": "Trabzon",
     "oy": 4
    },
    {
     "sira": 2,
-    "plaka": 61,
-    "il": "Trabzon",
-    "oy": 3
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 4
    },
    {
     "sira": 3,
@@ -1326,10 +1326,10 @@
   ],
   "oylar": {
    "1": [
-    2,
-    2,
+    3,
+    3,
     0,
-    10,
+    6,
     0,
     0
    ],
@@ -1337,7 +1337,7 @@
     1,
     1,
     0,
-    31,
+    32,
     0,
     0
    ],
@@ -1353,7 +1353,7 @@
     1,
     1,
     0,
-    29,
+    30,
     0,
     0
    ],
@@ -1393,7 +1393,7 @@
     1,
     1,
     0,
-    30,
+    31,
     0,
     0
    ],
@@ -1401,7 +1401,7 @@
     2,
     2,
     0,
-    8,
+    9,
     0,
     0
    ],
@@ -1417,7 +1417,7 @@
     3,
     3,
     0,
-    6,
+    7,
     0,
     0
    ],
@@ -1425,7 +1425,7 @@
     2,
     1,
     0,
-    9,
+    10,
     1,
     0
    ],
@@ -1457,7 +1457,7 @@
     2,
     2,
     0,
-    7,
+    8,
     0,
     0
    ],
@@ -1473,7 +1473,7 @@
     4,
     4,
     0,
-    1,
+    2,
     0,
     0
    ],
@@ -1534,18 +1534,18 @@
     0
    ],
    "61": [
-    3,
+    4,
     3,
     0,
-    2,
-    0,
+    1,
+    1,
     0
    ],
    "62": [
     1,
     1,
     0,
-    32,
+    33,
     0,
     0
    ],
@@ -1565,6 +1565,14 @@
     0,
     0
    ],
+   "69": [
+    1,
+    1,
+    0,
+    28,
+    0,
+    0
+   ],
    "75": [
     1,
     1,
@@ -1577,12 +1585,12 @@
     1,
     1,
     0,
-    28,
+    29,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Konya 4 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Trabzon 4 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bitlis": {
     "adlar": [
@@ -1665,6 +1673,11 @@
       "ad": "@Ben_Duru091",
       "p": "yt",
       "link": "https://www.youtube.com/@Ben_Duru091"
+     },
+     {
+      "ad": "@sedatmismismis",
+      "p": "yt",
+      "link": "https://www.youtube.com/@sedatmismismis"
      }
     ],
     "fazla": 0
@@ -1680,6 +1693,11 @@
       "ad": "@Maho61ts",
       "p": "yt",
       "link": "https://www.youtube.com/@Maho61ts"
+     },
+     {
+      "ad": "@sulo_gdkl61",
+      "p": "ig",
+      "link": "https://www.instagram.com/sulo_gdkl61"
      },
      {
       "ad": "@CR7KRAL-kv5rx",
@@ -1994,6 +2012,16 @@
     ],
     "fazla": 0
    },
+   "Bayburt": {
+    "adlar": [
+     {
+      "ad": "@MustafaEraslan-dw4xr",
+      "p": "yt",
+      "link": "https://www.youtube.com/@MustafaEraslan-dw4xr"
+     }
+    ],
+    "fazla": 0
+   },
    "Kilis": {
     "adlar": [
      {
@@ -2022,8 +2050,8 @@
   "artis": 5
  },
  "gun": "2026-12-18",
- "guncelleme": "2026-12-18T17:18:26+03:00",
- "guncelleme_metin": "18.12.2026 17:18",
+ "guncelleme": "2026-12-18T18:18:11+03:00",
+ "guncelleme_metin": "18.12.2026 18:18",
  "yorum": "Mardin 22 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 5 oy topladı! Daha 6 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2359,6 +2387,11 @@
      "ad": "@Ben_Duru091",
      "p": "yt",
      "link": "https://www.youtube.com/@Ben_Duru091"
+    },
+    {
+     "ad": "@sedatmismismis",
+     "p": "yt",
+     "link": "https://www.youtube.com/@sedatmismismis"
     }
    ],
    "fazla": 0
@@ -2431,7 +2464,8 @@
     {
      "ad": "@sulo_gdkl61",
      "p": "ig",
-     "link": "https://www.instagram.com/sulo_gdkl61"
+     "link": "https://www.instagram.com/sulo_gdkl61",
+     "oy": 2
     },
     {
      "ad": "@CR7KRAL-kv5rx",
@@ -4182,6 +4216,11 @@
      "ad": "@Epespatos-i1p",
      "p": "yt",
      "link": "https://www.youtube.com/@Epespatos-i1p"
+    },
+    {
+     "ad": "@MustafaEraslan-dw4xr",
+     "p": "yt",
+     "link": "https://www.youtube.com/@MustafaEraslan-dw4xr"
     }
    ],
    "fazla": 0
