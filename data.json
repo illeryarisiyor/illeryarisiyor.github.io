@@ -1,6 +1,6 @@
 {
- "toplam_oy": 496,
- "youtube_oy": 423,
+ "toplam_oy": 498,
+ "youtube_oy": 425,
  "tiktok_oy": 4,
  "instagram_oy": 69,
  "facebook_oy": 0,
@@ -11,7 +11,7 @@
    "sira": 1,
    "plaka": 47,
    "il": "Mardin",
-   "oy": 22
+   "oy": 23
   },
   {
    "sira": 2,
@@ -33,9 +33,9 @@
   },
   {
    "sira": 5,
-   "plaka": 36,
-   "il": "Kars",
-   "oy": 18
+   "plaka": 21,
+   "il": "Diyarbakır",
+   "oy": 19
   }
  ],
  "iller": [
@@ -242,12 +242,12 @@
   {
    "plaka": 21,
    "il": "Diyarbakır",
-   "oy": 18,
-   "youtube": 15,
+   "oy": 19,
+   "youtube": 16,
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
-   "sira": 6
+   "sira": 5
   },
   {
    "plaka": 22,
@@ -396,7 +396,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 5
+   "sira": 6
   },
   {
    "plaka": 37,
@@ -501,8 +501,8 @@
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 22,
-   "youtube": 17,
+   "oy": 23,
+   "youtube": 18,
    "tiktok": 0,
    "instagram": 5,
    "facebook": 0,
@@ -960,7 +960,7 @@
     2,
     2,
     0,
-    13,
+    12,
     0,
     0
    ],
@@ -1024,7 +1024,7 @@
     2,
     2,
     0,
-    12,
+    13,
     0,
     0
    ],
@@ -1186,13 +1186,64 @@
  "bugun": {
   "gun": "2026-12-19",
   "gun_metin": "19.12.2026",
-  "toplam_oy": 0,
-  "oy_alan_il": 0,
-  "sampiyon": null,
-  "ilk5": [],
-  "oylar": {},
-  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol! Abone olmayı da unutma evladım! 🔔",
-  "isteyenler": {}
+  "toplam_oy": 2,
+  "oy_alan_il": 2,
+  "sampiyon": "Mardin",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 47,
+    "il": "Mardin",
+    "oy": 1
+   },
+   {
+    "sira": 2,
+    "plaka": 21,
+    "il": "Diyarbakır",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "21": [
+    1,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "47": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Mardin 1 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Diyarbakır": {
+    "adlar": [
+     {
+      "ad": "@selahattinSavaş-b4m",
+      "p": "yt",
+      "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+     }
+    ],
+    "fazla": 0
+   },
+   "Mardin": {
+    "adlar": [
+     {
+      "ad": "@selahattinSavaş-b4m",
+      "p": "yt",
+      "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": {
   "plaka": 61,
@@ -1200,9 +1251,9 @@
   "artis": 5
  },
  "gun": "2026-12-19",
- "guncelleme": "2026-12-19T01:17:45+03:00",
- "guncelleme_metin": "19.12.2026 01:17",
- "yorum": "Mardin 22 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-19T02:17:47+03:00",
+ "guncelleme_metin": "19.12.2026 02:17",
+ "yorum": "Mardin 23 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -1333,7 +1384,8 @@
     {
      "ad": "@selahattinSavaş-b4m",
      "p": "yt",
-     "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+     "link": "https://www.youtube.com/@selahattinSavaş-b4m",
+     "oy": 2
     },
     {
      "ad": "@SimanurÇelik-i2x",
@@ -1895,6 +1947,11 @@
      "ad": "@QuarzTraing",
      "p": "yt",
      "link": "https://www.youtube.com/@QuarzTraing"
+    },
+    {
+     "ad": "@selahattinSavaş-b4m",
+     "p": "yt",
+     "link": "https://www.youtube.com/@selahattinSavaş-b4m"
     }
    ],
    "fazla": 0
