@@ -1,6 +1,6 @@
 {
- "toplam_oy": 541,
- "youtube_oy": 449,
+ "toplam_oy": 542,
+ "youtube_oy": 450,
  "tiktok_oy": 4,
  "instagram_oy": 88,
  "facebook_oy": 0,
@@ -660,8 +660,8 @@
   {
    "plaka": 63,
    "il": "Şanlıurfa",
-   "oy": 11,
-   "youtube": 9,
+   "oy": 12,
+   "youtube": 10,
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
@@ -1032,7 +1032,7 @@
     1,
     1,
     0,
-    22,
+    23,
     0,
     0
    ],
@@ -1088,7 +1088,7 @@
     1,
     1,
     0,
-    21,
+    22,
     0,
     0
    ],
@@ -1128,7 +1128,7 @@
     1,
     1,
     0,
-    23,
+    21,
     0,
     0
    ],
@@ -1186,7 +1186,7 @@
  "bugun": {
   "gun": "2026-12-19",
   "gun_metin": "19.12.2026",
-  "toplam_oy": 45,
+  "toplam_oy": 46,
   "oy_alan_il": 29,
   "sampiyon": "Kars",
   "ilk5": [
@@ -1198,20 +1198,20 @@
    },
    {
     "sira": 2,
+    "plaka": 63,
+    "il": "Şanlıurfa",
+    "oy": 4
+   },
+   {
+    "sira": 3,
     "plaka": 31,
     "il": "Hatay",
     "oy": 3
    },
    {
-    "sira": 3,
+    "sira": 4,
     "plaka": 55,
     "il": "Samsun",
-    "oy": 3
-   },
-   {
-    "sira": 4,
-    "plaka": 63,
-    "il": "Şanlıurfa",
     "oy": 3
    },
    {
@@ -1314,7 +1314,7 @@
     3,
     0,
     0,
-    2,
+    3,
     3,
     0
    ],
@@ -1394,7 +1394,7 @@
     3,
     1,
     0,
-    3,
+    4,
     2,
     0
    ],
@@ -1423,10 +1423,10 @@
     0
    ],
    "63": [
-    3,
-    3,
-    0,
     4,
+    4,
+    0,
+    2,
     0,
     0
    ],
@@ -1455,7 +1455,7 @@
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Kars 4 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Kars 4 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bitlis": {
     "adlar": [
@@ -1800,6 +1800,11 @@
       "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m"
      },
      {
+      "ad": "@hacerkocebe6713",
+      "p": "yt",
+      "link": "https://www.youtube.com/@hacerkocebe6713"
+     },
+     {
       "ad": "@Asku10x",
       "p": "yt",
       "link": "https://www.youtube.com/@Asku10x"
@@ -1831,8 +1836,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-19",
- "guncelleme": "2026-12-19T21:17:47+03:00",
- "guncelleme_metin": "19.12.2026 21:17",
+ "guncelleme": "2026-12-19T22:17:50+03:00",
+ "guncelleme_metin": "19.12.2026 22:17",
  "yorum": "Trabzon 24 oyla zirvede, tacı takmış! Dünün yıldızı da yine Trabzon! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3883,7 +3888,7 @@
      "ad": "@hacerkocebe6713",
      "p": "yt",
      "link": "https://www.youtube.com/@hacerkocebe6713",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@Asku10x",
