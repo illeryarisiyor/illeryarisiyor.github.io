@@ -1,6 +1,6 @@
 {
- "toplam_oy": 498,
- "youtube_oy": 425,
+ "toplam_oy": 499,
+ "youtube_oy": 426,
  "tiktok_oy": 4,
  "instagram_oy": 69,
  "facebook_oy": 0,
@@ -67,7 +67,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 24
+   "sira": 25
   },
   {
    "plaka": 4,
@@ -496,7 +496,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 23
+   "sira": 24
   },
   {
    "plaka": 47,
@@ -660,12 +660,12 @@
   {
    "plaka": 63,
    "il": "Şanlıurfa",
-   "oy": 8,
-   "youtube": 6,
+   "oy": 9,
+   "youtube": 7,
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 25
+   "sira": 23
   },
   {
    "plaka": 64,
@@ -1088,7 +1088,7 @@
     1,
     1,
     0,
-    23,
+    24,
     0,
     0
    ],
@@ -1128,7 +1128,7 @@
     1,
     1,
     0,
-    24,
+    23,
     0,
     0
    ],
@@ -1186,8 +1186,8 @@
  "bugun": {
   "gun": "2026-12-19",
   "gun_metin": "19.12.2026",
-  "toplam_oy": 2,
-  "oy_alan_il": 2,
+  "toplam_oy": 3,
+  "oy_alan_il": 3,
   "sampiyon": "Mardin",
   "ilk5": [
    {
@@ -1200,6 +1200,12 @@
     "sira": 2,
     "plaka": 21,
     "il": "Diyarbakır",
+    "oy": 1
+   },
+   {
+    "sira": 3,
+    "plaka": 63,
+    "il": "Şanlıurfa",
     "oy": 1
    }
   ],
@@ -1219,9 +1225,17 @@
     1,
     0,
     0
+   ],
+   "63": [
+    1,
+    1,
+    0,
+    3,
+    0,
+    0
    ]
   },
-  "yorum": "Bugün şu ana kadar Mardin 1 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Mardin 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Diyarbakır": {
     "adlar": [
@@ -1242,6 +1256,16 @@
      }
     ],
     "fazla": 0
+   },
+   "Şanlıurfa": {
+    "adlar": [
+     {
+      "ad": "@SevdaMustafa-v2h",
+      "p": "yt",
+      "link": "https://www.youtube.com/@SevdaMustafa-v2h"
+     }
+    ],
+    "fazla": 0
    }
   }
  },
@@ -1251,8 +1275,8 @@
   "artis": 5
  },
  "gun": "2026-12-19",
- "guncelleme": "2026-12-19T07:17:49+03:00",
- "guncelleme_metin": "19.12.2026 07:17",
+ "guncelleme": "2026-12-19T08:17:54+03:00",
+ "guncelleme_metin": "19.12.2026 08:17",
  "yorum": "Mardin 23 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3182,7 +3206,7 @@
      "ad": "@SevdaMustafa-v2h",
      "p": "yt",
      "link": "https://www.youtube.com/@SevdaMustafa-v2h",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@VoleyboltopuOfficalTV-r8m",
