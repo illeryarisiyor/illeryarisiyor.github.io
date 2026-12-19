@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-19T16:18:04+03:00",
- "guncelleme_metin": "19.12.2026 16:18",
+ "guncelleme": "2026-12-19T17:17:58+03:00",
+ "guncelleme_metin": "19.12.2026 17:17",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 1,
+   "toplam": 2,
    "adaylar": [
     {
      "no": 1,
@@ -832,9 +832,17 @@
     {
      "no": 6,
      "ad": "Mert Müldür",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@Xyloryxbs",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Xyloryxbs"
+      }
+     ],
+     "gunluk": {
+      "2026-12-19": 1
+     }
     },
     {
      "no": 7,
@@ -867,9 +875,10 @@
    ],
    "gun_gun": {
     "2026-12-19": {
-     "toplam": 1,
+     "toplam": 2,
      "oy": {
-      "2": 1
+      "2": 1,
+      "6": 1
      },
      "adlar": {
       "2": [
@@ -877,6 +886,13 @@
         "ad": "@Berkaygültekingd5os",
         "p": "yt",
         "link": "https://www.youtube.com/@Berkaygültekingd5os"
+       }
+      ],
+      "6": [
+       {
+        "ad": "@Xyloryxbs",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Xyloryxbs"
        }
       ]
      }
@@ -886,6 +902,11 @@
     {
      "no": 2,
      "ad": "Zeki Çelik",
+     "oy": 1
+    },
+    {
+     "no": 6,
+     "ad": "Mert Müldür",
      "oy": 1
     }
    ],
