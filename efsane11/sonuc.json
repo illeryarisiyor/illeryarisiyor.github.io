@@ -1,7 +1,7 @@
 {
- "guncelleme": "2026-12-19T14:17:58+03:00",
- "guncelleme_metin": "19.12.2026 14:17",
- "aktif": null,
+ "guncelleme": "2026-12-19T15:17:56+03:00",
+ "guncelleme_metin": "19.12.2026 15:17",
+ "aktif": 2,
  "mevkiler": [
   {
    "kod": "kl",
@@ -783,7 +783,113 @@
    "acilis": "2026-12-19T15:00:00",
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
-   "durum": "bekliyor"
+   "durum": "acik",
+   "toplam": 1,
+   "adaylar": [
+    {
+     "no": 1,
+     "ad": "Gökhan Gönül",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 2,
+     "ad": "Zeki Çelik",
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@Berkaygültekingd5os",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Berkaygültekingd5os"
+      }
+     ],
+     "gunluk": {
+      "2026-12-19": 1
+     }
+    },
+    {
+     "no": 3,
+     "ad": "Fatih Akyel",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 4,
+     "ad": "Hamit Altıntop",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 5,
+     "ad": "Recep Çetin",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 6,
+     "ad": "Mert Müldür",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 7,
+     "ad": "Sabri Sarıoğlu",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 8,
+     "ad": "Ümit Davala",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 9,
+     "ad": "Kaan Ayhan",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    },
+    {
+     "no": 10,
+     "ad": "Şener Özbayraklı",
+     "oy": 0,
+     "adlar": [],
+     "gunluk": {}
+    }
+   ],
+   "gun_gun": {
+    "2026-12-19": {
+     "toplam": 1,
+     "oy": {
+      "2": 1
+     },
+     "adlar": {
+      "2": [
+       {
+        "ad": "@Berkaygültekingd5os",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Berkaygültekingd5os"
+       }
+      ]
+     }
+    }
+   },
+   "onde": [
+    {
+     "no": 2,
+     "ad": "Zeki Çelik",
+     "oy": 1
+    }
+   ],
+   "kapanis_metin": "25 Aralık Cuma gece 24:00"
   },
   {
    "hafta": 3,
