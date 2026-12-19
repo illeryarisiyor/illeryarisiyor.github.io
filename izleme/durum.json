@@ -1,9 +1,9 @@
 {
- "olculdu": "2026-12-19T08:17",
- "bugun_oy": 3,
+ "olculdu": "2026-12-19T09:17",
+ "bugun_oy": 4,
  "dun_oy": 84,
  "bugun_platform": {
-  "youtube": 3
+  "youtube": 4
  },
  "en_yogun_saat": [
   "2026-12-18T15",
@@ -16,9 +16,9 @@
   "2026-12-16": 201,
   "2026-12-17": 118,
   "2026-12-18": 84,
-  "2026-12-19": 3
+  "2026-12-19": 4
  },
- "youtube_kota_bugun": 4465,
+ "youtube_kota_bugun": 4522,
  "youtube_kota_yuzde": 45,
  "data_json_kb": 67,
  "hatalar": [],
