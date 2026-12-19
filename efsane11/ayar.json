@@ -149,9 +149,20 @@
    "hafta": 2,
    "mevki": "Sağ bek",
    "kac": 1,
-   "acilis": null,
-   "kapanis": null,
-   "adaylar": []
+   "acilis": "2026-12-19T15:00:00",
+   "kapanis": "2026-12-25T23:59:59",
+   "adaylar": [
+    "Gökhan Gönül",
+    "Zeki Çelik",
+    "Fatih Akyel",
+    "Hamit Altıntop",
+    "Recep Çetin",
+    "Mert Müldür",
+    "Sabri Sarıoğlu",
+    "Ümit Davala",
+    "Kaan Ayhan",
+    "Şener Özbayraklı"
+   ]
   },
   {
    "hafta": 3,
