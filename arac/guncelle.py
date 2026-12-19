@@ -123,15 +123,22 @@ def api(yol, **p):
 
 def yt_cek():
     """Kanalın herkese açık tüm videolarındaki yorum ve yanıtlardan il oylarını toplar (kanalın kendi yorumları hariç)."""
-    vids, tok, efs = [], None, set()
+    vids, tok, efs, efs_son = [], None, set(), []
     while True:
         r = api('playlistItems', part='contentDetails,snippet', playlistId='UU' + KANAL[2:], maxResults=50, **({'pageToken': tok} if tok else {}))
         vids += [i['contentDetails']['videoId'] for i in r.get('items', [])]
         # başlığında "Efsane 11" geçen videolar haritaya SAYILMAZ; yorumları Efsane 11 sandığına gider (cihan, 15 Ara)
         efs |= {i['contentDetails']['videoId'] for i in r.get('items', []) if efsane11.efsane_mi(i['snippet'].get('title'))}
+        # 'Videoya git' d??mesi i?in: yaln?z yay?nlanm?? (videoPublishedAt olan) Efsane 11 videolar?; planl?/?zel say?lmaz
+        efs_son += [(i['contentDetails']['videoPublishedAt'], i['contentDetails']['videoId']) for i in r.get('items', [])
+                    if i['contentDetails'].get('videoPublishedAt') and efsane11.efsane_mi(i['snippet'].get('title'))]
         tok = r.get('nextPageToken')
         if not tok:
             break
+    try:
+        efsane11.son_video_yaz(max(efs_son) if efs_son else None)
+    except Exception as e:
+        print('efsane11 son video yaz?lamad?:', e)
     yeni, adlar, efs_yeni = [], [], []
 
     def ekle(sn, cid='', v=''):

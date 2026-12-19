@@ -186,6 +186,17 @@ def _gunluk(rs):
     return dict(sorted(g.items()))
 
 
+def son_video_yaz(son):
+    """En son yay?nlanan Efsane 11 videosu (yayin, id) -> efsane11/son_video.json; sayfadaki 'Videoya git' d??mesi buna gider."""
+    if not son or not son[1]:
+        return
+    d = {'id': son[1], 'url': f'https://youtube.com/shorts/{son[1]}', 'yayin': son[0]}
+    f = E / 'son_video.json'
+    s = json.dumps(d, ensure_ascii=False, indent=1)
+    if not f.exists() or f.read_text(encoding='utf-8') != s:
+        f.write_text(s, encoding='utf-8')
+
+
 def hesapla_yaz(now=None):
     now = now or datetime.datetime.now(TZ)
     simdi = now.strftime('%Y-%m-%dT%H:%M:%S')
@@ -216,6 +227,9 @@ def hesapla_yaz(now=None):
         haftalar.append(d)
     out = {'guncelleme': now.strftime('%Y-%m-%dT%H:%M:%S+03:00'), 'guncelleme_metin': now.strftime('%d.%m.%Y %H:%M'),
            'aktif': aktif, 'mevkiler': a['mevkiler'], 'haftalar': haftalar}
+    sv = E / 'son_video.json'
+    if sv.exists():
+        out['son_video'] = json.loads(sv.read_text(encoding='utf-8')).get('url')
     (E / 'sonuc.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"efsane11: aktif hafta {aktif}, ham oy {len(rows)}")
     return out

@@ -205,7 +205,7 @@ function sec(n){
    <div id="adlar"></div>`;
   p.querySelectorAll('.sandik').forEach(b=>b.onclick=()=>adlar(h,+b.dataset.no));
   p.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mod=b.dataset.m;sec(n)});
-  const v=document.getElementById('videoBtn');if(h.video)v.href=h.video;
+  const v=document.getElementById('videoBtn');if(D&&D.son_video)v.href=D.son_video;else if(h.video)v.href=h.video;
 }
 function adlar(h,no){
   const a=(h._L||h.adaylar).find(x=>x.no===no),k=document.getElementById('adlar');
