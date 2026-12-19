@@ -1,6 +1,6 @@
 {
- "toplam_oy": 500,
- "youtube_oy": 427,
+ "toplam_oy": 502,
+ "youtube_oy": 429,
  "tiktok_oy": 4,
  "instagram_oy": 69,
  "facebook_oy": 0,
@@ -107,7 +107,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 31
+   "sira": 32
   },
   {
    "plaka": 8,
@@ -262,8 +262,8 @@
   {
    "plaka": 23,
    "il": "Elazığ",
-   "oy": 13,
-   "youtube": 13,
+   "oy": 14,
+   "youtube": 14,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
@@ -461,12 +461,12 @@
   {
    "plaka": 43,
    "il": "Kütahya",
-   "oy": 6,
-   "youtube": 5,
+   "oy": 7,
+   "youtube": 6,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 33
+   "sira": 31
   },
   {
    "plaka": 44,
@@ -744,7 +744,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 32
+   "sira": 33
   },
   {
    "plaka": 72,
@@ -1186,8 +1186,8 @@
  "bugun": {
   "gun": "2026-12-19",
   "gun_metin": "19.12.2026",
-  "toplam_oy": 4,
-  "oy_alan_il": 4,
+  "toplam_oy": 6,
+  "oy_alan_il": 6,
   "sampiyon": "Mardin",
   "ilk5": [
    {
@@ -1204,14 +1204,20 @@
    },
    {
     "sira": 3,
+    "plaka": 23,
+    "il": "Elazığ",
+    "oy": 1
+   },
+   {
+    "sira": 4,
     "plaka": 63,
     "il": "Şanlıurfa",
     "oy": 1
    },
    {
-    "sira": 4,
-    "plaka": 49,
-    "il": "Muş",
+    "sira": 5,
+    "plaka": 43,
+    "il": "Kütahya",
     "oy": 1
    }
   ],
@@ -1221,6 +1227,22 @@
     1,
     0,
     2,
+    0,
+    0
+   ],
+   "23": [
+    1,
+    1,
+    0,
+    3,
+    0,
+    0
+   ],
+   "43": [
+    1,
+    1,
+    0,
+    5,
     0,
     0
    ],
@@ -1236,7 +1258,7 @@
     1,
     1,
     0,
-    4,
+    6,
     0,
     0
    ],
@@ -1244,12 +1266,12 @@
     1,
     1,
     0,
-    3,
+    4,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Mardin 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Mardin 1 oyla önde! Ama 6 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Diyarbakır": {
     "adlar": [
@@ -1281,6 +1303,26 @@
     ],
     "fazla": 0
    },
+   "Elazığ": {
+    "adlar": [
+     {
+      "ad": "@Yıldız-y9m4k",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Yıldız-y9m4k"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kütahya": {
+    "adlar": [
+     {
+      "ad": "@GörkemTaşkın-u5k",
+      "p": "yt",
+      "link": "https://www.youtube.com/@GörkemTaşkın-u5k"
+     }
+    ],
+    "fazla": 0
+   },
    "Şanlıurfa": {
     "adlar": [
      {
@@ -1299,8 +1341,8 @@
   "artis": 5
  },
  "gun": "2026-12-19",
- "guncelleme": "2026-12-19T12:17:43+03:00",
- "guncelleme_metin": "19.12.2026 12:17",
+ "guncelleme": "2026-12-19T13:18:00+03:00",
+ "guncelleme_metin": "19.12.2026 13:18",
  "yorum": "Mardin 23 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2553,7 +2595,7 @@
      "ad": "@Yıldız-y9m4k",
      "p": "yt",
      "link": "https://www.youtube.com/@Yıldız-y9m4k",
-     "oy": 4
+     "oy": 5
     },
     {
      "ad": "@ZoBoZoMGG",
@@ -2991,7 +3033,7 @@
      "ad": "@GörkemTaşkın-u5k",
      "p": "yt",
      "link": "https://www.youtube.com/@GörkemTaşkın-u5k",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@nurcan.1543_",
@@ -3795,6 +3837,16 @@
     "link": "https://www.youtube.com/@Kkrtay_04"
    },
    {
+    "ad": "@Yıldız-y9m4k",
+    "p": "yt",
+    "gun": 5,
+    "oy": 5,
+    "il": [
+     "Elazığ"
+    ],
+    "link": "https://www.youtube.com/@Yıldız-y9m4k"
+   },
+   {
     "ad": "@ZehraYücedağ-h1q",
     "p": "yt",
     "gun": 4,
@@ -3847,16 +3899,6 @@
      "Konya"
     ],
     "link": "https://www.youtube.com/@EylülelifYaman"
-   },
-   {
-    "ad": "@Futbol_1-fc26",
-    "p": "yt",
-    "gun": 4,
-    "oy": 4,
-    "il": [
-     "Hatay"
-    ],
-    "link": "https://www.youtube.com/@Futbol_1-fc26"
    }
   ]
  },
