@@ -1,8 +1,8 @@
 {
- "toplam_oy": 543,
- "youtube_oy": 451,
+ "toplam_oy": 545,
+ "youtube_oy": 452,
  "tiktok_oy": 4,
- "instagram_oy": 88,
+ "instagram_oy": 89,
  "facebook_oy": 0,
  "oy_alan_il": 76,
  "lider": "Trabzon",
@@ -162,12 +162,12 @@
   {
    "plaka": 13,
    "il": "Bitlis",
-   "oy": 10,
+   "oy": 11,
    "youtube": 9,
    "tiktok": 0,
-   "instagram": 1,
+   "instagram": 2,
    "facebook": 0,
-   "sira": 24
+   "sira": 21
   },
   {
    "plaka": 14,
@@ -371,8 +371,8 @@
   {
    "plaka": 34,
    "il": "İstanbul",
-   "oy": 10,
-   "youtube": 9,
+   "oy": 11,
+   "youtube": 10,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
@@ -386,7 +386,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 21
+   "sira": 23
   },
   {
    "plaka": 36,
@@ -615,7 +615,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 23
+   "sira": 24
   },
   {
    "plaka": 59,
@@ -984,7 +984,7 @@
     1,
     0,
     0,
-    21,
+    19,
     1,
     0
    ],
@@ -1024,7 +1024,7 @@
     1,
     1,
     0,
-    20,
+    21,
     0,
     0
    ],
@@ -1072,7 +1072,7 @@
     1,
     1,
     0,
-    19,
+    20,
     0,
     0
    ],
@@ -1130,13 +1130,64 @@
  "bugun": {
   "gun": "2026-12-20",
   "gun_metin": "20.12.2026",
-  "toplam_oy": 0,
-  "oy_alan_il": 0,
-  "sampiyon": null,
-  "ilk5": [],
-  "oylar": {},
-  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol! Abone olmayı da unutma evladım! 🔔",
-  "isteyenler": {}
+  "toplam_oy": 2,
+  "oy_alan_il": 2,
+  "sampiyon": "Bitlis",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 13,
+    "il": "Bitlis",
+    "oy": 1
+   },
+   {
+    "sira": 2,
+    "plaka": 34,
+    "il": "İstanbul",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "13": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "34": [
+    1,
+    1,
+    0,
+    2,
+    0,
+    0
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Bitlis 1 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Bitlis": {
+    "adlar": [
+     {
+      "ad": "@weyslo_13",
+      "p": "ig",
+      "link": "https://www.instagram.com/weyslo_13"
+     }
+    ],
+    "fazla": 0
+   },
+   "İstanbul": {
+    "adlar": [
+     {
+      "ad": "@laletoprak8468",
+      "p": "yt",
+      "link": "https://www.youtube.com/@laletoprak8468"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": {
   "plaka": 36,
@@ -1144,8 +1195,8 @@
   "artis": 4
  },
  "gun": "2026-12-20",
- "guncelleme": "2026-12-20T00:18:00+03:00",
- "guncelleme_metin": "20.12.2026 00:18",
+ "guncelleme": "2026-12-20T01:18:02+03:00",
+ "guncelleme_metin": "20.12.2026 01:18",
  "yorum": "Trabzon 24 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 4 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1179,7 +1230,8 @@
     {
      "ad": "@weyslo_13",
      "p": "ig",
-     "link": "https://www.instagram.com/weyslo_13"
+     "link": "https://www.instagram.com/weyslo_13",
+     "oy": 2
     },
     {
      "ad": "@cevdetkayar2301",
@@ -2038,6 +2090,11 @@
      "ad": "@a.l.iy.a.r",
      "p": "ig",
      "link": "https://www.instagram.com/a.l.iy.a.r"
+    },
+    {
+     "ad": "@laletoprak8468",
+     "p": "yt",
+     "link": "https://www.youtube.com/@laletoprak8468"
     }
    ],
    "fazla": 0
@@ -3607,7 +3664,28 @@
    "bas": "2026-12-20",
    "son": "2026-12-26",
    "metin": "20 Aralık - 26 Aralık",
-   "liste": []
+   "liste": [
+    {
+     "ad": "@weyslo_13",
+     "p": "ig",
+     "gun": 1,
+     "oy": 1,
+     "il": [
+      "Bitlis"
+     ],
+     "link": "https://www.instagram.com/weyslo_13"
+    },
+    {
+     "ad": "@laletoprak8468",
+     "p": "yt",
+     "gun": 1,
+     "oy": 1,
+     "il": [
+      "İstanbul"
+     ],
+     "link": "https://www.youtube.com/@laletoprak8468"
+    }
+   ]
   },
   "tum": [
    {
