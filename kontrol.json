@@ -1,11 +1,12 @@
 {
- "zaman": "2026-12-19T08:16:34+00:00",
+ "zaman": "2026-12-19T08:36:51+00:00",
  "hesap": "illeryarisiyor.ai",
  "ogeler": {
   "3a5067c527385d56": "yayinda",
   "ce8b0c8f44bb1591": "tamam",
   "a5b0ba0d5d23c447": "yayinda",
   "6884753ddd7ea7af": "yayinda",
+  "9579ca9401206045": "tamam",
   "a0533cbc678ff9d3": "tamam",
   "5dcefdf354214486": "tamam",
   "a8ad5b9a49d55243": "tamam",
@@ -14,8 +15,5 @@
   "813d06055765e579": "tamam",
   "7f66b7e9661f317f": "tamam",
   "8c3bec6283aefd2f": "tamam"
- },
- "deneme": {
-  "5dcefdf354214486": "kap 17947693044148183 FINISHED (yayinlanmadi)"
  }
 }
