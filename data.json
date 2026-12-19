@@ -1,6 +1,6 @@
 {
- "toplam_oy": 533,
- "youtube_oy": 443,
+ "toplam_oy": 534,
+ "youtube_oy": 444,
  "tiktok_oy": 4,
  "instagram_oy": 86,
  "facebook_oy": 0,
@@ -282,12 +282,12 @@
   {
    "plaka": 25,
    "il": "Erzurum",
-   "oy": 11,
-   "youtube": 10,
+   "oy": 12,
+   "youtube": 11,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 18
+   "sira": 17
   },
   {
    "plaka": 26,
@@ -665,7 +665,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 17
+   "sira": 18
   },
   {
    "plaka": 64,
@@ -888,7 +888,7 @@
     3,
     3,
     0,
-    8,
+    9,
     0,
     0
    ],
@@ -944,7 +944,7 @@
     3,
     3,
     0,
-    9,
+    10,
     0,
     0
    ],
@@ -976,7 +976,7 @@
     3,
     3,
     0,
-    10,
+    8,
     0,
     0
    ],
@@ -1186,7 +1186,7 @@
  "bugun": {
   "gun": "2026-12-19",
   "gun_metin": "19.12.2026",
-  "toplam_oy": 37,
+  "toplam_oy": 38,
   "oy_alan_il": 26,
   "sampiyon": "Kars",
   "ilk5": [
@@ -1226,7 +1226,7 @@
     1,
     1,
     0,
-    15,
+    16,
     0,
     0
    ],
@@ -1242,7 +1242,7 @@
     1,
     1,
     0,
-    13,
+    14,
     0,
     0
    ],
@@ -1274,7 +1274,7 @@
     1,
     1,
     0,
-    11,
+    12,
     0,
     0
    ],
@@ -1290,15 +1290,15 @@
     1,
     1,
     0,
-    12,
+    13,
     0,
     0
    ],
    "25": [
+    2,
     1,
     0,
-    0,
-    16,
+    7,
     1,
     0
    ],
@@ -1330,7 +1330,7 @@
     1,
     0,
     0,
-    14,
+    15,
     1,
     0
    ],
@@ -1338,7 +1338,7 @@
     1,
     1,
     0,
-    10,
+    11,
     0,
     0
    ],
@@ -1354,7 +1354,7 @@
     1,
     1,
     0,
-    7,
+    8,
     0,
     0
    ],
@@ -1402,7 +1402,7 @@
     1,
     0,
     0,
-    8,
+    9,
     1,
     0
    ],
@@ -1418,7 +1418,7 @@
     1,
     1,
     0,
-    9,
+    10,
     0,
     0
    ],
@@ -1525,6 +1525,11 @@
    },
    "Erzurum": {
     "adlar": [
+     {
+      "ad": "@TheAykul",
+      "p": "yt",
+      "link": "https://www.youtube.com/@TheAykul"
+     },
      {
       "ad": "@o1.hamza_",
       "p": "ig",
@@ -1756,8 +1761,8 @@
   "artis": 5
  },
  "gun": "2026-12-19",
- "guncelleme": "2026-12-19T17:17:58+03:00",
- "guncelleme_metin": "19.12.2026 17:17",
+ "guncelleme": "2026-12-19T18:17:59+03:00",
+ "guncelleme_metin": "19.12.2026 18:17",
  "yorum": "Mardin 23 oyla zirvede, tacı takmış! Dünün yıldızı Trabzon, bir günde 5 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2504,7 +2509,7 @@
      "ad": "@TheAykul",
      "p": "yt",
      "link": "https://www.youtube.com/@TheAykul",
-     "oy": 4
+     "oy": 5
     },
     {
      "ad": "@Mehmetakif2343",
@@ -4248,6 +4253,16 @@
      "link": "https://www.youtube.com/@YarenGüzel-f8m"
     },
     {
+     "ad": "@TheAykul",
+     "p": "yt",
+     "gun": 5,
+     "oy": 5,
+     "il": [
+      "Erzurum"
+     ],
+     "link": "https://www.youtube.com/@TheAykul"
+    },
+    {
      "ad": "@msgrhdhbd",
      "p": "yt",
      "gun": 4,
@@ -4266,16 +4281,6 @@
       "Hatay"
      ],
      "link": "https://www.youtube.com/@Futbol_1-fc26"
-    },
-    {
-     "ad": "@TheAykul",
-     "p": "yt",
-     "gun": 4,
-     "oy": 4,
-     "il": [
-      "Erzurum"
-     ],
-     "link": "https://www.youtube.com/@TheAykul"
     },
     {
      "ad": "@Maho61ts",
@@ -4363,6 +4368,16 @@
     "link": "https://www.youtube.com/@Yıldız-y9m4k"
    },
    {
+    "ad": "@TheAykul",
+    "p": "yt",
+    "gun": 5,
+    "oy": 5,
+    "il": [
+     "Erzurum"
+    ],
+    "link": "https://www.youtube.com/@TheAykul"
+   },
+   {
     "ad": "@wearecrushboysFAN-k6b",
     "p": "yt",
     "gun": 4,
@@ -4393,16 +4408,6 @@
      "Mardin"
     ],
     "link": "https://www.youtube.com/@msgrhdhbd"
-   },
-   {
-    "ad": "@EylülelifYaman",
-    "p": "yt",
-    "gun": 4,
-    "oy": 4,
-    "il": [
-     "Konya"
-    ],
-    "link": "https://www.youtube.com/@EylülelifYaman"
    }
   ]
  },
@@ -4413,6 +4418,7 @@
  },
  "bugun_bolum": null,
  "listeler": {
+  "İller Divanı": "https://www.youtube.com/playlist?list=PLPMGYgkF8i-8",
   "Şive Düellosu": "https://www.youtube.com/playlist?list=PLLv5gk6tgfJI",
   "İl Sesi": "https://www.youtube.com/playlist?list=PLfib6VYypNeI",
   "Önde Kim?": "https://www.youtube.com/playlist?list=PLaufU5RMLHW4",

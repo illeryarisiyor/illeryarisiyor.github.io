@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-19T17:17:58+03:00",
- "guncelleme_metin": "19.12.2026 17:17",
+ "guncelleme": "2026-12-19T18:17:59+03:00",
+ "guncelleme_metin": "19.12.2026 18:17",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,28 +784,41 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 2,
+   "toplam": 4,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@TheAykul",
+       "p": "yt",
+       "link": "https://www.youtube.com/@TheAykul"
+      }
+     ],
+     "gunluk": {
+      "2026-12-19": 1
+     }
     },
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@Berkaygültekingd5os",
        "p": "yt",
        "link": "https://www.youtube.com/@Berkaygültekingd5os"
+      },
+      {
+       "ad": "@YusufAltinisik-b4s",
+       "p": "yt",
+       "link": "https://www.youtube.com/@YusufAltinisik-b4s"
       }
      ],
      "gunluk": {
-      "2026-12-19": 1
+      "2026-12-19": 2
      }
     },
     {
@@ -875,17 +888,30 @@
    ],
    "gun_gun": {
     "2026-12-19": {
-     "toplam": 2,
+     "toplam": 4,
      "oy": {
-      "2": 1,
+      "1": 1,
+      "2": 2,
       "6": 1
      },
      "adlar": {
+      "1": [
+       {
+        "ad": "@TheAykul",
+        "p": "yt",
+        "link": "https://www.youtube.com/@TheAykul"
+       }
+      ],
       "2": [
        {
         "ad": "@Berkaygültekingd5os",
         "p": "yt",
         "link": "https://www.youtube.com/@Berkaygültekingd5os"
+       },
+       {
+        "ad": "@YusufAltinisik-b4s",
+        "p": "yt",
+        "link": "https://www.youtube.com/@YusufAltinisik-b4s"
        }
       ],
       "6": [
@@ -902,11 +928,16 @@
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 1
+     "oy": 2
     },
     {
      "no": 6,
      "ad": "Mert Müldür",
+     "oy": 1
+    },
+    {
+     "no": 1,
+     "ad": "Gökhan Gönül",
      "oy": 1
     }
    ],
