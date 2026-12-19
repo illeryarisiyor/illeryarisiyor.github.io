@@ -1,10 +1,11 @@
 {
- "olculdu": "2026-12-19T14:17",
- "bugun_oy": 14,
+ "olculdu": "2026-12-19T15:17",
+ "bugun_oy": 20,
  "dun_oy": 84,
  "bugun_platform": {
-  "youtube": 8,
-  "instagram": 6
+  "youtube": 11,
+  "instagram": 8,
+  "efsane": 1
  },
  "en_yogun_saat": [
   "2026-12-18T15",
@@ -17,12 +18,12 @@
   "2026-12-16": 201,
   "2026-12-17": 118,
   "2026-12-18": 84,
-  "2026-12-19": 14
+  "2026-12-19": 20
  },
- "youtube_kota_bugun": 128,
- "youtube_kota_yuzde": 1,
- "data_json_kb": 70,
+ "youtube_kota_bugun": 385,
+ "youtube_kota_yuzde": 4,
+ "data_json_kb": 71,
  "hatalar": [],
- "elle_bekleyen": 8,
+ "elle_bekleyen": 3,
  "riskler": []
 }
