@@ -1,8 +1,8 @@
 {
- "toplam_oy": 540,
+ "toplam_oy": 541,
  "youtube_oy": 449,
  "tiktok_oy": 4,
- "instagram_oy": 87,
+ "instagram_oy": 88,
  "facebook_oy": 0,
  "oy_alan_il": 76,
  "lider": "Trabzon",
@@ -247,7 +247,7 @@
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
-   "sira": 6
+   "sira": 7
   },
   {
    "plaka": 22,
@@ -341,12 +341,12 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 19,
+   "oy": 20,
    "youtube": 16,
    "tiktok": 1,
-   "instagram": 2,
+   "instagram": 3,
    "facebook": 0,
-   "sira": 7
+   "sira": 6
   },
   {
    "plaka": 32,
@@ -1186,7 +1186,7 @@
  "bugun": {
   "gun": "2026-12-19",
   "gun_metin": "19.12.2026",
-  "toplam_oy": 44,
+  "toplam_oy": 45,
   "oy_alan_il": 29,
   "sampiyon": "Kars",
   "ilk5": [
@@ -1198,26 +1198,26 @@
    },
    {
     "sira": 2,
+    "plaka": 31,
+    "il": "Hatay",
+    "oy": 3
+   },
+   {
+    "sira": 3,
     "plaka": 55,
     "il": "Samsun",
     "oy": 3
    },
    {
-    "sira": 3,
+    "sira": 4,
     "plaka": 63,
     "il": "Şanlıurfa",
     "oy": 3
    },
    {
-    "sira": 4,
+    "sira": 5,
     "plaka": 13,
     "il": "Bitlis",
-    "oy": 3
-   },
-   {
-    "sira": 5,
-    "plaka": 49,
-    "il": "Muş",
     "oy": 3
    }
   ],
@@ -1258,7 +1258,7 @@
     3,
     2,
     0,
-    4,
+    5,
     1,
     0
    ],
@@ -1311,11 +1311,11 @@
     0
    ],
    "31": [
-    2,
+    3,
     0,
     0,
-    7,
     2,
+    3,
     0
    ],
    "34": [
@@ -1378,7 +1378,7 @@
     3,
     1,
     0,
-    5,
+    6,
     2,
     0
    ],
@@ -1394,7 +1394,7 @@
     3,
     1,
     0,
-    2,
+    3,
     2,
     0
    ],
@@ -1418,7 +1418,7 @@
     2,
     0,
     0,
-    6,
+    7,
     2,
     0
    ],
@@ -1426,7 +1426,7 @@
     3,
     3,
     0,
-    3,
+    4,
     0,
     0
    ],
@@ -1623,6 +1623,11 @@
       "ad": "@erdemakin_31",
       "p": "ig",
       "link": "https://www.instagram.com/erdemakin_31"
+     },
+     {
+      "ad": "@ferithavli",
+      "p": "ig",
+      "link": "https://www.instagram.com/ferithavli"
      }
     ],
     "fazla": 0
@@ -1826,8 +1831,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-19",
- "guncelleme": "2026-12-19T20:17:58+03:00",
- "guncelleme_metin": "19.12.2026 20:17",
+ "guncelleme": "2026-12-19T21:17:47+03:00",
+ "guncelleme_metin": "19.12.2026 21:17",
  "yorum": "Trabzon 24 oyla zirvede, tacı takmış! Dünün yıldızı da yine Trabzon! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2775,6 +2780,11 @@
      "ad": "@erdemakin_31",
      "p": "ig",
      "link": "https://www.instagram.com/erdemakin_31"
+    },
+    {
+     "ad": "@ferithavli",
+     "p": "ig",
+     "link": "https://www.instagram.com/ferithavli"
     }
    ],
    "fazla": 0
