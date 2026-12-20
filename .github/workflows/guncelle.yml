@@ -55,6 +55,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: |
+          set -o pipefail
           pip install -q pillow fonttools
           python arac/hikaye.py 2>&1 | tee /tmp/hikaye.log
       - name: Performans olcumu
