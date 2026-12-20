@@ -47,6 +47,16 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/guncelle.py --yt-cek 2>&1 | tee /tmp/guncelle.log
+      - name: Yeni bolum hikayesi (IG + FB)
+        # cihan 20 Ara: YouTube'da yayina giren her video icin @illeryarisiyor.ai ve Iller Yarisiyor sayfasinda hikaye.
+        continue-on-error: true
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: |
+          pip install -q pillow fonttools
+          python arac/hikaye.py 2>&1 | tee /tmp/hikaye.log
       - name: Performans olcumu
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -56,6 +66,7 @@ jobs:
           git config user.name "harita-bot"
           git config user.email "harita-bot@users.noreply.github.com"
           git add data.json kazananlar.json oylar/ efsane11/ izleme/ tkm/
+          git add hikaye/ 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 10; done
