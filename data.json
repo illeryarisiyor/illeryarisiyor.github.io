@@ -1,8 +1,8 @@
 {
- "toplam_oy": 576,
- "youtube_oy": 465,
+ "toplam_oy": 580,
+ "youtube_oy": 466,
  "tiktok_oy": 4,
- "instagram_oy": 107,
+ "instagram_oy": 110,
  "facebook_oy": 0,
  "oy_alan_il": 76,
  "lider": "Trabzon",
@@ -62,12 +62,12 @@
   {
    "plaka": 3,
    "il": "Afyonkarahisar",
-   "oy": 8,
-   "youtube": 8,
+   "oy": 9,
+   "youtube": 9,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 28
+   "sira": 27
   },
   {
    "plaka": 4,
@@ -112,12 +112,12 @@
   {
    "plaka": 8,
    "il": "Artvin",
-   "oy": 1,
+   "oy": 2,
    "youtube": 1,
    "tiktok": 0,
-   "instagram": 0,
+   "instagram": 1,
    "facebook": 0,
-   "sira": 69
+   "sira": 68
   },
   {
    "plaka": 9,
@@ -282,12 +282,12 @@
   {
    "plaka": 25,
    "il": "Erzurum",
-   "oy": 12,
+   "oy": 13,
    "youtube": 11,
    "tiktok": 0,
-   "instagram": 1,
+   "instagram": 2,
    "facebook": 0,
-   "sira": 18
+   "sira": 17
   },
   {
    "plaka": 26,
@@ -411,12 +411,12 @@
   {
    "plaka": 38,
    "il": "Kayseri",
-   "oy": 12,
+   "oy": 13,
    "youtube": 10,
    "tiktok": 0,
-   "instagram": 2,
+   "instagram": 3,
    "facebook": 0,
-   "sira": 17
+   "sira": 18
   },
   {
    "plaka": 39,
@@ -496,7 +496,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 27
+   "sira": 28
   },
   {
    "plaka": 47,
@@ -812,7 +812,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 68
+   "sira": 69
   },
   {
    "plaka": 79,
@@ -888,7 +888,7 @@
     1,
     1,
     0,
-    17,
+    18,
     0,
     0
    ],
@@ -1000,7 +1000,7 @@
     1,
     0,
     0,
-    18,
+    17,
     1,
     0
    ],
@@ -1130,8 +1130,8 @@
  "bugun": {
   "gun": "2026-12-20",
   "gun_metin": "20.12.2026",
-  "toplam_oy": 33,
-  "oy_alan_il": 22,
+  "toplam_oy": 37,
+  "oy_alan_il": 26,
   "sampiyon": "Kars",
   "ilk5": [
    {
@@ -1174,12 +1174,28 @@
     1,
     0
    ],
+   "3": [
+    1,
+    1,
+    0,
+    21,
+    0,
+    0
+   ],
    "4": [
     1,
     1,
     0,
     15,
     0,
+    0
+   ],
+   "8": [
+    1,
+    0,
+    0,
+    26,
+    1,
     0
    ],
    "10": [
@@ -1206,6 +1222,14 @@
     2,
     0
    ],
+   "25": [
+    1,
+    0,
+    0,
+    16,
+    1,
+    0
+   ],
    "31": [
     2,
     0,
@@ -1218,7 +1242,7 @@
     1,
     1,
     0,
-    16,
+    18,
     0,
     0
    ],
@@ -1234,7 +1258,15 @@
     1,
     0,
     0,
-    22,
+    25,
+    1,
+    0
+   ],
+   "38": [
+    1,
+    0,
+    0,
+    17,
     1,
     0
    ],
@@ -1250,7 +1282,7 @@
     1,
     0,
     0,
-    20,
+    23,
     1,
     0
    ],
@@ -1266,7 +1298,7 @@
     1,
     1,
     0,
-    17,
+    19,
     0,
     0
    ],
@@ -1282,7 +1314,7 @@
     1,
     0,
     0,
-    18,
+    20,
     1,
     0
    ],
@@ -1322,7 +1354,7 @@
     1,
     0,
     0,
-    19,
+    22,
     1,
     0
    ],
@@ -1338,7 +1370,7 @@
     1,
     0,
     0,
-    21,
+    24,
     1,
     0
    ]
@@ -1460,6 +1492,16 @@
     ],
     "fazla": 0
    },
+   "Erzurum": {
+    "adlar": [
+     {
+      "ad": "@ervaaltuner",
+      "p": "ig",
+      "link": "https://www.instagram.com/ervaaltuner"
+     }
+    ],
+    "fazla": 0
+   },
    "Bartın": {
     "adlar": [
      {
@@ -1506,6 +1548,16 @@
       "ad": "@Çiğdem-h6w8v",
       "p": "yt",
       "link": "https://www.youtube.com/@Çiğdem-h6w8v"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kayseri": {
+    "adlar": [
+     {
+      "ad": "@ervaaltuner",
+      "p": "ig",
+      "link": "https://www.instagram.com/ervaaltuner"
      }
     ],
     "fazla": 0
@@ -1575,12 +1627,32 @@
     ],
     "fazla": 0
    },
+   "Afyonkarahisar": {
+    "adlar": [
+     {
+      "ad": "@Akaisa_animation",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Akaisa_animation"
+     }
+    ],
+    "fazla": 0
+   },
    "Şanlıurfa": {
     "adlar": [
      {
       "ad": "@Ece_diaryy-w",
       "p": "yt",
       "link": "https://www.youtube.com/@Ece_diaryy-w"
+     }
+    ],
+    "fazla": 0
+   },
+   "Artvin": {
+    "adlar": [
+     {
+      "ad": "@ervaaltuner",
+      "p": "ig",
+      "link": "https://www.instagram.com/ervaaltuner"
      }
     ],
     "fazla": 0
@@ -1628,8 +1700,8 @@
   "artis": 4
  },
  "gun": "2026-12-20",
- "guncelleme": "2026-12-20T14:17:59+03:00",
- "guncelleme_metin": "20.12.2026 14:17",
+ "guncelleme": "2026-12-20T15:17:47+03:00",
+ "guncelleme_metin": "20.12.2026 15:17",
  "yorum": "Trabzon 26 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 4 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2451,6 +2523,11 @@
      "ad": "@o1.hamza_",
      "p": "ig",
      "link": "https://www.instagram.com/o1.hamza_"
+    },
+    {
+     "ad": "@ervaaltuner",
+     "p": "ig",
+     "link": "https://www.instagram.com/ervaaltuner"
     }
    ],
    "fazla": 0
@@ -2863,6 +2940,11 @@
      "ad": "@muhammedyusuf2151",
      "p": "ig",
      "link": "https://www.instagram.com/muhammedyusuf2151"
+    },
+    {
+     "ad": "@ervaaltuner",
+     "p": "ig",
+     "link": "https://www.instagram.com/ervaaltuner"
     }
    ],
    "fazla": 0
@@ -3672,6 +3754,11 @@
      "ad": "@kaptangame2712",
      "p": "yt",
      "link": "https://www.youtube.com/@kaptangame2712"
+    },
+    {
+     "ad": "@Akaisa_animation",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Akaisa_animation"
     }
    ],
    "fazla": 0
@@ -3814,6 +3901,11 @@
      "ad": "@SERTANj9j",
      "p": "yt",
      "link": "https://www.youtube.com/@SERTANj9j"
+    },
+    {
+     "ad": "@ervaaltuner",
+     "p": "ig",
+     "link": "https://www.instagram.com/ervaaltuner"
     }
    ],
    "fazla": 0
@@ -4179,6 +4271,18 @@
    "metin": "20 Aralık - 26 Aralık",
    "liste": [
     {
+     "ad": "@ervaaltuner",
+     "p": "ig",
+     "gun": 1,
+     "oy": 4,
+     "il": [
+      "Adana",
+      "Artvin",
+      "Erzurum"
+     ],
+     "link": "https://www.instagram.com/ervaaltuner"
+    },
+    {
      "ad": "@weyslo_13",
      "p": "ig",
      "gun": 1,
@@ -4267,16 +4371,6 @@
       "Kars"
      ],
      "link": "https://www.youtube.com/@SevcanAltay-v3p"
-    },
-    {
-     "ad": "@EymenBarlas-y8p",
-     "p": "yt",
-     "gun": 1,
-     "oy": 1,
-     "il": [
-      "Kars"
-     ],
-     "link": "https://www.youtube.com/@EymenBarlas-y8p"
     }
    ]
   },
