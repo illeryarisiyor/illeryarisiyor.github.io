@@ -1195,8 +1195,8 @@
   "artis": 4
  },
  "gun": "2026-12-20",
- "guncelleme": "2026-12-20T07:17:39+03:00",
- "guncelleme_metin": "20.12.2026 07:17",
+ "guncelleme": "2026-12-20T08:01:03+03:00",
+ "guncelleme_metin": "20.12.2026 08:01",
  "yorum": "Trabzon 24 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 4 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3799,7 +3799,9 @@
   "tur": "video",
   "zaman": "2026-12-17T08:00"
  },
- "bugun_bolum": null,
+ "bugun_bolum": {
+  "zaman": "2026-12-20T19:00:00+03:00"
+ },
  "listeler": {
   "İller Divanı": "https://www.youtube.com/playlist?list=PLPMGYgkF8i-8",
   "Şive Düellosu": "https://www.youtube.com/playlist?list=PLLv5gk6tgfJI",
