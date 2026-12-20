@@ -17,8 +17,9 @@ import guncelle as G  # noqa: E402
 import kota as K  # noqa: E402
 import yanit as Y  # noqa: E402
 
-YT_VIDEO = 'oVSYnVLQVAg'                 # 18 Ara 20:30 tanıtım
-FB_VIDEO = '4649917968660537'            # Facebook Reel (aynı video)
+YT_VIDEOLAR = ['oVSYnVLQVAg', 'GqSN5Rsm1jo']   # 18 Ara uzun tanıtım, 20 Ara kısa tanıtım (toplam tek sayı, kişi 1 kez)
+YT_VIDEO = YT_VIDEOLAR[0]
+FB_VIDEOLAR = {'4649917968660537': '2026-12-18T19:00:00+03:00', '3160986714234466': '2026-12-20T16:00:00+03:00'}
 IG_BASLIK = "ilin hamiyet'i yenebilir mi"  # Instagram gönderisi açıklamasının ilk satırı (kat() ile)
 HEDEF = 100
 D = Path(__file__).resolve().parent.parent / 'tkm'
@@ -27,7 +28,6 @@ BAYRAK = D / 'EVET-100.txt'
 EVET_RE = re.compile(r'(?<![a-z])eve+t+(?![a-z])')
 SAAT_AZAMI = 6
 # cihan 18 Ara 21:48: cevap yalnız paylaşım 24 saatten yeniyken; SAYIM her zaman sürer
-YAYIN = {'yt': '2026-12-18T19:00:00+03:00', 'fb': '2026-12-18T19:00:00+03:00', 'ig': '2026-12-18T20:45:00+03:00'}
 CEVAP = [
     "Kaydını aldım evladım, 100 kişi olunca başlıyoruz! 🔔",
     "Evetini yazdım evladım! Yüz kişi olunca iller yarışmaya başlıyor, zili açmayı unutma 🔔",
@@ -58,14 +58,19 @@ def bu_saat_yanit():
 
 
 def yt_yorumlar(tok):
-    out, pt = [], None
-    for _ in range(20):
-        r = Y.yt(tok, 'commentThreads', part='snippet,replies', videoId=YT_VIDEO, maxResults=100, textFormat='plainText',
-                 **({'pageToken': pt} if pt else {}))
-        out += r.get('items', [])
-        pt = r.get('nextPageToken')
-        if not pt:
-            break
+    out = []
+    for vid in YT_VIDEOLAR:
+        pt = None
+        for _ in range(20):
+            try:
+                r = Y.yt(tok, 'commentThreads', part='snippet,replies', videoId=vid, maxResults=100, textFormat='plainText',
+                         **({'pageToken': pt} if pt else {}))
+            except Exception as e:   # planlı/özel videoda yorum okunamaz (403)
+                print('tkm', vid, 'yorumlar okunamadı:', str(e)[:80]); break
+            out += r.get('items', [])
+            pt = r.get('nextPageToken')
+            if not pt:
+                break
     return out
 
 
@@ -107,20 +112,21 @@ def calis(deneme=False):
     if ftok:
         try:
             sayfa = graph(ftok, 'me', fields='id')['id']
-            for c in graph(ftok, f'{FB_VIDEO}/comments', filter='toplevel', limit=100,
-                           fields='id,message,from{id},comments{from{id}}').get('data', []):
+            for fbv, fbz in FB_VIDEOLAR.items():
+              for c in graph(ftok, f'{fbv}/comments', filter='toplevel', limit=100,
+                             fields='id,message,from{id},comments{from{id}}').get('data', []):
                 fr = (c.get('from') or {}).get('id')
                 if not fr or fr == sayfa or not evet_mi(c.get('message')):
                     continue
                 kisiler.setdefault('fb:' + h(fr), {'p': 'facebook', 'z': simdi})
                 if not any((x.get('from') or {}).get('id') == sayfa for x in (c.get('comments') or {}).get('data', [])) and c['id'] not in cevaplanan:
-                    adaylar.append(('fb', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/comments', {'message': sec(cid)})))
+                    adaylar.append(('fb', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/comments', {'message': sec(cid)}), fbz))
         except Exception as e:
             print('tkm facebook okunamadı:', str(e)[:200])
         if igid:
             try:
                 kendi = (graph(ftok, igid, fields='username').get('username') or '').lower()
-                for m in graph(ftok, f'{igid}/media', fields='id,caption', limit=30).get('data', []):
+                for m in graph(ftok, f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
                     if not G.kat((m.get('caption') or '').split('\n')[0]).startswith(G.kat(IG_BASLIK)):
                         continue
                     for c in graph(ftok, f"{m['id']}/comments", fields='id,text,username,replies{username}', limit=100).get('data', []):
@@ -129,14 +135,15 @@ def calis(deneme=False):
                             continue
                         kisiler.setdefault('ig:' + h(ad), {'p': 'instagram', 'z': simdi})
                         if not any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])) and c['id'] not in cevaplanan:
-                            adaylar.append(('ig', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/replies', {'message': sec(cid)})))
+                            adaylar.append(('ig', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/replies', {'message': sec(cid)}),
+                                            datetime.datetime.strptime(m['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).isoformat()))
             except Exception as e:
                 print('tkm instagram okunamadı:', str(e)[:200])
     sayi = len(kisiler)
     # ---- cevaplar (saatte toplam 6)
     yazilan = 0
-    taze = lambda p: datetime.datetime.now(G.TZ) - datetime.datetime.fromisoformat(YAYIN[p]) < datetime.timedelta(hours=24)
-    adaylar = [x for x in adaylar if taze(x[0])]
+    taze = lambda z: datetime.datetime.now(G.TZ) - datetime.datetime.fromisoformat(z) < datetime.timedelta(hours=24)
+    adaylar = [x[:3] for x in adaylar if taze(x[3])]
     for p, cid, fn in adaylar[:hak]:
         if deneme:
             print(f'[DENEME] {p} {cid} -> {sec(cid)}')
@@ -147,9 +154,12 @@ def calis(deneme=False):
                 print('tkm cevap hatası', p, str(e)[:150])
     # ---- başlık (yalnız sayı değişince)
     gos = min(sayi, HEDEF)
-    if tok and gos != d.get('baslik_sayi'):
+    bs = d.get('basliklar') or {YT_VIDEOLAR[0]: d.get('baslik_sayi')}
+    for vid_ in (YT_VIDEOLAR if tok else []):
+        if gos == bs.get(vid_):
+            continue
         try:
-            v = Y.yt(tok, 'videos', part='snippet', id=YT_VIDEO).get('items', [])
+            v = Y.yt(tok, 'videos', part='snippet', id=vid_).get('items', [])
             if v:
                 sn = v[0]['snippet']
                 yeni = re.sub(r'EVET \d+/100( ✅)?', f'EVET {gos}/100' + (' ✅' if gos >= HEDEF else ''), sn['title'])
@@ -157,7 +167,7 @@ def calis(deneme=False):
                     if deneme:
                         print('[DENEME] başlık ->', yeni)
                     else:
-                        govde = {'id': YT_VIDEO, 'snippet': {k: sn[k] for k in ('title', 'description', 'tags', 'categoryId',
+                        govde = {'id': vid_, 'snippet': {k: sn[k] for k in ('title', 'description', 'tags', 'categoryId',
                                                                              'defaultLanguage', 'defaultAudioLanguage') if k in sn}}
                         govde['snippet']['title'] = yeni
                         K.ekle(50)
@@ -165,7 +175,7 @@ def calis(deneme=False):
                             data=json.dumps(govde).encode(), method='PUT', headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}), timeout=30).read()
                         print('tkm başlık:', yeni)
                 if not deneme:
-                    d['baslik_sayi'] = gos
+                    bs[vid_] = gos; d['basliklar'] = bs; d['baslik_sayi'] = gos
         except Exception as e:
             print('tkm başlık güncellenemedi:', str(e)[:200])
     if sayi >= HEDEF and not BAYRAK.exists() and not deneme:

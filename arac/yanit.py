@@ -218,7 +218,7 @@ def calis(deneme=False):
                 verilen.add(anahtar)
             elif vid:   # 18 Ara TKM: EVET yorumu da aynı en-yeni-önce sırada cevaplanır (sayım tkm_evet.py'de)
                 import tkm_evet as TK
-                if vid == TK.YT_VIDEO and TK.evet_mi(metin):
+                if vid in TK.YT_VIDEOLAR and TK.evet_mi(metin):
                     cevap, tur = TK.sec(ust['id']), 'tkm'
         if not cevap or not H.cevap_temiz_mi(cevap):
             atlanan += 1
