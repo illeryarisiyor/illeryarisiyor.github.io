@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-20T12:18:07+03:00",
- "guncelleme_metin": "20.12.2026 12:18",
+ "guncelleme": "2026-12-20T13:17:42+03:00",
+ "guncelleme_metin": "20.12.2026 13:17",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 6,
+   "toplam": 7,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 3,
+     "oy": 4,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -805,10 +805,16 @@
        "ad": "@MuhammedAliTaş-e6k",
        "p": "yt",
        "link": "https://www.youtube.com/@MuhammedAliTaş-e6k"
+      },
+      {
+       "ad": "@AhmetNaim-v3j",
+       "p": "yt",
+       "link": "https://www.youtube.com/@AhmetNaim-v3j"
       }
      ],
      "gunluk": {
-      "2026-12-19": 3
+      "2026-12-19": 3,
+      "2026-12-20": 1
      }
     },
     {
@@ -942,13 +948,28 @@
        }
       ]
      }
+    },
+    "2026-12-20": {
+     "toplam": 1,
+     "oy": {
+      "1": 1
+     },
+     "adlar": {
+      "1": [
+       {
+        "ad": "@AhmetNaim-v3j",
+        "p": "yt",
+        "link": "https://www.youtube.com/@AhmetNaim-v3j"
+       }
+      ]
+     }
     }
    },
    "onde": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 3
+     "oy": 4
     },
     {
      "no": 2,
