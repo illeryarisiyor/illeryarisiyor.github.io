@@ -74,6 +74,28 @@ def _da(kelime):
     return 'da' if H._son_unlu(kelime) in 'aıou' else 'de'
 
 
+# İl cevap havuzu (cihan 20 Ara, Claude Duet önerisi, süzülmüş): il başına ~18 özel cümle + 22 ortak kalıp.
+# Düz il yorumlarının ~2/3'ü bu havuzdan (bunun 3/4'ü ile özel), kalanı eski BASLANGIC kalıbı. Seçim yorum kimliğine bağlı (sabit).
+try:
+    _HAVUZ = json.loads((Path(__file__).with_name('il_cevaplari.json')).read_text(encoding='utf-8'))
+except Exception:
+    _HAVUZ = {'iller': {}, 'ortak_kaliplar': []}
+
+
+def _il_havuz_cevabi(il, cid):
+    v = _HAVUZ['iller'].get(il)
+    if not v or int(hashlib.sha256((cid + 'h').encode()).hexdigest(), 16) % 3 == 0:
+        return None
+    ek = dict(v['ekler'], ad=il)
+    ortak = [re.sub(r'\{(ad|den|e|de|in|li)\}', lambda m: ek[m.group(1)], k) for k in _HAVUZ['ortak_kaliplar']]
+    liste = v['cevaplar'] if (int(hashlib.sha256((cid + 'o').encode()).hexdigest(), 16) % 4 and v['cevaplar']) else ortak
+    for i in range(len(liste)):
+        c = sec(liste, cid, 'c%d' % i)
+        if H.cevap_temiz_mi(c) and temiz_mi(c):
+            return c
+    return None
+
+
 def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     if len(metin) > 90 or '?' in metin:
         return None
@@ -100,6 +122,11 @@ def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     elif len(harfler) >= 4 and all(ch.isupper() for ch in harfler):
         bas = sec(H.BAGIRMA, cid)
     else:
+        ozel = _il_havuz_cevabi(il, cid)
+        if ozel:
+            # Hazır cümle oyu zaten anıyorsa "Kaydettim..." kapanışı eklenmez (tekrar olmasın).
+            kap = '' if re.search(r'\boy|defter|yazdım|sayıldı|emanet', ozel, re.I) else ' ' + H.KAPANIS.format(il_in=H.tamlayan(il), yine='')
+            return ozel + kap + sec(H.ABONE, cid, 'a')
         bas = sec(H.BASLANGIC, cid)
     return (bas.format(**v) + ' ' + H.KAPANIS.format(il_in=H.tamlayan(il), yine=' yine' if yine else '')
             + sec(H.ABONE, cid, 'a'))

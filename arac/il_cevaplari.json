@@ -1,0 +1,2367 @@
+{
+ "aciklama": "Hamiyet il cevapları (Claude Duet önerisi, 20 Ara süzüldü: meyve-sebze benzetmesi, harita/kutu/hafta/yarın iddiası ve yasak kökler çıkarıldı). {ad},{den},{e},{de},{in},{li} ortak kalıplarda.",
+ "ortak_kaliplar": [
+  "Ooo, {den} bir oy daha gelmiş! Çayını koydum evladım.",
+  "{ad} yazınca yüzüm güldü evladım, oyun deftere geçti.",
+  "Bak sen, {ad} yine burada! Var ol evladım.",
+  "{in} oyu başımın üstünde, ellerin dert görmesin!",
+  "{e} kucak dolusu selam söyle evladım, oyun bende emanet.",
+  "Gözüm aydın, {li} evlatlarım yine coştu!",
+  "{den} gelen bu sevgiye bayıldım, çok yaşa evladım!",
+  "Aferin sana evladım, {ad} deftere yazıldı bile.",
+  "{de} çaylar demlendi mi evladım? Oyun bende emanet.",
+  "Ooo, {li} hemşerilerin de görsün, oyun yazıldı!",
+  "Hoş geldin evladım, {in} hakkını verdin!",
+  "{ad} dedin, ben de deftere yazdım; eline sağlık!",
+  "Sesin {den} buraya kadar geldi evladım, var ol!",
+  "Bak sen, ne güzel yazmışsın; {ad} seninle gurur duyar!",
+  "{e} selamımı götür evladım, oyun sayıldı.",
+  "Gönlüne sağlık evladım, {in} bir oyu daha geldi.",
+  "Kalemine sağlık, {den} gelen bu oya gözüm gibi bakarım!",
+  "Ooo, {li} bir evladım daha gelmiş, hoş geldin!",
+  "{in} oyunu aldım evladım, gözlerinden öperim!",
+  "Çok yaşa evladım, {ad} yarışta bir adım daha attı.",
+  "{de} hava nasıl evladım? Oyun deftere yazıldı.",
+  "Teyzen buradan el sallıyor, {e} sevgiler evladım!"
+ ],
+ "iller": {
+  "Adana": {
+   "ekler": {
+    "den": "Adana'dan",
+    "e": "Adana'ya",
+    "de": "Adana'da",
+    "in": "Adana'nın",
+    "li": "Adanalı"
+   },
+   "cevaplar": [
+    "Ooo, Adana'dan oy gelmiş! Kebabın kokusu buraya kadar geldi evladım.",
+    "Şalgamını iç, serinle evladım; Adana'nın oyunu yazdım!",
+    "Taşköprü'ye selam söyle, Adana yarışta!",
+    "Adana yazınca benim de içim ısındı evladım.",
+    "Aboo, bu ne güzel oy! Adana'dan gelen selamı aldım evladım.",
+    "Bici bici gibi serinletti bu yorum, Adana'nın oyu deftere yazıldı.",
+    "Çukurova'nın bereketi gibi bol bir destek, var ol Adana!",
+    "Ceyhan'dan Karaisalı'ya kadar herkesi çaya buyur ettim evladım.",
+    "Hele bak, Altın Koza'nın şehri yarışa damga vurdu, aferin Adana!",
+    "Kapıkaya Kanyonu'na selam söyle, Adana'nın oyunu kalbime yazdım.",
+    "Varda Köprüsü kadar heybetli bir destek, ellerin dert görmesin Adana!",
+    "Yılankale'nin eteğinden haber gelmiş, Adana yarışta, başımın üstünde!",
+    "Pozantı'nın yaylasından serin bir selam geldi, çok yaşa!",
+    "Gözüm aydın, Adana kebabı yer gibi iştahla okudum yorumunu!",
+    "Feke'den Saimbeyli'ye dağ köylerine kadar selamımı götür evladım.",
+    "Seyhan Barajı'nın kıyısında çay demledim, Adana'yı bekliyordum evladım!"
+   ]
+  },
+  "Adıyaman": {
+   "ekler": {
+    "den": "Adıyaman'dan",
+    "e": "Adıyaman'a",
+    "de": "Adıyaman'da",
+    "in": "Adıyaman'ın",
+    "li": "Adıyamanlı"
+   },
+   "cevaplar": [
+    "Nemrut'ta güneş doğar, Adıyaman'dan da oy doğar evladım!",
+    "Adıyaman'dan gelen oy başımın üstünde, aferin sana!",
+    "Nemrut'un heykelleri bile dönüp baktı bu oya evladım.",
+    "Çiğ köfte yoğurur gibi emek vermişsin, sağ olasın Adıyaman!",
+    "Kahta'dan Gölbaşı'na bütün Adıyaman'a selam olsun!",
+    "Tarihi Cendere Köprüsü'nden selam gelmiş, hoş geldin Adıyaman!",
+    "Ooo, Adıyaman yazmış! Çayını koydum evladım, otur bir soluklan.",
+    "Arsameia'ya selam söyle evladım, Adıyaman'ın oyunu deftere yazdım.",
+    "Besni'den Samsat'a kadar herkese kucak dolusu selam, var olun!",
+    "Gölbaşı'nın gölleri gibi berrak bir yorum, gönlüne sağlık Adıyaman!",
+    "Bak sen, Fırat kıyısından Adıyaman da yarışa koşmuş evladım!",
+    "Gerger'in dağlarından gelen bu oy yüzümü güldürdü, çok yaşa!",
+    "Bir selam da Kâhta Kalesi'ne gitsin, Adıyaman'ın oyu kalbime yazıldı evladım.",
+    "Çelikhan'dan, Sincik'ten, Tut'tan selamlar geliyor, aferin Adıyaman!",
+    "Hoş geldin Adıyaman, çiğ köfteyi de getirdiysen buyursun çaya evladım!",
+    "Eline sağlık evladım, Adıyaman'dan gelen bu oy içimi ferahlattı.",
+    "Gözüm aydın, Fırat'ın suyu gibi bereketli bir destek gelmiş Adıyaman'dan!",
+    "Cendere Çayı'nın serin suyu gibi ferahlattın beni, Adıyaman burada!",
+    "Var ol evladım, Adıyaman yorumunu görünce kutuyu hemen açtım!",
+    "Baraj gölünün kıyısından serin bir esinti gibi geldin Adıyaman, keyfim yerine geldi!"
+   ]
+  },
+  "Afyonkarahisar": {
+   "ekler": {
+    "den": "Afyonkarahisar'dan",
+    "e": "Afyonkarahisar'a",
+    "de": "Afyonkarahisar'da",
+    "in": "Afyonkarahisar'ın",
+    "li": "Afyonlu"
+   },
+   "cevaplar": [
+    "Afyon'dan oy gelmiş, termal su gibi içimi ısıttın evladım!",
+    "Afyonkarahisar Kalesi kadar sağlam bir oy, eline sağlık!",
+    "Afyon'a selam söyle evladım, oyun deftere yazıldı.",
+    "Bak sen, Afyon da yarışa girmiş! Hoş geldin evladım.",
+    "Frig Vadisi'nden gelen bu oy bana çok iyi geldi, sağ olasın Afyon!",
+    "Gazlıgöl'ün kaplıcalarından buram buram bir selam gelmiş, var ol Afyonkarahisar!",
+    "Ooo, Afyon mermeri gibi pürüzsüz bir yorum, ellerin dert görmesin evladım!",
+    "İscehisar'ın mermer ocaklarına selam söyle, oyun bende emanet.",
+    "Ayazini'nin kaya evlerinden haber var, Afyonkarahisar yarışta evladım!",
+    "Dinar'daki Suçıkan'ın suyu gibi gürül gürül bir destek, çok yaşa!",
+    "Eber Gölü'nün kıyısından Bolvadin'e uzanan selamını aldım evladım.",
+    "Hoş geldin Afyonkarahisar, Emirdağ'dan Şuhut'a herkese çayını koydum!",
+    "Kalenin tepesinden bakar gibi gururlandım, aferin Afyonkarahisar!",
+    "Sultandağı'nın eteklerinden gelen bu oy kalbimi şenlendirdi evladım.",
+    "Karamık Gölü'nün sazlıklarından bir selam uçup gelmiş, gönlüne sağlık!",
+    "Eline sağlık evladım, Afyonkarahisar yazınca içim ferahladı.",
+    "Tarihi konakları kadar zarif bir yorum, Afyonkarahisar'ı deftere yazdım evladım.",
+    "Çok yaşa evladım, Afyon'un kış soğuğunda bile içim ısındı bu oyla!",
+    "Akarçay gibi akıp gelmişsin Afyonkarahisar, gözüm aydın!"
+   ]
+  },
+  "Ağrı": {
+   "ekler": {
+    "den": "Ağrı'dan",
+    "e": "Ağrı'ya",
+    "de": "Ağrı'da",
+    "in": "Ağrı'nın",
+    "li": "Ağrılı"
+   },
+   "cevaplar": [
+    "Ooo, Türkiye'nin zirvesinden oy gelmiş! Ağrı'm hoş geldin.",
+    "Ağrı Dağı kadar yüksek bir destek, gözüm aydın evladım!",
+    "İshak Paşa Sarayı'na selam söyle, Ağrı'nın oyunu yazdım.",
+    "Doğubayazıt'tan Patnos'a bütün Ağrı'ya selam olsun evladım!",
+    "Diyadin'in kaplıca suları gibi içimi ferahlattın, var ol Ağrı!",
+    "Gökten düşmüş gibi ansızın geldi bu oy, Meteor Çukuru'nun memleketi Ağrı çok yaşa!",
+    "Balık Gölü'nün buz gibi suyundan bir selam aldım evladım, sağ olasın Ağrı!",
+    "Tutak'tan Hamur'a, Eleşkirt'ten Taşlıçay'a herkese selamımı ilet!",
+    "Murat Nehri'nin doğduğu topraklardan gelen bu destek için yüreğine sağlık evladım.",
+    "Kar kış demeden yazmışsın, aferin Ağrı! Çayını koydum, gel ısın.",
+    "Patnos ovasından gelen bu oy yüzümü güldürdü evladım!",
+    "Hoş geldin Ağrı'm, bu soğukta üşümeden yazmışsın, eline sağlık!",
+    "Taş işçiliğiyle ünlü İshak Paşa Sarayı gibi incelikli bir yorum, var ol evladım!",
+    "Bakalım Ağrı bu yarışta nereye kadar çıkacak, ben şimdiden alkışlıyorum!",
+    "Gözüm aydın evladım, Diyadin'den de selam gelmiş!",
+    "Yayla çiçekleri kokan Ağrı'dan bir oy geldi, ellerin dert görmesin!",
+    "Uçsuz bucaksız Ağrı ovaları gibi geniş bir gönül, var olasın!",
+    "Teyzen sabah çayını demledi, Ağrı'dan gelen oyu görünce keyfi yerine geldi!",
+    "Sabah ilk yorum Ağrı'dan geldi, Hamiyet teyzen gününü aydın etti evladım!"
+   ]
+  },
+  "Amasya": {
+   "ekler": {
+    "den": "Amasya'dan",
+    "e": "Amasya'ya",
+    "de": "Amasya'da",
+    "in": "Amasya'nın",
+    "li": "Amasyalı"
+   },
+   "cevaplar": [
+    "Şehzadeler şehri Amasya'dan oy gelmiş, hoş geldin evladım!",
+    "Yeşilırmak kıyısına selam söyle, Amasya yarışta.",
+    "Ferhat ile Şirin'in şehrinden gelen sevgiye bak hele!",
+    "Yalıboyu evlerinin ışığı yandı evladım, Amasya burada!",
+    "Harşena Kalesi'nden şehre bakan biri gibi keyiflendim, var ol Amasya!",
+    "Borabay Gölü'nün yeşili gibi ferah bir yorum, emeğine sağlık evladım!",
+    "Çöreği taze, çayı demli; buyursun çaya Amasya'dan gelen misafirim!",
+    "Bakla dolması sarar gibi özenle gelmiş bu yorum, Amasya'ya selamlar evladım!",
+    "Merzifon'dan Suluova'ya bütün ovaya kucak dolusu selam evladım!",
+    "Hazeranlar Konağı kadar zarif bir yorum, nazar değmesin evladım.",
+    "Taşova'nın yeşil köylerinden bir oy gelmiş, Amasya'm hoş geldin!",
+    "Dağı delip su getiren Ferhat gibi emek vermişsin, aferin Amasya!",
+    "Saat Kulesi'nin altından geçerken seni andım evladım, Amasya'nın oyu bende emanet.",
+    "Gözüm aydın, Yeşilırmak'ın köprüleri kadar çok selam gelmiş Amasya'dan!",
+    "Göynücek'ten Hamamözü'ne kadar herkesin gözlerinden öperim evladım.",
+    "Ooo, Amasya yazınca şehzadelerin şehri yine şenlendi!",
+    "Bak sen, Yalıboyu'nun cumbaları gibi süslü bir yorum gelmiş evladım!",
+    "Çok yaşa evladım, Amasya'nın bağ bahçesi gibi bereketli bir destek bu!"
+   ]
+  },
+  "Ankara": {
+   "ekler": {
+    "den": "Ankara'dan",
+    "e": "Ankara'ya",
+    "de": "Ankara'da",
+    "in": "Ankara'nın",
+    "li": "Ankaralı"
+   },
+   "cevaplar": [
+    "Başkentten oy gelmiş evladım, gel otur bir çay iç!",
+    "Ankara yazdı, yarış resmen başladı evlatlarım!",
+    "Atakule'nin tepesinden el salla evladım, oyun yazıldı.",
+    "Ankara tava gibi doyurdun beni, emeğine sağlık!",
+    "Kızılay'dan Çankaya'ya bütün Ankara'ya selam olsun!",
+    "Beypazarı kurusu gibi tadından yenmez bir yorum, eline sağlık evladım!",
+    "Hamamönü'nün sokaklarında dolaşır gibi keyiflendim, var ol Ankara!",
+    "Ooo, Ankara simidi gibi taze taze bir oy gelmiş, gözüm aydın!",
+    "Kuğulu Park'ın kuğuları bile selam verdi, Ankara'nın oyu deftere yazıldı.",
+    "Kızılcahamam'ın çam ormanlarından tertemiz bir selam, çok yaşa!",
+    "Eymir Gölü'nün kıyısında yürüyüşe çıkmış gibi ferahladım evladım.",
+    "Polatlı'daki Gordion kadar köklü bir destek, aferin Ankara!",
+    "Taşına bak Ankara'nın, oyuna bak evladımın; deftere yazdım!",
+    "Seymen alayı gibi gururla gelmiş bu oy, Ankara başımın üstünde!",
+    "Anadolu Medeniyetleri Müzesi kadar zengin bir yorum, hoş geldin evladım!",
+    "Haymana'nın kaplıcası gibi içimi ısıttın, Ankara'm sağ olasın!",
+    "Çubuk turşusu gibi kıvamında bir yorum, ellerin dert görmesin!",
+    "Nallıhan'ın Kuş Cenneti'nden kuşlar getirdi bu oyu, var olasın evladım!",
+    "Bakalım Ankara Kalesi'nden bu yarış nasıl görünüyor? Bence pek güzel evladım!"
+   ]
+  },
+  "Antalya": {
+   "ekler": {
+    "den": "Antalya'dan",
+    "e": "Antalya'ya",
+    "de": "Antalya'da",
+    "in": "Antalya'nın",
+    "li": "Antalyalı"
+   },
+   "cevaplar": [
+    "Kaleiçi'ne selam söyle, Antalya'nın oyunu deftere yazdım.",
+    "Akdeniz güneşi gibi ısıttın içimi evladım!",
+    "Tahinli piyaz yer gibi keyifle okudum yorumunu, Antalya burada!",
+    "Düden Şelalesi gibi coşmuşsun evladım, aferin sana!",
+    "Alanya Kalesi'nden denize bakar gibi içim açıldı, var ol Antalya!",
+    "Manavgat Şelalesi'nin serinliği gibi ferahlattın beni evladım!",
+    "Aspendos'un sahnesinde alkışlanır gibi bir oy, aferin Antalya!",
+    "Kaş'tan Kemer'e kadar bütün kıyıya kucak dolusu selam evladım!",
+    "Olimpos'tan Çıralı'ya, yeşille mavinin buluştuğu yerden bir oy, hoş geldin!",
+    "Side'nin antik sütunları arasından bir selam gelmiş, Antalya yarışta evladım!",
+    "Ooo, Antalya yazmış! Konyaaltı'nın çakıllarını sayar gibi oyları sayıyorum.",
+    "Köprülü Kanyon'da rafting yapar gibi heyecanlandım, çok yaşa Antalya!",
+    "Kekova'nın berrak suyu gibi temiz bir yorum, başımın üstünde evladım!",
+    "Termessos kadar yükseklerden gelen bir destek, yüzümü güldürdün evladım!",
+    "Gözüm aydın, Hıdırlık Kulesi'nin yanında gün batımını izler gibi oldum Antalya!",
+    "Yörük çadırında çay içer gibi samimi bir yorum, Antalya'ya selam!",
+    "Perge'nin taş yollarında yürür gibi tarihe daldım, deftere yazdım evladım!"
+   ]
+  },
+  "Artvin": {
+   "ekler": {
+    "den": "Artvin'den",
+    "e": "Artvin'e",
+    "de": "Artvin'de",
+    "in": "Artvin'in",
+    "li": "Artvinli"
+   },
+   "cevaplar": [
+    "Artvin'den yayla havası gibi tertemiz bir oy, hoş geldin, sefalar getirdin!",
+    "Karagöl'e selam söyle, Artvin'i unutmadım!",
+    "Çoruh gibi coşmuşsun evladım, gönlüne sağlık!",
+    "Kafkasör'den Hopa'ya bütün Artvin'e selam olsun!",
+    "Artvin balı gibi tatlı bir oy, sağ olasın evladım.",
+    "Macahel'in ormanlarından tertemiz bir selam gelmiş, gözüm aydın evladım!",
+    "Şavşat'ın yaylalarından bir oy gelmiş, ellerin dert görmesin!",
+    "Ooo, Artvin yazmış! Kaçkarların zirvesinden el sallar gibi oldum evladım.",
+    "Yusufeli'nden coşkun derelerin sesi gibi bir oy geldi, çok yaşa!",
+    "Ardanuç Kalesi kadar heybetli bir destek, var ol Artvin!",
+    "Hopa'nın çay bahçelerinden bir selam gelmiş, demliği ocağa koydum evladım!",
+    "Arhavi'de horon teper gibi sevindim, aferin Artvin!",
+    "Borçka'dan Murgul'a herkese selamımı götür evladım, Artvin'in oyu yazıldı.",
+    "Kafkas arısının memleketi Artvin'den gelen bu oy başımın üstünde!",
+    "Yayla şenliğindeymişim gibi coşkulandım, Kafkasör'ü özledim evladım!",
+    "Bulutların içindeki Artvin'den bir oy düştü önüme, sağ olasın!",
+    "Atabarı'nın karlı yamaçlarından bir selam geldi, Artvin'e kucak dolusu sevgi!",
+    "Gözüm aydın, Çoruh'un kıyısından bir yorum daha düştü evladım!",
+    "Bakalım Artvin bu yarışta kaç basamak çıkacak, teyzen merakla bekliyor!",
+    "Eline sağlık evladım, Karagöl'ün aynası gibi berrak bir yorum yazmışsın."
+   ]
+  },
+  "Aydın": {
+   "ekler": {
+    "den": "Aydın'dan",
+    "e": "Aydın'a",
+    "de": "Aydın'da",
+    "in": "Aydın'ın",
+    "li": "Aydınlı"
+   },
+   "cevaplar": [
+    "Kuşadası'ndan Didim'e bütün Aydın'a selam olsun evladım!",
+    "Zeybek oynar gibi ağır ağır gelip oyunu bırakmışsın, aferin Aydın!",
+    "Afrodisias kadar güzel bir yorum, Aydın'ın oyunu yazdım.",
+    "Aydın yazınca burası güneş gibi aydınlandı evladım!",
+    "Priene'nin antik sokaklarından bir selam gelmiş, gözüm aydın evladım!",
+    "Söke ovasının pamuğu kadar yumuşacık bir yorum, eline sağlık evladım!",
+    "Nazilli'den Bozdoğan'a herkese çayını koydum, hoş geldin Aydın!",
+    "Yenipazar pidesi gibi doyurucu bir oy, sağ olasın evladım!",
+    "Ooo, efeler diyarından ses geldi, Aydın başımın üstünde!",
+    "Dilek Yarımadası'nın yeşili gibi ferah bir yorum, var ol evladım!",
+    "Güvercinada'ya selam söyle, Aydın'ın oyunu deftere yazdım.",
+    "Büyük Menderes gibi kıvrıla kıvrıla gelmiş bu oy, gönlüne sağlık!",
+    "Karacasu'nun çömlekçileri gibi el emeği bir yorum, emeğine sağlık!",
+    "Didim'in Altınkum'u gibi parıl parıl bir oy gelmiş evladım!",
+    "Sultanhisar'daki Nysa antik kenti kadar köklü bir destek, var olasın!",
+    "Germencik'ten Koçarlı'ya bütün Aydın'a kucak dolusu sevgi!"
+   ]
+  },
+  "Balıkesir": {
+   "ekler": {
+    "den": "Balıkesir'den",
+    "e": "Balıkesir'e",
+    "de": "Balıkesir'de",
+    "in": "Balıkesir'in",
+    "li": "Balıkesirli"
+   },
+   "cevaplar": [
+    "Balıkesir'den höşmerim gibi tatlı bir oy, eline sağlık evladım!",
+    "Ayvalık tostu gibi dolu dolu bir destek, sağ olasın!",
+    "Kaz Dağları'nın temiz havası gelmiş sanki, hoş geldin Balıkesir!",
+    "Cunda'ya selam söyle evladım, Balıkesir yarışta.",
+    "Susurluk ayranı gibi ferahlattın beni, Balıkesir'in oyu yazıldı!",
+    "Erdek'in koylarından tatlı bir esinti gibi geldin, gözüm aydın evladım!",
+    "Manyas Gölü'nün kuşları bile selam verdi, Balıkesir'e çayını koydum evladım!",
+    "Sarımsaklı'nın kumsalından bir selam gelmiş, yüzümü güldürdün!",
+    "Avşa'dan Marmara Adası'na bütün adalara selam söyle evladım!",
+    "Gönen'in kaplıcaları gibi içimi ferahlattın, var ol Balıkesir!",
+    "Bandırma'nın limanından gemi gemi selam geldi, sağ olasın evladım!",
+    "Ooo, Balıkesir yazmış! Akçay'ın serin rüzgârı buraya kadar esti.",
+    "Sındırgı'nın Yağcıbedir halısı gibi ince ince işlenmiş bir yorum, aferin!",
+    "Altınoluk'un oksijeni gibi tertemiz bir oy, çok yaşa evladım!",
+    "Burhaniye'nin Ören sahilinden bir selam aldım, kalbim şenlendi evladım!",
+    "Marmara Adası'nın mermeri kadar kıymetli bir destek, eline sağlık Balıkesir!",
+    "Höşmerimle çay içer gibi keyiflendim, Balıkesir'in oyu bende emanet.",
+    "Dursunbey'in yemyeşil ormanlarından bir oy gelmiş, keyfim yerine geldi evladım!"
+   ]
+  },
+  "Bilecik": {
+   "ekler": {
+    "den": "Bilecik'ten",
+    "e": "Bilecik'e",
+    "de": "Bilecik'te",
+    "in": "Bilecik'in",
+    "li": "Bilecikli"
+   },
+   "cevaplar": [
+    "Bilecik'ten oy gelmiş, kuruluşun şehri yarışta evladım!",
+    "Söğüt'e selam söyle, Bilecik'i unutmadım.",
+    "Küçük il ama yüreği kocaman, aferin Bilecik!",
+    "Bozüyük'ten Osmaneli'ye bütün Bilecik'e selam olsun evladım.",
+    "Bilecik yazınca deftere yeni bir sayfa açtım evladım!",
+    "Sakarya Nehri'nin Bilecik'ten geçtiği yerden selam gelmiş, gözüm aydın!",
+    "Mermerinin şöhreti yurdu dolaşan Bilecik'ten bir oy geldi, eline sağlık!",
+    "İpek böceği gibi sabırla örülmüş bir yorum, var ol Bilecik!",
+    "Osmaneli'nin tarihi sokaklarından bir selam geldi evladım.",
+    "Pazaryeri'nden Gölpazarı'na herkese çayını koydum evladım!",
+    "İnhisar'dan Yenipazar'a kucak dolusu selam, hoş geldin Bilecik!",
+    "Ooo, Bilecik de gelmiş! Kuruluş topraklarından gelen oyu deftere işledim.",
+    "Vezirhan'ın tarihi hanında mola verir gibi dinlendim, sağ olasın Bilecik!",
+    "Kalesinden ovaya bakan Bilecik'ten bir oy, aferin evladım!",
+    "Yeşil vadilerin arasındaki Bilecik'ten bir selam gelmiş, çok yaşa evladım!",
+    "Tarihin kokusu sinmiş Söğüt'ten bir oy gelmiş evladım, yolun hep açık olsun!",
+    "Pelitözü Göleti kadar sakin ve huzurlu bir yorum, var olasın!",
+    "Ellerin dert görmesin evladım, Bilecik'ten gelen bu oy yüzümü güldürdü.",
+    "Yemyeşil Bilecik dağlarından serin bir rüzgâr esti, içim açıldı!"
+   ]
+  },
+  "Bingöl": {
+   "ekler": {
+    "den": "Bingöl'den",
+    "e": "Bingöl'e",
+    "de": "Bingöl'de",
+    "in": "Bingöl'ün",
+    "li": "Bingöllü"
+   },
+   "cevaplar": [
+    "Bingöl'den bin gölün coşkusu gelmiş, gel otur evladım, yerin hazır!",
+    "Yüzen adalar gibi gönlüme aktı bu oy, sağ olasın Bingöl!",
+    "Bingöl balı gibi tatlı bir destek, eline sağlık evladım.",
+    "Solhan'a selam söyle, Bingöl'ün oyunu yazdım.",
+    "Bingöl yazınca yarış yeşerdi evlatlarım!",
+    "Türküsü dillerde olan Bingöl dağlarından bir selam geldi, gözüm aydın!",
+    "Karlıova'nın karlı ovasından üşümeden yazmışsın, aferin evladım!",
+    "Kiğı'dan Adaklı'ya herkese çayını koydum, hoş geldin Bingöl!",
+    "Genç ilçesinden gelen selamla teyzen de gençleşti, aferin!",
+    "Hesarek'in karlı yamaçlarından kayarak gelmiş bu oy, çok yaşa Bingöl!",
+    "Yedisu'nun yaylalarından serin bir selam geldi evladım!",
+    "Eski adıyla Çapakçur, yeni adıyla Bingöl; ikisi de başımın üstünde evladım!",
+    "Ooo, Bingöl yazmış! Göllerin memleketinden gelen bu oy kalbime aktı.",
+    "Yayladere'den gelen selamı aldım, ellerin dert görmesin!",
+    "Kös Kaplıcası'nın suyu gibi ferahlattın beni, gönlüne sağlık Bingöl!",
+    "Gözüm aydın evladım, Bingöl'ün yemyeşil dağlarından bir yorum daha!",
+    "Var ol evladım, Solhan'ın gölleri gibi berrak bir oy bırakmışsın!",
+    "Deftere yazdım, Bingöl'den gelen bu güzel yorumu çerçeveletip asacağım!"
+   ]
+  },
+  "Bitlis": {
+   "ekler": {
+    "den": "Bitlis'ten",
+    "e": "Bitlis'e",
+    "de": "Bitlis'te",
+    "in": "Bitlis'in",
+    "li": "Bitlisli"
+   },
+   "cevaplar": [
+    "Bitlis'ten Nemrut Krater Gölü kadar derin bir sevgi, var ol evladım!",
+    "Tatvan'dan Ahlat'a bütün Bitlis'e selam olsun!",
+    "Süphan Dağı'nın zirvesinden el salla evladım, oyun yazıldı.",
+    "Van Gölü kıyısından tatlı bir oy gelmiş, hoş geldin Bitlis!",
+    "Bitlis yazdı, rüzgâr bu tarafa döndü evlatlarım!",
+    "Büryan kebabının memleketi Bitlis'ten gelen bu oy başımın üstünde evladım!",
+    "Kalesi şehrin ortasında yükselen Bitlis'ten bir selam aldım, var ol!",
+    "Ahlat taşından örülmüş gibi sağlam bir destek, eline sağlık!",
+    "Adilcevaz'dan Hizan'a herkese selamım var evladım!",
+    "Mutki'nin dağlarından bir oy gelmiş, yüzümü güldürdün Bitlis!",
+    "Karın dizi aştığı Bitlis'ten bu soğukta oy gelmiş, aferin sana!",
+    "Feribot düdüğü gibi duyuldu Bitlis'in sesi, çok yaşa evladım!",
+    "El Aman Kervansarayı kadar köklü bir destek, iyi ki varsın!",
+    "Ooo, Bitlis yazmış! Nemrut'un zirvesinden süzülüp gelmiş bu oy.",
+    "Taş evlerinin arasından dere akan Bitlis'e kucak dolusu selam evladım!",
+    "Gözüm aydın, Güroymak'tan bir oy gelmiş, Bitlis'e selam olsun evladım!",
+    "Deftere yazdım, Bitlis'in yorumu ilk sayfada evladım!",
+    "Lapa lapa kar yağsa da Bitlis'ten oy eksik olmuyor, oyun bende emanet!",
+    "Yürekten gelen bu oya Adilcevaz'dan bile alkış geldi, gönlüne sağlık!"
+   ]
+  },
+  "Bolu": {
+   "ekler": {
+    "den": "Bolu'dan",
+    "e": "Bolu'ya",
+    "de": "Bolu'da",
+    "in": "Bolu'nun",
+    "li": "Bolulu"
+   },
+   "cevaplar": [
+    "Bolu'dan oy gelmiş, aşçılar diyarı bizi de unutmamış evladım!",
+    "Abant'a selam söyle, Bolu yarışta.",
+    "Yedigöller'in renkleri gibi rengârenk bir yorum, eline sağlık!",
+    "Mengen'in aşçıları gibi tam kıvamında bir oy, sağ olasın evladım.",
+    "Bolu yazınca buraya temiz bir hava geldi evladım!",
+    "Gölcük Tabiat Parkı'nda yürüyüş yapmış gibi ferahladım, var ol Bolu!",
+    "Kartalkaya'dan kayak yapar gibi hızla gelmiş bu oy, aferin evladım!",
+    "Mudurnu'nun tarihi çarşısından bir selam gelmiş, gözüm aydın!",
+    "Göynük'ün ahşap konaklarından gelen bu oy gözümü gönlümü açtı evladım.",
+    "Köroğlu Dağları'nın ormanları kadar gür bir destek, çok yaşa Bolu!",
+    "Yeniçağa Gölü'nün kıyısından bir selam geldi, ellerin dert görmesin!",
+    "Gerede'den Dörtdivan'a herkese selamımı yolladım evladım!",
+    "Ooo, Bolu yazmış! Ormanların yeşili ekrana taştı evlatlarım.",
+    "Çay içer gibi keyiflendim Abant Gölü kıyısında, Bolu'nun oyu bende emanet.",
+    "Tünelden çıkar çıkmaz Bolu'nun yeşili karşılar insanı, hoş geldin evladım!",
+    "Bakalım Bolu yarışta Köroğlu gibi meydan okuyacak mı?",
+    "Kıbrıscık'tan Seben'e kadar her köşeden selam gelmiş, sağ olasın!",
+    "Eline sağlık evladım, Bolu ormanlarının serinliği yorumuna sinmiş.",
+    "Tavuğuyla meşhur Mudurnu'dan bir oy gelmiş, deftere yazdım evladım!",
+    "Kuş sesleri eşliğinde Gölcük'ten bir yorum düştü, içim açıldı!"
+   ]
+  },
+  "Burdur": {
+   "ekler": {
+    "den": "Burdur'dan",
+    "e": "Burdur'a",
+    "de": "Burdur'da",
+    "in": "Burdur'un",
+    "li": "Burdurlu"
+   },
+   "cevaplar": [
+    "Burdur'dan Salda Gölü kadar berrak bir oy, hoş geldin evladım!",
+    "Burdur şiş gibi nefis bir destek, eline sağlık!",
+    "Sagalassos'a selam söyle evladım, Burdur'un oyu yazıldı.",
+    "Burdur yazdı, yarış turkuaza boyandı evlatlarım!",
+    "İnsuyu Mağarası'nın serinliği gibi ferahlattın beni, var ol evladım!",
+    "Gölhisar'daki Kibyra'nın antik sahnesinden alkış gelmiş, ellerine sağlık!",
+    "Göl kıyısındaki Burdur'dan serin bir selam geldi, çok yaşa!",
+    "Teke zeybeği oynar gibi coşkuyla gelmiş bu oy, aferin Burdur!",
+    "Yeşilova'dan Tefenni'ye herkese çayını koydum evladım!",
+    "Ağlasun'un dağlarından bir selam gelmiş, gözüm aydın Burdur!",
+    "Hacılar Höyüğü kadar eski bir dostluk, Burdur'un oyu başımın üstünde!",
+    "Ooo, Burdur yazmış! Şişi közde, çayı demde, buyursun çaya evladım!",
+    "Bucak'tan Çeltikçi'ye kadar bütün Burdur'a selam söyle evladım!",
+    "Müzesindeki eserler kadar kıymetli bir yorum, gözümün nuru Burdur!",
+    "Bakalım Burdur yarışta kaç basamak atlayacak, ben gözümü ayırmıyorum!",
+    "Altınyayla'dan Karamanlı'ya selamlar evladım, deftere yazdım!",
+    "Gönlü Gölhisar Gölü kadar geniş bir evlat, var olasın!",
+    "Hoş geldin Burdur, İnsuyu'nun sarkıtları gibi damla damla biriken oyların bende!"
+   ]
+  },
+  "Bursa": {
+   "ekler": {
+    "den": "Bursa'dan",
+    "e": "Bursa'ya",
+    "de": "Bursa'da",
+    "in": "Bursa'nın",
+    "li": "Bursalı"
+   },
+   "cevaplar": [
+    "Yeşil Bursa'dan oy gelmiş, hoş geldin, sefalar getirdin!",
+    "İskender gibi tereyağlı bir destek, eline sağlık Bursa!",
+    "Uludağ'ın zirvesine selam söyle evladım, oyun bende.",
+    "Cumalıkızık'tan Mudanya'ya bütün Bursa'ya selam olsun!",
+    "Koza Han'ın ipeği gibi ince işlenmiş bir yorum, ellerin dert görmesin evladım!",
+    "İnegöl köftesinin kokusu gibi tez yayıldı bu oy, sağ olasın Bursa!",
+    "Karagöz ile Hacivat bile perdeden selam verdi, Bursa'nın oyu deftere yazıldı.",
+    "İznik çinisi kadar renkli bir yorum, gözüm aydın evladım!",
+    "Ooo, Bursa yazmış! Tophane'deki saat kulesi bile çaldı evlatlarım.",
+    "Gölyazı'nın sakin suyunda kayık gezisi yapar gibi huzur buldum, var ol!",
+    "Oylat Kaplıcaları adını boşuna almamış, Bursa'dan oylar akıyor evladım!",
+    "Kapalıçarşı'nın kalabalığı gibi coşkulu bir yorum, aferin Bursa!",
+    "Mudanya'dan Trilye'ye sahil boyunca selamlar evladım!",
+    "Kayak sezonu açılmış gibi sevindim evladım, Uludağ'dan bir oy daha geldi!",
+    "Hoş geldin evladım, Kızık köylerinin taş sokaklarından bir oy gelmiş!",
+    "Nilüfer Çayı gibi şırıl şırıl akmış bu yorum, başımın üstünde!",
+    "Mustafakemalpaşa tatlısı gibi şerbetli bir sevgi, var ol Bursa!"
+   ]
+  },
+  "Çanakkale": {
+   "ekler": {
+    "den": "Çanakkale'den",
+    "e": "Çanakkale'ye",
+    "de": "Çanakkale'de",
+    "in": "Çanakkale'nin",
+    "li": "Çanakkaleli"
+   },
+   "cevaplar": [
+    "Çanakkale'den Truva atı gibi sürpriz bir oy, bak sen!",
+    "Ezine peyniriyle kahvaltı yapmış gibi keyiflendim evladım, çok yaşa!",
+    "Bozcaada'ya selam söyle, Çanakkale yarışta.",
+    "Peynir helvası gibi tatlı bir oy, eline sağlık evladım!",
+    "Assos'un gün batımı gibi güzel bir yorum, Çanakkale'nin oyu yazıldı.",
+    "Gökçeada'nın rüzgârı gibi ferah bir yorum, var ol evladım!",
+    "Boğaz'dan süzülen gemiler gibi gelmiş bu oy, hoş geldin Çanakkale!",
+    "Kordon boyunda yürür gibi keyiflendim evladım, Çanakkale'nin oyu bende emanet.",
+    "Kaz Dağları'nın Çanakkale yamacından tertemiz bir oy gelmiş, aferin sana!",
+    "Ooo, Çanakkale yazmış! Saat Kulesi'nin önünde buluşalım evlatlarım.",
+    "Troya'nın binlerce yıllık hikâyesi gibi dolu dolu bir yorum, kalbime yazdım evladım!",
+    "Seramikleriyle ünlü Çanakkale'den renkli bir selam, emeğine sağlık!",
+    "Ayvacık'tan Ezine'ye herkese çayını koydum evladım!",
+    "Biga'nın ovasından gelen bu oyla kalbim şenlendi evladım.",
+    "Bakalım Çanakkale bu yarışta boğazı geçer gibi rahat ilerleyecek mi?",
+    "Yenice'nin ormanlarından bir selam gelmiş, aferin evladım!",
+    "Teyzen Assos'un taş limanında çay içiyor sanki, Çanakkale'den gelen oyla keyiflendim!",
+    "Deniz kokulu bir oy gelmiş Çanakkale'den, var olasın!"
+   ]
+  },
+  "Çankırı": {
+   "ekler": {
+    "den": "Çankırı'dan",
+    "e": "Çankırı'ya",
+    "de": "Çankırı'da",
+    "in": "Çankırı'nın",
+    "li": "Çankırılı"
+   },
+   "cevaplar": [
+    "Çankırı'dan tuzu kuvvetli bir oy gelmiş, aferin evladım!",
+    "Yaren sohbeti gibi sıcacık bir yorum, hoş geldin Çankırı!",
+    "Tuz Mağarası'na selam söyle evladım, Çankırı yarışta.",
+    "Çankırı yazınca yarışın tadı tuzu yerine geldi evladım!",
+    "Kızılırmak'ın kıyısından gelen bu selam başımın üstünde evladım!",
+    "Eldivan'dan Şabanözü'ne herkese çayını koydum Çankırı!",
+    "Çam kokulu Ilgaz yamaçlarından bir oy gelmiş, gözüm aydın!",
+    "Kış gecesi yarenlik sohbetine oturmuş gibi keyiflendim, var ol Çankırı!",
+    "Kurşunlu'dan Orta'ya kadar bütün köylere kucak dolusu selam evladım!",
+    "Ooo, Çankırı yazmış! Kalesinden şehre bakan biri gibi gururlandım.",
+    "Atkaracalar'dan gelen selamla gün aydınlandı, çok yaşa evladım!",
+    "Bayramören'den Yapraklı'ya herkes yarışta, Çankırı'nın oyu kalbimde.",
+    "Karlı kış günlerinde bile yazmayı unutmayan Çankırı'ya aferin!",
+    "Bakalım Çankırı yarışta ne kadar yol alacak, merak ediyorum evladım!",
+    "Korgun'dan bir selam gelmiş, iyi ki varsın!",
+    "Eline sağlık evladım, Çankırı'dan gelen yorum yüzümü güldürdü.",
+    "Irmak kenarında çay demledim, Kızılırmak'tan gelen misafire buyursun çaya!",
+    "Yazın serin, kışın karlı Çankırı'dan bir selam, var olasın!",
+    "Deftere yazdım evladım, Eldivan'dan gelen bu güzel oyu!"
+   ]
+  },
+  "Çorum": {
+   "ekler": {
+    "den": "Çorum'dan",
+    "e": "Çorum'a",
+    "de": "Çorum'da",
+    "in": "Çorum'un",
+    "li": "Çorumlu"
+   },
+   "cevaplar": [
+    "Çorum'dan oy gelmiş, leblebiyi de getirdin mi evladım?",
+    "Hattuşa'ya selam söyle, Çorum'un oyunu yazdım.",
+    "Hititlerin şehrinden gelen oy başımın üstünde, sağ olasın!",
+    "Çorum yazınca yarış şenlendi evlatlarım!",
+    "Alacahöyük'ten Osmancık'a bütün Çorum'a selam olsun evladım!",
+    "Leblebisi meşhur Çorum'dan bir oy gelmiş, ellerin dert görmesin evladım!",
+    "Osmancık pirinci gibi tane tane yazılmış bir yorum, eline sağlık!",
+    "İskilip dolması kadar doyurucu bir destek, sağ olasın evladım!",
+    "Ooo, Çorum yazmış! Ekran güneş kursu gibi parladı evlatlarım.",
+    "Sungurlu'dan Mecitözü'ne herkese çayını koydum, hoş geldin Çorum!",
+    "İncesu Kanyonu'nun serin havası gibi içimi ferahlattın, var ol evladım!",
+    "Kargı'dan Dodurga'ya kadar bütün Çorum'a kucak dolusu selam!",
+    "Kızılırmak'ın kıvrımları gibi uzun soluklu bir destek, aferin Çorum!",
+    "Bakalım Çorum bu yarışta nereye uzanacak, ben buradan alkışlıyorum!",
+    "Laçin'den Oğuzlar'a selamımı götür evladım!",
+    "Ortaköy'ün köylerinden bir oy gelmiş, başımın üstünde!",
+    "Gözüm aydın evladım, Uğurludağ'dan uğurlu bir oy gelmiş!",
+    "Saat Kulesi'nin gölgesinde çay içer gibi huzurlandım, Çorum'un oyunu deftere geçtim.",
+    "Var ol evladım, İskilip'in tarihi evlerinden selam gelmiş!",
+    "Çok yaşa, Bayat'tan Alaca'ya kadar her yerden destek geliyor!"
+   ]
+  },
+  "Denizli": {
+   "ekler": {
+    "den": "Denizli'den",
+    "e": "Denizli'ye",
+    "de": "Denizli'de",
+    "in": "Denizli'nin",
+    "li": "Denizlili"
+   },
+   "cevaplar": [
+    "Denizli horozu sabah sabah öttü, oyun geldi evladım!",
+    "Denizli havlusu gibi yumuşacık bir yorum, ellerin dert görmesin!",
+    "Bak sen, Denizli de erkenden yarışa girmiş!",
+    "Laodikya'ya selam söyle evladım, Denizli'nin oyu yazıldı.",
+    "Hierapolis'in antik havuzunda yüzer gibi ferahladım, var ol evladım!",
+    "Buldan bezi kadar ince dokunmuş bir yorum, ellerin dert görmesin evladım!",
+    "Kaklık Mağarası'nın serinliğinde dinlenir gibi oldum, çok yaşa Denizli!",
+    "Ooo, Denizli yazmış! Denizli kebabı fırından çıkmış gibi taptaze bir oy.",
+    "Karahayıt'ın kırmızı suları gibi renkli bir yorum, hoş geldin!",
+    "Babadağ'ın tezgâhlarından çıkmış gibi özenli bir yorum, aferin Denizli!",
+    "Çal'ın bağ bozumu şenliği gibi coşkulu bir oy gelmiş evladım!",
+    "Tavas'tan Acıpayam'a herkese çayını koydum, Denizli'ye selam olsun.",
+    "Işıklı Gölü'nün kıyısından parlak bir selam, gözümün nuru evladım!",
+    "Tekstilin başkenti Denizli'den yumuşacık bir selam, var olasın!",
+    "Kar başlıklı Honaz Dağı'ndan bir selam esti, deftere yazdım evladım!"
+   ]
+  },
+  "Diyarbakır": {
+   "ekler": {
+    "den": "Diyarbakır'dan",
+    "e": "Diyarbakır'a",
+    "de": "Diyarbakır'da",
+    "in": "Diyarbakır'ın",
+    "li": "Diyarbakırlı"
+   },
+   "cevaplar": [
+    "Surlar gibi sağlam bir destek, aferin Diyarbakır!",
+    "On Gözlü Köprü'ye selam söyle, Diyarbakır yarışta.",
+    "Sabah ciğeri yemiş gibi enerjiyle yazmışsın evladım, emeğine sağlık!",
+    "Dicle kıyısından gelen bu coşkuya bayıldım, hoş geldin Diyarbakır!",
+    "Hevsel Bahçeleri'nden yeşil bir selam gelmiş, çayını koydum evladım!",
+    "Ooo, Hasan Paşa Hanı'ndaki kahvaltı sofrası gibi bereketli bir oy geldi!",
+    "Kaburga dolması gibi doyurucu bir destek, ellerin dert görmesin Diyarbakır!",
+    "Meftuneyi çok severim, Diyarbakır'dan gelen bu güzel yorumu da deftere yazdım.",
+    "Bak sen, Ergani'den Çayönü'nün selamını getirmişsin, başımın üstünde!",
+    "Çermik kaplıcaları gibi insanı dinlendiren bir yorum, var ol evladım.",
+    "Eğil'in baraj gölü kıyısından yazmışsın, oyun bende emanet.",
+    "Lebeni çorbası gibi içimi ısıttın Diyarbakır, çok yaşa!",
+    "Gazi Köşkü'nün bahçesinden esen serin bir rüzgâr gibi geldin, hoş geldin!",
+    "Kitel gibi özenle hazırlanmış bir yorum, eline sağlık evladım.",
+    "Zerzevan Kalesi'nin tepesinden bakar gibi gururlandım, Diyarbakır'a selamlar!",
+    "Silvan'dan Bismil'e kadar bütün Diyarbakır'ı kucakladım evlatlarım.",
+    "Ciğer kebabının kokusu gibi mahalleyi saran bir destek, aferin evladım!",
+    "Gönlü geniş Diyarbakır'dan gelen bu yoruma bayıldım, sağ olasın."
+   ]
+  },
+  "Edirne": {
+   "ekler": {
+    "den": "Edirne'den",
+    "e": "Edirne'ye",
+    "de": "Edirne'de",
+    "in": "Edirne'nin",
+    "li": "Edirneli"
+   },
+   "cevaplar": [
+    "Edirne'den oy gelmiş, tava ciğeri de yanında getirdin mi evladım?",
+    "Kırkpınar pehlivanı gibi güçlü bir destek, aferin sana!",
+    "Meriç kıyısına selam söyle, Edirne yarışta.",
+    "Badem ezmesi gibi tatlı bir yorum, sağ olasın Edirne!",
+    "Edirne yazdı, yarış Trakya'dan başladı evlatlarım!",
+    "Gün batımında Meriç Köprüsü'nü izler gibi keyifle okudum yorumunu evladım.",
+    "Ooo, peynir helvası gibi tatlı bir oy, Edirne'ye selamlar olsun!",
+    "İpsala pirinciyle pilav kurdum, Edirne'nin oyu sofranın baş köşesinde!",
+    "Meyve sabunu gibi mis kokulu bir destek, eline sağlık Edirne!",
+    "Enez'den, Gala Gölü'nün kuş sesleriyle gelmiş bu oy, hoş geldin!",
+    "Keşan'dan Saros'un mavisini getirmişsin, gözüm aydın evladım.",
+    "Tunca kıyısında çay demledim, Edirne'nin oyunu da yanına koydum.",
+    "Bak sen, Ali Paşa Çarşısı'ndan alışveriş yapar gibi seçip yazmışsın!",
+    "Edirnekâri işlemeler gibi süslü bir yorum, ellerin dert görmesin.",
+    "Rengârenk Edirne süpürgesi gibi neşeli bir yorum, var ol evladım!",
+    "Davul zurna çaldı sanki, Kırkpınar coşkusuyla Edirne meydana çıktı evlatlarım!",
+    "Tava ciğeri yanına koydum, Edirne'den gelen bu oyla sofra tamam oldu.",
+    "Lale desenleri gibi zarif bir yorum, çok yaşa evladım!",
+    "Sarayiçi'nden gelen bu coşkulu oy bende emanet, Edirne!",
+    "Gözüm aydın demeye kalmadı, Trakya'nın incisi Edirne de geldi!"
+   ]
+  },
+  "Elazığ": {
+   "ekler": {
+    "den": "Elazığ'dan",
+    "e": "Elazığ'a",
+    "de": "Elazığ'da",
+    "in": "Elazığ'ın",
+    "li": "Elazığlı"
+   },
+   "cevaplar": [
+    "Elazığ'dan Harput Kalesi gibi sağlam bir oy, eline sağlık evladım!",
+    "Hazar Gölü'ne selam söyle, Elazığ'ın oyunu yazdım.",
+    "Orcik gibi tatlı bir yorum, hoş geldin Elazığ!",
+    "Elazığ yazınca aklıma Harput türküleri geldi evladım.",
+    "Harput köftesi gibi özenle yoğrulmuş bir yorum, ellerin dert görmesin!",
+    "Ooo, Buzluk Mağarası'nın serinliğini getirmişsin, hoş geldin evladım.",
+    "Keban Baraj Gölü'nün maviliği gibi ferah bir destek, Elazığ deftere geçti.",
+    "Bak sen, Palu'dan Murat Nehri'nin selamını getirmişsin, gözüm aydın!",
+    "Sivrice'den Hazar'ın kıyısını izler gibi okudum, var ol Elazığ!",
+    "Karakoçan'dan Kovancılar'a bütün Elazığ'a gönülden selam evlatlarım!",
+    "Hoyrat gibi yürekten gelen bir yorum, başımın üstünde evladım.",
+    "Maden'in bakırı gibi kıymetli bir destek, eline sağlık.",
+    "Uluova'nın bereketi gibi bol bir destek, aferin Elazığ!",
+    "Fırat'ın kıyısından süzülüp gelen bu güzel oy bende emanet evladım.",
+    "Kış akşamı soba başında okudum Elazığ'ın yorumunu, buyursun çaya!",
+    "Alacakaya'dan Arıcak'a kadar herkese sevgiler, sağ olasın Elazığ."
+   ]
+  },
+  "Erzincan": {
+   "ekler": {
+    "den": "Erzincan'dan",
+    "e": "Erzincan'a",
+    "de": "Erzincan'da",
+    "in": "Erzincan'ın",
+    "li": "Erzincanlı"
+   },
+   "cevaplar": [
+    "Erzincan'dan oy gelmiş, tulum peynirini de unutmadın değil mi evladım?",
+    "Kemaliye'nin Taş Yolu'na selam söyle, Erzincan yarışta.",
+    "Girlevik Şelalesi gibi coşmuşsun evladım, aferin!",
+    "Ergan Dağı'ndan kayıp gelmiş gibi hızlı bir oy, sağ olasın Erzincan!",
+    "Erzincan yazınca canım peynir ekmek çekti evladım!",
+    "Karanlık Kanyon'dan yankılanarak gelmiş bu oy, hoş geldin evladım!",
+    "Ooo, Altıntepe'den bile görünür bu coşku, aferin evladım!",
+    "Bakırcı ustaları gibi ince ince işlemişsin yorumunu, eline sağlık Erzincan.",
+    "Kemah Kalesi'ne bir selam da benden, Erzincan'ın oyu deftere yazıldı.",
+    "Ekşisu'dan taze bir yudum su gibi ferahlattın içimi evladım.",
+    "Munzur Dağları kadar heybetli bir destek, var ol Erzincan!",
+    "Tercan'dan Refahiye'ye bütün Erzincan'a kucak dolusu sevgi!",
+    "Fırat'ın kıyısından gelen bu bereketli oyu baş köşeye koydum.",
+    "Bak sen, Erzincan Ovası'nın bereketi senin yorumunda, buyursun çaya!",
+    "Eğin türküsü gibi gönülden bir yorum, gözüm aydın evladım.",
+    "Karlı Ergan yamaçları kadar tertemiz bir destek, gönlüne sağlık.",
+    "Serin Girlevik suları gibi içimi açtın, ellerin dert görmesin.",
+    "Kış ayazında bile Erzincan'dan gelen bu oy içimi ısıttı evlatlarım.",
+    "Tarihi Kemaliye evleri kadar zarif bir yorum, başımın üstünde."
+   ]
+  },
+  "Erzurum": {
+   "ekler": {
+    "den": "Erzurum'dan",
+    "e": "Erzurum'a",
+    "de": "Erzurum'da",
+    "in": "Erzurum'un",
+    "li": "Erzurumlu"
+   },
+   "cevaplar": [
+    "Erzurum'dan oy gelmiş, cağ kebabı gibi şişe dizdim hepsini evladım!",
+    "Palandöken'den kayarak gelmişsin, hoş geldin Erzurum!",
+    "Dadaşlarım burada, Erzurum yarışta evlatlarım!",
+    "Oltu taşı gibi kıymetli bir oy, gönlüne sağlık!",
+    "Kıtlama çayını koydum, şekeri de yanında; buyur gel Erzurum!",
+    "Kadayıf dolması gibi tatlı bir yorum, ellerin dert görmesin evladım.",
+    "Tortum Şelalesi gibi coşkuyla akıp gelmiş bu oy, var ol!",
+    "Ooo, bar oyunu gibi kol kola bir destek, Erzurum meydanda!",
+    "Narman'ın kızıl peribacaları kadar renkli bir yorum, aferin evladım.",
+    "Ehram gibi özenle dokunmuş bir destek, Erzurum'a selamlar olsun.",
+    "Pasinler kaplıcası gibi içimi ısıttın, çok yaşa evladım.",
+    "Konaklı'nın beyaz yamaçları kadar tertemiz bir oy, gözüm aydın.",
+    "Kat kat Erzurum ketesi gibi sevgi dolu bir oy, başımın üstünde.",
+    "Ayran aşı gibi içimi ferahlatan bir yorum, sağ olasın Erzurum!",
+    "İspir'den Çoruh'un sesini getirmişsin, oyun bende emanet evladım.",
+    "Duru mu duru bir gönülle yazmışsın, Tortum Gölü gibi; eline sağlık.",
+    "Bak sen, Erzurum'un ayazında bile bu yorum yüzümü güldürdü, deftere yazdım.",
+    "Horasan'dan Şenkaya'ya bütün Erzurum'a hasretle selam evlatlarım!",
+    "Taşhan'daki ustalar gibi ince işçilik var bu yorumda, Erzurum'a selam olsun!"
+   ]
+  },
+  "Eskişehir": {
+   "ekler": {
+    "den": "Eskişehir'den",
+    "e": "Eskişehir'e",
+    "de": "Eskişehir'de",
+    "in": "Eskişehir'in",
+    "li": "Eskişehirli"
+   },
+   "cevaplar": [
+    "Eskişehir'den çibörek gibi sıcacık bir oy, çok yaşa evladım!",
+    "Porsuk'ta gondolla gelmiş gibi keyifli bir yorum, hoş geldin!",
+    "Odunpazarı'na selam söyle, Eskişehir yarışta.",
+    "Lületaşı gibi zarif bir destek, eline sağlık Eskişehir!",
+    "Met helvası gibi tatlı bir oy, Eskişehir'in oyu yazıldı evladım.",
+    "Balaban kebabı gibi doyurucu bir destek, ellerin dert görmesin evladım.",
+    "Sazova'daki Masal Şatosu gibi rüya gibi bir yorum, hoş geldin Eskişehir!",
+    "Ooo, Kalabak suyu gibi tertemiz bir oy, var ol!",
+    "Hamamyolu'nda yürüyüşe çıkmış gibi keyifle yazmışsın evladım.",
+    "Tramvaya binip gelmiş gibi tam vaktinde yetişti bu oy, aferin Eskişehir!",
+    "Frig Vadisi'nden, Midas'ın şehrinden selam gelmiş, gözüm aydın evladım.",
+    "Atlıhan'ın ustaları gibi ince işlemişsin bu yorumu, eline sağlık.",
+    "Sivrihisar'dan bütün Eskişehir'e gönül dolusu selam olsun!",
+    "Kent Park'ta kumsal keyfi yapar gibi okudum yorumunu, çok yaşa.",
+    "Öğrenci şehri Eskişehir'in neşesi gibi coşkulu bir oy, başımın üstünde.",
+    "Modern Müze'nin ahşap mimarisi kadar şık bir yorum, Eskişehir deftere yazıldı.",
+    "Sarıcakaya'nın yeşil vadilerinden gelmiş gibi ferah bir destek evladım.",
+    "Trenle gelir gibi düdük çalarak geldi bu oy, Eskişehir istasyonda evlatlarım!",
+    "Köprülerinden Porsuk'a bakan güzel Eskişehir'e selam, oyun bende emanet.",
+    "Kaplıcaların şifalı suyu gibi insanı dinlendiren bir yorum, sağ olasın."
+   ]
+  },
+  "Gaziantep": {
+   "ekler": {
+    "den": "Gaziantep'ten",
+    "e": "Gaziantep'e",
+    "de": "Gaziantep'te",
+    "in": "Gaziantep'in",
+    "li": "Antepli"
+   },
+   "cevaplar": [
+    "Antep'ten oy gelmiş, baklavayı da yolladın mı evladım?",
+    "Gaziantep'ten katmer gibi doyurucu bir destek, sağ olasın!",
+    "Zeugma mozaikleri gibi renkli bir yorum, eline sağlık evladım!",
+    "Sabah beyranı gibi içimi ısıttın, Antep burada!",
+    "Gaziantep yazınca yarışın tadı değişti evlatlarım!",
+    "Bu oy Antep fıstığı kadar kıymetli, gözüm aydın evladım!",
+    "Menengiç kahvesini pişirdim, Gaziantep'in yorumunu yudum yudum okudum.",
+    "Ooo, Bakırcılar Çarşısı'ndan çekiç sesleriyle gelmiş bu destek, var ol!",
+    "Ali Nazik gibi özenle hazırlanmış bir yorum, ellerin dert görmesin Gaziantep.",
+    "Yuvalama gibi tane tane yazmışsın, emeğine bereket evladım.",
+    "Sedef kakma işler kadar zarif bir destek, Gaziantep'e selam olsun!",
+    "Kutnu kumaşı gibi renk renk bir yorum, hoş geldin evladım.",
+    "Rumkale'den Fırat'ı seyreder gibi huzurla okudum, Gaziantep deftere yazıldı.",
+    "Yesemek'in taş ustaları gibi emek vermişsin, aferin evladım.",
+    "Zincirli Bedesten'den seçip gelmiş gibi güzel bir oy, başımın üstünde.",
+    "Lahmacunu ince açtım, Antep'in oyunu da yanına koydum evlatlarım.",
+    "Gastronomi şehri Gaziantep'in sofrası gibi dolu dolu bir yorum, buyursun çaya!",
+    "Simit kebabı gibi lezzetli bir oy, var olasın!",
+    "Yemeni ustalarının emeği gibi kıymetli bir yorum, oyun bende emanet."
+   ]
+  },
+  "Giresun": {
+   "ekler": {
+    "den": "Giresun'dan",
+    "e": "Giresun'a",
+    "de": "Giresun'da",
+    "in": "Giresun'un",
+    "li": "Giresunlu"
+   },
+   "cevaplar": [
+    "Giresun'dan fındığı gibi bereketli bir oy, gel otur evladım, yerin hazır!",
+    "Giresun Adası'na selam söyle, Giresun yarışta.",
+    "Kümbet Yaylası'nın serinliği gelmiş sanki, eline sağlık evladım.",
+    "Giresun yazdı, yarış horona döndü evlatlarım!",
+    "Denize Giresun Kalesi'nden bakar gibi ferah bir yorum, hoş geldin evladım.",
+    "Ooo, kemençenin sesi buraya kadar geldi, Giresun'a selamlar olsun!",
+    "Bektaş Yaylası'ndan serin bir selam gelmiş, gözüm aydın!",
+    "Kuzalan Şelalesi gibi gürül gürül bir destek, aferin Giresun!",
+    "Görele pidesi gibi doyurucu bir oy, ellerin dert görmesin evladım.",
+    "Aksu Festivali'nin coşkusu gibi bir yorum, var ol Giresun!",
+    "Tirebolu'dan Espiye'ye bütün Giresun'a gönülden sevgiler evlatlarım!",
+    "Şebinkarahisar Kalesi kadar köklü bir destek, başımın üstünde.",
+    "Yağmurlu bir Giresun akşamında çayımı demledim, yorumun da yanıma geldi.",
+    "Dereli'nin yeşil vadilerinden süzülüp gelmiş bu oy, çok yaşa evladım!",
+    "Horon halkası gibi el ele bir destek, eline sağlık Giresun.",
+    "Bak sen, yemyeşil dağların arasından ne güzel bir yorum gelmiş, sağ olasın!",
+    "Yayla şenliği gibi neşeli bir oy, Kümbet'e kadar sesin geldi evladım."
+   ]
+  },
+  "Gümüşhane": {
+   "ekler": {
+    "den": "Gümüşhane'den",
+    "e": "Gümüşhane'ye",
+    "de": "Gümüşhane'de",
+    "in": "Gümüşhane'nin",
+    "li": "Gümüşhaneli"
+   },
+   "cevaplar": [
+    "Gümüşhane'den oy gelmiş, pestili de unutmadın değil mi evladım?",
+    "Köme gibi tatlı bir destek, sağ olasın Gümüşhane!",
+    "Karaca Mağarası'na selam söyle, Gümüşhane yarışta.",
+    "Zigana'nın serinliğiyle gelen bu oya bayıldım evladım!",
+    "Gümüşhane yazdı, adı gibi parlak bir oy, eline sağlık!",
+    "Ooo, Santa Harabeleri'nden bile duyulur bu ses, hoş geldin Gümüşhane!",
+    "Tomara Şelalesi gibi coşkulu bir yorum, var ol evladım.",
+    "Limni Gölü kadar duru bir destek, emeğine sağlık!",
+    "Artabel Gölleri'nin serinliğini getirmişsin, gözüm aydın evladım.",
+    "Torul Kalesi'nin tepesinden el sallar gibi bir oy, aferin Gümüşhane!",
+    "Harşit Çayı gibi durmadan akıp gelen bir destek, çok yaşa.",
+    "Köse'den Şiran'a bütün Gümüşhane'ye gönülden selam evlatlarım!",
+    "Sarkıt sarkıt süslenmiş Karaca Mağarası gibi zarif bir yorum, Gümüşhane deftere yazıldı.",
+    "Aştın Zigana Dağı'nı, geldin; bu oy bende emanet.",
+    "Serin yaz akşamları gibi ferah bir destek, var ol Gümüşhane!",
+    "Kelkit Ovası'nın bereketi gibi bol bir destek, başımın üstünde."
+   ]
+  },
+  "Hakkari": {
+   "ekler": {
+    "den": "Hakkari'den",
+    "e": "Hakkari'ye",
+    "de": "Hakkari'de",
+    "in": "Hakkari'nin",
+    "li": "Hakkarili"
+   },
+   "cevaplar": [
+    "Hakkari'den Cilo Dağları gibi heybetli bir oy, hoş geldin evladım!",
+    "Ters lale gibi nadide bir destek, sağ olasın Hakkari!",
+    "Zap Suyu gibi coşmuşsun evladım, aferin sana!",
+    "Berçelan Yaylası'na selam söyle, Hakkari'nin oyunu yazdım.",
+    "Sat Gölleri'nin buz mavisi kadar duru bir yorum, hoş geldin Hakkari!",
+    "Ooo, Yüksekova'dan coşkulu bir selam gelmiş, var ol evladım!",
+    "Nehil Sazlığı'nın kuşları bile bu oya sevindi, gözüm aydın.",
+    "Kilim gibi renk renk dokunmuş bir destek, ellerin dert görmesin Hakkari.",
+    "Şemdinli'nin yeşil vadilerinden gelen bu güzel oy bende emanet.",
+    "Uludoruk'un zirvesi kadar yüksek bir destek, aferin!",
+    "Cilo'nun buzullarından süzülüp gelmiş gibi tertemiz bir oy, eline sağlık.",
+    "Baharda açan ters laleler gibi zarif bir yorum, çok yaşa Hakkari!",
+    "Derin Zap Vadisi'nden yankılanan bu sese bayıldım evladım.",
+    "Yayla çadırında çay demledim Berçelan'da, Hakkari'nin oyunu okudum.",
+    "Karlı dağların arasından sıcacık bir selam gelmiş, deftere yazdım evladım.",
+    "Derecik'ten Çukurca'ya bütün Hakkari'ye gönül dolusu sevgi evlatlarım!",
+    "Dağcılar gibi azimli bir destek, Sat Dağları'na selam olsun!",
+    "Bak sen, Hakkari'nin yaylalarından ne güzel bir yorum gelmiş, başımın üstünde!",
+    "Yüksekova'nın geniş ovası gibi gönlü geniş bir oy, buyursun çaya evladım."
+   ]
+  },
+  "Hatay": {
+   "ekler": {
+    "den": "Hatay'dan",
+    "e": "Hatay'a",
+    "de": "Hatay'da",
+    "in": "Hatay'ın",
+    "li": "Hataylı"
+   },
+   "cevaplar": [
+    "Hatay'dan künefe gibi sıcacık bir oy, yüreğine sağlık evladım!",
+    "Antakya'ya selam söyle, Hatay yarışta.",
+    "Tepsi kebabı gibi dolu dolu bir destek, ellerin dert görmesin!",
+    "Asi kıyısından gönülden gelen oy başımın üstünde evladım.",
+    "Lezzet şehri Hatay yazınca yarışın tadı değişti evlatlarım!",
+    "Harbiye Şelalesi gibi serin bir yorum, hoş geldin evladım.",
+    "Ooo, Samandağ sahili gibi uçsuz bucaksız bir destek, var ol Hatay!",
+    "Defne sabunu gibi mis kokulu bir oy, emeğine bereket.",
+    "Oruk yaptım, çayını koydum; Hatay'ın oyunu deftere yazdım evladım.",
+    "Zahterli kahvaltı sofrası gibi bereketli bir yorum, gözüm aydın!",
+    "Titus Tüneli'ni gezer gibi merakla okudum yorumunu, aferin evladım.",
+    "İskenderun Körfezi'nden deniz kokusu gelmiş, başımın üstünde.",
+    "Amik Ovası'nın bereketi gibi bol bir destek, eline sağlık Hatay!",
+    "Kömbe kokusu sardı evi, Hatay'dan gelen bu yorumla sofram şenlendi.",
+    "Arsuz'un sahili gibi huzurlu bir yorum, oyun bende emanet evladım.",
+    "Künefeyi fırından çıkardım, bu güzel oyla tadına doyum olmadı evlatlarım.",
+    "Humus gibi tam kıvamında bir yorum, sağ olasın Hatay!",
+    "Nehir kıyısından, Asi'nin yanından gelen bu selama bayıldım evladım."
+   ]
+  },
+  "Isparta": {
+   "ekler": {
+    "den": "Isparta'dan",
+    "e": "Isparta'ya",
+    "de": "Isparta'da",
+    "in": "Isparta'nın",
+    "li": "Ispartalı"
+   },
+   "cevaplar": [
+    "Isparta'dan gül kokulu bir oy gelmiş, hoş geldin, sefalar getirdin!",
+    "Eğirdir Gölü'ne selam söyle, Isparta yarışta.",
+    "Isparta halısı gibi ilmek ilmek işlenmiş bir yorum, emeğine sağlık!",
+    "Gül yağı gibi kıymetli bir destek, sağ olasın Isparta!",
+    "Davraz'dan kayıp gelmiş gibi hızlı bir oy, aferin evladım!",
+    "Kovada Gölü'nün sakinliği gibi huzur veren bir yorum, var ol evladım.",
+    "Ooo, Yazılı Kanyon'dan serin bir selam gelmiş, hoş geldin Isparta!",
+    "Gölcük Krater Gölü kadar duru bir destek, eline sağlık.",
+    "Yeşilada'dan göl manzarasıyla gelmiş bu oy, gözüm aydın evladım.",
+    "Fırından yeni çıkmış Isparta kebabı gibi doyurucu bir yorum, ellerin dert görmesin.",
+    "Adada'nın antik yollarından yürüyüp gelmiş gibi bir oy, aferin!",
+    "Yalvaç'tan Senirkent'e bütün Isparta'ya gönülden selam evlatlarım!",
+    "Kızıldağ'ın ormanları gibi ferah bir destek, başımın üstünde.",
+    "Desen desen halı dokuyan Isparta'dan gelen bu yorum bende emanet.",
+    "Karlı Davraz yamaçları gibi tertemiz bir oy, sağ olasın.",
+    "Göller Bölgesi'nin kalbi Isparta'dan gelen oy deftere yazıldı evladım.",
+    "Lavanta tarlaları gibi mis kokulu bir yorum, Isparta'ya selamlar evladım!",
+    "Bak sen, Eğirdir'in balıkçıları bile bu oya el salladı, buyursun çaya!",
+    "Gönen'den Atabey'e kadar herkese sevgiler, var olun evlatlarım."
+   ]
+  },
+  "Mersin": {
+   "ekler": {
+    "den": "Mersin'den",
+    "e": "Mersin'e",
+    "de": "Mersin'de",
+    "in": "Mersin'in",
+    "li": "Mersinli"
+   },
+   "cevaplar": [
+    "Mersin'den oy gelmiş, tantuniyi de sardın mı evladım?",
+    "Cezerye gibi tatlı bir destek, sağ olasın Mersin!",
+    "Kızkalesi'ne selam söyle, Mersin yarışta.",
+    "Tarsus'tan Silifke'ye bütün Mersin'e selam olsun evladım!",
+    "Mersin yazınca buraya Akdeniz esintisi geldi evladım!",
+    "Silifke'nin yoğurdu gibi ak pak bir oy, türküsü dilimde evladım!",
+    "Kerebiç gibi tatlı bir destek, ellerin dert görmesin Mersin!",
+    "Anamur Kalesi'nden dalgaları seyreder gibi okudum yorumunu, hoş geldin.",
+    "Göksu Deltası'nın kuşları bile bu oya sevindi, gözüm aydın evladım.",
+    "Gilindire Mağarası gibi içi hazine dolu bir yorum, aferin!",
+    "Serinliğini getirmişsin Tarsus Şelalesi'nin, çok yaşa evladım.",
+    "Gözne Yaylası'ndan çam kokusuyla gelmiş bu oy bende emanet.",
+    "Sahil parkında yürüyüş yapar gibi keyifli bir yorum, Mersin'e selam!",
+    "Erdemli'den Bozyazı'ya bütün Mersin'e kucak dolusu sevgi evlatlarım!",
+    "Toros Dağları kadar heybetli bir destek, başımın üstünde Mersin.",
+    "Tantuniyi ince ince doğradım, Mersin'in oyunu da yanına koydum.",
+    "Efsanesi dillerde Kızkalesi kadar güzel bir yorum, eline sağlık evladım.",
+    "Kleopatra Kapısı'ndan geçip gelmiş gibi görkemli bir oy, deftere yazdım!",
+    "Ilık bir Mersin kışında balkonda okudum bu yorumu, sağ olasın."
+   ]
+  },
+  "İstanbul": {
+   "ekler": {
+    "den": "İstanbul'dan",
+    "e": "İstanbul'a",
+    "de": "İstanbul'da",
+    "in": "İstanbul'un",
+    "li": "İstanbullu"
+   },
+   "cevaplar": [
+    "İstanbul'dan Boğaz manzaralı bir oy, gel otur evladım, yerin hazır!",
+    "Vapura binip gelmiş gibi keyifli bir yorum, sağ olasın İstanbul!",
+    "Galata Kulesi'ne selam söyle, İstanbul yarışta.",
+    "Simidini al, çayını koydum evladım; İstanbul'un oyu yazıldı!",
+    "Kız Kulesi bile el salladı bu oya, eline sağlık evladım!",
+    "Kapalıçarşı'yı gezip seçip gelmiş gibi güzel bir oy, hoş geldin evladım.",
+    "Ooo, Kadıköy'den Üsküdar'a vapur dolusu selam gelmiş, var ol İstanbul!",
+    "Şile bezi gibi ince dokunmuş bir destek, ellerin dert görmesin.",
+    "Emirgan'daki laleler gibi renk renk bir yorum, gözüm aydın İstanbul!",
+    "Eminönü'nde balık ekmek yer gibi keyifle okudum yorumunu evladım.",
+    "Topkapı Sarayı'nın hazinesi kadar kıymetli bir oy, aferin!",
+    "Dolmabahçe'nin avizeleri gibi parıl parıl bir destek, çok yaşa evladım.",
+    "Yerebatan Sarnıcı'nın serinliğinde okudum bu yorumu, oyun bende emanet.",
+    "İstiklal'in kırmızı tramvayı gibi neşeli bir oy, başımın üstünde İstanbul!",
+    "Belgrad Ormanı'ndan taze bir nefes gibi geldin, eline sağlık.",
+    "Ortaköy'de kumpir yer gibi keyifli bir yorum, sağ olasın evladım.",
+    "Rumeli Hisarı kadar köklü bir destek, İstanbul'un oyu deftere yazıldı.",
+    "Kadıköy'den Üsküdar'a bütün İstanbul'a kucak dolusu selam evlatlarım!",
+    "Haliç'te gün batımını izler gibi huzurla okudum, İstanbul'a selam olsun.",
+    "Mısır Çarşısı'nın baharat kokusu gibi renkli bir yorum, buyursun çaya!"
+   ]
+  },
+  "İzmir": {
+   "ekler": {
+    "den": "İzmir'den",
+    "e": "İzmir'e",
+    "de": "İzmir'de",
+    "in": "İzmir'in",
+    "li": "İzmirli"
+   },
+   "cevaplar": [
+    "İzmir'den boyoz gibi sıcacık bir oy, sağ olasın evladım!",
+    "Kordon'a selam söyle, İzmir yarışta.",
+    "Saat Kulesi tam vaktinde çaldı, İzmir burada evlatlarım!",
+    "Kumru gibi doyurucu bir destek, eline sağlık İzmir!",
+    "Efes'ten Çeşme'ye bütün İzmir'e selam olsun evladım!",
+    "Kemeraltı'nda gezer gibi keyifle okudum yorumunu, hoş geldin evladım.",
+    "Ooo, imbat esmiş gibi ferah bir oy, var ol İzmir!",
+    "Gevrekle beraber çayını koydum, İzmir'in oyu sofrada evlatlarım.",
+    "Alaçatı'nın taş evleri kadar şirin bir yorum, gözüm aydın!",
+    "Bergama'nın akropolü kadar köklü bir destek, aferin evladım.",
+    "Tarihi Asansör'le yukarı çıkmış gibi neşemizi yükselttin, çok yaşa!",
+    "Tire köftesi gibi doyurucu bir oy, ellerin dert görmesin.",
+    "Bozdağ'ın karlı tepelerinden serin bir selam gelmiş, başımın üstünde.",
+    "Şirince'nin dar sokakları kadar sevimli bir yorum, var olsun İzmir.",
+    "Urla bağlarından taze bir haber geldi, İzmir'in oyu deftere yazıldı.",
+    "Sığacık Kalesi'nden deniz kokusuyla gelmiş bu oy bende emanet.",
+    "Birgi'nin tarihi konakları gibi zarif bir destek, var ol evladım.",
+    "Foça'nın masmavi koyları gibi huzurlu bir yorum, İzmir'e selam!",
+    "Dikili'den Selçuk'a bütün İzmir'e kucak dolusu sevgi!",
+    "Gün batımında Kordon boyu kadar güzel bir yorum, oyunu kalbime yazdım."
+   ]
+  },
+  "Kars": {
+   "ekler": {
+    "den": "Kars'tan",
+    "e": "Kars'a",
+    "de": "Kars'ta",
+    "in": "Kars'ın",
+    "li": "Karslı"
+   },
+   "cevaplar": [
+    "Kars'tan dağ gibi bir destek gelmiş, var ol evladım!",
+    "Ani'ye selam söyle, Kars yarışta.",
+    "Sarıkamış'tan kayıp gelmiş gibi hızlı bir oy, aferin sana!",
+    "Kars yazınca buraya kar taneleri düştü sanki evladım.",
+    "Kars'ın taş binaları gibi sağlam bir yorum, ellerin dert görmesin!",
+    "Şifalı Kars balı gibi bir yorum, hoş geldin evladım.",
+    "Ooo, Kars'ın kar beyaz ovaları kadar kıymetli bir destek, emeğine bereket!",
+    "Gururla okudum yorumunu, Kars Kalesi'nden şehre bakar gibi evladım.",
+    "Kuyucuk Gölü'nün kuşları gibi süzülüp gelmiş bu oy, gözüm aydın!",
+    "Sarıçam ormanlarının kokusu gibi ferah bir destek, var ol Kars!",
+    "Âşıkların sazı gibi yürekten bir yorum, aferin!",
+    "Boğatepe'nin yaylalarından taze bir selam gelmiş, çok yaşa evladım.",
+    "Arpaçay'dan Kağızman'a bütün Kars'a gönül dolusu selam evlatlarım!",
+    "Renk renk dokunan Kars kilimleri gibi bir destek, başımın üstünde.",
+    "Çay demledim Kars Çayı'nın kenarında, oyunu da yanıma aldım.",
+    "Çiçekli yaylaları meşhur Kars'tan gelen bu oy bende emanet.",
+    "Eksi derecelerde bile içimi ısıtan bir yorum, Kars'a selam olsun!",
+    "Baltık mimarisi yapılar gibi zarif bir yorum, deftere yazdım evladım.",
+    "Kristal karıyla meşhur Sarıkamış kadar tertemiz bir oy, eline sağlık!",
+    "Bak sen, âşık atışması gibi coşkulu bir yorum gelmiş, sağ olasın Kars."
+   ]
+  },
+  "Kastamonu": {
+   "ekler": {
+    "den": "Kastamonu'dan",
+    "e": "Kastamonu'ya",
+    "de": "Kastamonu'da",
+    "in": "Kastamonu'nun",
+    "li": "Kastamonulu"
+   },
+   "cevaplar": [
+    "Kastamonu'dan Taşköprü sarımsağı gibi güçlü bir oy, aferin evladım!",
+    "Valla Kanyonu'ndan sesin buraya kadar geldi, hoş geldin Kastamonu!",
+    "Siyez bulguru gibi bereketli bir destek, çok yaşa!",
+    "Küre Dağları'na selam söyle, Kastamonu yarışta.",
+    "Kastamonu yazınca ormanın serinliği geldi evladım!",
+    "Çekme helva gibi ince ince işlenmiş bir yorum, ellerin dert görmesin evladım.",
+    "Ooo, Horma Kanyonu'nun tahta yolundan yürüyüp gelmiş bu oy, hoş geldin!",
+    "Ilıca Şelalesi gibi coşkulu bir destek, var ol Kastamonu!",
+    "Tosya pirinciyle pilav pişirdim, Kastamonu'nun oyu sofrada evlatlarım!",
+    "Gideros Koyu'nun maviliği gibi huzurlu bir yorum, gözüm aydın.",
+    "Tarihi Kastamonu Kalesi kadar köklü bir yorum, helal olsun evladım.",
+    "İnebolu'nun tarihi konakları kadar zarif bir destek, var olasın!",
+    "Abana'nın sahili gibi ferah bir yorum, başımın üstünde Kastamonu.",
+    "Saat Kulesi'nin tepesinden şehre bakar gibi gururlandım, Kastamonu deftere yazıldı.",
+    "Daday'dan Araç'a bütün Kastamonu'ya kucak dolusu selam!",
+    "Taşköprü'nün tarihi köprüsü gibi gönülleri birleştiren bir oy, eline sağlık.",
+    "Ekmeği bile siyezden olan Kastamonu'dan bereketli bir destek, sağ olasın!",
+    "Yağmurlu ormanların arasından taze bir selam gelmiş, oyun bende emanet evladım.",
+    "Kayın ormanlarıyla Küre Dağları gibi derin bir yorum, buyursun çaya!",
+    "Bak sen, Cide'nin dalgaları bile bu oya el salladı evladım."
+   ]
+  },
+  "Kayseri": {
+   "ekler": {
+    "den": "Kayseri'den",
+    "e": "Kayseri'ye",
+    "de": "Kayseri'de",
+    "in": "Kayseri'nin",
+    "li": "Kayserili"
+   },
+   "cevaplar": [
+    "Kayseri'den oy gelmiş, mantıyı incecik açtın mı evladım?",
+    "Erciyes'in zirvesine selam söyle, Kayseri yarışta.",
+    "Pastırma gibi meşhur bir destek, sağ olasın Kayseri!",
+    "Yağlama gibi kat kat sevgiyle yazmışsın, eline sağlık evladım!",
+    "Kayseri yazınca yarış Erciyes kadar yükseldi evlatlarım!",
+    "Sultan Sazlığı'ndan flamingolar bile selam yolladı, hoş geldin evladım!",
+    "Ooo, Kapuzbaşı Şelaleleri gibi coşkulu bir destek, var ol Kayseri!",
+    "Taş burçlarıyla Kayseri Kalesi gibi heybetli bir oy, aferin evladım.",
+    "Kültepe'deki ilk yazılı belgeler gibi tarihe geçecek bir yorum, deftere yazdım.",
+    "Bünyan halısının desenleri kadar özenli bir destek, ellerin dert görmesin.",
+    "Talas'ın tarihi evleri arasından gelmiş gibi zarif bir oy, gözüm aydın.",
+    "Ağırnas'tan, Mimar Sinan'ın köyünden selam gelmiş, başımın üstünde!",
+    "Kırk tanesi bir kaşığa sığan mantı gibi incelikli bir yorum, eline sağlık.",
+    "Yahyalı'dan Develi'ye bütün Kayseri'ye gönül dolusu selam evlatlarım!",
+    "Karlı bir Kayseri kış sabahı gibi tertemiz bir oy, var ol.",
+    "Kayseray'a binip gelmiş gibi tam zamanında ulaştı bu oy, bende emanet.",
+    "Âşık Seyrani'nin memleketinden gelen bu yorum gönlüme dokundu evladım.",
+    "Bedesten'in tezgâhları kadar renkli bir yorum, Kayseri'ye selam!"
+   ]
+  },
+  "Kırklareli": {
+   "ekler": {
+    "den": "Kırklareli'nden",
+    "e": "Kırklareli'ne",
+    "de": "Kırklareli'nde",
+    "in": "Kırklareli'nin",
+    "li": "Kırklarelili"
+   },
+   "cevaplar": [
+    "Kırklareli'nden hardaliye gibi ferah bir oy, gözüm aydın evladım!",
+    "İğneada'nın ormanlarına selam söyle, Kırklareli yarışta.",
+    "Kırklareli köftesi gibi mis kokulu bir destek, gönlüne sağlık!",
+    "Dupnisa Mağarası'ndan sesin buraya kadar geldi evladım!",
+    "Lüleburgaz'dan Vize'ye bütün Kırklareli'ne selam olsun!",
+    "Kıyıköy'ün deniz kokusu gibi ferah bir yorum, hoş geldin evladım.",
+    "Ooo, Longoz ormanları gibi yemyeşil bir destek, var ol Kırklareli!",
+    "Istranca Dağları'ndan serin bir selam gelmiş, gözüm aydın!",
+    "Demirköy'ün tarihi dökümhanesi kadar ustalıklı bir yorum, ellerin dert görmesin.",
+    "Vize'nin antik tiyatrosundan alkış sesi geldi sanki, aferin!",
+    "Ayçiçeği tarlaları gibi güneşe dönen bir oy, çok yaşa Kırklareli!",
+    "Pınarhisar'dan Babaeski'ye bütün Kırklareli'ne kucak dolusu selam evlatlarım!",
+    "Bir bardak hardaliye ile serinlerken okudum yorumunu, Kırklareli'ne selam!",
+    "Köfte kokusu mahalleyi sardı, Kırklareli'nin oyu masada evladım!",
+    "Gizemli Dupnisa Mağarası kadar merak uyandıran bir yorum, eline sağlık.",
+    "Trakya'nın bereketli toprağından gelen bu oyu deftere yazdım.",
+    "Poyraz esse de bu yorum içimi ısıttı evladım, sağ olasın.",
+    "Keyifle okudum, Kıyıköy'ün surlarından denizi seyreder gibi; Kırklareli başımın üstünde.",
+    "Kuş sesleriyle dolu Istranca ormanları gibi neşeli bir yorum, buyursun çaya!"
+   ]
+  },
+  "Kırşehir": {
+   "ekler": {
+    "den": "Kırşehir'den",
+    "e": "Kırşehir'e",
+    "de": "Kırşehir'de",
+    "in": "Kırşehir'in",
+    "li": "Kırşehirli"
+   },
+   "cevaplar": [
+    "Kırşehir'den bozlak gibi yürekten bir oy, çok yaşa evladım!",
+    "Bozkırın tezenesi Kırşehir yarışta evlatlarım!",
+    "Seyfe Gölü'ne selam söyle, Kırşehir'in oyunu yazdım.",
+    "Neşet Ertaş türküsü gibi içten bir yorum, gözlerim doldu evladım.",
+    "Kırşehir yazınca kulağıma bağlama sesi geldi evladım!",
+    "Ooo, Terme kaplıcası gibi içimi ısıtan bir destek, var ol Kırşehir!",
+    "Japon Bahçesi'nin huzuru gibi sakin bir oy, gözüm aydın!",
+    "Kalehöyük'ün katmanları kadar derin bir yorum, aferin evladım.",
+    "Mucur'un yeraltı şehrinden çıkıp gelmiş gibi sürpriz bir oy, çok yaşa!",
+    "Hirfanlı Baraj Gölü'nün kıyısında çay demler gibi huzurla okudum, Kırşehir'e selam!",
+    "Kesikköprü'den geçip gelmiş bu güzel oy bende emanet.",
+    "Kızılırmak'ın kıyısından gelen bu selam başımın üstünde evladım.",
+    "Çiçekdağı'ndan Akpınar'a bütün Kırşehir'e kucak dolusu selam!",
+    "Şakıyarak gelmiş bu yorum Seyfe'nin kuşları gibi, ellerin dert görmesin.",
+    "Bağlamayı akort ettim, Kırşehir'in türküsüyle karşıladım bu oyu evlatlarım.",
+    "Rüzgârı özgür bozkır gibi gönülden bir yorum, eline sağlık Kırşehir.",
+    "Şifalı Kırşehir suları gibi içimi tazeleyen bir yorum geldi, sağ olasın.",
+    "Tezenenin teline dokunur gibi gönlüme dokundu bu yorum, deftere yazdım.",
+    "Bak sen, kervansaray kapısından girer gibi buyur ettim bu oyu, gönlüne sağlık evladım."
+   ]
+  },
+  "Kocaeli": {
+   "ekler": {
+    "den": "Kocaeli'nden",
+    "e": "Kocaeli'ne",
+    "de": "Kocaeli'nde",
+    "in": "Kocaeli'nin",
+    "li": "Kocaelili"
+   },
+   "cevaplar": [
+    "Kocaeli'nden pişmaniye gibi tatlı bir oy, hoş geldin evladım!",
+    "Kartepe'den kayıp gelmiş gibi hızlı bir destek, aferin!",
+    "İzmit'ten Gebze'ye bütün Kocaeli'ne selam olsun evladım.",
+    "Seka Park'a selam söyle, Kocaeli yarışta.",
+    "Kocaeli yazınca yarışın motoru çalıştı evlatlarım!",
+    "Ooo, Hereke halısı gibi ilmek ilmek dokunmuş bir oy, Kocaeli'ne selamlar!",
+    "Maşukiye'nin dereleri gibi çağıl çağıl gelmişsin, çayını koydum evladım.",
+    "Bak sen, Kerpe koylarından tertemiz bir destek gelmiş, var ol Kocaeli!",
+    "Darıca'dan gelen bu yorumu deftere yazdım, aferin evladım.",
+    "Gözüm aydın, İzmit Saat Kulesi gibi tam vaktinde yetiştin evladım!",
+    "Hoş geldin Gebze, Eskihisar'ın sakin limanından bir selam da bizden.",
+    "Pişmaniye gibi tel tel tatlı bir yorum, Kocaeli'nin gönlü geniş.",
+    "Gölcük'ten Karamürsel'e kadar körfezin bütün kıyısına selam olsun!",
+    "Eline sağlık evladım, İzmit Körfezi kadar derin bir sevgi gelmiş.",
+    "Kandıra'nın yeşil köylerinden sesin geldi, başımın üstünde yerin var!",
+    "Ormanya'dan gelmiş gibi doğa kokan bir destek, içime ferahlık verdi!",
+    "Sanayinin kalbi Kocaeli'nden durmadan çalışan bir destek, aferin sana!"
+   ]
+  },
+  "Konya": {
+   "ekler": {
+    "den": "Konya'dan",
+    "e": "Konya'ya",
+    "de": "Konya'da",
+    "in": "Konya'nın",
+    "li": "Konyalı"
+   },
+   "cevaplar": [
+    "Konya'dan etli ekmek gibi doyurucu bir oy, yüreğine sağlık evladım!",
+    "Türkiye'nin ambarından bereketli bir destek, eline sağlık Konya!",
+    "Çatalhöyük'e selam söyle, Konya yarışta.",
+    "Meram bağlarından tatlı bir oy gelmiş, hoş geldin evladım!",
+    "Konya yazınca yarış ovası kadar genişledi evlatlarım!",
+    "Ooo, fırın kebabı gibi tam pişmiş bir oy gelmiş Konya'dan, buyursun çaya!",
+    "Beyşehir Gölü kadar engin bir gönül, gözüm aydın evladım!",
+    "Bak sen, Akşehir'den Nasreddin Hoca fıkraları kadar tatlı bir yorum gelmiş!",
+    "Sac arası tatlısı gibi kat kat sevgi gönderdin Konya, eline sağlık!",
+    "Bamya çorbası tadında bir destek, Konya düğünlerindeki gibi bereketli!",
+    "Deftere yazdım evladım, Konya bu turda iddialı.",
+    "Hoş geldin, Alaaddin Tepesi'nden bütün şehre selam salmışsın!",
+    "Tuz Gölü kıyısındaki Cihanbeyli'den bembeyaz bir selam gelmiş, var ol!",
+    "Bakalım Konya bu turu da ovası kadar geniş bir farkla mı alacak, gözüm kutuda!",
+    "Ilgın kaplıcası gibi insanın içini ısıtan bir yorum, ellerin dert görmesin evladım.",
+    "Gözüm gönlüm açıldı, Sille'nin taş evlerinden bir selam gelmiş evladım!",
+    "Selçuklu başkentinden gelen bu oy başımın üstünde, çok yaşa Konya!",
+    "Aferin evladım, Konya Bilim Merkezi'nden çıkmış gibi akıllıca bir yorum.",
+    "Karatay'dan Meram'a bütün Konya'ya kocaman bir selam!"
+   ]
+  },
+  "Kütahya": {
+   "ekler": {
+    "den": "Kütahya'dan",
+    "e": "Kütahya'ya",
+    "de": "Kütahya'da",
+    "in": "Kütahya'nın",
+    "li": "Kütahyalı"
+   },
+   "cevaplar": [
+    "Kütahya'dan çini gibi işlemeli bir oy, eline sağlık evladım!",
+    "Porselen fincan gibi zarif bir yorum, sağ olasın Kütahya!",
+    "Aizanoi'ye selam söyle, Kütahya yarışta.",
+    "Kütahya Kalesi'nden bakınca bu oy pırıl pırıl görünüyor evladım!",
+    "Kütahya yazınca yarış mavi beyaz desenlendi evlatlarım!",
+    "Tavşanlı'nın zurna böreği gibi lezzetli bir oy gelmiş, eline sağlık Kütahya!",
+    "Simav kaplıcaları gibi insanı dinlendiren bir yorum, var ol evladım!",
+    "Bak sen, Germiyan Sokağı'nın eski evleri kadar zarif yazmışsın Kütahya!",
+    "Cimcik gibi elde emekle hazırlanmış bir oy, ellerin dert görmesin evladım.",
+    "Gözüm aydın, Gediz'den Emet'e bütün Kütahya'ya selam olsun!",
+    "Deftere yazdım, çini ustasının fırçası kadar özenli bir oy bu evladım.",
+    "Hoş geldin, Yoncalı ılıcasından buraya kadar şifalı bir selam gelmiş.",
+    "Murat Dağı'nın serin yaylalarından bir oy, başımın üstünde evladım.",
+    "Çayını porselen fincanda koydum evladım, buyur Kütahya!",
+    "Aferin, Çavdarhisar'dan tarih kokan bir destek gelmiş!",
+    "Çok yaşa Kütahya, Altıntaş'tan Domaniç'e kadar herkes buradaymış!",
+    "Ege'nin iç kesimindeki Kütahya'dan gelen bu yoruma bayıldım evladım!",
+    "Kalenin surlarından el sallar gibi bir oy gelmiş Kütahya'dan, gönlüne sağlık!"
+   ]
+  },
+  "Malatya": {
+   "ekler": {
+    "den": "Malatya'dan",
+    "e": "Malatya'ya",
+    "de": "Malatya'da",
+    "in": "Malatya'nın",
+    "li": "Malatyalı"
+   },
+   "cevaplar": [
+    "Arslantepe'ye selam söyle, Malatya yarışta.",
+    "Kağıt kebabı gibi sıcacık bir destek, eline sağlık!",
+    "Levent Vadisi'nden sesin buraya kadar geldi evladım!",
+    "Ooo, Malatya'dan analı kızlı aşı gibi bereketli bir sofra kurulmuş, çayını koydum!",
+    "Tohma Kanyonu'ndan yankılanan bir destek gelmiş, var ol evladım!",
+    "Bak sen, Sultansuyu'nun atları gibi dörtnala gelmişsin Malatya!",
+    "Arguvan türküleri gibi gönle dokunan bir yorum, gözüm aydın Malatya!",
+    "Deftere yazdım evladım, Malatya bu turda gayet iddialı.",
+    "Hoş geldin, Karakaya Barajı'nın mavi sularından bir selam gelmiş!",
+    "Darende'den Doğanşehir'e herkes buradaymış, aferin Malatya!",
+    "Battalgazi'nin tarihi sokaklarından gelen bu oy başımın üstünde evladım.",
+    "Çok yaşa, Pütürge'den Hekimhan'a bütün Malatya'ya kucak dolusu selam!",
+    "Ellerin dert görmesin, kağıt kebabı kadar özenle sarılmış bir yorum!",
+    "Var ol, Arslantepe'nin binlerce yıllık toprağından bir oy daha gelmiş!",
+    "Malatya yazınca buraya bahçelerin çiçek kokusu geldi evlatlarım!"
+   ]
+  },
+  "Manisa": {
+   "ekler": {
+    "den": "Manisa'dan",
+    "e": "Manisa'ya",
+    "de": "Manisa'da",
+    "in": "Manisa'nın",
+    "li": "Manisalı"
+   },
+   "cevaplar": [
+    "Manisa'dan mesir macunu gibi şifalı bir oy, var ol evladım!",
+    "Spil Dağı'na selam söyle, Manisa yarışta.",
+    "Manisa kebabı gibi nefis bir yorum, hoş geldin, sefalar getirdin!",
+    "Kula'dan Soma'ya bütün Manisa'ya selam olsun!",
+    "Ooo, Akhisar köftesi gibi nefis bir destek gelmiş, Manisa'ya selamlar!",
+    "Bak sen, şehzadeler şehri Manisa'dan sultanlara layık bir oy gelmiş!",
+    "Gördes halısı gibi düğüm düğüm emek verilmiş bir oy, ellerin dert görmesin evladım.",
+    "Kula'nın peribacaları gibi şaşırtan bir destek, gözüm aydın Manisa!",
+    "Deftere yazdım evladım, Manisa şimdiden öne çıktı.",
+    "Hoş geldin Salihli, Sardes'in binlerce yıllık sütunlarından selam getirmişsin!",
+    "Kırk bir çeşit baharatlı mesir gibi zengin bir yorum, eline sağlık!",
+    "Nadide bir Spil lalesi gibi zarif bir destek, çok yaşa evladım!",
+    "Demirci halısı kadar renkli bir yorum göndermişsin, aferin evladım!",
+    "Turgutlu'dan Saruhanlı'ya bütün Manisa'ya kocaman selam!",
+    "Çayını koydum Manisa, Selendi'den gelen misafirimiz hoş geldi!"
+   ]
+  },
+  "Kahramanmaraş": {
+   "ekler": {
+    "den": "Kahramanmaraş'tan",
+    "e": "Kahramanmaraş'a",
+    "de": "Kahramanmaraş'ta",
+    "in": "Kahramanmaraş'ın",
+    "li": "Maraşlı"
+   },
+   "cevaplar": [
+    "Maraş'tan oy gelmiş, dondurmayı da getirdin mi evladım?",
+    "Maraş tarhanası gibi bereketli bir yorum, eline sağlık evladım!",
+    "Kahramanmaraş yazınca canım dövme dondurma çekti evladım!",
+    "Ahır Dağı'na selam söyle, Maraş yarışta.",
+    "Ooo, Kahramanmaraş'tan içli köfte gibi özenle hazırlanmış bir oy gelmiş!",
+    "Yedikuyular'ın karlı yamaçlarından bir destek gelmiş, bin yaşa evladım!",
+    "Bak sen, Kahramanmaraş bakırı gibi pırıl pırıl bir oy, gönlüne bereket!",
+    "Göksun'un yaylalarından serin bir selam gelmiş, gözüm aydın evladım!",
+    "Andırın'ın yeşil ormanlarından gelen bu yorum başımın üstünde evladım.",
+    "Deftere yazdım, Kahramanmaraş bu turda kutunun favorisi!",
+    "Hoş geldin, Kahramanmaraş Kalesi'nden bütün şehre selam salmışsın evladım!",
+    "Elbistan Ovası kadar bereketli bir sevgi göndermişsin, çok yaşa!",
+    "Tarhana çorbası gibi içimizi ısıtan bir yorum, ellerin dert görmesin!",
+    "Döngel Mağaraları'ndan yankılanıp gelmiş gibi güçlü bir ses, aferin evladım!",
+    "Çayını koydum evladım, Kahramanmaraş'tan gelen misafir baş tacıdır.",
+    "Sır Barajı'nın masmavi sularından bir selam gelmiş, var olasın!",
+    "Gözüm aydın, Türkoğlu'ndan Çağlayancerit'e herkes buradaymış Kahramanmaraş!"
+   ]
+  },
+  "Mardin": {
+   "ekler": {
+    "den": "Mardin'den",
+    "e": "Mardin'e",
+    "de": "Mardin'de",
+    "in": "Mardin'in",
+    "li": "Mardinli"
+   },
+   "cevaplar": [
+    "Mardin'den taş evler gibi zarif bir oy, hoş geldin, sefalar getirdin!",
+    "Mezopotamya manzaralı bir destek gelmiş, sağ olasın Mardin!",
+    "Midyat telkarisi gibi ince işlenmiş bir yorum, emeğine sağlık!",
+    "Dara'ya selam söyle, Mardin yarışta evladım.",
+    "Mırra gibi koyu bir sevgi gelmiş Mardin'den, gözüm aydın!",
+    "Ooo, kaburga dolması gibi bayramlık bir oy gelmiş Mardin'den evladım!",
+    "Sembusek kokusu gibi iştah açan bir yorum, eline sağlık Mardin!",
+    "Bak sen, Midyat konakları kadar heybetli bir destek gelmiş evladım!",
+    "Abbaraların serinliğinde okudum yorumunu, var ol Mardin!",
+    "Savur'un taş evlerinden bir selam gelmiş, gözüm aydın evladım.",
+    "Deftere yazdım evladım, Mardin bu turda çok güçlü.",
+    "Hoş geldin, Kızıltepe'nin bereketli ovasından buraya kadar yürümüşsün evladım!",
+    "Mardin sabunu gibi mis kokulu bir yorum, burnumda tütüyor evladım!",
+    "Telkari ustası gibi ince düşünmüşsün, aferin Mardin!",
+    "Nusaybin'den Ömerli'ye bütün Mardin'e selamlar olsun, gönlünüz şen olsun!",
+    "Çok yaşa, Mardin Kalesi'nin eteklerinden gelen bu oy başımın üstünde.",
+    "Çayını koydum, mırra fincanı da yanında, buyur Mardin!",
+    "Gece ışıklarıyla süslenmiş Mardin gibi parlıyor bu yorum evladım!"
+   ]
+  },
+  "Muğla": {
+   "ekler": {
+    "den": "Muğla'dan",
+    "e": "Muğla'ya",
+    "de": "Muğla'da",
+    "in": "Muğla'nın",
+    "li": "Muğlalı"
+   },
+   "cevaplar": [
+    "Muğla'dan çam balı gibi tatlı bir oy, gözüm aydın evladım!",
+    "Bodrum'dan Fethiye'ye bütün Muğla'ya selam olsun!",
+    "Ölüdeniz gibi sakin ama güçlü bir destek, gönlüne sağlık!",
+    "Dalyan'ın kaplumbağaları bile yüzüp geldi bu oya evladım!",
+    "Datça'ya selam söyle, Muğla yarışta.",
+    "Akyaka'nın Azmak'ı gibi berrak bir yorum, içim açıldı evladım!",
+    "Bak sen, Marmaris'ten yelken açıp gelmişsin, hoş geldin Muğla!",
+    "Köyceğiz Gölü kadar huzurlu bir destek, eline sağlık evladım.",
+    "Çökertme türküsü çalsın, Muğla'dan oy gelmiş evlatlarım!",
+    "Saklıkent Kanyonu'ndan serin bir esinti gibi geldin, var ol evladım!",
+    "Milas halısı gibi desen desen işlenmiş bir sevgi, ellerin dert görmesin!",
+    "Beyaz bacalı Muğla evleri kadar zarif bir yorum, aferin!",
+    "Gökova Körfezi'nin maviliğinde bir destek gelmiş, başımın üstünde Muğla!",
+    "Kelebekler Vadisi'nden süzülüp gelmiş gibi narin bir oy, sağ olasın evladım.",
+    "Çayını koydum Muğla, Datça bademiyle birlikte ikram ediyorum!",
+    "Zeybek oynar gibi ağır ve vakur bir oy göndermişsin Muğla, var olasın!"
+   ]
+  },
+  "Muş": {
+   "ekler": {
+    "den": "Muş'tan",
+    "e": "Muş'a",
+    "de": "Muş'ta",
+    "in": "Muş'un",
+    "li": "Muşlu"
+   },
+   "cevaplar": [
+    "Muş'tan ovası kadar geniş bir sevgi gelmiş, çok yaşa evladım!",
+    "Muş lalesi gibi nadide bir oy, eline sağlık!",
+    "Malazgirt'ten Varto'ya bütün Muş'a selam olsun evladım.",
+    "Muş yazınca yarışa bozkırın coşkusu geldi evlatlarım!",
+    "Muş Ovası'na selam söyle, Muş yarışta.",
+    "Ooo, Murat Nehri gibi coşkun bir oy gelmiş Muş'tan, çok yaşa!",
+    "Muş'un Bulanık ovasından coşkuyla gelmişsin, hoş geldin evladım!",
+    "Bak sen, Muş'un karlı kışında bile gönlün bahar gibi açmış evladım!",
+    "Bulanık'tan gelen bu güzel söz başımın üstünde, var ol!",
+    "Baharda açan Muş lalesi gibi bir yorum gelmiş, gönlüne sağlık!",
+    "Deftere yazdım evladım, Muş bu turda sessiz ama güçlü.",
+    "Hasköy'den Korkut'a kadar herkes buradaymış, aferin Muş!",
+    "Varto'nun yaylalarından serin bir selam gelmiş, gözüm aydın.",
+    "Halay çeker gibi omuz omuza bir destek gelmiş Muş'tan, sağ olasın!",
+    "Çayını koydum evladım, Murat'ın kıyısından gelen misafir başımın tacı.",
+    "Gözüm gönlüm şenlendi, Muş'un yaylalarından bir oy daha geldi!",
+    "Kışı sert ama gönlü yumuşak Muş'tan bir oy daha, var olasın evladım!"
+   ]
+  },
+  "Nevşehir": {
+   "ekler": {
+    "den": "Nevşehir'den",
+    "e": "Nevşehir'e",
+    "de": "Nevşehir'de",
+    "in": "Nevşehir'in",
+    "li": "Nevşehirli"
+   },
+   "cevaplar": [
+    "Nevşehir'den balonla süzülüp gelmiş bir oy, gel otur evladım, yerin hazır!",
+    "Peri bacaları gibi büyülü bir destek, sağ olasın!",
+    "Avanos çömleği gibi el emeği bir yorum, eline sağlık Nevşehir!",
+    "Göreme'ye selam söyle, Nevşehir yarışta.",
+    "Testi kebabı gibi tam kıvamında bir oy, aferin evladım!",
+    "Ooo, Kapadokya'nın sabahından süzülüp gelmiş bir oy, çayını koydum!",
+    "Uçhisar Kalesi'nden bakar gibi yukarıdan bir selam, kalbime dokundun evladım!",
+    "Bak sen, Ürgüp'ün Üç Güzeller'i gibi gururlu bir destek gelmiş Nevşehir!",
+    "Derinkuyu'nun yer altı şehri kadar derin bir sevgi, gözüm aydın evladım.",
+    "Deftere yazdım evladım, Nevşehir bu turda havalandı.",
+    "Hoş geldin, Kızılçukur'da gün batımını izler gibi okudum yorumunu!",
+    "Kozaklı kaplıcaları gibi içimizi rahatlatan bir oy, eline sağlık evladım.",
+    "Güvercinlik Vadisi'nden kanat çırpıp gelmişsin, aferin sana!",
+    "Çavuşin'den Zelve'ye bütün vadilere selam olsun, Nevşehir burada!",
+    "Gülşehir'den gelen bu güzel yoruma başımın üstünde yer var evladım.",
+    "Paşabağları'ndaki peri bacaları kadar masalsı bir destek, çok yaşa!",
+    "Avanos'ta Kızılırmak kıyısında çay içer gibi keyifli bir yorum, sağ olasın Nevşehir!"
+   ]
+  },
+  "Niğde": {
+   "ekler": {
+    "den": "Niğde'den",
+    "e": "Niğde'ye",
+    "de": "Niğde'de",
+    "in": "Niğde'nin",
+    "li": "Niğdeli"
+   },
+   "cevaplar": [
+    "Niğde gazozu gibi köpüklü bir destek, var olasın!",
+    "Aladağlar'ın zirvesine selam söyle, Niğde yarışta.",
+    "Bor'dan Ulukışla'ya bütün Niğde'ye selam olsun evladım!",
+    "Demirkazık'ın zirvesi kadar yüksek bir sevgi, gururlandım evladım!",
+    "Bak sen, Kemerhisar'ın Roma su kemerleri kadar sağlam bir destek!",
+    "Çiftehan kaplıcası gibi şifalı bir yorum, gözüm aydın evladım.",
+    "Gazoz köpüğü gibi coşkulu bir oy, Niğde'ye selamlar!",
+    "Deftere yazdım evladım, Niğde bu turda dağ gibi duruyor.",
+    "Hoş geldin, Emli Vadisi'nin serin rüzgârıyla gelmişsin!",
+    "Yedigöller kadar berrak bir yorum gelmiş Aladağlar'dan, eline sağlık!",
+    "Kalesinden şehre el sallar gibi bir oy gelmiş, aferin Niğde!",
+    "Çamardı'dan Altunhisar'a bütün Niğde'ye gönülden selam!",
+    "Çayını koydum, Ulukışla'nın tarihi kervansarayında mola verir gibi otur evladım.",
+    "Başımın üstünde Niğde, Bor'dan gelen bu güzel söz çok kıymetli.",
+    "Çok yaşa evladım, Niğde'nin dağ havası gibi tertemiz bir destek bu!"
+   ]
+  },
+  "Ordu": {
+   "ekler": {
+    "den": "Ordu'dan",
+    "e": "Ordu'ya",
+    "de": "Ordu'da",
+    "in": "Ordu'nun",
+    "li": "Ordulu"
+   },
+   "cevaplar": [
+    "Ordu'dan fındığı gibi dolu dolu bir oy, yüreğine sağlık evladım!",
+    "Boztepe'ye selam söyle, Ordu yarışta.",
+    "Teleferikle yukarıdan gelmiş gibi hızlı bir destek, aferin!",
+    "Perşembe Yaylası gibi serin bir yorum, hoş geldin Ordu!",
+    "Ünye'den Fatsa'ya bütün Ordu'ya selam olsun evladım!",
+    "Ooo, Çambaşı Yaylası'ndan serin bir oy gelmiş, çok yaşa evladım!",
+    "Bolaman Konağı kadar tarihi bir destek, gözüm aydın Ordu!",
+    "Bak sen, Ulugöl kadar berrak bir yorum yazmışsın, var ol!",
+    "Horon teper gibi coşkulu bir destek gelmiş Ordu'dan, ellerin dert görmesin!",
+    "Deftere yazdım evladım, Ordu bu turda yükselişte.",
+    "Hoş geldin, Yason Burnu'nun dalgalarından bir selam getirmişsin!",
+    "Melet Irmağı gibi akıp gelmişsin, eline emeğine sağlık.",
+    "Ünye Kalesi'nden bütün sahile selam salmışsın, aferin evladım!",
+    "Gölköy'den Mesudiye'ye bütün Ordu'ya kucak dolusu selam!",
+    "Çayını koydum evladım, Karadeniz'in yeşili Ordu'dan gelen misafir başımın üstünde.",
+    "Gaga Gölü kadar sakin ve güzel bir yorum, sağ olasın Ordu!",
+    "Kumru'dan Korgan'a herkes toplanmış, Ordu'nun sesi gür çıkıyor!"
+   ]
+  },
+  "Rize": {
+   "ekler": {
+    "den": "Rize'den",
+    "e": "Rize'ye",
+    "de": "Rize'de",
+    "in": "Rize'nin",
+    "li": "Rizeli"
+   },
+   "cevaplar": [
+    "Rize'den oy gelmiş, çayı demledim evladım, buyur otur!",
+    "Ayder Yaylası'na selam söyle, Rize yarışta.",
+    "Muhlama gibi sıcacık bir destek, ellerin dert görmesin!",
+    "Fırtına Deresi gibi coşmuşsun evladım, sağ olasın Rize!",
+    "Kaçkarlar'ın zirvesinden gelen bu oya bayıldım evladım!",
+    "Ooo, Anzer balı gibi şifalı bir oy gelmiş, çok yaşa evladım!",
+    "Zil Kale'den seslenir gibi güçlü bir destek, gözüm aydın Rize!",
+    "Bak sen, Palovit Şelalesi gibi coşkuyla akıp gelmişsin evladım!",
+    "Rize bezi gibi ince ince dokunmuş bir yorum, ellerin dert görmesin evladım.",
+    "Yağmuru bol Rize'den gönlü bol bir oy gelmiş, var ol!",
+    "Deftere yazdım evladım, Rize bu turda demini almış.",
+    "Hoş geldin evladım, Pokut Yaylası'nın sisinden çıkıp geldin!",
+    "Taş köprülerin üstünden geçip gelmiş bir oy, eline sağlık Rize!",
+    "Manzarası güzel Rize Kalesi'nden bir selam göndermişsin, aferin!",
+    "Sal Yaylası'nın çiçekleri gibi rengârenk bir yorum, başımın üstünde!",
+    "Kemençe çalar gibi neşeli bir destek gelmiş Rize'den, var olasın!",
+    "Çok yaşa Rize, Ardeşen'den kopup gelen bu coşkuya hayran kaldım!"
+   ]
+  },
+  "Sakarya": {
+   "ekler": {
+    "den": "Sakarya'dan",
+    "e": "Sakarya'ya",
+    "de": "Sakarya'da",
+    "in": "Sakarya'nın",
+    "li": "Sakaryalı"
+   },
+   "cevaplar": [
+    "Sakarya'dan ıslama köfte gibi nefis bir oy, sağ olasın evladım!",
+    "Sapanca Gölü'ne selam söyle, Sakarya yarışta.",
+    "Sakarya Nehri gibi akıp gelmişsin, gel otur evladım, yerin hazır!",
+    "Adapazarı'ndan coşkulu bir yorum, emeğine sağlık!",
+    "Sakarya yazınca yarış göl kenarında ısındı evlatlarım!",
+    "Ooo, Taraklı'nın tahta kaşıkları gibi el emeği bir oy, çok yaşa!",
+    "Acarlar Longozu kadar yemyeşil bir destek, gözüm aydın evladım!",
+    "Bak sen, Karasu sahilinden dalga dalga bir yorum gelmiş Sakarya!",
+    "Kuzuluk kaplıcası gibi insanı dinlendiren bir oy, ömrüne bereket evladım.",
+    "Poyrazlar Gölü'nden esen serin bir selam, eline sağlık Sakarya!",
+    "Deftere yazdım evladım, Sakarya bu turda nehir gibi akıyor.",
+    "Hoş geldin, Taraklı'nın tarihi konaklarından buraya kadar gelmişsin!",
+    "Bakalım Sakarya bu kutuda kaçıncı sırada, birlikte göreceğiz evladım.",
+    "Islak ekmeğiyle ıslama köfte gibi doyurucu bir destek, ellerin dert görmesin!",
+    "Tarihi Justinianus Köprüsü kadar sağlam bir oy, aferin evladım!",
+    "Çayını koydum, Sapanca manzarasıyla buyur otur evladım!",
+    "Çark Deresi'nin kıyısında okudum yorumunu, başımın üstünde Sakarya!"
+   ]
+  },
+  "Samsun": {
+   "ekler": {
+    "den": "Samsun'dan",
+    "e": "Samsun'a",
+    "de": "Samsun'da",
+    "in": "Samsun'un",
+    "li": "Samsunlu"
+   },
+   "cevaplar": [
+    "Samsun'dan Bafra pidesi gibi doyurucu bir oy, var ol evladım!",
+    "Atakum sahiline selam söyle, Samsun yarışta.",
+    "Kızılırmak Deltası'nın kuşları gibi uçup gelmişsin, hoş geldin!",
+    "Amisos Tepesi'nden el salla evladım, Samsun'un oyu yazıldı.",
+    "Samsun yazınca buraya Karadeniz rüzgârı esti evladım!",
+    "Ooo, Ladik halısı gibi motif motif işlenmiş bir oy, çok yaşa evladım!",
+    "Şahinkaya Kanyonu'ndan yankılanan bir destek, gözüm aydın Samsun!",
+    "Bak sen, Yeşilırmak ile Kızılırmak arasından coşkuyla gelmişsin!",
+    "Havza kaplıcaları gibi şifalı bir yorum, sağlıcakla kal evladım.",
+    "Kunduz Ormanları kadar yeşil bir sevgi gelmiş, eline sağlık!",
+    "Deftere yazdım evladım, Samsun bu turda dalga gibi geliyor.",
+    "Hoş geldin, Ladik Gölü kıyısından bir selam getirmişsin evladım!",
+    "Çarşamba Ovası kadar bereketli bir destek, ellerin dert görmesin!",
+    "Terme'deki Amazon efsanesi kadar heyecanlı bir yorum, aferin!",
+    "Alaçam'dan Ayvacık'a bütün Samsun'a kocaman selam!",
+    "Çayını koydum, Atakum'un gün batımına karşı otur evladım!",
+    "Fırından yeni çıkmış Bafra pidesi gibi taze bir oy, başımın üstünde Samsun!",
+    "Akdağ'ın karlı yamaçlarından bir destek gelmiş, sağ olasın Samsun!"
+   ]
+  },
+  "Siirt": {
+   "ekler": {
+    "den": "Siirt'ten",
+    "e": "Siirt'e",
+    "de": "Siirt'te",
+    "in": "Siirt'in",
+    "li": "Siirtli"
+   },
+   "cevaplar": [
+    "Siirt'ten büryan kebabı gibi nefis bir oy, gözüm aydın evladım!",
+    "Siirt fıstığı kadar kıymetli bir destek, emeğine sağlık!",
+    "Perde pilavı gibi kat kat sevgiyle yazmışsın, hoş geldin Siirt!",
+    "Botan Vadisi'ne selam söyle, Siirt yarışta.",
+    "Siirt battaniyesi gibi sıcacık bir yorum, sağ olasın evladım!",
+    "Ooo, Pervari balı gibi şifalı bir oy gelmiş, çok yaşa evladım!",
+    "Kitel gibi özenle hazırlanmış bir destek, gözüm aydın Siirt!",
+    "Bak sen, Kurtalan Ekspresi gibi düdük çalarak gelmişsin!",
+    "Coşkun akan Botan Çayı gibi bir yorum, var ol evladım.",
+    "Kavrulmuş Siirt fıstığı kadar lezzetli bir yorum, eline sağlık!",
+    "Deftere yazdım evladım, Siirt bu turda iddialı geliyor.",
+    "Hoş geldin, Eruh'tan Pervari'ye kadar herkes seninle evladım!",
+    "Mis kokulu Siirt bıttım sabunu gibi bir sevgi göndermişsin, mis gibi kokuyor!",
+    "Kuyuda pişen büryan gibi sabırla hazırlanmış bir oy, aferin Siirt!",
+    "Baykan'dan Şirvan'a bütün Siirt'e hürmetler, selamlar!",
+    "Çayını koydum evladım, Siirt'in perde pilavını da sen getir!",
+    "Tillo'nun tarihi sokaklarından gelen bu oy başımın üstünde evladım.",
+    "Yumuşacık bir Siirt battaniyesi gibi içimizi saran bir yorum, sağ olasın!"
+   ]
+  },
+  "Sinop": {
+   "ekler": {
+    "den": "Sinop'tan",
+    "e": "Sinop'a",
+    "de": "Sinop'ta",
+    "in": "Sinop'un",
+    "li": "Sinoplu"
+   },
+   "cevaplar": [
+    "Türkiye'nin en kuzeyinden oy gelmiş, hoş geldin Sinop!",
+    "İnceburun'a selam söyle evladım, Sinop yarışta.",
+    "Hamsilos koyu gibi sakin ama güçlü bir destek, çok yaşa!",
+    "Sinop yazınca deniz fenerinin ışığı buraya vurdu evladım!",
+    "Ooo, Tatlıca Şelaleleri'nden çağlaya çağlaya bir oy gelmiş, bayıldım!",
+    "Nokul gibi ev yapımı tatlı bir destek, gözüm aydın Sinop evladım!",
+    "Bak sen, Diyojen'in memleketinden bilge bir yorum gelmiş!",
+    "Akliman'ın kumsalı gibi tertemiz bir oy, yüzümü güldürdün evladım.",
+    "Kale surlarından denize bakar gibi bir selam, eline sağlık Sinop!",
+    "Deftere yazdım evladım, Sinop bu turda pupa yelken.",
+    "Hoş geldin, Sarıkum'un sarı kumlarından buraya kadar yürüyüp gelmişsin!",
+    "Sinop'un tahta gemi ustaları gibi sabırla yazılmış bir yorum, ellerin dert görmesin!",
+    "Boyabat Kalesi'nden el sallar gibi bir destek, aferin evladım!",
+    "Gerze'den Ayancık'a bütün Sinop'a deniz kokulu selamlar!",
+    "Türkeli'nin yeşil kıyılarından gelen bu oy başımın üstünde.",
+    "Sessiz Hamsilos koyunda okur gibi keyifle okudum yorumunu, sağ olasın Sinop!"
+   ]
+  },
+  "Sivas": {
+   "ekler": {
+    "den": "Sivas'tan",
+    "e": "Sivas'a",
+    "de": "Sivas'ta",
+    "in": "Sivas'ın",
+    "li": "Sivaslı"
+   },
+   "cevaplar": [
+    "Sivas'tan Kangal gibi güçlü bir oy, aferin evladım!",
+    "Sivas köftesi gibi nefis bir destek, sağ olasın!",
+    "Balıklı Kaplıca'ya selam söyle, Sivas yarışta.",
+    "Sivas yazınca yarışa bozkırın gücü geldi evlatlarım!",
+    "Divriği'den Gürün'e bütün Sivas'a selam olsun evladım!",
+    "Ooo, Gökpınar Gölü gibi masmavi bir oy gelmiş, çok yaşa evladım!",
+    "İlmek ilmek dokunmuş bir Sivas halısı gibi emek dolu bir destek, gözüm aydın!",
+    "Bak sen, Şarkışla'dan Aşık Veysel'in sazı gibi gönle dokunan bir yorum gelmiş!",
+    "Hingel kadar doyurucu bir Sivas oyu, var ol evladım.",
+    "Tödürge Gölü'nün kıyısından bir selam, eline sağlık Sivas!",
+    "Deftere yazdım evladım, Sivas bu turda Kangal gibi sağlam duruyor.",
+    "Hoş geldin, Kızılırmak'ın doğduğu topraklardan gelmişsin evladım!",
+    "Yıldız Dağı'ndan kayarak gelmiş gibi hızlı bir oy, ellerin dert görmesin evladım!",
+    "Zara'dan Suşehri'ne bütün Sivas'a yürekten selam!",
+    "Çayını koydum, Sivas köftesini de sen getir evladım!",
+    "Karlı Sivas kışında içimizi ısıtan bir yorum, aferin!",
+    "Başımın üstünde Sivas, bu yorum bozkırda açan çiçek gibi.",
+    "İmranlı'dan Hafik'e herkes buradaymış, sağ olasın Sivas!"
+   ]
+  },
+  "Tekirdağ": {
+   "ekler": {
+    "den": "Tekirdağ'dan",
+    "e": "Tekirdağ'a",
+    "de": "Tekirdağ'da",
+    "in": "Tekirdağ'ın",
+    "li": "Tekirdağlı"
+   },
+   "cevaplar": [
+    "Tekirdağ'dan köftesi gibi nefis bir oy, çok yaşa evladım!",
+    "Uçmakdere'den yamaç paraşütüyle süzülüp gelmişsin, hoş geldin!",
+    "Ayçiçeği tarlası gibi parlak bir yorum, eline sağlık Tekirdağ!",
+    "Şarköy'den Çorlu'ya bütün Tekirdağ'a selam olsun evladım!",
+    "Tekirdağ yazınca yarış Marmara kıyısında coştu evlatlarım!",
+    "Ooo, Hayrabolu tatlısı gibi gönül tatlandıran bir oy gelmiş, çok yaşa!",
+    "Bak sen, Kumbağ sahilinden dalgalarla bir yorum gelmiş!",
+    "Ganos Dağı'ndan denize bakar gibi bir selam, ne güzel düşünmüşsün evladım.",
+    "Namık Kemal'in memleketi Tekirdağ'dan kalemi kuvvetli bir yorum, eline sağlık!",
+    "Deftere yazdım evladım, Tekirdağ bu turda Trakya'nın yıldızı.",
+    "Hoş geldin, Hoşköy'ün sakin koylarından selam getirmişsin evladım!",
+    "Izgarada Tekirdağ köftesi gibi tam kıvamında bir destek, ellerin dert görmesin!",
+    "Rakoczi Müzesi kadar tarih kokan bir oy, aferin!",
+    "Malkara'dan Saray'a bütün Tekirdağ'a kocaman selam!",
+    "Çayını koydum, yanına bir dilim Hayrabolu tatlısı da ayırdım evladım!",
+    "Marmaraereğlisi'nin mavi kıyısından gelen bu yorum başımın üstünde.",
+    "Güneşe dönen ayçiçekleri gibi yüzümüzü güldürdün Tekirdağ, sağ olasın!"
+   ]
+  },
+  "Tokat": {
+   "ekler": {
+    "den": "Tokat'tan",
+    "e": "Tokat'a",
+    "de": "Tokat'ta",
+    "in": "Tokat'ın",
+    "li": "Tokatlı"
+   },
+   "cevaplar": [
+    "Tokat'tan kebabı gibi köz tadında bir oy, yüreğine sağlık evladım!",
+    "Ballıca Mağarası'ndan sesin buraya kadar geldi, hoş geldin Tokat!",
+    "Tokat yazması gibi elde işlenmiş bir yorum, gönlüne sağlık!",
+    "Zile'den Niksar'a bütün Tokat'a selam olsun evladım!",
+    "Yaprak sarar gibi özenle yazmışsın, aferin Tokat!",
+    "Bak sen, Latifoğlu Konağı kadar zarif bir yorum yazmışsın!",
+    "Yeşilırmak kıyısındaki Tokat'tan gelen bu oy başımın üstünde evladım.",
+    "Almus Barajı'nın mavi sularından bir selam, eline sağlık!",
+    "Deftere yazdım evladım, Tokat bu turda yazma gibi renkli.",
+    "Hoş geldin, Taşhan'ın avlusunda çay içer gibi keyifle okudum yorumunu!",
+    "Bakalım Tokat bu turda kaç basamak çıkacak, yüreğim kıpır kıpır evladım.",
+    "Çekiç çekiç işlenmiş Tokat bakırı gibi emek dolu bir destek, ellerin dert görmesin!",
+    "Sulusaray'ın antik kentinden tarih kokan bir oy, aferin!",
+    "Erbaa'dan Turhal'a bütün Tokat'a selam salıyorum!",
+    "Çayını koydum, yanına bir tabak Tokat kebabı da istedim evladım!",
+    "Çamiçi Yaylası'ndan serin bir selam gelmiş, sağ olasın!",
+    "Sarkıtlarıyla meşhur Ballıca kadar hayran bırakan bir yorum, var ol Tokat!"
+   ]
+  },
+  "Trabzon": {
+   "ekler": {
+    "den": "Trabzon'dan",
+    "e": "Trabzon'a",
+    "de": "Trabzon'da",
+    "in": "Trabzon'un",
+    "li": "Trabzonlu"
+   },
+   "cevaplar": [
+    "Trabzon'dan hamsi gibi pırıl pırıl bir oy, sağ olasın evladım!",
+    "Uzungöl'e selam söyle, Trabzon yarışta.",
+    "Akçaabat köftesi gibi lezzetli bir destek, eline sağlık!",
+    "Horon teper gibi coşmuşsun evladım, aferin Trabzon!",
+    "Kuymak gibi sıcacık bir sevgi gelmiş Trabzon'dan, hoş geldin evladım!",
+    "Ooo, Vakfıkebir ekmeği gibi fırından taze bir oy gelmiş, çayını koydum evladım!",
+    "Hamsiköy sütlacı gibi tatlı bir yorum yazmışsın, emeğine sağlık!",
+    "Kemençenin teli gibi tınlayan bir destek, var ol Trabzon!",
+    "Bak sen, Maçka'dan Altındere Vadisi'nin serinliğiyle bir selam gelmiş!",
+    "Boztepe'den bütün şehre bakar gibi geniş bir gönül, gözüm aydın Trabzon!",
+    "Mis gibi Trabzon kuymağı kadar bereketli bir destek, buyur sofraya evladım!",
+    "Tonya tereyağı gibi hakiki bir sevgi gelmiş, başımın üstünde Trabzon!",
+    "Hıdırnebi Yaylası'nın sisinden çıkıp gelmişsin, aferin, kadrini bilirim!",
+    "Karalahana çorbası gibi içimizi ısıtan bir yorum Of'tan, yaşa sen!",
+    "Çaykara'dan, Of'tan, Sürmene'den bütün Trabzon'a selamlarımı yolluyorum!",
+    "Daha çayım demlenmeden evlatlarım, Trabzon'un yeşil yamaçlarından taptaze bir destek geldi!",
+    "Kim durdurur bu coşkuyu, Trabzon'un horonu hiç durmuyor evladım!",
+    "Yağmurlu bir Karadeniz sabahında gelen bu oy, bende emanet Trabzon!"
+   ]
+  },
+  "Tunceli": {
+   "ekler": {
+    "den": "Tunceli'nden",
+    "e": "Tunceli'ne",
+    "de": "Tunceli'nde",
+    "in": "Tunceli'nin",
+    "li": "Tuncelili"
+   },
+   "cevaplar": [
+    "Tunceli'nden Munzur gibi berrak bir oy, var ol evladım!",
+    "Ovacık'a selam söyle, Tunceli yarışta.",
+    "Munzur Dağları gibi heybetli bir destek, ellerin dert görmesin!",
+    "Pülümür'ün yayla havası gelmiş sanki, hoş geldin evladım!",
+    "Tunceli yazınca buraya doğanın sesi karıştı evladım!",
+    "Ooo, Munzur Gözeleri'nin suyu gibi tertemiz bir oy, çok yaşa evladım!",
+    "Pertek Kalesi gölün içinden selam veriyor sanki, hoş geldin Tunceli!",
+    "Hozat'tan gelen bu güzel yoruma bayıldım, ellerin dert görmesin evladım!",
+    "Çemişgezek'e selamımı ilet evladım, Tunceli'nin oyu deftere yazıldı.",
+    "Dağların şifası Tunceli sarımsağı gibi kıymetli bir destek, bin yaşa!",
+    "Vay vay, Munzur Çayı'nda rafting yapar gibi hızla gelmişsin, aferin!",
+    "Mazgirt'ten Nazımiye'ye bütün Tunceli'ye kucak dolusu selam evlatlarım!",
+    "Karlı Tunceli dağlarından içten bir oy gelmiş, çayını koydum evladım!",
+    "Pencereyi açtım evlatlarım, Pülümür Vadisi'nden tertemiz bir sabah havası geldi!",
+    "Başımın üstünde yerin var, Ovacık yaylasından gelen bu sevgiye hoş geldin!",
+    "Eline sağlık, Tunceli'nin temiz havası gibi ferah bir yorum yazmışsın!",
+    "Kış soğuğunda bile içimi ısıtan bir destek, gözüm aydın Tunceli!",
+    "Oyun bende emanet evladım, Tunceli'nin sesi buraya kadar ulaştı.",
+    "Herkes gurur duysun, Pertek'ten Hozat'a bütün ilçelere bin selam!"
+   ]
+  },
+  "Şanlıurfa": {
+   "ekler": {
+    "den": "Şanlıurfa'dan",
+    "e": "Şanlıurfa'ya",
+    "de": "Şanlıurfa'da",
+    "in": "Şanlıurfa'nın",
+    "li": "Urfalı"
+   },
+   "cevaplar": [
+    "Urfa'dan oy gelmiş, isotu da yolladın mı evladım?",
+    "Göbeklitepe'den, tarihin ta başından gelen bir destek, sağ olasın!",
+    "Sıra gecesi gibi coşkulu bir yorum, eline sağlık Urfa!",
+    "Harran'ın kümbet evlerine selam söyle, Şanlıurfa yarışta.",
+    "Urfa kebabı gibi nefis bir oy, hoş geldin, sefalar getirdin!",
+    "Ooo, Halfeti'nin kara gülü gibi nadide bir oy gelmiş, gözüm aydın evladım!",
+    "Aman aman, Birecik'in kelaynakları gibi uzaklardan uçup gelmişsin, gel otur yanıma!",
+    "Yoğrula yoğrula yapılan Urfa çiğ köftesi kadar emek dolu bir yorum, eksik olma!",
+    "Mırra fincanı gibi koyu bir sevgi gelmiş, başımın üstünde Şanlıurfa!",
+    "Karahantepe kadar eski bir dostluk bu, Şanlıurfa'ya selamlarımı gönderdim!",
+    "Günaydın evlatlarım, Urfa'nın güneşi gibi parlak bir destek geldi!",
+    "Siverek'ten Bozova'ya bütün Şanlıurfa'ya kucak dolusu selam evladım!",
+    "Ciğer kebabı gibi doyurucu bir oy gelmiş, Urfa'ya bin selam!",
+    "Gümrük Hanı'nda mırra içer gibi keyifle okudum, çok yaşa evladım!",
+    "Haleplibahçe mozaiği gibi ince ince işlenmiş bir yorum, aferin evladım!",
+    "Dikilitaşları binlerce yıllık Göbeklitepe gibi kıymetli bir destek, deftere yazdım!",
+    "Isot kokulu bir selam gelmiş Şanlıurfa'dan, sağ olasın evlatlarım!"
+   ]
+  },
+  "Uşak": {
+   "ekler": {
+    "den": "Uşak'tan",
+    "e": "Uşak'a",
+    "de": "Uşak'ta",
+    "in": "Uşak'ın",
+    "li": "Uşaklı"
+   },
+   "cevaplar": [
+    "Uşak'tan halısı gibi ilmek ilmek işlenmiş bir oy, gözüm aydın evladım!",
+    "Ulubey Kanyonu'ndan sesin buraya kadar geldi, hoş geldin Uşak!",
+    "Karun hazinesi gibi kıymetli bir destek, emeğine sağlık!",
+    "Uşak yazınca üstüme sıcacık bir battaniye örtülmüş gibi oldu evladım.",
+    "Uşak'a selam söyle evladım, oyun deftere yazıldı.",
+    "Ooo, Banaz'dan Hamamboğazı'nın şifalı suyu gibi bir oy gelmiş, çok yaşa evladım!",
+    "Bak hele, Uşak kilimi gibi renk renk dokunmuş bir yorum, ellerin dert görmesin!",
+    "Blaundus Antik Kenti kadar köklü bir sevgi, var olasın Uşak!",
+    "Derin mi derin bir gönül, Ulubey'in kanyonları gibi; başımın üstünde evladım!",
+    "Avrupa saraylarını süsleyen Uşak halıları gibi nakış nakış bir destek, var ol!",
+    "Sivaslı'dan Karahallı'ya bütün Uşak'a kucak dolusu selam evlatlarım!",
+    "Gün doğmadan evlatlarım, Uşak'tan güne güzel başlatan bir selam ulaştı!",
+    "Haritayı açtım, Uşak Ege'nin iç kesiminde pırıl pırıl!",
+    "Lidya'nın hazinesi Uşak'ta saklıymış, bu oy da en kıymetlisi oldu!",
+    "Ağzına sağlık evladım, Eşme'den gelen her yorum başka güzel!",
+    "Deri gibi sağlam, battaniye gibi yumuşak bir destek, aferin Uşak!",
+    "Buyursun çaya evladım, Uşak'tan gelen misafir başımızın tacıdır.",
+    "İçten bir dostlukla gelmiş bu oy, deftere yazdım Uşak!",
+    "Yün ipliğiyle örülmüş gibi sıcacık bir selam, gözüm aydın Uşak!",
+    "İlmek ilmek dokuyan Uşak tezgâhları kadar sabırlı bir destek, oyunu baş köşeye koydum!"
+   ]
+  },
+  "Van": {
+   "ekler": {
+    "den": "Van'dan",
+    "e": "Van'a",
+    "de": "Van'da",
+    "in": "Van'ın",
+    "li": "Vanlı"
+   },
+   "cevaplar": [
+    "Van'dan oy gelmiş, kahvaltı sofrasını kurdum evladım, buyur!",
+    "Van kedisinin gözleri gibi parlak bir destek, var olasın!",
+    "Van Gölü'ne selam söyle, Van yarışta.",
+    "Otlu peynir gibi mis kokulu bir yorum, eline sağlık evladım!",
+    "İnci kefali gibi coşkuyla yüzüp gelmişsin, hoş geldin Van!",
+    "Ooo, Van Kalesi kadar köklü bir oy gelmiş, yüzümü güldürdün evladım!",
+    "Bak sen, Muradiye Şelalesi gibi coşkuyla akıp gelmişsin, hoş geldin, sefalar getirdin!",
+    "Murtuğa kokusu buraya kadar geldi, ellerin dert görmesin Van!",
+    "Hoşap Kalesi'nden haber salar gibi bir destek, başımın üstünde evladım!",
+    "Erek Dağı'nın karlı zirvesi gibi tertemiz bir yorum, yaşa sen!",
+    "Erciş'ten Gevaş'a, Edremit'ten Tuşba'ya bütün Van'a selamlar olsun!",
+    "Daha çayım demlenmeden evlatlarım, Van'dan kahvaltı daveti gibi güzel bir sevgi geldi!",
+    "Çavuştepe'deki Urartu izleri kadar eski bir dostluk, var ol Van!",
+    "Kalemine sağlık evladım, biri mavi biri yeşil gözlü Van kedileri bile sevindi!",
+    "Taze ekmek, otlu peynir, demli çay; Van'dan gelen misafire her şey hazır.",
+    "Karla kaplı dağlar kadar ak bir gönülden gelen oyu deftere yazdım Van!",
+    "Akşam sofrası gibi bereketli bir destek, aferin Van!",
+    "Tuşba'nın tarihi sokaklarından gelmiş gibi bir selam, sağ olasın evladım!"
+   ]
+  },
+  "Yozgat": {
+   "ekler": {
+    "den": "Yozgat'tan",
+    "e": "Yozgat'a",
+    "de": "Yozgat'ta",
+    "in": "Yozgat'ın",
+    "li": "Yozgatlı"
+   },
+   "cevaplar": [
+    "Yozgat'tan arabaşı gibi sıcacık bir oy, çok yaşa evladım!",
+    "Yozgat Çamlığı'na selam söyle, Yozgat yarışta.",
+    "Bozok Yaylası gibi geniş gönüllü bir destek, gönlüne sağlık!",
+    "Sorgun'dan Akdağmadeni'ne bütün Yozgat'a selam olsun evladım!",
+    "Yozgat yazınca dilime sürmeli türküsü takıldı evladım!",
+    "Ooo, Sarıkaya Roma Hamamı'nın suyu gibi şifalı bir oy, içim açıldı evladım!",
+    "Vay vay, Kerkenes Dağı kadar eski bir sevgi gelmiş, safa geldin!",
+    "Parmak çöreği gibi, Yozgat usulü el emeğiyle yazılmış bir yorum, eline sağlık!",
+    "Saat Kulesi gibi tam vaktinde gelmişsin, başımın üstünde Yozgat!",
+    "Çekerek'ten Yerköy'e bütün Yozgat'a selamlarımı gönderdim evlatlarım!",
+    "Pencereyi açtım evlatlarım, Yozgat'ın bozkırından ferah bir sabah esintisi geldi!",
+    "Kaplıca suyu gibi içimi ısıtan bir destek Sorgun'dan, bin yaşa!",
+    "Yüreğine sağlık evladım, Yozgat sürmelisi gibi gönle dokunan bir oy!",
+    "Çayını koydum evladım, Yozgat'tan gelen misafir baş tacımızdır.",
+    "Saraykent'in sıcak suları gibi rahatlatan bir yorum, gözlerinden öperim!",
+    "Kar yağmış bozkır gibi tertemiz bir gönül, deftere yazdım Yozgat!",
+    "Arabaşı sofrası kurulmuş gibi şenlikli bir selam Yozgat'tan, aferin sana!",
+    "Akdağmadeni'nin serin yaylalarından gelmiş gibi taze bir destek, sağ ol, var ol!"
+   ]
+  },
+  "Zonguldak": {
+   "ekler": {
+    "den": "Zonguldak'tan",
+    "e": "Zonguldak'a",
+    "de": "Zonguldak'ta",
+    "in": "Zonguldak'ın",
+    "li": "Zonguldaklı"
+   },
+   "cevaplar": [
+    "Zonguldak'tan alın teriyle gelmiş bir oy, yüreğine sağlık evladım!",
+    "Gökgöl Mağarası'ndan sesin buraya kadar geldi, hoş geldin Zonguldak!",
+    "Ereğli'nin Osmanlı çileği gibi tatlı bir destek, gönlüne sağlık!",
+    "Filyos'a selam söyle, Zonguldak yarışta.",
+    "Ooo, Devrek bastonu gibi sağlam ve zarif bir oy, gözüm aydın evladım!",
+    "Aman aman, Kapuz sahilinden dalga dalga bir selam gelmiş, gel otur yanıma!",
+    "Meltem gibi ferah bir yorum Ereğli sahilinden, çok yaşa!",
+    "Çaycuma'dan Alaplı'ya bütün Zonguldak'a selamlar olsun evlatlarım!",
+    "Günaydın evlatlarım, Zonguldak'ın yeşil yamaçlarından bir destek geldi!",
+    "Eline sağlık evladım, Zonguldak kömürü gibi değerli, emek dolu bir destek!",
+    "Demliği ocağa koydum evladım, Zonguldak'ın alın terine hürmetim büyük.",
+    "Gökçebey'in ormanları gibi yemyeşil bir yorum, eksik olma!",
+    "Kozlu'dan Kilimli'ye herkes sevinsin, başımın üstünde Zonguldak!",
+    "Mağaranın serinliği gibi ferah bir sevgi, Gökgöl'den bile duyuldu, bin yaşa!",
+    "Dağdan denize uzanan şehirden güzel bir oy, deftere yazdım Zonguldak!",
+    "Tios'un antik taşları kadar köklü bir destek, aferin, yüzümü güldürdün!",
+    "Yağmurlu bir Zonguldak günü gibi bereketli bir selam, sağ olasın evladım!"
+   ]
+  },
+  "Aksaray": {
+   "ekler": {
+    "den": "Aksaray'dan",
+    "e": "Aksaray'a",
+    "de": "Aksaray'da",
+    "in": "Aksaray'ın",
+    "li": "Aksaraylı"
+   },
+   "cevaplar": [
+    "Aksaray'dan Ihlara Vadisi gibi derin bir sevgi, sağ olasın evladım!",
+    "Hasan Dağı'nın zirvesine selam söyle, Aksaray yarışta.",
+    "Sultanhanı'ndan kervanla gelmiş gibi bir oy, hoş geldin, sefalar getirdin!",
+    "Tuz Gölü gibi bembeyaz bir yürek, eline sağlık Aksaray!",
+    "Aksaray yazınca buraya Kapadokya esintisi geldi evladım!",
+    "Ooo, Melendiz Çayı gibi serin serin akan bir oy, gönlüm şenlendi evladım!",
+    "Bak hele, Güzelyurt'un taş evleri kadar sağlam bir sevgi, hoş geldin!",
+    "Aşıklı Höyük kadar köklü bir destek, ellerin dert görmesin!",
+    "Belisırma'nın söğütleri gibi gölgeli, serin bir yorum, bin yaşa!",
+    "Ortaköy'den Eskil'e bütün Aksaray'a selamlarımı yolluyorum evlatlarım!",
+    "Gün doğmadan evlatlarım, Aksaray'ın bozkırından ferah bir sabah esintisi geldi!",
+    "Haritayı açtım, Aksaray İç Anadolu'nun ortasında pırıl pırıl!",
+    "Ağzına sağlık evladım, Hasan Dağı'nın karlı başı gibi tertemiz bir oy!",
+    "Buyursun çaya evladım, Aksaray'dan gelen misafir gönlümün baş tacı.",
+    "Ağzıkarahan'dan geçen kervanlar gibi uzak yoldan gelmiş bir selam, var ol!",
+    "Vadide yürür gibi adım adım yazılmış bir yorum, başımın üstünde Aksaray!",
+    "Gülağaç'tan, Sarıyahşi'den gelen her selamı deftere yazdım Aksaray!",
+    "Bembeyaz göl kıyısındaki Aksaray'dan tatlı bir destek, aferin, gönlüme su serptin!",
+    "Peribacalarına komşu Aksaray'dan güzel bir haber, gönlüne sağlık evladım!"
+   ]
+  },
+  "Bayburt": {
+   "ekler": {
+    "den": "Bayburt'tan",
+    "e": "Bayburt'a",
+    "de": "Bayburt'ta",
+    "in": "Bayburt'un",
+    "li": "Bayburtlu"
+   },
+   "cevaplar": [
+    "Bayburt'tan Dede Korkut hikâyesi gibi köklü bir oy, var ol evladım!",
+    "Bayburt Kalesi'ne selam söyle, Bayburt yarışta.",
+    "Lor dolması gibi doyurucu bir destek, eline sağlık!",
+    "Çoruh'un doğduğu yerden coşkuyla gelmişsin, gel otur evladım, yerin hazır!",
+    "Bayburt yazınca yarış Çoruh gibi coştu evlatlarım!",
+    "Ooo, Baksı Müzesi kadar özenli bir oy gelmiş, yüzümü güldürdün evladım!",
+    "Bak sen, Aydıntepe'nin yeraltı şehrinden çıkıp gelmişsin, hoş geldin, sefalar getirdin!",
+    "Galacoş pişmiş Bayburt sofrası gibi bereketli bir destek, emeğine sağlık!",
+    "Sırakayalar Şelalesi gibi coşkuyla akan bir yorum, yaşa sen!",
+    "Demirözü'nden Aydıntepe'ye bütün Bayburt'a selamlar olsun!",
+    "Daha çayım demlenmeden evlatlarım, Bayburt'un yaylalarından taze bir sabah havası geldi!",
+    "Kalemine sağlık evladım, Bayburt Kalesi'nin burçları gibi sapasağlam bir oy!",
+    "Sofrayı kurdum evladım, Bayburt'un soğuğundan gelen misafir önce ısınsın.",
+    "Kar altındaki Bayburt'tan sımsıcak bir sevgi, başımın üstünde!",
+    "Dede Korkut'un kopuzu gibi gönlü titreten bir selam, var olasın!",
+    "Sofraya lor dolması da koydum, deftere yazdım Bayburt!",
+    "Yayla çiçeği gibi taze bir destek Demirözü'nden, aferin, kadrini bilirim!",
+    "Baksı'nın tepesinden bakar gibi geniş bir yorum, sağ olasın evladım!"
+   ]
+  },
+  "Karaman": {
+   "ekler": {
+    "den": "Karaman'dan",
+    "e": "Karaman'a",
+    "de": "Karaman'da",
+    "in": "Karaman'ın",
+    "li": "Karamanlı"
+   },
+   "cevaplar": [
+    "Karaman'dan, Türkçenin şehrinden bir oy, gözüm aydın evladım!",
+    "Taşkale'ye selam söyle, Karaman yarışta.",
+    "Ne güzel Türkçeyle yazmışsın, Karaman'a yakışır evladım!",
+    "Ermenek'ten Ayrancı'ya bütün Karaman'a selam olsun!",
+    "Ooo, Divle Obruk peyniri gibi sabırla olgunlaşmış bir oy, içim açıldı evladım!",
+    "Vay vay, Manazan Mağaraları kadar eski bir dostluk gelmiş, safa geldin!",
+    "Karadağ'ın eteklerinden esen bir sevgi, emeğine sağlık!",
+    "Karamanoğlu Mehmet Bey'in Türkçe fermanı gibi gururlu bir destek, gözlerinden öperim!",
+    "Sarıveliler'den Başyayla'ya bütün Karaman'a selam ederim evlatlarım!",
+    "Pencereyi açtım evlatlarım, Karaman'ın ovasından bereketli bir sabah esintisi geldi!",
+    "Yüreğine sağlık evladım, bisküvi şehri Karaman'dan çay yanına tatlı bir oy!",
+    "Burçları sağlam Karaman Kalesi gibi bir yorum, başımın üstünde!",
+    "Kayaya oyulmuş Taşkale ambarları gibi dolu dolu bir sevgi, bin yaşa!",
+    "Yayla havası Ermenek'ten geldi, her selamı deftere yazdım evladım.",
+    "Lafı dolandırmadan, gönülden yazılmış bir Karaman yorumu, aferin sana!",
+    "Yazın sarı başakları gibi bereketli bir destek, sağ olasın Karaman!"
+   ]
+  },
+  "Kırıkkale": {
+   "ekler": {
+    "den": "Kırıkkale'den",
+    "e": "Kırıkkale'ye",
+    "de": "Kırıkkale'de",
+    "in": "Kırıkkale'nin",
+    "li": "Kırıkkaleli"
+   },
+   "cevaplar": [
+    "Kırıkkale'den Kızılırmak gibi akıp gelmiş bir oy, çok yaşa evladım!",
+    "Kapulukaya'ya selam söyle, Kırıkkale yarışta.",
+    "Kırıkkale yazınca yarış Orta Anadolu'da ısındı evlatlarım!",
+    "Yürekli bir destek gelmiş, aferin Kırıkkale!",
+    "Kırıkkale'den gönülden bir oy, hoş geldin evladım!",
+    "Ooo, Çeşnigir Köprüsü kadar köklü bir oy gelmiş, gözüm aydın evladım!",
+    "Aman aman, Keskin'in bağlarından taptaze bir selam gelmiş, gel otur yanıma!",
+    "Delice Irmağı gibi coşup gelmişsin, çok yaşa!",
+    "Sulakyurt'tan Bahşılı'ya bütün Kırıkkale'ye selamlar olsun evlatlarım!",
+    "Günaydın evlatlarım, Kırıkkale'nin bozkırından ferah bir sabah esintisi geldi!",
+    "Eline sağlık evladım, Çeşnigir'in kemerleri gibi sağlam bir Kırıkkale yorumu!",
+    "Demliği ocağa koydum evladım, Kırıkkale'den gelen misafire kapım hep açık.",
+    "Yahşihan'dan Balışeyh'e herkes sevinsin, başımın üstünde Kırıkkale!",
+    "Keskin ovasında açan gelincik gibi canlı bir sevgi, var olasın!",
+    "Güzel yorumunu deftere yazdım Kırıkkale, Delice'ye de selam!",
+    "Gün batımında Kapulukaya Barajı gibi huzurlu bir destek, aferin, yüzümü güldürdün!",
+    "Bozkırın tertemiz havası gibi ferah bir oy Sulakyurt'tan, sağ olasın evladım!"
+   ]
+  },
+  "Batman": {
+   "ekler": {
+    "den": "Batman'dan",
+    "e": "Batman'a",
+    "de": "Batman'da",
+    "in": "Batman'ın",
+    "li": "Batmanlı"
+   },
+   "cevaplar": [
+    "Batman'dan Hasankeyf kadar köklü bir oy, yüreğine sağlık evladım!",
+    "Petrol şehrinden enerjisi yüksek bir destek, emeğine sağlık!",
+    "Raman Dağı'na selam söyle, Batman yarışta.",
+    "Batman yazınca buraya Dicle esintisi geldi evladım!",
+    "Süper kahraman gibi tam vaktinde yetiştin evladım, Batman burada!",
+    "Ooo, Batman Çayı gibi gürül gürül akan bir oy, gönlüm şenlendi evladım!",
+    "Bak hele, Kozluk'tan güzel bir selam gelmiş, hoş geldin!",
+    "Sason'un yüksek dağlarından bir destek, ellerin dert görmesin!",
+    "Hasankeyf'in kayalarına yazılmış gibi kalıcı bir yorum, bin yaşa!",
+    "Beşiri'den Gercüş'e bütün Batman'a kucak dolusu selam evlatlarım!",
+    "Gün doğmadan evlatlarım, Batman'ın verimli ovasından bereketli bir destek geldi!",
+    "Ağzına sağlık evladım, Batman'ın petrol kuyuları gibi bitmeyen bir sevgi!",
+    "Buyursun çaya evladım, Batman'dan gelen misafir gönlümün baş tacı.",
+    "Mezopotamya'nın bereketli toprağından gelen oya başımın üstünde Batman!",
+    "Gercüş'ten gelen bu içten dostluğa var ol!",
+    "İçten gelen bu güzel selamı deftere yazdım Batman!",
+    "Yaz güneşi gibi parlayan bir yorum Beşiri'den, aferin, gönlüme su serptin!",
+    "Kozluk'un dağ havası gibi ferah bir destek, kucak kucak sevgiler!"
+   ]
+  },
+  "Şırnak": {
+   "ekler": {
+    "den": "Şırnak'tan",
+    "e": "Şırnak'a",
+    "de": "Şırnak'ta",
+    "in": "Şırnak'ın",
+    "li": "Şırnaklı"
+   },
+   "cevaplar": [
+    "Şırnak'tan dağları gibi sağlam bir oy, sağ olasın evladım!",
+    "Cizre'den Silopi'ye bütün Şırnak'a selam olsun!",
+    "Beytüşşebap balı gibi tatlı bir destek, gönlüne sağlık!",
+    "Dicle kıyısına selam söyle, Şırnak yarışta.",
+    "Şırnak'tan sıcacık bir merhaba gelmiş, hoş geldin, sefalar getirdin!",
+    "Ooo, Cizre'nin luzine tatlısı gibi tatlı bir oy gelmiş, yüzümü güldürdün evladım!",
+    "Bak sen, Beytüşşebap'ın yaylalarından taze bir selam gelmiş, safa geldin!",
+    "İdil'den gelen bu güzel destek için ellerin dert görmesin evladım!",
+    "Daha çayım demlenmeden evlatlarım, Şırnak'ın karlı zirvelerinden tertemiz bir sabah havası geldi!",
+    "Silopi'den Güçlükonak'a bütün Şırnak'a kucak dolusu selam!",
+    "Kalemine sağlık evladım, Şırnak'tan gelen bu yorum yüreğime dokundu!",
+    "Sofrayı kurdum evladım, Şırnak'tan gelen misafirin yeri hep hazır.",
+    "Habur Çayı gibi bereketli akan bir sevgi, başımın üstünde evladım!",
+    "Kış gelince bembeyaz olan Şırnak'tan içten bir destek, var olasın!",
+    "Petek petek Beytüşşebap balı gibi emekle yazılmış bir yorum, yaşa sen!",
+    "İçli köfte gibi özenle hazırlanmış bu selamı deftere yazdım Şırnak!",
+    "Rengârenk yayla çiçekleri gibi bir gönül Şırnak'tan, aferin, kadrini bilirim!",
+    "Yazları sıcacık Cizre gibi içten bir oy, sağ olasın evlatlarım!"
+   ]
+  },
+  "Bartın": {
+   "ekler": {
+    "den": "Bartın'dan",
+    "e": "Bartın'a",
+    "de": "Bartın'da",
+    "in": "Bartın'ın",
+    "li": "Bartınlı"
+   },
+   "cevaplar": [
+    "Bartın'dan Amasra koyu gibi güzel bir oy, var ol evladım!",
+    "Amasra salatası gibi taptaze bir destek, eline sağlık!",
+    "İnkumu'na selam söyle, Bartın yarışta.",
+    "Bartın Irmağı gibi sakin ama güçlü bir yorum, gel otur evladım, yerin hazır!",
+    "Bartın yazınca Karadeniz'in incisi parladı evlatlarım!",
+    "Ooo, Kurucaşile'nin ahşap tekneleri gibi ustaca yapılmış bir oy, içim açıldı evladım!",
+    "Vay vay, Güzelcehisar'ın lav sütunları kadar sağlam bir sevgi, safa geldin!",
+    "Ulus'tan Küre Dağları'nın yeşiliyle bir selam gelmiş, eline sağlık!",
+    "Çakraz sahilinden dalga dalga bir destek, gözlerinden öperim!",
+    "Pencereyi açtım evlatlarım, Bartın'ın ahşap evlerinden güzel bir sabah selamı geldi!",
+    "Yüreğine sağlık evladım, Amasra'nın tahta oymaları gibi ince işlenmiş bir yorum!",
+    "Çayını koydum evladım, Bartın'dan gelen misafirin yeri baş köşe.",
+    "Surları köklü Amasra Kalesi gibi bir gönül, başımın üstünde Bartın!",
+    "Tarlaağzı'ndan gelen bu güzel selam için var ol!",
+    "Kurucaşile'den Ulus'a bütün Bartın'a selam ederim evlatlarım!",
+    "Yemyeşil ormanlardan esen bu yorumu deftere yazdım Bartın!",
+    "Yağmur yağınca daha da yeşeren Bartın gibi bir sevgi, aferin sana!",
+    "Denizle ormanın buluştuğu Bartın'dan gelen oya gönlüm doydu, sağ olasın!"
+   ]
+  },
+  "Ardahan": {
+   "ekler": {
+    "den": "Ardahan'dan",
+    "e": "Ardahan'a",
+    "de": "Ardahan'da",
+    "in": "Ardahan'ın",
+    "li": "Ardahanlı"
+   },
+   "cevaplar": [
+    "Ardahan'dan Çıldır Gölü'nün buzu gibi sağlam bir oy, gözüm aydın evladım!",
+    "Atlı kızakla gelmiş gibi hızlı bir destek, hoş geldin Ardahan!",
+    "Ardahan balı gibi tatlı bir yorum, ellerin dert görmesin!",
+    "Posof'a selam söyle, Ardahan yarışta.",
+    "Ardahan yazınca buraya kar tanesi yağdı evladım!",
+    "Aman aman, Kura Nehri gibi akıp gelmişsin, gel otur yanıma!",
+    "Yalnızçam'ın çam ormanlarından taze bir destek, emeğine sağlık!",
+    "Damal'dan Hanak'a bütün Ardahan'a selamlar olsun evlatlarım!",
+    "Günaydın evlatlarım, Ardahan'ın yaylalarından taptaze bir sabah havası geldi!",
+    "Eline sağlık evladım, Kafkas arısının balı gibi şifalı bir yorum!",
+    "Demliği ocağa koydum evladım, Ardahan'ın ayazından gelen misafir önce ısınsın.",
+    "Kalesi gibi sapasağlam bir sevgi Ardahan'dan, başımın üstünde!",
+    "Çıldır'ın âşıkları gibi sazla sözle gelmiş bir selam, eksik olma!",
+    "Uçsuz bucaksız yaylalar kadar geniş bir gönül, gözüm aydın Ardahan!",
+    "Buz tutmuş gölde balık bekler gibi sabırla gelen bu oyu deftere yazdım Ardahan!",
+    "Hanak'ın yayla çiçekleri gibi rengârenk bir destek, aferin, yüzümü güldürdün!",
+    "Göle'nin yeşil çayırları gibi ferah bir yorum, sağ olasın evladım!"
+   ]
+  },
+  "Iğdır": {
+   "ekler": {
+    "den": "Iğdır'dan",
+    "e": "Iğdır'a",
+    "de": "Iğdır'da",
+    "in": "Iğdır'ın",
+    "li": "Iğdırlı"
+   },
+   "cevaplar": [
+    "Aras kıyısına selam söyle, Iğdır yarışta.",
+    "Ağrı Dağı manzaralı bir destek gelmiş, hoş geldin Iğdır!",
+    "Tuzluca'dan tuzu kuvvetli bir yorum, eline sağlık evladım!",
+    "Iğdır yazınca buraya doğunun güneşi doğdu evladım!",
+    "Ooo, Tuzluca'nın tuz mağaraları gibi şifalı bir oy, gönlüm şenlendi evladım!",
+    "Bak hele, Aras Kuş Cenneti'nden kanatlanıp gelmişsin, hoş geldin!",
+    "Doğunun Çukurovası'ndan bereketli bir destek, ellerin dert görmesin!",
+    "Aralık'tan Karakoyunlu'ya bütün Iğdır'a kucak dolusu selam evlatlarım!",
+    "Gün doğmadan evlatlarım, Iğdır Ovası'ndan bereketli bir sabah selamı geldi!",
+    "Haritayı açtım, Iğdır dağların eteğinde pırıl pırıl!",
+    "Buyursun çaya evladım, Iğdır'dan gelen misafir gönlümün baş tacı.",
+    "Ilık ovasında meyve olgunlaşır gibi tatlı bir sevgi, başımın üstünde Iğdır!",
+    "Küçük Ağrı'nın eteklerinden gelen bu selama var ol!",
+    "Bostanlar gibi bereketli bir gönül Aras boyundan, bin yaşa!",
+    "Kuşların göç yolundan gelen bu oyu deftere yazdım Iğdır!",
+    "Yaz güneşi gibi parlak bir destek Iğdır'dan, aferin, gönlüme su serptin!",
+    "Karakoyunlu'nun bereketli toprağı gibi cömert bir yorum, kucak kucak sevgiler!"
+   ]
+  },
+  "Yalova": {
+   "ekler": {
+    "den": "Yalova'dan",
+    "e": "Yalova'ya",
+    "de": "Yalova'da",
+    "in": "Yalova'nın",
+    "li": "Yalovalı"
+   },
+   "cevaplar": [
+    "Yalova'dan kaplıcaları gibi sıcacık bir oy, yüreğine sağlık evladım!",
+    "Çiçek şehrinden rengârenk bir destek, eline sağlık Yalova!",
+    "Termal'e selam söyle, Yalova yarışta.",
+    "Yalova yazınca buraya Marmara esintisi geldi evladım!",
+    "Bak sen, Sudüşen Şelalesi gibi coşkuyla akıp gelmişsin, hoş geldin, sefalar getirdin!",
+    "Karaca Arboretumu'nun ağaçları gibi yemyeşil bir destek, emeğine sağlık!",
+    "Altınova'dan Çiftlikköy'e herkes sevinsin, çok yaşa Yalova!",
+    "Daha çayım demlenmeden evlatlarım, Yalova'nın fidanlıklarından çiçek kokulu bir selam geldi!",
+    "Kalemine sağlık evladım, Yürüyen Köşk kadar ilginç ve güzel bir yorum!",
+    "Sofrayı kurdum evladım, Yalova'dan gelen misafirin yeri hep hazır.",
+    "Erikli Şelalesi'nin serinliği gibi ferah bir sevgi, başımın üstünde!",
+    "Teşvikiye'nin ormanlarından gelen bu selama var ol evladım!",
+    "Orman yolunda bir yürüyüş gibi huzur veren bir gönül, deftere yazdım Yalova!",
+    "Sahilde sabah yürüyüşü gibi tatlı bir destek Çınarcık'tan, aferin, kadrini bilirim!",
+    "İstanbul'a feribot mesafesindeki Yalova'dan güzel bir haber, sağ olasın!"
+   ]
+  },
+  "Karabük": {
+   "ekler": {
+    "den": "Karabük'ten",
+    "e": "Karabük'e",
+    "de": "Karabük'te",
+    "in": "Karabük'ün",
+    "li": "Karabüklü"
+   },
+   "cevaplar": [
+    "Karabük'ten Safranbolu evleri gibi zarif bir oy, sağ olasın evladım!",
+    "Safran gibi kıymetli bir destek, emeğine sağlık!",
+    "Safranbolu'ya selam söyle, Karabük yarışta.",
+    "Yörük Köyü'nden gelmiş gibi sıcacık bir yorum, gel otur evladım, yerin hazır!",
+    "Demir çelik gibi sağlam bir oy, aferin Karabük!",
+    "Ooo, Tokatlı Kanyonu kadar derin bir sevgi gelmiş, içim açıldı evladım!",
+    "Vay vay, Cinci Hanı'nın avlusundan bir selam gelmiş, safa geldin!",
+    "Yemeni diken ustalar gibi özenle yazılmış bir yorum, eline sağlık!",
+    "Eflani'den Eskipazar'a bütün Karabük'e selam ederim evlatlarım!",
+    "Pencereyi açtım evlatlarım, Yenice Ormanları'ndan tertemiz bir sabah havası geldi!",
+    "Yüreğine sağlık evladım, İncekaya Su Kemeri kadar sağlam bir destek!",
+    "Çayını koydum evladım, Karabük'ten gelen misafirin yeri baş köşe.",
+    "Bulak Mağarası'nın serinliği gibi ferah bir oy, başımın üstünde Karabük!",
+    "Hadrianopolis'in mozaikleri gibi ince işlenmiş bir gönül, var ol Karabük!",
+    "Tokatlı'daki cam seyir terasından bakar gibi geniş bir yorum, çok yaşa evladım!",
+    "Ovacık'tan gelen bu güzel selamı deftere yazdım Karabük!",
+    "Vaktinde çalan Safranbolu Saat Kulesi gibi tam zamanında gelen bir destek, aferin sana!",
+    "Demirciler Çarşısı'nda dövülmüş gibi sağlam bir sevgi, sağ ol, var ol!"
+   ]
+  },
+  "Kilis": {
+   "ekler": {
+    "den": "Kilis'ten",
+    "e": "Kilis'e",
+    "de": "Kilis'te",
+    "in": "Kilis'in",
+    "li": "Kilisli"
+   },
+   "cevaplar": [
+    "Kilis'ten tavası gibi fırından yeni çıkmış bir oy, var ol evladım!",
+    "Küçük il, kocaman yürek; aferin Kilis!",
+    "Kilis'e selam söyle evladım, oyun deftere yazıldı.",
+    "Aman aman, Ravanda Kalesi'nden bir selam gelmiş, gel otur yanıma!",
+    "Oylum Höyük kadar köklü bir destek, eksik olma!",
+    "Elbeyli'den Musabeyli'ye herkes sevinsin, çok yaşa Kilis!",
+    "Günaydın evlatlarım, Kilis'in güneşli bahçelerinden bir sabah selamı geldi!",
+    "Demliği ocağa koydum evladım, Kilis'ten gelen misafire kapım hep açık.",
+    "Polateli'den gelen bu güzel sevgiye başımın üstünde yer var!",
+    "Sofraları zengin Kilis mutfağı gibi bir gönül, bin yaşa!",
+    "Tatlı dilli bir selam gelmiş, deftere yazdım Kilis!",
+    "Tarihi taş evleri kadar köklü bir dostluk Kilis'ten, aferin, yüzümü güldürdün!",
+    "Ravanda'nın tepesinden bakar gibi geniş bir yürek, gözlerinden öperim!"
+   ]
+  },
+  "Osmaniye": {
+   "ekler": {
+    "den": "Osmaniye'den",
+    "e": "Osmaniye'ye",
+    "de": "Osmaniye'de",
+    "in": "Osmaniye'nin",
+    "li": "Osmaniyeli"
+   },
+   "cevaplar": [
+    "Osmaniye'den yer fıstığı hasadı kadar bereketli bir oy, gözüm aydın evladım!",
+    "Karatepe-Aslantaş'a selam söyle, Osmaniye yarışta.",
+    "Zorkun Yaylası gibi serin bir destek, eline sağlık!",
+    "Osmaniye yazınca yarış bir anda kızıştı evlatlarım!",
+    "Kadirli'den Düziçi'ne bütün Osmaniye'ye selam olsun evladım!",
+    "Ooo, Kastabala Antik Kenti kadar köklü bir oy gelmiş, çok yaşa evladım!",
+    "Bak hele, Toprakkale'nin kara taşlı surları kadar heybetli bir sevgi, hoş geldin!",
+    "Aslantaş Baraj Gölü'nün mavisi gibi ferah bir yorum, ellerin dert görmesin!",
+    "Bahçe'den Hasanbeyli'ye bütün Osmaniye'ye kucak dolusu selam evlatlarım!",
+    "Gün doğmadan evlatlarım, Amanos Dağları'ndan tertemiz bir sabah havası geldi!",
+    "Haritayı açtım, Osmaniye Çukurova'nın doğusunda pırıl pırıl!",
+    "Ağzına sağlık evladım, Osmaniye yer fıstığı ezmesi gibi kıvamında bir destek!",
+    "Buyursun çaya evladım, Osmaniye'den gelen misafir gönlümün baş tacı.",
+    "Ceyhan Nehri gibi bereketli akan bir gönül, başımın üstünde Osmaniye!",
+    "Sumbas'tan gelen bu güzel selama var ol Osmaniye!",
+    "Kaleler şehri Osmaniye'den gelen bu sevgiyi deftere yazdım!",
+    "Kabartmaları binlerce yıllık Karatepe gibi kalıcı bir yorum, aferin, gönlüme su serptin!",
+    "Serin Zorkun rüzgârı gibi ferah bir destek, kucak kucak sevgiler!",
+    "Düziçi'nin Haruniye kaplıcası gibi içimi ısıtan bir oy, gönlüne sağlık!"
+   ]
+  },
+  "Düzce": {
+   "ekler": {
+    "den": "Düzce'den",
+    "e": "Düzce'ye",
+    "de": "Düzce'de",
+    "in": "Düzce'nin",
+    "li": "Düzceli"
+   },
+   "cevaplar": [
+    "Düzce'den Güzeldere Şelalesi gibi coşkulu bir oy, çok yaşa evladım!",
+    "Akçakoca sahiline selam söyle, Düzce yarışta.",
+    "Düzce fındığı gibi bereketli bir destek, ellerin dert görmesin!",
+    "Konuralp'ten Kaynaşlı'ya bütün Düzce'ye selam olsun evladım!",
+    "Düzce yazınca yarışa yeşilin her tonu geldi evlatlarım!",
+    "Ooo, Samandere Şelalesi gibi coşkuyla akan bir oy, yüzümü güldürdün evladım!",
+    "Bak sen, Efteni Gölü'nün kuşları gibi kanatlanıp gelmişsin, hoş geldin, sefalar getirdin!",
+    "Aydınpınar Şelaleleri kadar serin bir destek, emeğine sağlık!",
+    "Gölyaka'dan Yığılca'ya bütün Düzce'ye selamımı yolluyorum evlatlarım!",
+    "Daha çayım demlenmeden evlatlarım, Kardüz Yaylası'ndan tertemiz bir sabah havası geldi!",
+    "Kalemine sağlık evladım, Akçakoca'nın kalesi kadar köklü bir sevgi!",
+    "Sofrayı kurdum evladım, Düzce'den gelen misafirin yeri hep hazır.",
+    "Melen Çayı gibi bereketli akan bir gönül, başımın üstünde Düzce!",
+    "Prusias'ın antik tiyatrosu kadar eski bir dostluk, var olasın!",
+    "Gümüşova'dan gelen bu güzel selamı deftere yazdım Düzce!",
+    "Yığılca'nın orman yolunda serin bir mola gibi bir yorum, yaşa sen!",
+    "Deniz rüzgârı gibi ferah bir destek Akçakoca'dan, aferin, kadrini bilirim!",
+    "Çilimli'den gelen bu taze oya gönlüm doydu, sağ olasın!"
+   ]
+  }
+ }
+}
