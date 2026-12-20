@@ -129,6 +129,7 @@ CEVAPTA_TAM = ['karı', 'karısı', 'mal', 'sik', 'göt', 'meme', 'deli', 'eşek
 def cevap_temiz_mi(c):
     import re
     for w in re.findall(r"[a-zçğıöşü]+", c.replace('İ', 'i').replace('I', 'ı').lower()):
-        if w in CEVAPTA_TAM or any(w.startswith(k) for k in CEVAPTA_KOK):
+        w2 = w.replace('ğ', 'k')  # yumuşama: fıstığı, fındığı, pamuğu da yakalansın
+        if w in CEVAPTA_TAM or any(w.startswith(k) or w2.startswith(k) for k in CEVAPTA_KOK):
             return False
     return True
