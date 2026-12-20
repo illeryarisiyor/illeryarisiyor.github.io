@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-20T17:18:09+03:00",
- "guncelleme_metin": "20.12.2026 17:18",
+ "guncelleme": "2026-12-20T18:18:02+03:00",
+ "guncelleme_metin": "20.12.2026 18:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 9,
+   "toplam": 10,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 4,
+     "oy": 5,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -810,11 +810,16 @@
        "ad": "@AhmetNaim-v3j",
        "p": "yt",
        "link": "https://www.youtube.com/@AhmetNaim-v3j"
+      },
+      {
+       "ad": "@ahmet___sahan___",
+       "p": "ig",
+       "link": "https://www.instagram.com/ahmet___sahan___"
       }
      ],
      "gunluk": {
       "2026-12-19": 3,
-      "2026-12-20": 1
+      "2026-12-20": 2
      }
     },
     {
@@ -964,9 +969,9 @@
      }
     },
     "2026-12-20": {
-     "toplam": 3,
+     "toplam": 4,
      "oy": {
-      "1": 1,
+      "1": 2,
       "2": 1,
       "9": 1
      },
@@ -976,6 +981,11 @@
         "ad": "@AhmetNaim-v3j",
         "p": "yt",
         "link": "https://www.youtube.com/@AhmetNaim-v3j"
+       },
+       {
+        "ad": "@ahmet___sahan___",
+        "p": "ig",
+        "link": "https://www.instagram.com/ahmet___sahan___"
        }
       ],
       "2": [
@@ -999,7 +1009,7 @@
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 4
+     "oy": 5
     },
     {
      "no": 2,
