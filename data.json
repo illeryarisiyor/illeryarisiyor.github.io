@@ -1,6 +1,6 @@
 {
- "toplam_oy": 600,
- "youtube_oy": 474,
+ "toplam_oy": 601,
+ "youtube_oy": 475,
  "tiktok_oy": 4,
  "instagram_oy": 122,
  "facebook_oy": 0,
@@ -87,7 +87,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 54
+   "sira": 55
   },
   {
    "plaka": 6,
@@ -127,7 +127,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 56
+   "sira": 57
   },
   {
    "plaka": 10,
@@ -252,12 +252,12 @@
   {
    "plaka": 22,
    "il": "Edirne",
-   "oy": 3,
-   "youtube": 3,
+   "oy": 4,
+   "youtube": 4,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 57
+   "sira": 50
   },
   {
    "plaka": 23,
@@ -317,7 +317,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 53
+   "sira": 54
   },
   {
    "plaka": 29,
@@ -436,7 +436,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 55
+   "sira": 56
   },
   {
    "plaka": 41,
@@ -605,7 +605,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 50
+   "sira": 51
   },
   {
    "plaka": 58,
@@ -714,7 +714,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 51
+   "sira": 52
   },
   {
    "plaka": 69,
@@ -842,7 +842,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 52
+   "sira": 53
   }
  ],
  "gunluk": {
@@ -1130,8 +1130,8 @@
  "bugun": {
   "gun": "2026-12-20",
   "gun_metin": "20.12.2026",
-  "toplam_oy": 57,
-  "oy_alan_il": 34,
+  "toplam_oy": 58,
+  "oy_alan_il": 35,
   "sampiyon": "Trabzon",
   "ilk5": [
    {
@@ -1194,7 +1194,7 @@
     1,
     0,
     0,
-    34,
+    35,
     1,
     0
    ],
@@ -1210,7 +1210,7 @@
     1,
     0,
     0,
-    33,
+    34,
     1,
     0
    ],
@@ -1236,6 +1236,14 @@
     0,
     30,
     1,
+    0
+   ],
+   "22": [
+    1,
+    1,
+    0,
+    32,
+    0,
     0
    ],
    "25": [
@@ -1274,7 +1282,7 @@
     1,
     0,
     0,
-    32,
+    33,
     1,
     0
    ],
@@ -1706,6 +1714,16 @@
     ],
     "fazla": 0
    },
+   "Edirne": {
+    "adlar": [
+     {
+      "ad": "@NurgülErdoğan-h1u",
+      "p": "yt",
+      "link": "https://www.youtube.com/@NurgülErdoğan-h1u"
+     }
+    ],
+    "fazla": 0
+   },
    "Batman": {
     "adlar": [
      {
@@ -1904,8 +1922,8 @@
   "artis": 4
  },
  "gun": "2026-12-20",
- "guncelleme": "2026-12-20T20:18:09+03:00",
- "guncelleme_metin": "20.12.2026 20:18",
+ "guncelleme": "2026-12-20T21:18:06+03:00",
+ "guncelleme_metin": "20.12.2026 21:18",
  "yorum": "Trabzon 27 oyla zirvede, tacı takmış! Dünün yıldızı Kars, bir günde 4 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3594,7 +3612,7 @@
      "ad": "@NurgülErdoğan-h1u",
      "p": "yt",
      "link": "https://www.youtube.com/@NurgülErdoğan-h1u",
-     "oy": 3
+     "oy": 4
     }
    ],
    "fazla": 0
