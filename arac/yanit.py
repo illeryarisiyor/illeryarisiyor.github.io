@@ -315,13 +315,17 @@ def calis(deneme=False):
     pencere = simdi.hour in PENCERE_SAAT
     tavan = PENCERE_AZAMI if pencere else AZAMI
     kota_esik = KOTA_ESIK - PENCERE_PAY if 11 <= simdi.hour < PENCERE_SAAT[0] else KOTA_ESIK
+    gece = simdi.hour >= 19 or simdi.hour < 11   # cihan 21 Ara: kota artarsa 19:00 sonrasi eski kisilere de
+    kalan_saat = ((11 - simdi.hour) % 24) or 1
+    donen_tavan = max(0, int((KOTA_ESIK - K.bugun()) / 50 / kalan_saat)) if gece else 0
+    donen = 0
     ilk_mi = lambda x: _ozet_kim(x['snippet']['topLevelComment']['snippet']) not in kisi_set
     # cihan 21 Ara: daha once cevap yazilan yorum kimlikleri (otomatik + elle push edilenler); YouTube listesi gec gosterebilir
     log_cid = {r.get('cid') for r in G.oku(LOG)} if LOG.exists() else set()
     abone_set = aboneler(tok) if ABONE_TESEKKUR else set()
     # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
     # pencerede: once ilk kez yazanlar (en yeni once), sonra daha once cevap almislar (en yeni once)
-    for th in sorted(threads, key=lambda x: (ilk_mi(x) if pencere else True, x['snippet']['topLevelComment']['snippet']['publishedAt']), reverse=True):
+    for th in sorted(threads, key=lambda x: (ilk_mi(x) if (pencere or gece) else True, x['snippet']['topLevelComment']['snippet']['publishedAt']), reverse=True):
         if len(yapilan) >= tavan or K.bugun() + 50 > kota_esik:
             break
         _vid = th['snippet'].get('videoId', '')
@@ -338,8 +342,11 @@ def calis(deneme=False):
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
             continue
         if SADECE_ILK_CEVAP and not pencere and _ozet_kim(sn) in kisi_set:
-            ilk_atlanan += 1
-            continue   # cihan 21 Ara: bu kisiye daha once cevap verildi
+            if gece and donen < donen_tavan:
+                donen += 1   # gece: kalan kota payi icinde eski kisiye de cevap
+            else:
+                ilk_atlanan += 1
+                continue   # cihan 21 Ara: bu kisiye daha once cevap verildi
         metin = sn.get('textOriginal') or sn.get('textDisplay') or ''
         if th['snippet'].get('totalReplyCount', 0) > len(cevaplar):
             if deneme:
