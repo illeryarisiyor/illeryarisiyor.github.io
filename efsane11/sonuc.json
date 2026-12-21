@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-21T15:18:00+03:00",
- "guncelleme_metin": "21.12.2026 15:18",
+ "guncelleme": "2026-12-21T16:18:12+03:00",
+ "guncelleme_metin": "21.12.2026 16:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 12,
+   "toplam": 15,
    "adaylar": [
     {
      "no": 1,
@@ -864,9 +864,22 @@
     {
      "no": 4,
      "ad": "Hamit Altıntop",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 2,
+     "adlar": [
+      {
+       "ad": "@bekiraltntas3276",
+       "p": "yt",
+       "link": "https://www.youtube.com/@bekiraltntas3276"
+      },
+      {
+       "ad": "@hi_mi431",
+       "p": "ig",
+       "link": "https://www.instagram.com/hi_mi431"
+      }
+     ],
+     "gunluk": {
+      "2026-12-21": 2
+     }
     },
     {
      "no": 5,
@@ -915,16 +928,22 @@
     {
      "no": 9,
      "ad": "Kaan Ayhan",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@aydinedaa554",
        "p": "ig",
        "link": "https://www.instagram.com/aydinedaa554"
+      },
+      {
+       "ad": "@Rüzgar_coltmain",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Rüzgar_coltmain"
       }
      ],
      "gunluk": {
-      "2026-12-20": 1
+      "2026-12-20": 1,
+      "2026-12-21": 1
      }
     },
     {
@@ -1019,10 +1038,12 @@
      }
     },
     "2026-12-21": {
-     "toplam": 2,
+     "toplam": 5,
      "oy": {
       "1": 1,
-      "5": 1
+      "4": 2,
+      "5": 1,
+      "9": 1
      },
      "adlar": {
       "1": [
@@ -1032,11 +1053,30 @@
         "link": "https://www.youtube.com/@selahattinSavaş-b4m"
        }
       ],
+      "4": [
+       {
+        "ad": "@bekiraltntas3276",
+        "p": "yt",
+        "link": "https://www.youtube.com/@bekiraltntas3276"
+       },
+       {
+        "ad": "@hi_mi431",
+        "p": "ig",
+        "link": "https://www.instagram.com/hi_mi431"
+       }
+      ],
       "5": [
        {
         "ad": "@muhammedyusuf2151",
         "p": "ig",
         "link": "https://www.instagram.com/muhammedyusuf2151"
+       }
+      ],
+      "9": [
+       {
+        "ad": "@Rüzgar_coltmain",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Rüzgar_coltmain"
        }
       ]
      }
@@ -1054,9 +1094,9 @@
      "oy": 3
     },
     {
-     "no": 6,
-     "ad": "Mert Müldür",
-     "oy": 1
+     "no": 4,
+     "ad": "Hamit Altıntop",
+     "oy": 2
     }
    ],
    "kapanis_metin": "25 Aralık Cuma gece 24:00"
