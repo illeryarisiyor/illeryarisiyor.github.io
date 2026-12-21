@@ -2,7 +2,7 @@
 Saatlik "Harita guncelle" işinde, yorum cevabından sonra çalışır (guncelle.yml).
 
   - Tanıtım videosunun yorumlarında "evet" geçenleri sayar: YouTube (kanal kimliği), Facebook Reel (kullanıcı kimliği),
-    Instagram Reel (kullanıcı adı). Platform + kişi başına 1; kanalın/sayfanın kendi yorumu sayılmaz. Toplam tek sayı.
+    Instagram Reel (kullanıcı adı). Platform + kişi + GÜN başına 1 (cihan 21 Ara: farklı günde yazan yeniden sayılır); kanalın/sayfanın kendi yorumu sayılmaz. Toplam tek sayı.
   - YouTube başlığındaki "EVET x/100" kısmını YALNIZ sayı değişince günceller (başlık dışındaki alanlar okunup aynen geri yazılır).
   - 100'e ulaşınca: tkm/EVET-100.txt bayrağı + başlık "EVET 100/100 ✅". İlk turu cihan başlatır (otomatik tur yok).
   - EVET yazana Hamiyet ağzından kısa cevap (isimle hitap yok, link yok). Saatte toplam en fazla 6 cevap: yanit.py'nin bu saat
@@ -34,6 +34,14 @@ CEVAP = [
     "Aldım evladım, sayaç bir arttı! Yüz kişiyi bulunca elimi açıyorum 🔔",
     "Sayıldın evladım! Yüz kişi olalım, sonra bakalım hangi il beni yenecek 🔔",
 ]
+
+
+def gun(z):
+    """API zamanini (UTC, Z/+0000) TSI gunune cevirir: 'YYYY-MM-DD'."""
+    z = z.replace('Z', '+00:00')
+    if z[-5] in '+-' and z[-3] != ':':
+        z = z[:-2] + ':' + z[-2:]
+    return datetime.datetime.fromisoformat(z).astimezone(G.TZ).strftime('%Y-%m-%d')
 
 
 def h(s):
@@ -85,6 +93,8 @@ def calis(deneme=False):
     D.mkdir(exist_ok=True)
     d = json.loads(DURUM.read_text(encoding='utf-8')) if DURUM.exists() else {'kisiler': {}, 'cevaplanan': [], 'baslik_sayi': 0}
     kisiler, cevaplanan = d['kisiler'], set(d.get('cevaplanan', []))
+    # cihan 21 Ara: kisi + GUN basina 1 EVET. Eski (gunsuz) kayitlar atilir, yorumlardan gunlu olarak yeniden kurulur.
+    kisiler = {k: v for k, v in kisiler.items() if k.count(':') == 2}
     simdi = datetime.datetime.now(G.TZ).strftime('%Y-%m-%dT%H:%M:%S')
     hak = max(0, SAAT_AZAMI - bu_saat_yanit())
     adaylar = []   # (platform, yorum_id, cevap_fn)
@@ -97,7 +107,7 @@ def calis(deneme=False):
                 if Y.kendi_mi(sn) or not evet_mi(sn.get('textOriginal') or sn.get('textDisplay')):
                     continue
                 kim = (sn.get('authorChannelId') or {}).get('value') or G.ozet(sn.get('authorDisplayName') or '')
-                k = 'yt:' + h(kim)
+                k = 'yt:' + h(kim) + ':' + gun(sn['publishedAt'])
                 kisiler.setdefault(k, {'p': 'youtube', 'z': sn['publishedAt'][:19]})
                 cid = th['id']
                 bizim = any((c['snippet'].get('authorChannelId') or {}).get('value') == G.KANAL
@@ -114,11 +124,11 @@ def calis(deneme=False):
             sayfa = graph(ftok, 'me', fields='id')['id']
             for fbv, fbz in FB_VIDEOLAR.items():
               for c in graph(ftok, f'{fbv}/comments', filter='toplevel', limit=100,
-                             fields='id,message,from{id},comments{from{id}}').get('data', []):
+                             fields='id,message,created_time,from{id},comments{from{id}}').get('data', []):
                 fr = (c.get('from') or {}).get('id')
                 if not fr or fr == sayfa or not evet_mi(c.get('message')):
                     continue
-                kisiler.setdefault('fb:' + h(fr), {'p': 'facebook', 'z': simdi})
+                kisiler.setdefault('fb:' + h(fr) + ':' + gun(c.get('created_time') or simdi + '+03:00'), {'p': 'facebook', 'z': simdi})
                 if not any((x.get('from') or {}).get('id') == sayfa for x in (c.get('comments') or {}).get('data', [])) and c['id'] not in cevaplanan:
                     adaylar.append(('fb', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/comments', {'message': sec(cid)}), fbz))
         except Exception as e:
@@ -129,11 +139,11 @@ def calis(deneme=False):
                 for m in graph(ftok, f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
                     if not G.kat((m.get('caption') or '').split('\n')[0]).startswith(G.kat(IG_BASLIK)):
                         continue
-                    for c in graph(ftok, f"{m['id']}/comments", fields='id,text,username,replies{username}', limit=100).get('data', []):
+                    for c in graph(ftok, f"{m['id']}/comments", fields='id,text,username,timestamp,replies{username}', limit=100).get('data', []):
                         ad = (c.get('username') or '').lower()
                         if not ad or ad == kendi or not evet_mi(c.get('text')):
                             continue
-                        kisiler.setdefault('ig:' + h(ad), {'p': 'instagram', 'z': simdi})
+                        kisiler.setdefault('ig:' + h(ad) + ':' + gun(c.get('timestamp') or simdi + '+03:00'), {'p': 'instagram', 'z': simdi})
                         if not any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])) and c['id'] not in cevaplanan:
                             adaylar.append(('ig', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/replies', {'message': sec(cid)}),
                                             datetime.datetime.strptime(m['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).isoformat()))
