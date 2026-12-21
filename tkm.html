@@ -79,7 +79,7 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .aki div{display:flex;align-items:center;gap:6px;padding:2px;font-size:14px;line-height:22px}.aki img{width:20px;height:20px}.aki span{font-weight:600;color:var(--txt)}.aki small{font-weight:700;font-size:12px}.aki .e-tas{color:#7FB2FF}.aki .e-kagit{color:#FFE08A}.aki .e-makas{color:#FF9F6B}
 .aki.kay{animation:akis var(--s) linear infinite}@keyframes akis{to{transform:translateY(-50%)}}
 #info .akp{max-width:420px}@media (prefers-reduced-motion:reduce){.aki.kay{animation:none}}
-.pl{font-style:normal;font-size:10px;font-weight:800;color:#fff;border-radius:5px;padding:0 4px;margin-left:3px;vertical-align:1px;letter-spacing:.3px}.pl-yt{background:#E8322A}.pl-ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.pl-fb{background:#1877F2}.pl-tt{background:#111}
+svg.pl{width:16px;height:16px;vertical-align:-3px;margin-left:3px}
 .lg-tas{background:#7FB2FF}.lg-kagit{background:#FFE08A}.lg-makas{background:#FF9F6B}
 </style>
 </head>
@@ -151,9 +151,9 @@ const RENK={tas:'#7FB2FF',kagit:'#FFE08A',makas:'#FF9F6B'},GRI='#5A4A7A';
 const SON={kazandi:['Yendi +1','#3CC85A'],berabere:['Berabere','#B9B6C2'],kaybetti:['Kaybetti','#E8322A']};
 const YENER={tas:'makas',kagit:'tas',makas:'kagit'};
 const up=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toLocaleUpperCase('tr-TR');
-const PL={yt:['YT','YouTube'],ig:['IG','Instagram'],fb:['FB','Facebook'],tt:['TT','TikTok']};
+const PL={yt:'<svg class="pl" viewBox="0 0 24 24" aria-label="YouTube"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg>',ig:'<svg class="pl" viewBox="0 0 24 24" aria-label="Instagram"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>',fb:'<svg class="pl" viewBox="0 0 24 24" aria-label="Facebook"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7H9v2.4h2v6z" fill="#fff"/></svg>',tt:'<svg class="pl" viewBox="0 0 24 24" aria-label="TikTok"><circle cx="12" cy="12" r="11" fill="#111"/><path d="M14 6h2.1a3.4 3.4 0 0 0 2.4 2.4v2.1a5.4 5.4 0 0 1-2.4-.7v4.4a4 4 0 1 1-4-4v2.1a1.9 1.9 0 1 0 1.9 1.9z" fill="#fff"/></svg>'};
 // k listesindeki ad 'yt:@ad' / 'ig:@ad' biçiminde (platform öneki yoksa yalın ad)
-const kisi=x=>{const m=/^(yt|ig|fb|tt):(.*)$/.exec(x);return m?`${esc(m[2])} <i class="pl pl-${m[1]}" title="${PL[m[1]][1]}">${PL[m[1]][0]}</i>`:esc(x)};
+const kisi=x=>{const m=/^(yt|ig|fb|tt):(.*)$/.exec(x);return m?`${esc(m[2])} ${PL[m[1]]}`:esc(String(x).replace(/^[a-z]{2}:/,''))};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const al=u=>fetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()});
