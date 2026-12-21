@@ -168,16 +168,27 @@ def tekille(oylar):
     return out
 
 
+def oembed_acik(vid):
+    """Kota harcamayan ikinci kontrol: 200 = herkese açık. 401/403/404 ve her tür hata = açık değil."""
+    u = 'https://www.youtube.com/oembed?' + urllib.parse.urlencode({'url': f'https://www.youtube.com/watch?v={vid}', 'format': 'json'})
+    try:
+        with urllib.request.urlopen(u, timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 def acik_mi(vid):
-    """Video herkese açık mı? (planlı/özel video API anahtarıyla hiç dönmez)"""
+    """Video herkese açık mı? (planlı/özel video API anahtarıyla hiç dönmez)
+    videos.list hata verirse (kota, 403, ağ) oEmbed'e bakılır; ikisi de 'açık' demezse el AÇILMAZ."""
     if not vid:
         return False
     try:
         v = yt('videos', part='status', id=vid).get('items', [])
         return bool(v) and v[0]['status'].get('privacyStatus') == 'public'
     except Exception as e:
-        print('tkm tur: video durumu okunamadı:', type(e).__name__)
-        return False
+        print('tkm tur: video durumu API ile okunamadı, oEmbed deneniyor:', type(e).__name__)
+        return oembed_acik(vid)
 
 
 def csv_oku():
@@ -257,7 +268,7 @@ def calis(cikti=None):
             nt = f"{g.day} {AY[g.month - 1][:3]} 24:00'a kadar oy açık · eller her saat güncellenir"
         cikan.append({'tur': n, 'baslik': f'{n}. TUR', 'not': nt, 'acilis': t['acilis'], **({'hamiyet': el} if acik else {}), 'iller': iller})
         print(f"tkm tur {n}: {len(iller)} il, {sum(sum(x['c'].values()) for x in iller.values())} oy, "
-              f"{sum(len(a) for x in iller.values() for a in x['k'].values())} ad, {'açıldı' if acik else 'kapandı' if t['bit'] <= simdi else 'açık'}")
+              f"{sum(len(a) for x in iller.values() for a in x['k'].values())} ad, {'acik' if acik else 'kapali'}")
     ozel = Path(cikti) if cikti else D
     acikd = Path(cikti) if cikti else SITE
     with open(ozel / 'oylar.csv', 'w', encoding='utf-8', newline='') as h:
