@@ -80,6 +80,8 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .aki.kay{animation:akis var(--s) linear infinite}@keyframes akis{to{transform:translateY(-50%)}}
 #info .akp{max-width:420px}@media (prefers-reduced-motion:reduce){.aki.kay{animation:none}}
 svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+#map path.secil{stroke:#FFE24D;stroke-width:3.5;filter:drop-shadow(0 0 6px #FFE24D)}
+#pu .row,#tl .row{cursor:pointer}#pu .row:hover,#tl .row:hover{filter:brightness(1.18)}
 .lg-tas{background:#7FB2FF}.lg-kagit{background:#FFE08A}.lg-makas{background:#FF9F6B}
 </style>
 </head>
@@ -185,7 +187,11 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
     const li=L.map(([x,h])=>`<div><span>${kisi(x)}</span><img src="${IMG[h]}" alt=""><small class="e-${h}">${AD[h]}</small></div>`).join('');
     const uzun=L.length>4,sure=Math.max(5,L.length*1.1);
     return `<div class="akis"><div class="akh">${esc(TR[G].baslik||'')} · ${esc(AD_IL[p])} için yazanlar</div><div class="akp"><div class="aki${uzun?' kay':''}" style="--s:${sure}s">${li}${uzun?li:''}</div></div></div>`}
-  let SEC=null;const info=p=>{SEC=p;$('info').innerHTML=tablo(p)+akis(p)};
+  let SEC=null;const info=p=>{SEC=p;$('info').innerHTML=tablo(p)+akis(p);
+    Object.values(paths).forEach(x=>x.classList.remove('secil'));const el=paths[p];if(el){el.classList.add('secil');svg.insertBefore(el,ik)}};
+  // puan listesinde ile basınca haritada o il vurgulanır, tablosu açılır (cihan 22 Ara)
+  ['pu','tl'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.closest('.row[data-p]');if(!r)return;info(r.dataset.p);
+    const m=$('map').getBoundingClientRect();if(m.top<0||m.bottom>innerHeight)$('map').scrollIntoView({behavior:'smooth',block:'center'})}));
   // hücreye basınca o eli yazanlar (cihan 21 Ara: şeffaflık). Adlar tur dosyasında iller[p].k[el] (gizlenmek isteyenler hariç).
   $('info').addEventListener('click',e=>{const td=e.target.closest('td.kim');if(!td||!SEC)return;const t=TR[+td.dataset.t],h=td.dataset.h,d=t.iller[SEC],ks=(d.k&&d.k[h])||[],kut=$('info').querySelector('.kimler');
     $('info').querySelectorAll('td.kim.ac').forEach(x=>x!==td&&x.classList.remove('ac'));td.classList.toggle('ac');
@@ -227,7 +233,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
     $('pnot').textContent=acik?"Hamiyet'i yenen il her turda +1 puan alır":"Şimdilik herkes 0 puan · Hamiyet'i yenen il +1 puan alır";
     let sira=0,onceki=null;PU.forEach((r,i)=>{const k=r.n+'/'+r.o;if(k!==onceki){sira=i+1;onceki=k}r.sira=sira});
     const satir=(r,b)=>{const d=T[r.p],s=d&&sn(d.e,H),renk=s?SON[s][1]:d?RENK[d.e]:'var(--ink)';
-      return `<div class="row${b?'':' kucuk'}" style="border-left:8px solid ${renk}"><span class="n">${esc(up(AD_IL[r.p]))}</span>${!b&&s?`<span class="etk" style="background:${SON[s][1]}">${SON[s][0]}</span>`:''}${d?`<img src="${IMG[d.e]}" alt="${AD[d.e]}"><span class="sy">${r.o} oy</span>`:'<span class="yok">oy yok</span>'}<span class="pt">${[...Array(HD.hedef).keys()].map(j=>`<i class="${j<r.n?'d':''}"></i>`).join('')}</span></div>`};
+      return `<div class="row${b?'':' kucuk'}" data-p="${r.p}" title="Haritada göster" style="border-left:8px solid ${renk}"><span class="n">${esc(up(AD_IL[r.p]))}</span>${!b&&s?`<span class="etk" style="background:${SON[s][1]}">${SON[s][0]}</span>`:''}${d?`<img src="${IMG[d.e]}" alt="${AD[d.e]}"><span class="sy">${r.o} oy</span>`:'<span class="yok">oy yok</span>'}<span class="pt">${[...Array(HD.hedef).keys()].map(j=>`<i class="${j<r.n?'d':''}"></i>`).join('')}</span></div>`};
     $('pu').innerHTML=PU.slice(0,5).map(r=>satir(r,true)).join('');
     $('tl').innerHTML=PU.map(r=>satir(r,false)).join('');
     if(SEC)info(SEC);
