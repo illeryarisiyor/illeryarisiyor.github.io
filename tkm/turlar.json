@@ -1,0 +1,251 @@
+{
+ "guncelleme": "2026-12-22T00:00:20+03:00",
+ "turlar": [
+  {
+   "tur": 1,
+   "baslik": "1. TUR",
+   "not": "Oylar sayıldı · sonuç 22 Aralık 08:00 videosunda",
+   "acilis": "22 Aralık 08:00",
+   "iller": {
+    "4": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "@ReyhanGüçlü-s1w"
+      ]
+     }
+    },
+    "9": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "@atreix5800"
+      ]
+     }
+    },
+    "16": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "tas": [
+       "@EsilaÇelik-u6b"
+      ],
+      "makas": [
+       "@muzadam-y1q"
+      ]
+     }
+    },
+    "27": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "@babaprodevran02"
+      ]
+     }
+    },
+    "31": {
+     "c": {
+      "tas": 2,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@ahmet___sahan___",
+       "@Ovknt"
+      ]
+     }
+    },
+    "34": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@aysebegumcelikel"
+      ]
+     }
+    },
+    "35": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@emoc-p7h"
+      ]
+     }
+    },
+    "42": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "@CD-H.Demirci"
+      ]
+     }
+    },
+    "54": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@KazımAtik-m1v"
+      ]
+     }
+    },
+    "55": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@toprakguvendi9160"
+      ]
+     }
+    },
+    "58": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "@deer.3777622"
+      ]
+     }
+    },
+    "59": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@hil_al7250"
+      ]
+     }
+    },
+    "60": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@tokatliotistik3460"
+      ]
+     }
+    },
+    "61": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@lilies_811"
+      ]
+     }
+    },
+    "66": {
+     "c": {
+      "tas": 4,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "@zokara_888",
+       "@kanaryalice_suraa",
+       "@zokara_888",
+       "@andom_1266"
+      ],
+      "makas": [
+       "@Huma-n4q"
+      ]
+     }
+    },
+    "70": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "@alicanirlmazcan4095"
+      ]
+     }
+    },
+    "74": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "@azra.ksknbs"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "tur": 2,
+   "baslik": "2. TUR",
+   "not": "22 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "acilis": "23 Aralık 08:00",
+   "iller": {}
+  }
+ ]
+}

@@ -55,7 +55,7 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .hedef.uzatma{background:#E8322A;color:#fff;font-weight:700;animation:nabiz2 1.6s ease-in-out infinite}.hedef.uzatma b{color:#FFE24D}
 .hedef.sampiyon{background:var(--yel);color:var(--ink);font-weight:700}.hedef.sampiyon b{color:var(--ink)}
 @keyframes nabiz2{50%{filter:brightness(1.15)}}@media (prefers-reduced-motion:reduce){.hedef.uzatma{animation:none}}
-#tip{position:fixed;z-index:9;pointer-events:none;background:#241544;border:4px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.5);max-width:min(480px,94vw)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#241544;border:4px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.5);max-width:min(560px,94vw)}
 .tt{font-size:14px;color:var(--mut);margin-bottom:6px}.tt b{font-size:20px;color:var(--yel)}
 .tb{border-collapse:collapse;width:100%;font-size:14px}
 .tb th,.tb td{border:2px solid var(--ink);padding:4px 7px;text-align:center;white-space:nowrap}
@@ -70,6 +70,15 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 #info b{color:var(--txt)}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 .row .sy{font-family:Fredoka,sans-serif;color:var(--yel);font-size:17px;min-width:44px;text-align:right}
+.lg-kazandi{background:#3CC85A}.lg-berabere{background:#B9B6C2}.lg-kaybetti{background:#E8322A}
+.tb td.kim{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.tb td.kim:hover{filter:brightness(1.15)}.tb td.kim.ac{outline:3px solid #fff;outline-offset:-3px}
+.kimler{margin-top:10px;font-size:14px;color:var(--mut);line-height:1.9}.kimler b{color:var(--yel);margin-right:4px}
+.kimler span{display:inline-block;background:#3C2660;border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin:0 4px 0 0;color:var(--txt);font-weight:600}
+.akis{margin-top:8px;border-top:2px solid var(--ink);padding-top:8px}.akh{font-size:13px;color:var(--yel);font-weight:700;margin-bottom:6px}
+.akp{max-height:104px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.aki div{display:flex;align-items:center;gap:6px;padding:2px;font-size:14px;line-height:22px}.aki img{width:20px;height:20px}.aki span{font-weight:600;color:var(--txt)}.aki small{font-weight:700;font-size:12px}.aki .e-tas{color:#7FB2FF}.aki .e-kagit{color:#FFE08A}.aki .e-makas{color:#FF9F6B}
+.aki.kay{animation:akis var(--s) linear infinite}@keyframes akis{to{transform:translateY(-50%)}}
+#info .akp{max-width:420px}@media (prefers-reduced-motion:reduce){.aki.kay{animation:none}}
 .lg-tas{background:#7FB2FF}.lg-kagit{background:#FFE08A}.lg-makas{background:#FF9F6B}
 </style>
 </head>
@@ -96,27 +105,27 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
   </header>
   <div class="grid">
     <div>
-      <div class="gunsec"><button class="tab h" id="geri" disabled title="İlk tur">◀ Önceki gün</button><button class="tab h" id="ileri" disabled title="Bugündesin, sonraki gün henüz yok">Sonraki gün ▶</button><div class="gunorta"><b class="h" id="turad">…</b><small id="turnot"></small></div></div>
+      <div class="gunsec"><button class="tab h" id="geri" disabled>◀ Önceki gün</button><button class="tab h" id="ileri" disabled>Sonraki gün ▶</button><div class="gunorta"><b class="h" id="turad">…</b><small id="turnot"></small></div></div>
       <div class="card mapcard">
         <svg id="map" role="img" aria-label="Taş-Kağıt-Makas il haritası"></svg>
         <div class="legend" id="leg"></div>
       </div>
-      <div class="card" id="info">Bir ilin üstüne gel ya da dokun: o ilde kaç kişinin taş, kağıt, makas yazdığı burada açılır.</div>
+      <div class="card" id="info">Bir ilin üstüne gel ya da dokun: o ilde kaç kişinin taş, kağıt, makas yazdığı burada açılır. Sayıya basınca yazanların adları görünür.</div>
     </div>
     <div class="side">
       <div class="card ham">
         <h2 class="h">HAMİYET'İN ELİ</h2>
-        <div class="top"><img class="f" src="hamiyet.jpg" alt="Hamiyet Teyze"><div class="el">?</div></div>
-        <div class="ad">Kilitli 🔒</div>
+        <div class="top"><img class="f" src="hamiyet.jpg" alt="Hamiyet Teyze"><div class="el" id="hel">?</div></div>
+        <div class="ad" id="had">Kilitli 🔒</div>
         <p id="hp">Hamiyet elini seçti ve kilitledi. Ertesi günün videosunda açılacak.</p>
         <div class="sayim" id="say"></div>
       </div>
       <div class="card puan">
         <h2 class="h" style="text-align:center">PUAN DURUMU</h2>
-        <div class="hedef">🎯 Hedef: <b>5 puan</b>. İlk puanlar Hamiyet elini açınca gelir.</div>
+        <div class="hedef" id="hedef">🎯 Hedef: <b>5 puan</b>.</div>
         <div id="pu"></div>
         <button class="tab h" id="tum" style="width:100%;margin-top:4px">▼ Tüm 81 ili göster</button>
-        <div class="not">Şimdilik herkes 0 puan · Hamiyet'i yenen il +1 puan alır</div>
+        <div class="not" id="pnot">Hamiyet'i yenen il +1 puan alır</div>
       </div>
     </div>
   </div>
@@ -138,38 +147,92 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 {
 const IMG={tas:'tkm/tas.png',kagit:'tkm/kagit.png',makas:'tkm/makas.png'},AD={tas:'Taş',kagit:'Kağıt',makas:'Makas'},HS=['tas','kagit','makas'];
 const RENK={tas:'#7FB2FF',kagit:'#FFE08A',makas:'#FF9F6B'},GRI='#5A4A7A';
+const SON={kazandi:['Yendi +1','#3CC85A'],berabere:['Berabere','#B9B6C2'],kaybetti:['Kaybetti','#E8322A']};
+const YENER={tas:'makas',kagit:'tas',makas:'kagit'};
 const up=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toLocaleUpperCase('tr-TR');
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now()).then(r=>r.json()),fetch('tkm/tur.json?'+Date.now()).then(r=>r.json())]).then(([g,D,TUR])=>{
-  const AD_IL={};D.iller.forEach(x=>AD_IL[x.plaka]=x.il);const T=TUR.iller||{};
-  document.getElementById('turad').textContent=TUR.baslik||'';document.getElementById('turnot').textContent=TUR.not||'';document.getElementById('tlh').textContent='TÜM İLLER · '+(TUR.baslik||'');
-  if(TUR.acilis)document.getElementById('hp').textContent=`Hamiyet elini seçti ve kilitledi. ${TUR.acilis} videosunda açılacak.`;
-  const svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+const $=id=>document.getElementById(id);
+const al=u=>fetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()});
+// tkm/turlar.json: {"turlar":[{tur,baslik,not,acilis,hamiyet(yalnız video yayına girince),iller:{plaka:{c:{tas,kagit,makas},e}}}]}
+// Son tur = bugün. Yoksa eski tek tur dosyası tkm/tur.json.
+Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>al('tkm/tur.json').then(t=>({turlar:[t]})))]).then(([g,D,V])=>{
+  const AD_IL={};D.iller.forEach(x=>AD_IL[x.plaka]=x.il);
+  const TR=(V.turlar||[]).filter(t=>t&&t.iller),SON_I=TR.length-1,ILLER=Object.keys(g.iller);
+  const sn=(e,h)=>!e||!h?null:YENER[e]===h?'kazandi':e===h?'berabere':'kaybetti';
+  const oy=(t,p)=>t.iller[p]?HS.reduce((a,h)=>a+(+t.iller[p].c[h]||0),0):0;
+  const puan=(p,k)=>TR.slice(0,k+1).filter(t=>t.hamiyet&&t.iller[p]&&sn(t.iller[p].e,t.hamiyet)==='kazandi').length;
+  function hedefBul(k){const ps=ILLER.map(p=>puan(p,k)),mx=Math.max(0,...ps),n=ps.filter(x=>x===mx).length;
+    if(mx<5)return {hedef:5,durum:'normal'};if(n>1)return {hedef:mx+1,durum:'uzatma',mx};return {hedef:mx,durum:'sampiyon',mx}}
+  const svg=$('map'),NS='http://www.w3.org/2000/svg',tip=$('tip');
   svg.setAttribute('viewBox',`-6 -10 ${g.w+12} ${g.h+18}`);
-  const top=p=>T[p]?HS.reduce((a,h)=>a+T[p].c[h],0):0;
-  function tablo(p){const t=T[p];
-    if(!t)return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b></div><p style="margin:4px 0;color:var(--mut)">Bu turda henüz yazan yok. Yorumlara "${esc(AD_IL[p])} Taş" gibi yaz, ilinin eli belli olsun!</p>`;
-    return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b> · ${top(p)} oy · 0 puan</div><table class="tb"><thead><tr><th>Tur</th>${HS.map(h=>`<th><img src="${IMG[h]}" alt="">${AD[h]}</th>`).join('')}<th>Durum</th></tr></thead><tbody><tr class="secgun"><td>${esc(TUR.baslik||'')}</td>${HS.map(h=>`<td class="${h===t.e?'max':''}">${t.c[h]}</td>`).join('')}<td>🔒 ${esc(TUR.acilis||'Videoda')} açılacak</td></tr></tbody></table>`}
-  Object.entries(g.iller).forEach(([p,v])=>{const el=document.createElementNS(NS,'path');
-    el.setAttribute('d',v.r.map(r=>'M'+r.map(q=>q.join(',')).join('L')+'Z').join(''));
-    el.setAttribute('fill',T[p]?RENK[T[p].e]:GRI);svg.appendChild(el);
-    el.addEventListener('click',()=>{document.getElementById('info').innerHTML=tablo(p)});
-    el.addEventListener('mousemove',e=>{if(matchMedia('(hover:none)').matches)return;tip.innerHTML=tablo(p);tip.hidden=false;
+  let G=SON_I;const m=location.hash.match(/^#tur-(\d+)$/);if(m){const i=TR.findIndex(t=>String(t.tur)===m[1]);if(i>=0)G=i}
+  function tablo(p){const t0=TR[G];
+    const satirlar=TR.slice(0,SON_I+1).map((t,i)=>{const d=t.iller[p],sec=i===G?' class="secgun"':'';
+      if(!d)return `<tr${sec}><td>${esc(t.baslik||'')}</td><td colspan="3" class="bos">oy yok</td><td class="bos">–</td></tr>`;
+      const mx=Math.max(...HS.map(h=>+d.c[h]||0)),s=sn(d.e,t.hamiyet);
+      const dur=s?`<span class="etk" style="background:${SON[s][1]}">${SON[s][0]}</span> <small>Hamiyet: ${AD[t.hamiyet]}</small>`:`🔒 ${esc(t.acilis||'Videoda')} açılacak`;
+      return `<tr${sec}><td>${esc(t.baslik||'')}</td>${HS.map(h=>{const n=+d.c[h]||0,ks=(d.k&&d.k[h])||[];return `<td class="${h===d.e?'max':''}${n&&ks.length?' kim':''}"${n&&ks.length?` data-t="${i}" data-h="${h}" title="Kimler yazdı?"`:''}>${n}</td>`}).join('')}<td>${dur}</td></tr>`}).join('');
+    const hic=TR.every(t=>!t.iller[p]);
+    if(hic)return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b></div><p style="margin:4px 0;color:var(--mut)">Bu ilden henüz yazan yok. Yorumlara "${esc(AD_IL[p])} Taş" gibi yaz, ilinin eli belli olsun!</p>`;
+    return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b> · ${oy(t0,p)} oy · ${puan(p,G)} puan</div><table class="tb"><thead><tr><th>Tur</th>${HS.map(h=>`<th><img src="${IMG[h]}" alt="">${AD[h]}</th>`).join('')}<th>Durum</th></tr></thead><tbody>${satirlar}</tbody></table><div class="kimler" hidden></div>`}
+  // il tablosunun altında o turda yazanlar, her adın yanında yazdığı el; sığmazsa kutunun içinde akar (cihan 21 Ara)
+  function akis(p){const d=TR[G].iller[p];if(!d||!d.k)return '';
+    const L=HS.flatMap(h=>((d.k[h])||[]).map(x=>[x,h])).sort((a,b)=>a[0].localeCompare(b[0],'tr'));if(!L.length)return '';
+    const li=L.map(([x,h])=>`<div><span>${esc(x)}</span><img src="${IMG[h]}" alt=""><small class="e-${h}">${AD[h]}</small></div>`).join('');
+    const uzun=L.length>4,sure=Math.max(5,L.length*1.1);
+    return `<div class="akis"><div class="akh">${esc(TR[G].baslik||'')} · ${esc(AD_IL[p])} için yazanlar</div><div class="akp"><div class="aki${uzun?' kay':''}" style="--s:${sure}s">${li}${uzun?li:''}</div></div></div>`}
+  let SEC=null;const info=p=>{SEC=p;$('info').innerHTML=tablo(p)+akis(p)};
+  // hücreye basınca o eli yazanlar (cihan 21 Ara: şeffaflık). Adlar tur dosyasında iller[p].k[el] (gizlenmek isteyenler hariç).
+  $('info').addEventListener('click',e=>{const td=e.target.closest('td.kim');if(!td||!SEC)return;const t=TR[+td.dataset.t],h=td.dataset.h,d=t.iller[SEC],ks=(d.k&&d.k[h])||[],kut=$('info').querySelector('.kimler');
+    $('info').querySelectorAll('td.kim.ac').forEach(x=>x!==td&&x.classList.remove('ac'));td.classList.toggle('ac');
+    if(!td.classList.contains('ac')){kut.hidden=true;return}
+    const gizli=(+d.c[h]||0)-ks.length;
+    kut.innerHTML=`<b>${esc(t.baslik||'')} · ${esc(AD_IL[SEC])} · ${AD[h]}</b> yazanlar: ${ks.map(x=>`<span>${esc(x)}</span>`).join('')}${gizli>0?` <small>+${gizli} kişi adını göstermiyor</small>`:''}`;kut.hidden=false});
+  const paths={};
+  ILLER.forEach(p=>{const v=g.iller[p],el=document.createElementNS(NS,'path');
+    el.setAttribute('d',v.r.map(r=>'M'+r.map(q=>q.join(',')).join('L')+'Z').join(''));svg.appendChild(el);paths[p]=el;
+    el.addEventListener('click',()=>info(p));
+    el.addEventListener('mouseenter',()=>{if(!matchMedia('(hover:none)').matches)tip.innerHTML=tablo(p)+akis(p)});
+    el.addEventListener('mousemove',e=>{if(matchMedia('(hover:none)').matches)return;tip.hidden=false;
       const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=Math.max(8,e.clientY-h-16);tip.style.left=x+'px';tip.style.top=y+'px'});
     el.addEventListener('mouseleave',()=>{tip.hidden=true})});
   const ik=document.createElementNS(NS,'g');ik.setAttribute('pointer-events','none');svg.appendChild(ik);
-  Object.entries(T).forEach(([p,t])=>{const [cx,cy]=g.iller[p].c,s=31,im=document.createElementNS(NS,'image');
-    im.setAttribute('href',IMG[t.e]);im.setAttribute('x',cx-s/2);im.setAttribute('y',cy-s/2);im.setAttribute('width',s);im.setAttribute('height',s);ik.appendChild(im)});
-  const n={tas:0,kagit:0,makas:0};Object.values(T).forEach(t=>n[t.e]++);const oy=Object.keys(T).reduce((a,p)=>a+top(p),0);
-  document.getElementById('leg').innerHTML=HS.map(h=>`<span><span class="sw lg-${h}"></span> <img src="${IMG[h]}" alt=""> ${AD[h]} <b>${n[h]}</b> il</span>`).join('')+`<span><span class="sw" style="background:${GRI}"></span> Henüz oy yok <b>${81-Object.keys(T).length}</b> il</span>`;
-  document.getElementById('say').innerHTML=`<span style="background:#fff">${Object.keys(T).length} il · ${oy} oy</span>`;
-  const L=Object.keys(g.iller).map(p=>({p,o:top(p)})).sort((a,b)=>b.o-a.o||AD_IL[a.p].localeCompare(AD_IL[b.p],'tr'));
-  const satir=(r,b)=>`<div class="row${b?'':' kucuk'}" style="border-left:8px solid ${T[r.p]?RENK[T[r.p].e]:'var(--ink)'}"><span class="n">${esc(up(AD_IL[r.p]))}</span>${T[r.p]?`<img src="${IMG[T[r.p].e]}" alt="${AD[T[r.p].e]}"><span class="sy">${r.o} oy</span>`:'<span class="yok">oy yok</span>'}<span class="pt">${[0,1,2,3,4].map(()=>'<i></i>').join('')}</span></div>`;
-  document.getElementById('pu').innerHTML=L.slice(0,5).map(r=>satir(r,true)).join('');
-  document.getElementById('tl').innerHTML=L.map(r=>satir(r,false)).join('');
-  let ac=false;const tb=document.getElementById('tum');
-  tb.addEventListener('click',()=>{ac=!ac;document.getElementById('tumliste').hidden=!ac;tb.textContent=ac?'▲ Tüm illeri gizle':'▼ Tüm 81 ili göster';if(ac)document.getElementById('tumliste').scrollIntoView({behavior:'smooth'})});
-  const qi=new URLSearchParams(location.search).get('il');if(qi)document.getElementById('info').innerHTML=tablo(qi);
+  let ACIK=false;
+  function ciz(){const t=TR[G],T=t.iller,H=t.hamiyet,bugun=G===SON_I;
+    $('turad').textContent=(t.baslik||'')+(bugun&&SON_I>0?' (bugün)':'');$('turnot').textContent=t.not||'';$('tlh').textContent='TÜM İLLER · '+(t.baslik||'');
+    $('geri').disabled=G===0;$('ileri').disabled=G===SON_I;
+    ILLER.forEach(p=>paths[p].setAttribute('fill',!T[p]?GRI:H?SON[sn(T[p].e,H)][1]:RENK[T[p].e]));
+    ik.innerHTML='';
+    Object.entries(T).forEach(([p,d])=>{if(!g.iller[p])return;const [cx,cy]=g.iller[p].c,s=31,im=document.createElementNS(NS,'image');
+      im.setAttribute('href',IMG[d.e]);im.setAttribute('x',cx-s/2);im.setAttribute('y',cy-s/2);im.setAttribute('width',s);im.setAttribute('height',s);ik.appendChild(im)});
+    const nIl=Object.keys(T).length,nOy=Object.keys(T).reduce((a,p)=>a+oy(t,p),0);
+    if(H){const k={kazandi:0,berabere:0,kaybetti:0};Object.values(T).forEach(d=>k[sn(d.e,H)]++);
+      $('leg').innerHTML=`<span><span class="sw lg-kazandi"></span> Hamiyet'i yendi (+1 puan) <b>${k.kazandi}</b> il</span><span><span class="sw lg-berabere"></span> Berabere <b>${k.berabere}</b> il</span><span><span class="sw lg-kaybetti"></span> Kaybetti <b>${k.kaybetti}</b> il</span><span><span class="sw" style="background:${GRI}"></span> Oy yok <b>${81-nIl}</b> il</span>`;
+      $('hel').innerHTML=`<img src="${IMG[H]}" alt="${AD[H]}">`;$('had').textContent=AD[H]+'!';
+      $('hp').textContent=`${t.baslik||''}: Hamiyet ${AD[H]} açtı. ${AD[Object.keys(YENER).find(x=>YENER[x]===H)]} diyen iller yendi.`;
+    }else{const n={tas:0,kagit:0,makas:0};Object.values(T).forEach(d=>n[d.e]++);
+      $('leg').innerHTML=HS.map(h=>`<span><span class="sw lg-${h}"></span> <img src="${IMG[h]}" alt=""> ${AD[h]} <b>${n[h]}</b> il</span>`).join('')+`<span><span class="sw" style="background:${GRI}"></span> Henüz oy yok <b>${81-nIl}</b> il</span>`;
+      $('hel').textContent='?';$('had').textContent='Kilitli 🔒';
+      $('hp').textContent=`Hamiyet elini seçti ve kilitledi. ${t.acilis?t.acilis+' videosunda':'Videoda'} açılacak.`}
+    $('say').innerHTML=`<span style="background:#fff">${nIl} il · ${nOy} oy</span>`;
+    const HD=hedefBul(G),PU=ILLER.map(p=>({p,n:puan(p,G),o:oy(t,p)})).sort((a,b)=>b.n-a.n||b.o-a.o||AD_IL[a.p].localeCompare(AD_IL[b.p],'tr'));
+    const lid=PU.filter(x=>x.n===HD.mx).map(x=>esc(AD_IL[x.p])).join(', ');
+    $('hedef').innerHTML=HD.durum==='normal'?`🎯 Hedef: <b>5 puan</b>. İlk ulaşan il şampiyon.`:HD.durum==='uzatma'?`🔥 UZATMA! ${lid} ${HD.mx} puanda berabere. Yeni hedef: <b>${HD.hedef} puan</b>`:`🏆 ŞAMPİYON: <b>${lid}</b> (${HD.hedef} puan)`;
+    $('hedef').className='hedef '+HD.durum;
+    const acik=TR.slice(0,G+1).some(x=>x.hamiyet);
+    $('pnot').textContent=acik?"Hamiyet'i yenen il her turda +1 puan alır":"Şimdilik herkes 0 puan · Hamiyet'i yenen il +1 puan alır";
+    let sira=0,onceki=null;PU.forEach((r,i)=>{const k=r.n+'/'+r.o;if(k!==onceki){sira=i+1;onceki=k}r.sira=sira});
+    const satir=(r,b)=>{const d=T[r.p],s=d&&sn(d.e,H),renk=s?SON[s][1]:d?RENK[d.e]:'var(--ink)';
+      return `<div class="row${b?'':' kucuk'}" style="border-left:8px solid ${renk}"><span class="n">${esc(up(AD_IL[r.p]))}</span>${!b&&s?`<span class="etk" style="background:${SON[s][1]}">${SON[s][0]}</span>`:''}${d?`<img src="${IMG[d.e]}" alt="${AD[d.e]}"><span class="sy">${r.o} oy</span>`:'<span class="yok">oy yok</span>'}<span class="pt">${[...Array(HD.hedef).keys()].map(j=>`<i class="${j<r.n?'d':''}"></i>`).join('')}</span></div>`};
+    $('pu').innerHTML=PU.slice(0,5).map(r=>satir(r,true)).join('');
+    $('tl').innerHTML=PU.map(r=>satir(r,false)).join('');
+    if(SEC)info(SEC);
+  }
+  $('geri').addEventListener('click',()=>{if(G>0){G--;history.replaceState(null,'','#tur-'+TR[G].tur);ciz()}});
+  $('ileri').addEventListener('click',()=>{if(G<SON_I){G++;history.replaceState(null,'',G===SON_I?location.pathname+location.search:'#tur-'+TR[G].tur);ciz()}});
+  const tb=$('tum');tb.addEventListener('click',()=>{ACIK=!ACIK;$('tumliste').hidden=!ACIK;tb.textContent=ACIK?'▲ Tüm illeri gizle':'▼ Tüm 81 ili göster';if(ACIK)$('tumliste').scrollIntoView({behavior:'smooth'})});
+  ciz();
+  const qi=new URLSearchParams(location.search).get('il');if(qi&&g.iller[qi])info(qi);
 });
 }
 </script>

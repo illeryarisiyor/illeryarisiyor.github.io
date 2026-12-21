@@ -54,6 +54,17 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/guncelle.py --yt-cek 2>&1 | tee /tmp/guncelle.log
+      - name: Tas-Kagit-Makas turlari
+        # cihan 21 Ara: eller her saat guncellenir; Hamiyet'in eli yalniz tur videosu herkese acik olunca acilir.
+        continue-on-error: true
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python arac/tkm_tur.py 2>&1 | tee /tmp/tkm-tur.log
       - name: Yeni bolum hikayesi (IG + FB)
         # cihan 20 Ara: YouTube'da yayina giren her video icin @illeryarisiyor.ai ve Iller Yarisiyor sayfasinda hikaye.
         continue-on-error: true
@@ -83,7 +94,7 @@ jobs:
           fi
           cd ..
           # 2) sitenin gosterdigi sonuclar -> herkese acik depo
-          git add data.json kazananlar.json efsane11/sonuc.json
+          git add data.json kazananlar.json efsane11/sonuc.json tkm/turlar.json
           git add hikaye/ 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"
