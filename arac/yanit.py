@@ -23,6 +23,9 @@ TZ = G.TZ
 AZAMI = 6
 SURE_SAAT = 48
 PAYLASIM_SAAT = 24   # cihan 18 Ara 21:48: yalnız son 24 saatte yayınlanan paylaşımların yorumlarına cevap (sayım etkilenmez)
+# cihan 21 Ara: bu videolar 24 saat sinirindan muaf, EVET 100/100 olana kadar (tkm/EVET-100.txt yazilinca) otomatik cevap alir
+UZUN_TAKIP = {'-Y5wL4he1yE'}   # TKM kisa tanitim
+EVET_BAYRAK = Path(__file__).resolve().parent.parent / 'tkm' / 'EVET-100.txt'
 LOG = G.O / 'yanit-log.csv'
 
 # Bunlar yorumda geçerse cevap verilmez (elle bakılır). KOK: kelime başı eşleşir; TAM: yalnız tam kelime.
@@ -209,7 +212,8 @@ def calis(deneme=False):
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
         if len(yapilan) >= AZAMI:
             break
-        if yayin.get(th['snippet'].get('videoId', ''), simdi) < pay_esik:
+        _vid = th['snippet'].get('videoId', '')
+        if yayin.get(_vid, simdi) < pay_esik and not (_vid in UZUN_TAKIP and not EVET_BAYRAK.exists()):
             continue   # 24 saatten eski paylaşım: cevap yok
         ust = th['snippet']['topLevelComment']
         sn = ust['snippet']
