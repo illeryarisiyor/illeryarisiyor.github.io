@@ -258,6 +258,8 @@ def calis(deneme=False):
             verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
                          tuple(G.iller_bul_esnek(sn0.get('textOriginal') or '')[0]), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
     yapilan, atlanan = [], 0
+    # cihan 21 Ara: daha once cevap yazilan yorum kimlikleri (otomatik + elle push edilenler); YouTube listesi gec gosterebilir
+    log_cid = {r.get('cid') for r in G.oku(LOG)} if LOG.exists() else set()
     abone_set = aboneler(tok) if ABONE_TESEKKUR else set()
     # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
@@ -270,6 +272,8 @@ def calis(deneme=False):
         sn = ust['snippet']
         t = zaman(sn['publishedAt'])
         if t < esik or kendi_mi(sn):
+            continue
+        if ust['id'] in log_cid:
             continue
         cevaplar = (th.get('replies') or {}).get('comments', [])
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
