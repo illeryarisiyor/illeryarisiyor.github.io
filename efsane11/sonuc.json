@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-21T08:18:04+03:00",
- "guncelleme_metin": "21.12.2026 08:18",
+ "guncelleme": "2026-12-21T09:18:41+03:00",
+ "guncelleme_metin": "21.12.2026 09:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 10,
+   "toplam": 11,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 5,
+     "oy": 6,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -815,11 +815,17 @@
        "ad": "@ahmet___sahan___",
        "p": "ig",
        "link": "https://www.instagram.com/ahmet___sahan___"
+      },
+      {
+       "ad": "@selahattinSavaş-b4m",
+       "p": "yt",
+       "link": "https://www.youtube.com/@selahattinSavaş-b4m"
       }
      ],
      "gunluk": {
       "2026-12-19": 3,
-      "2026-12-20": 2
+      "2026-12-20": 2,
+      "2026-12-21": 1
      }
     },
     {
@@ -1003,13 +1009,28 @@
        }
       ]
      }
+    },
+    "2026-12-21": {
+     "toplam": 1,
+     "oy": {
+      "1": 1
+     },
+     "adlar": {
+      "1": [
+       {
+        "ad": "@selahattinSavaş-b4m",
+        "p": "yt",
+        "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+       }
+      ]
+     }
     }
    },
    "onde": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 5
+     "oy": 6
     },
     {
      "no": 2,

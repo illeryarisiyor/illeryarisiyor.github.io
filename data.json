@@ -1,6 +1,6 @@
 {
- "toplam_oy": 607,
- "youtube_oy": 481,
+ "toplam_oy": 610,
+ "youtube_oy": 484,
  "tiktok_oy": 4,
  "instagram_oy": 122,
  "facebook_oy": 0,
@@ -122,12 +122,12 @@
   {
    "plaka": 9,
    "il": "Aydın",
-   "oy": 4,
-   "youtube": 4,
+   "oy": 5,
+   "youtube": 5,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 51
+   "sira": 44
   },
   {
    "plaka": 10,
@@ -192,8 +192,8 @@
   {
    "plaka": 16,
    "il": "Bursa",
-   "oy": 15,
-   "youtube": 13,
+   "oy": 16,
+   "youtube": 14,
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
@@ -207,7 +207,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 45
+   "sira": 46
   },
   {
    "plaka": 18,
@@ -242,8 +242,8 @@
   {
    "plaka": 21,
    "il": "Diyarbakır",
-   "oy": 19,
-   "youtube": 16,
+   "oy": 20,
+   "youtube": 17,
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
@@ -257,7 +257,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 50
+   "sira": 51
   },
   {
    "plaka": 23,
@@ -446,7 +446,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 46
+   "sira": 47
   },
   {
    "plaka": 42,
@@ -516,7 +516,7 @@
    "tiktok": 1,
    "instagram": 1,
    "facebook": 0,
-   "sira": 44
+   "sira": 45
   },
   {
    "plaka": 49,
@@ -545,7 +545,7 @@
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
-   "sira": 49
+   "sira": 50
   },
   {
    "plaka": 52,
@@ -784,7 +784,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 47
+   "sira": 48
   },
   {
    "plaka": 76,
@@ -822,7 +822,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 48
+   "sira": 49
   },
   {
    "plaka": 80,
@@ -1186,35 +1186,63 @@
  "bugun": {
   "gun": "2026-12-21",
   "gun_metin": "21.12.2026",
-  "toplam_oy": 3,
-  "oy_alan_il": 3,
-  "sampiyon": "Hatay",
+  "toplam_oy": 6,
+  "oy_alan_il": 5,
+  "sampiyon": "Aydın",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 9,
+    "il": "Aydın",
+    "oy": 2
+   },
+   {
+    "sira": 2,
     "plaka": 31,
     "il": "Hatay",
     "oy": 1
    },
    {
-    "sira": 2,
+    "sira": 3,
     "plaka": 42,
     "il": "Konya",
     "oy": 1
    },
    {
-    "sira": 3,
-    "plaka": 9,
-    "il": "Aydın",
+    "sira": 4,
+    "plaka": 21,
+    "il": "Diyarbakır",
+    "oy": 1
+   },
+   {
+    "sira": 5,
+    "plaka": 16,
+    "il": "Bursa",
     "oy": 1
    }
   ],
   "oylar": {
    "9": [
+    2,
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   "16": [
     1,
     1,
     0,
-    3,
+    5,
+    0,
+    0
+   ],
+   "21": [
+    1,
+    1,
+    0,
+    4,
     0,
     0
    ],
@@ -1222,7 +1250,7 @@
     1,
     1,
     0,
-    1,
+    2,
     0,
     0
    ],
@@ -1230,12 +1258,12 @@
     1,
     1,
     0,
-    2,
+    3,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Hatay 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Aydın 2 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Konya": {
     "adlar": [
@@ -1243,6 +1271,26 @@
       "ad": "@kevserhsrogluayar1871",
       "p": "yt",
       "link": "https://www.youtube.com/@kevserhsrogluayar1871"
+     }
+    ],
+    "fazla": 0
+   },
+   "Diyarbakır": {
+    "adlar": [
+     {
+      "ad": "@selahattinSavaş-b4m",
+      "p": "yt",
+      "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+     }
+    ],
+    "fazla": 0
+   },
+   "Bursa": {
+    "adlar": [
+     {
+      "ad": "@emelhistiroglu1518",
+      "p": "yt",
+      "link": "https://www.youtube.com/@emelhistiroglu1518"
      }
     ],
     "fazla": 0
@@ -1260,6 +1308,11 @@
    "Aydın": {
     "adlar": [
      {
+      "ad": "@Berkaygültekingd5os",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Berkaygültekingd5os"
+     },
+     {
       "ad": "@atreix5800",
       "p": "yt",
       "link": "https://www.youtube.com/@atreix5800"
@@ -1275,8 +1328,8 @@
   "artis": 4
  },
  "gun": "2026-12-21",
- "guncelleme": "2026-12-21T08:18:04+03:00",
- "guncelleme_metin": "21.12.2026 08:18",
+ "guncelleme": "2026-12-21T09:18:41+03:00",
+ "guncelleme_metin": "21.12.2026 09:18",
  "yorum": "Trabzon 27 oyla zirvede, tacı takmış! Dünün yıldızı Şanlıurfa, bir günde 4 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1431,7 +1484,7 @@
      "ad": "@selahattinSavaş-b4m",
      "p": "yt",
      "link": "https://www.youtube.com/@selahattinSavaş-b4m",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@SimanurÇelik-i2x",
@@ -1584,6 +1637,11 @@
      "ad": "@tugbasadula",
      "p": "ig",
      "link": "https://www.instagram.com/tugbasadula"
+    },
+    {
+     "ad": "@emelhistiroglu1518",
+     "p": "yt",
+     "link": "https://www.youtube.com/@emelhistiroglu1518"
     }
    ],
    "fazla": 0
@@ -3503,7 +3561,7 @@
      "ad": "@Berkaygültekingd5os",
      "p": "yt",
      "link": "https://www.youtube.com/@Berkaygültekingd5os",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@atreix5800",
