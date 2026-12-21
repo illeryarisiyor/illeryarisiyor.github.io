@@ -83,6 +83,7 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 #map path.secil{stroke:#FFE24D;stroke-width:3.5;filter:drop-shadow(0 0 6px #FFE24D)}
 #pu .row,#tl .row{cursor:pointer}#pu .row:hover,#tl .row:hover{filter:brightness(1.18)}
 .lg-tas{background:#7FB2FF}.lg-kagit{background:#FFE08A}.lg-makas{background:#FF9F6B}
+.tt .buyukel{width:46px;height:46px;vertical-align:middle;margin-right:8px;filter:drop-shadow(0 2px 0 #1E122E)}
 </style>
 </head>
 <body>
@@ -181,7 +182,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
       return `<tr${sec}><td>${esc(t.baslik||'')}</td>${HS.map(h=>{const n=+d.c[h]||0,ks=(d.k&&d.k[h])||[];return `<td class="${h===d.e?'max':''}${n&&ks.length?' kim':''}"${n&&ks.length?` data-t="${i}" data-h="${h}" title="Kimler yazdı?"`:''}>${n}</td>`}).join('')}<td>${dur}</td></tr>`}).join('');
     const hic=TR.every(t=>!t.iller[p]);
     if(hic)return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b></div><p style="margin:4px 0;color:var(--mut)">Bu ilden henüz yazan yok. Yorumlara "${esc(AD_IL[p])} Taş" gibi yaz, ilinin eli belli olsun!</p>`;
-    return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b> · ${oy(t0,p)} oy · ${puan(p,G)} puan</div><table class="tb"><thead><tr><th>Tur</th>${HS.map(h=>`<th><img src="${IMG[h]}" alt="">${AD[h]}</th>`).join('')}<th>Durum</th></tr></thead><tbody>${satirlar}</tbody></table><div class="kimler" hidden></div>`}
+    return `<div class="tt">${t0.iller[p]?`<img class="buyukel" src="${IMG[t0.iller[p].e]}" alt="${AD[t0.iller[p].e]}">`:''}<b class="h">${esc(up(AD_IL[p]))}</b> · ${oy(t0,p)} oy · ${puan(p,G)} puan</div><table class="tb"><thead><tr><th>Tur</th>${HS.map(h=>`<th><img src="${IMG[h]}" alt="">${AD[h]}</th>`).join('')}<th>Durum</th></tr></thead><tbody>${satirlar}</tbody></table><div class="kimler" hidden></div>`}
   // il tablosunun altında o turda yazanlar, her adın yanında yazdığı el; sığmazsa kutunun içinde akar (cihan 21 Ara)
   function akis(p){const d=TR[G].iller[p];if(!d||!d.k)return '';
     const L=HS.flatMap(h=>((d.k[h])||[]).map(x=>[x,h])).sort((a,b)=>a[0].replace(/^..:/,'').localeCompare(b[0].replace(/^..:/,''),'tr'));if(!L.length)return '';
