@@ -685,10 +685,7 @@ if __name__ == '__main__':
             ig_cek()
         except Exception as e:
             print('instagram okuma hatası (harita etkilenmez):', e)
-        try:
-            fb_cek()
-        except Exception as e:
-            print('facebook okuma hatası (harita etkilenmez):', e)
+        # 21 Ara (cihan): Facebook bırakıldı, yorumları artık okunmuyor. Eski fb-api.csv oyları sayılmaya devam eder.
         kota.yaz()
     if '--sadece-kazananlar' in sys.argv:
         kazananlar_yaz()

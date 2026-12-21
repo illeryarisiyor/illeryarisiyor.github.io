@@ -588,8 +588,5 @@ if __name__ == '__main__':
         ig_calis('--deneme' in sys.argv)
     except Exception as e:
         print('instagram cevap hatası (YouTube etkilenmez):', e)
-    try:
-        fb_calis('--deneme' in sys.argv)
-    except Exception as e:
-        print('facebook cevap hatası (YouTube/Instagram etkilenmez):', e)
+    # 21 Ara (cihan): Facebook bırakıldı, Facebook yorumlarına artık cevap verilmiyor (fb_calis çağrılmaz).
     K.yaz()

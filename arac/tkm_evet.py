@@ -19,7 +19,7 @@ import yanit as Y  # noqa: E402
 
 YT_VIDEOLAR = ['oVSYnVLQVAg', '-Y5wL4he1yE']   # 18 Ara uzun tanıtım, 20 Ara kısa tanıtım (toplam tek sayı, kişi 1 kez)
 YT_VIDEO = YT_VIDEOLAR[0]
-FB_VIDEOLAR = {'4649917968660537': '2026-12-18T19:00:00+03:00', '1853785672622702': '2026-12-20T16:00:00+03:00'}
+FB_VIDEOLAR = {}   # 21 Ara (cihan): Facebook bırakıldı, okunmuyor/cevaplanmıyor. Eski: 4649917968660537, 1853785672622702
 IG_BASLIK = "ilin hamiyet'i yenebilir mi"  # Instagram gönderisi açıklamasının ilk satırı (kat() ile)
 HEDEF = 100
 D = Path(__file__).resolve().parent.parent / 'tkm'
