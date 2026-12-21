@@ -1,6 +1,6 @@
 {
- "toplam_oy": 604,
- "youtube_oy": 478,
+ "toplam_oy": 605,
+ "youtube_oy": 479,
  "tiktok_oy": 4,
  "instagram_oy": 122,
  "facebook_oy": 0,
@@ -87,7 +87,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 55
+   "sira": 56
   },
   {
    "plaka": 6,
@@ -122,12 +122,12 @@
   {
    "plaka": 9,
    "il": "Aydın",
-   "oy": 3,
-   "youtube": 3,
+   "oy": 4,
+   "youtube": 4,
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 57
+   "sira": 51
   },
   {
    "plaka": 10,
@@ -317,7 +317,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 54
+   "sira": 55
   },
   {
    "plaka": 29,
@@ -436,7 +436,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 56
+   "sira": 57
   },
   {
    "plaka": 41,
@@ -605,7 +605,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 51
+   "sira": 52
   },
   {
    "plaka": 58,
@@ -714,7 +714,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 52
+   "sira": 53
   },
   {
    "plaka": 69,
@@ -842,7 +842,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 53
+   "sira": 54
   }
  ],
  "gunluk": {
@@ -1186,13 +1186,40 @@
  "bugun": {
   "gun": "2026-12-21",
   "gun_metin": "21.12.2026",
-  "toplam_oy": 0,
-  "oy_alan_il": 0,
-  "sampiyon": null,
-  "ilk5": [],
-  "oylar": {},
-  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol! Abone olmayı da unutma evladım! 🔔",
-  "isteyenler": {}
+  "toplam_oy": 1,
+  "oy_alan_il": 1,
+  "sampiyon": "Aydın",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 9,
+    "il": "Aydın",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "9": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Aydın 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Aydın": {
+    "adlar": [
+     {
+      "ad": "@atreix5800",
+      "p": "yt",
+      "link": "https://www.youtube.com/@atreix5800"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": {
   "plaka": 63,
@@ -1200,8 +1227,8 @@
   "artis": 4
  },
  "gun": "2026-12-21",
- "guncelleme": "2026-12-21T06:17:59+03:00",
- "guncelleme_metin": "21.12.2026 06:17",
+ "guncelleme": "2026-12-21T07:17:54+03:00",
+ "guncelleme_metin": "21.12.2026 07:17",
  "yorum": "Trabzon 27 oyla zirvede, tacı takmış! Dünün yıldızı Şanlıurfa, bir günde 4 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3424,6 +3451,11 @@
      "p": "yt",
      "link": "https://www.youtube.com/@Berkaygültekingd5os",
      "oy": 2
+    },
+    {
+     "ad": "@atreix5800",
+     "p": "yt",
+     "link": "https://www.youtube.com/@atreix5800"
     }
    ],
    "fazla": 0
