@@ -5,7 +5,7 @@ Sadece EMİN olunan yorumlara cevap verir, gerisini atlar (elle cevaplanır):
   - Efsane 11 videosu: geçerli numara/aday adı ve sandık açık      -> "<aday> için oyun sandığa girdi" tarzı
 Atlananlar: kanalın kendi yorumu, kanalın zaten cevap verdiği yorum, 48 saatten eski yorum, küfür/argo/siyaset geçen yorum,
 uzun ya da soru içeren yorum. Cevaplar sabit, önceden denetlenmiş cümlelerden seçilir; yazanın adı ve sözü cevaba yazılmaz.
-Kota: comments.insert 50 birim; çalıştırma başına en fazla AZAMI cevap.
+Kota: comments.insert 50 birim; saatlik sınır yok (cihan 21 Ara); günlük tahmini kota KOTA_ESIK'e ulaşınca durur.
 
 Kullanım: python arac/yanit.py [--deneme]   (--deneme: göndermez, ne yazacağını gösterir)
 Kimlik: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN ortam değişkenleri ya da YT_TOKEN_DOSYA (token.json yolu).
@@ -20,7 +20,8 @@ import efsane11 as E  # noqa: E402
 
 KANAL = G.KANAL
 TZ = G.TZ
-AZAMI = 6
+AZAMI = 10000   # cihan 21 Ara: saatlik sinir kaldirildi; emniyet KOTA_ESIK
+KOTA_ESIK = 8000   # gunluk tahmini YouTube kotasi bu degere ulasinca cevap durur (10.000'in 2.000'i sayima kalir)
 SURE_SAAT = 48
 PAYLASIM_SAAT = 24   # cihan 18 Ara 21:48: yalnız son 24 saatte yayınlanan paylaşımların yorumlarına cevap (sayım etkilenmez)
 # cihan 21 Ara: bu videolar 24 saat sinirindan muaf, EVET 100/100 olana kadar (tkm/EVET-100.txt yazilinca) otomatik cevap alir
@@ -210,7 +211,7 @@ def calis(deneme=False):
     yapilan, atlanan = [], 0
     # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
-        if len(yapilan) >= AZAMI:
+        if len(yapilan) >= AZAMI or K.bugun() + 50 > KOTA_ESIK:
             break
         _vid = th['snippet'].get('videoId', '')
         if yayin.get(_vid, simdi) < pay_esik and not (_vid in UZUN_TAKIP and not EVET_BAYRAK.exists()):
@@ -272,7 +273,7 @@ def calis(deneme=False):
           f'{atlanan} yorum elle bakılmak üzere atlandı')
 
 
-def ig_calis(deneme=False, azami=10, sure_saat=None):
+def ig_calis(deneme=False, azami=10000, sure_saat=None):
     """Instagram (@illeryarisiyor.ai) Reels yorumları: YouTube ile AYNI kurallar ve AYNI Hamiyet dili (cihan 16 Ara 06:52).
     Kimlik: IG_TOKEN + IG_ID (GitHub gizli anahtarları) ya da IG_TOKEN_DOSYA (bilgisayardaki token.json)."""
     tok, igid = os.environ.get('IG_TOKEN'), os.environ.get('IG_ID')
@@ -353,7 +354,7 @@ def ig_calis(deneme=False, azami=10, sure_saat=None):
     print(f'instagram yanıt: {yapilan} cevap {"(deneme)" if deneme else "gönderildi"}, {atlanan} elle bakılacak')
 
 
-def fb_calis(deneme=False, azami=10, sure_saat=None):
+def fb_calis(deneme=False, azami=10000, sure_saat=None):
     """Facebook sayfası "İller Yarışıyor" Reels yorumları: YouTube/Instagram ile AYNI kurallar ve AYNI Hamiyet dili (cihan 16 Ara).
     Ada hitap yok, link yok, kişi+gün+il başına tek cevap, sayfanın kendi yorumlarına cevap yok.
     Anahtar: FB_TOKEN ya da IG_TOKEN (aynı sayfa anahtarı). Cevap için pages_manage_engagement izni gerekir."""

@@ -10,6 +10,16 @@ def ekle(birim):
     _bekleyen += birim
 
 
+def bugun():
+    """Bugunun (Pasifik gunu) tahmini kullanimi: kaydedilen + bu calistirmada bekleyen."""
+    gun = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+    try:
+        d = json.loads(F.read_text(encoding='utf-8')) if F.exists() else {}
+    except Exception:
+        d = {}
+    return d.get(gun, 0) + _bekleyen
+
+
 def yaz():
     global _bekleyen
     if not _bekleyen:

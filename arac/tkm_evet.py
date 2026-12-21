@@ -26,7 +26,7 @@ D = Path(__file__).resolve().parent.parent / 'tkm'
 DURUM = D / 'evet.json'
 BAYRAK = D / 'EVET-100.txt'
 EVET_RE = re.compile(r'(?<![a-z])eve+t+(?![a-z])')
-SAAT_AZAMI = 6
+SAAT_AZAMI = 10000   # cihan 21 Ara: saatlik sinir kaldirildi
 # cihan 18 Ara 21:48: cevap yalnız paylaşım 24 saatten yeniyken; SAYIM her zaman sürer
 CEVAP = [
     "Kaydını aldım evladım, 100 kişi olunca başlıyoruz! 🔔",
