@@ -212,6 +212,9 @@ def abone_uyarla(cevap, cid, tur, gizli=False):
 
 
 KISI_DOSYA = Path(__file__).resolve().parent.parent / 'izleme' / 'cevaplanan-kisiler.json'
+PENCERE_SAAT = (16, 17, 18)   # cihan 21 Ara: 16:00-19:00 TSI yogun saatler
+PENCERE_AZAMI = 20            # pencerede saatte en fazla cevap
+PENCERE_PAY = 3000            # 11:00-16:00 arasi bu kadar birim pencereye ayrilir
 SADECE_ILK_CEVAP = True   # cihan 21 Ara: daha once cevap almis kisiye yeni otomatik cevap yok
 
 
@@ -309,12 +312,17 @@ def calis(deneme=False):
             if o:
                 kisi_set.add(o)
     ilk_atlanan = 0
+    pencere = simdi.hour in PENCERE_SAAT
+    tavan = PENCERE_AZAMI if pencere else AZAMI
+    kota_esik = KOTA_ESIK - PENCERE_PAY if 11 <= simdi.hour < PENCERE_SAAT[0] else KOTA_ESIK
+    ilk_mi = lambda x: _ozet_kim(x['snippet']['topLevelComment']['snippet']) not in kisi_set
     # cihan 21 Ara: daha once cevap yazilan yorum kimlikleri (otomatik + elle push edilenler); YouTube listesi gec gosterebilir
     log_cid = {r.get('cid') for r in G.oku(LOG)} if LOG.exists() else set()
     abone_set = aboneler(tok) if ABONE_TESEKKUR else set()
     # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
-    for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
-        if len(yapilan) >= AZAMI or K.bugun() + 50 > KOTA_ESIK:
+    # pencerede: once ilk kez yazanlar (en yeni once), sonra daha once cevap almislar (en yeni once)
+    for th in sorted(threads, key=lambda x: (ilk_mi(x) if pencere else True, x['snippet']['topLevelComment']['snippet']['publishedAt']), reverse=True):
+        if len(yapilan) >= tavan or K.bugun() + 50 > kota_esik:
             break
         _vid = th['snippet'].get('videoId', '')
         if yayin.get(_vid, simdi) < pay_esik and not (_vid in UZUN_TAKIP and not EVET_BAYRAK.exists()):
@@ -329,7 +337,7 @@ def calis(deneme=False):
         cevaplar = (th.get('replies') or {}).get('comments', [])
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
             continue
-        if SADECE_ILK_CEVAP and _ozet_kim(sn) in kisi_set:
+        if SADECE_ILK_CEVAP and not pencere and _ozet_kim(sn) in kisi_set:
             ilk_atlanan += 1
             continue   # cihan 21 Ara: bu kisiye daha once cevap verildi
         metin = sn.get('textOriginal') or sn.get('textDisplay') or ''
