@@ -162,6 +162,55 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
     return sec(H.EFSANE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e') + sec(H.ABONE, cid, 'a')
 
 
+ABONE_DOSYA = Path(__file__).resolve().parent.parent / 'izleme' / 'aboneler.json'
+ABONE_TESEKKUR = True   # cihan 21 Ara
+
+
+def aboneler(tok):
+    """Aboneliği herkese açık abonelerin özet kimlikleri (gün başına 1 kez API'den, yoksa önbellekten). Hata olursa boş küme."""
+    bugun = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
+    try:
+        d = json.loads(ABONE_DOSYA.read_text(encoding='utf-8'))
+        if d.get('gun') == bugun:
+            return set(d.get('ozet', []))
+    except Exception:
+        d = {}
+    try:
+        ozet, pt = set(), None
+        for _ in range(40):
+            r = yt(tok, 'subscriptions', part='subscriberSnippet', mySubscribers='true', maxResults=50,
+                   **({'pageToken': pt} if pt else {}))
+            for it in r.get('items', []):
+                cid = (it.get('subscriberSnippet') or {}).get('channelId')
+                if cid:
+                    ozet.add(hashlib.sha256(cid.encode()).hexdigest()[:16])
+            pt = r.get('nextPageToken')
+            if not pt:
+                break
+        ABONE_DOSYA.parent.mkdir(exist_ok=True)
+        ABONE_DOSYA.write_text(json.dumps({'gun': bugun, 'sayi': len(ozet), 'ozet': sorted(ozet)}, indent=0), encoding='utf-8')
+        print('aboneler (herkese açık):', len(ozet))
+        return ozet
+    except Exception as e:
+        print('abone listesi alınamadı:', str(e)[:150])
+        return set(d.get('ozet', []))
+
+
+ABONE_DEDI_RE = re.compile(r'(?<![a-z])abone(y[iı]m|y[iı]z|n[iı]z[iı]m|\s*oldu[mk]|\s*olmustum|\s*oldum)')
+
+
+def abone_uyarla(cevap, cid, tur, gizli=False):
+    """Abone olan kişinin cevabındaki 'abone ol' kancasını teşekkür + arkadaş çağrısıyla değiştirir.
+    gizli: listede görünmeyen ama 'aboneyim' diyen kişi (gizli aboneleri göremediği için özür)."""
+    son = H.ABONE_GIZLI if gizli else H.ABONE_TESEKKUR
+    if tur == 'tkm':
+        return ('Evetini saydım evladım!' + sec(son, cid, 't')) if gizli else sec(H.TKM_ABONE, cid, 't')
+    for a in H.ABONE:
+        if cevap.endswith(a):
+            return cevap[:-len(a)] + sec(son, cid, 't')
+    return cevap + sec(son, cid, 't') if gizli else cevap
+
+
 def kendi_mi(sn):
     """Kanalın (Hamiyet'in) kendi yazdığı hiçbir şeye cevap verilmez (cihan 23:52). Kanal kimliği eksik gelse bile
     ad ya da Hamiyet'in imza cümleleri yakalanır."""
@@ -209,6 +258,7 @@ def calis(deneme=False):
             verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
                          tuple(G.iller_bul_esnek(sn0.get('textOriginal') or '')[0]), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
     yapilan, atlanan = [], 0
+    abone_set = aboneler(tok) if ABONE_TESEKKUR else set()
     # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
         if len(yapilan) >= AZAMI or K.bugun() + 50 > KOTA_ESIK:
@@ -252,6 +302,15 @@ def calis(deneme=False):
                 import tkm_evet as TK
                 if vid in TK.YT_VIDEOLAR and TK.evet_mi(metin):
                     cevap, tur = TK.sec(ust['id']), 'tkm'
+        yazar = (sn.get('authorChannelId') or {}).get('value') or ''
+        abone_mi = bool(yazar) and hashlib.sha256(yazar.encode()).hexdigest()[:16] in abone_set
+        dedi = bool(ABONE_DEDI_RE.search(G.kat(metin)))
+        if cevap and abone_mi:
+            cevap = abone_uyarla(cevap, ust['id'], tur)
+        elif cevap and dedi:
+            cevap = abone_uyarla(cevap, ust['id'], tur, gizli=True)
+        elif not cevap and dedi and len(metin) <= 120 and '?' not in metin:
+            cevap, tur = sec(H.ABONE_TEK if abone_mi else H.ABONE_GIZLI_TEK, ust['id'], 't'), 'abone'
         if not cevap or not H.cevap_temiz_mi(cevap):
             atlanan += 1
             if deneme:

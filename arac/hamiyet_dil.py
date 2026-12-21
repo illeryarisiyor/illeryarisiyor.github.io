@@ -117,6 +117,35 @@ ABONE = [
 ]
 
 
+# ABONE TEŞEKKÜRÜ (cihan 21 Ara): abone listesinde görünen kişiye 'abone ol' denmez; teşekkür + arkadaşlarını çağırması.
+ABONE_TESEKKUR = [
+    " Abone olduğun için çok teşekkür ederim evladım! Arkadaşlarını da çağır, ilimize birlikte destek olalım 🧡",
+    " Aramızda olduğun için sağ ol evladım! Arkadaşlarına da haber ver, ilin daha da güçlensin 🧡",
+    " Abonemiz olduğun için gönlüm şen evladım! Bir arkadaşını da getir, ilimizi birlikte yukarı taşıyalım 🧡",
+    " Abone olup destek verdiğin için teşekkürler! Arkadaşlarını da çağır, kalabalık olalım evladım 🧡",
+    " Sen zaten bizdensin, sağ ol evladım! Eşe dosta da söyle, onlar da ilini desteklesin 🧡",
+]
+# Yorumda 'aboneyim/abone oldum' diyen ama listede görünmeyen (aboneliği gizli) kişi (cihan 21 Ara).
+ABONE_GIZLI = [
+    " Abone olduğun için çok teşekkür ederim evladım! Gizli aboneleri göremiyorum, kusura bakma 😊 Arkadaşlarını da çağır, ilimize birlikte destek olalım 🧡",
+    " Aboneliğin için sağ ol evladım! Benim gözlük gizli aboneleri göstermiyor, kusura kalma 😄 Eşe dosta da haber ver, ilin daha da güçlensin 🧡",
+    " Aramızda olduğuna çok sevindim evladım! Gizli aboneleri göremiyorum, darılma 😊 Bir arkadaşını da getir, kalabalık olalım 🧡",
+]
+ABONE_TEK = [
+    "Abone olduğun için çok teşekkür ederim evladım! Arkadaşlarını da çağır, ilimize birlikte destek olalım 🧡",
+    "Aramızda olduğun için sağ ol evladım! Eşe dosta da haber ver, iller yarışında kalabalık olalım 🧡",
+]
+ABONE_GIZLI_TEK = [
+    "Abone olduğun için çok teşekkür ederim evladım! Gizli aboneleri göremiyorum, kusura bakma 😊 Arkadaşlarını da çağır, birlikte destek olalım 🧡",
+    "Aboneliğin için sağ ol evladım! Benim gözlük gizli aboneleri göstermiyor, kusura kalma 😄 Eşe dosta da haber ver, kalabalık olalım 🧡",
+]
+TKM_ABONE = [
+    "Evetini saydım evladım, abonemiz olduğun için de teşekkürler! Arkadaşlarını da çağır, yüz kişiyi birlikte bulalım 🧡",
+    "Kaydını aldım evladım! Aramızda olduğun için sağ ol, bir arkadaşını da getir, yüze daha çabuk varalım 🧡",
+    "Sayıldın evladım, destek olduğun için teşekkürler! Eşe dosta da söyle, yüz kişi olunca oyun başlıyor 🧡",
+]
+
+
 # cihan 23:49: 'muz patlıcan kayısı vs bazen müstehcen oluyor' -> şekil/meyve/sebze çağrışımlı kelimeler de yasak.
 # Cevabın İÇİNDE geçmemesi gereken, argoya ya da yanlış anlaşılmaya açık kelimeler (cihan, 15 Ara: "kaşar argo, bizi zora sokar").
 # Bir cevap bunlardan birini içerirse GÖNDERİLMEZ.
