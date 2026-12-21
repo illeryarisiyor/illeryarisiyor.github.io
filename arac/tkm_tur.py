@@ -2,7 +2,8 @@
 Saatlik "Harita guncelle" işinde çalışır (guncelle.yml).
 
   - "Ankara Makas" gibi yorumları okur (YouTube + Instagram), zamanına göre turlara dağıtır, tkm/turlar.json'u yazar (tkm.html okur).
-  - Oy: platform + kişi + il + gün (TSİ) başına 1, ilk yazılan el geçerli. İlin eli en çok yazılan el; eşitlikte önce yazılan.
+  - Oy: kişi başına TURDA 1 (cihan 22 Ara: "her kişi için oy 1 kez, birden fazla yazsa da 1 kez sayılır"); ilk geçerli yorum sayılır.
+    YouTube ve Instagram'da aynı ad (büyük/küçük harf ve @ fark etmez) aynı kişidir. İlin eli en çok yazılan el; eşitlikte önce yazılan.
   - Tur kapanıp okuma tamamlanınca sayım dondurulur (gizli depo: tkm/tur-NN.json); sonradan silinen/yazılan yorum sonucu değiştirmez.
   - Hamiyet'in eli gizli depodaki tkm/kilit.json'dadır; YALNIZ o turun videosu herkese açık olunca turlar.json'a girer.
     Bu depo ve iş günlüğü herkese açık: el, kazanan/kaybeden sayısı ya da kişi adı günlüğe ASLA yazdırılmaz.
@@ -157,6 +158,17 @@ def say(oylar):
     return out
 
 
+def tekille(oylar):
+    """Bir turun oyları: kişi başına ilk oy. Kişi = hesap kimliği ya da aynı görünen ad (platformlar arası)."""
+    out, gorulen = [], set()
+    for o in sorted(oylar, key=lambda o: o['zaman']):
+        kim = {o['platform'] + ':' + o['kisi_ozet']} | ({'ad:' + o['ad'].lower()} if o['ad'] else set())
+        if not kim & gorulen:
+            out.append(o)
+        gorulen |= kim
+    return out
+
+
 def acik_mi(vid):
     """Video herkese açık mı? (planlı/özel video API anahtarıyla hiç dönmez)"""
     if not vid:
@@ -190,17 +202,15 @@ def calis(cikti=None):
         except Exception as e:   # o platformun önceki kaydı korunur; hata metni adres/anahtar içerebilir, yazdırılmaz
             bozuk.add(p); print(f'tkm tur: {p} okunamadı: {type(e).__name__} {getattr(e, "code", "")}')
     eski = csv_oku()
-    yeni, gorulen = [], set()
+    yeni = []
     for p, v, kim, ad, metin, z in sorted(ham, key=lambda x: tsi(x[5])):
         a = ayikla(metin)
         if not a:
             continue
         z, kisi = tsi(z), oz(p, kim)
         tur = next((t['tur'] for t in T if (not t['bas'] or t['bas'] < z) and z <= t['bit']), None)
-        k = (p, kisi, a[0], z[:10])
-        if tur is None or k in gorulen:
+        if tur is None:
             continue
-        gorulen.add(k)
         yeni.append({'platform': p, 'kisi_ozet': kisi, 'ad': ad.strip().lstrip('@'), 'il': a[0], 'el': a[1], 'zaman': z, 'video': v, 'tur': tur})
     kilit = json.loads((D / 'kilit.json').read_text(encoding='utf-8'))
     gizli = G.gizli()
@@ -211,6 +221,9 @@ def calis(cikti=None):
         bu = [o for o in eski if o['tur'] == n]
         if not (don and bu):   # donmuş ve kaydedilmiş tur yeniden hesaplanmaz
             bu = [o for o in yeni if o['tur'] == n] + [o for o in bu if o['platform'] in bozuk]
+        n0 = len(bu); bu = tekille(bu)
+        if n0 > len(bu):
+            print(f'tkm tur {n}: {n0 - len(bu)} yinelenen oy sayılmadı')
         s = say(bu)
         if don:
             esit = {il: (x['sayim'], x['el']) for il, x in don.items()}
