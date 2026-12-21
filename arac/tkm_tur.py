@@ -240,7 +240,7 @@ def calis(cikti=None):
         for il, (c, e) in sorted(s.items(), key=lambda x: int(PLAKA[x[0]])):
             k = {}
             for h in HS:
-                ads = ['@' + o['ad'] for o in bu if o['il'] == il and o['el'] == h and o['ad'] and G.ozet(o['ad']) not in gizli]
+                ads = [{'youtube': 'yt', 'instagram': 'ig'}[o['platform']] + ':@' + o['ad'] for o in bu if o['il'] == il and o['el'] == h and o['ad'] and G.ozet(o['ad']) not in gizli]
                 if ads[:c.get(h, 0)]:
                     k[h] = ads[:c.get(h, 0)]
             iller[PLAKA[il]] = {'c': {h: c.get(h, 0) for h in HS}, 'e': e, 'k': k}

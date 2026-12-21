@@ -79,6 +79,7 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .aki div{display:flex;align-items:center;gap:6px;padding:2px;font-size:14px;line-height:22px}.aki img{width:20px;height:20px}.aki span{font-weight:600;color:var(--txt)}.aki small{font-weight:700;font-size:12px}.aki .e-tas{color:#7FB2FF}.aki .e-kagit{color:#FFE08A}.aki .e-makas{color:#FF9F6B}
 .aki.kay{animation:akis var(--s) linear infinite}@keyframes akis{to{transform:translateY(-50%)}}
 #info .akp{max-width:420px}@media (prefers-reduced-motion:reduce){.aki.kay{animation:none}}
+.pl{font-style:normal;font-size:10px;font-weight:800;color:#fff;border-radius:5px;padding:0 4px;margin-left:3px;vertical-align:1px;letter-spacing:.3px}.pl-yt{background:#E8322A}.pl-ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.pl-fb{background:#1877F2}.pl-tt{background:#111}
 .lg-tas{background:#7FB2FF}.lg-kagit{background:#FFE08A}.lg-makas{background:#FF9F6B}
 </style>
 </head>
@@ -150,6 +151,9 @@ const RENK={tas:'#7FB2FF',kagit:'#FFE08A',makas:'#FF9F6B'},GRI='#5A4A7A';
 const SON={kazandi:['Yendi +1','#3CC85A'],berabere:['Berabere','#B9B6C2'],kaybetti:['Kaybetti','#E8322A']};
 const YENER={tas:'makas',kagit:'tas',makas:'kagit'};
 const up=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toLocaleUpperCase('tr-TR');
+const PL={yt:['YT','YouTube'],ig:['IG','Instagram'],fb:['FB','Facebook'],tt:['TT','TikTok']};
+// k listesindeki ad 'yt:@ad' / 'ig:@ad' biçiminde (platform öneki yoksa yalın ad)
+const kisi=x=>{const m=/^(yt|ig|fb|tt):(.*)$/.exec(x);return m?`${esc(m[2])} <i class="pl pl-${m[1]}" title="${PL[m[1]][1]}">${PL[m[1]][0]}</i>`:esc(x)};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const al=u=>fetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()});
@@ -177,8 +181,8 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
     return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b> · ${oy(t0,p)} oy · ${puan(p,G)} puan</div><table class="tb"><thead><tr><th>Tur</th>${HS.map(h=>`<th><img src="${IMG[h]}" alt="">${AD[h]}</th>`).join('')}<th>Durum</th></tr></thead><tbody>${satirlar}</tbody></table><div class="kimler" hidden></div>`}
   // il tablosunun altında o turda yazanlar, her adın yanında yazdığı el; sığmazsa kutunun içinde akar (cihan 21 Ara)
   function akis(p){const d=TR[G].iller[p];if(!d||!d.k)return '';
-    const L=HS.flatMap(h=>((d.k[h])||[]).map(x=>[x,h])).sort((a,b)=>a[0].localeCompare(b[0],'tr'));if(!L.length)return '';
-    const li=L.map(([x,h])=>`<div><span>${esc(x)}</span><img src="${IMG[h]}" alt=""><small class="e-${h}">${AD[h]}</small></div>`).join('');
+    const L=HS.flatMap(h=>((d.k[h])||[]).map(x=>[x,h])).sort((a,b)=>a[0].replace(/^..:/,'').localeCompare(b[0].replace(/^..:/,''),'tr'));if(!L.length)return '';
+    const li=L.map(([x,h])=>`<div><span>${kisi(x)}</span><img src="${IMG[h]}" alt=""><small class="e-${h}">${AD[h]}</small></div>`).join('');
     const uzun=L.length>4,sure=Math.max(5,L.length*1.1);
     return `<div class="akis"><div class="akh">${esc(TR[G].baslik||'')} · ${esc(AD_IL[p])} için yazanlar</div><div class="akp"><div class="aki${uzun?' kay':''}" style="--s:${sure}s">${li}${uzun?li:''}</div></div></div>`}
   let SEC=null;const info=p=>{SEC=p;$('info').innerHTML=tablo(p)+akis(p)};
@@ -187,7 +191,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
     $('info').querySelectorAll('td.kim.ac').forEach(x=>x!==td&&x.classList.remove('ac'));td.classList.toggle('ac');
     if(!td.classList.contains('ac')){kut.hidden=true;return}
     const gizli=(+d.c[h]||0)-ks.length;
-    kut.innerHTML=`<b>${esc(t.baslik||'')} · ${esc(AD_IL[SEC])} · ${AD[h]}</b> yazanlar: ${ks.map(x=>`<span>${esc(x)}</span>`).join('')}${gizli>0?` <small>+${gizli} kişi adını göstermiyor</small>`:''}`;kut.hidden=false});
+    kut.innerHTML=`<b>${esc(t.baslik||'')} · ${esc(AD_IL[SEC])} · ${AD[h]}</b> yazanlar: ${ks.map(x=>`<span>${kisi(x)}</span>`).join('')}${gizli>0?` <small>+${gizli} kişi adını göstermiyor</small>`:''}`;kut.hidden=false});
   const paths={};
   ILLER.forEach(p=>{const v=g.iller[p],el=document.createElementNS(NS,'path');
     el.setAttribute('d',v.r.map(r=>'M'+r.map(q=>q.join(',')).join('L')+'Z').join(''));svg.appendChild(el);paths[p]=el;
