@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-21T13:18:06+03:00",
- "guncelleme_metin": "21.12.2026 13:18",
+ "guncelleme": "2026-12-21T14:17:55+03:00",
+ "guncelleme_metin": "21.12.2026 14:17",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 11,
+   "toplam": 12,
    "adaylar": [
     {
      "no": 1,
@@ -871,9 +871,17 @@
     {
      "no": 5,
      "ad": "Recep Çetin",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@muhammedyusuf2151",
+       "p": "ig",
+       "link": "https://www.instagram.com/muhammedyusuf2151"
+      }
+     ],
+     "gunluk": {
+      "2026-12-21": 1
+     }
     },
     {
      "no": 6,
@@ -1011,9 +1019,10 @@
      }
     },
     "2026-12-21": {
-     "toplam": 1,
+     "toplam": 2,
      "oy": {
-      "1": 1
+      "1": 1,
+      "5": 1
      },
      "adlar": {
       "1": [
@@ -1021,6 +1030,13 @@
         "ad": "@selahattinSavaş-b4m",
         "p": "yt",
         "link": "https://www.youtube.com/@selahattinSavaş-b4m"
+       }
+      ],
+      "5": [
+       {
+        "ad": "@muhammedyusuf2151",
+        "p": "ig",
+        "link": "https://www.instagram.com/muhammedyusuf2151"
        }
       ]
      }
