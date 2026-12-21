@@ -106,12 +106,16 @@ def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     iller, tahmin = G.iller_bul_esnek(metin)
     if tahmin:
         il = iller[0]
-        return sec(H.TAHMIN, cid).format(il=il, il_in=H.tamlayan(il)) + sec(H.ABONE, cid, 'a')
+        return sec(H.TAHMIN_SORU, cid).format(il=il, il_bel=H.belirtme(il)) + sec(H.ABONE, cid, 'a')
     if len(iller) == 2:
         a, b = iller
         ta, tb = H.tamlayan(a), H.tamlayan(b)
         c = sec(H.IKI_IL, cid).format(a=a, b=b, a_da=f'{ta} {_da(ta)}', b_da=f'{tb} {_da(tb)}')
         return c + sec(H.ABONE, cid, 'a')
+    if not iller:
+        ad = G.il_adaylar(metin)   # cihan 21 Ara: iki ile eşit yakınsa sayma, sor
+        if ad:
+            return sec(H.IKI_ADAY, cid).format(a_bel=H.belirtme(ad[0]), b_bel=H.belirtme(ad[1]))
     if len(iller) != 1:
         return None
     il = iller[0]

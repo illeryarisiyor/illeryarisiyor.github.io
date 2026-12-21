@@ -44,9 +44,17 @@ EKLER = r"(?:'?(?:li|lı|lu|lü|liyim|lıyım|luyum|lüyüm|liyiz|lıyız|luyuz|
 ALAN = ['platform', 'il', 'kisi', 'zaman']  # kisi = ozet(ad)
 
 
+KIRIL = str.maketrans({'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e', 'ж': 'j', 'з': 'z', 'и': 'i',
+                       'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't',
+                       'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'ts', 'ч': 'c', 'ш': 's', 'щ': 's', 'ы': 'i', 'э': 'e', 'ю': 'yu',
+                       'я': 'ya', 'ь': '', 'ъ': ''})   # cihan 21 Ara: 'Измир' -> izmir
+KIRIL_RE = re.compile('[\u0400-\u04ff]')
+TKM_KELIME = {'tas', 'kagit', 'kagt', 'makas', 'evet'}   # tahmin edilmez (cihan 21 Ara: 'Makas' Maraş sayılıyordu)
+
+
 def kat(s):
     """Türkçe küçük harf + aksan kaldırma ('İzmir' -> 'izmir', 'Bingöl' -> 'bingol')."""
-    s = s.replace('İ', 'i').replace('I', 'ı').lower()
+    s = s.replace('İ', 'i').replace('I', 'ı').lower().translate(KIRIL)
     s = s.translate(str.maketrans('çğıöşüâîû', 'cgiosuaiu'))
     return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
 
@@ -79,11 +87,11 @@ def il_tahmin(metin):
     """Yazımı bozuk TEK il (cihan 16 Ara: 'çıkarım yapabilirsin, düzeltip kabul edelim'): 'anasya'->Amasya, 'TEKİRDğğğ'/'tekir dağğğ'
     ->Tekirdağ. Güvenli olsun diye: yorum en fazla 2 kelime, birleşik hali >= 5 harf, en yakın il TEK ve 1 harf farklı
     (8+ harfte 2), il bir eksiyle başlıyorsa ek atılır. Kısa iller (Van, Muş, Kars...) ve sıradan kelimeler tahmin edilmez."""
-    k = re.sub(r'[^a-z ]', '', kat(metin)).split()
+    k = [x for x in re.sub(r'[^a-z ]', '', kat(metin)).split() if x not in TKM_KELIME]   # 'makas' -> Maraş sanılmasın
     if not 1 <= len(k) <= 2:
         return None
     w = tekle(''.join(k))
-    if len(w) < 5:
+    if len(w) < 4:   # cihan 21 Ara: 'toka' -> Tokat (4 harf: yalnız 1 harf eksik/fazla, 5+ harfli il)
         return None
     skor = sorted((_mesafe(w, ad), il) for ad, il in ADLAR.items() if len(ad) >= 5)
     sinir = 2 if len(w) >= 8 else 1
@@ -92,11 +100,26 @@ def il_tahmin(metin):
     return None
 
 
+def il_adaylar(metin):
+    """Bozuk yazımda iki ile eşit yakınsa (sayılmaz) o iki il; yoksa [] (cihan 21 Ara: belirsizse sor)."""
+    k = [x for x in re.sub(r'[^a-z ]', '', kat(metin)).split() if x not in TKM_KELIME]
+    if not 1 <= len(k) <= 2:
+        return []
+    w = tekle(''.join(k))
+    if len(w) < 4:
+        return []
+    skor = sorted({(_mesafe(w, ad), il) for ad, il in ADLAR.items() if len(ad) >= 5})
+    sinir = 2 if len(w) >= 8 else 1
+    if len(skor) >= 2 and skor[0][0] <= sinir and skor[1][0] == skor[0][0] and skor[0][1] != skor[1][1]:
+        return [skor[0][1], skor[1][1]]
+    return []
+
+
 def iller_bul_esnek(metin):
     """(iller, tahmin_mi): önce kesin eşleşme, yoksa tek il tahmini."""
     b = iller_bul(metin)
     if b:
-        return b, False
+        return b, bool(KIRIL_RE.search(metin or '')) and len(b) == 1   # Kiril yazım: 'şunu mu demek istedin' cevabı
     t = il_tahmin(metin)
     return ([t], True) if t else ([], False)
 

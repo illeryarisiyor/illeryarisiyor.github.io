@@ -53,6 +53,14 @@ def tamlayan(il):
     return f"{il}'{'n' + ek if il[-1] in _UNLU else ek}"
 
 
+def belirtme(il):
+    """Tokat'ı mı, İzmir'i mi, Ankara'yı mı, Ordu'yu mu, Bingöl'ü mü (cihan 21 Ara)"""
+    v = _son_unlu(il)
+    ek = {'a': 'ı', 'ı': 'ı', 'e': 'i', 'i': 'i', 'o': 'u', 'u': 'u', 'ö': 'ü', 'ü': 'ü'}[v]
+    soru = {'ı': 'mı', 'i': 'mi', 'u': 'mu', 'ü': 'mü'}[ek]
+    return f"{il}'{'y' + ek if il[-1] in _UNLU else ek} {soru}"
+
+
 def cikma(il):
     """Ankara'dan, Kars'tan, Bilecik'ten, Rize'den"""
     d = 't' if il[-1] in _SERT else 'd'
@@ -99,6 +107,15 @@ EFSANE_BELIRSIZ = [
 EFSANE_TEKRAR = [
     "Bugünkü oyun zaten sandıkta evladım: {ad}! 😊 Her gün bir oy hakkın var, yarın yine yaz!",
     "Bugün ilk oyun {ad} için sayıldı evladım ⚽ Yarın yeni gün, yeni oy! Sandık kapanana kadar her gün yazabilirsin.",
+]
+# cihan 21 Ara: yazım hatasında hata denmez; 'X'i mi demek istedin? X olarak kabul ettim' (oy sayılır)
+TAHMIN_SORU = [
+    "{il_bel} demek istedin evladım? 😊 {il} olarak kabul ettim, oyun sayıldı!",
+    "{il_bel} demek istedin evladım? Ben öyle anladım, {il} olarak kabul ettim 😊 Oyun sayıldı!",
+    "Parmağın kaymış galiba evladım, {il_bel} demek istedin? {il} olarak kabul ettim, oyun sayıldı 😊",
+]
+IKI_ADAY = [
+    "{a_bel} yoksa {b_bel} demek istedin evladım? 😊 İlini tam yazarsan oyunu hemen sayarım!",
 ]
 TAHMIN = [
     "{il} olarak kabul ettim evladım 😊 Oyun sayıldı, adın {il_in} altında yerini alacak.",
