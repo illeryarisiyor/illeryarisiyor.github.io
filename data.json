@@ -1,6 +1,6 @@
 {
- "toplam_oy": 670,
- "youtube_oy": 538,
+ "toplam_oy": 671,
+ "youtube_oy": 539,
  "tiktok_oy": 4,
  "instagram_oy": 128,
  "facebook_oy": 0,
@@ -72,12 +72,12 @@
   {
    "plaka": 4,
    "il": "Ağrı",
-   "oy": 15,
-   "youtube": 14,
+   "oy": 16,
+   "youtube": 15,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 16
+   "sira": 14
   },
   {
    "plaka": 5,
@@ -137,7 +137,7 @@
    "tiktok": 0,
    "instagram": 4,
    "facebook": 0,
-   "sira": 14
+   "sira": 15
   },
   {
    "plaka": 11,
@@ -267,7 +267,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 15
+   "sira": 16
   },
   {
    "plaka": 24,
@@ -905,7 +905,7 @@
     2,
     2,
     0,
-    12,
+    11,
     0,
     0
    ],
@@ -921,7 +921,7 @@
     2,
     0,
     0,
-    11,
+    12,
     2,
     0
    ],
@@ -1187,7 +1187,7 @@
  "bugun": {
   "gun": "2026-12-21",
   "gun_metin": "21.12.2026",
-  "toplam_oy": 66,
+  "toplam_oy": 67,
   "oy_alan_il": 35,
   "sampiyon": "Konya",
   "ilk5": [
@@ -1232,10 +1232,10 @@
     0
    ],
    "4": [
-    1,
-    1,
+    2,
+    2,
     0,
-    19,
+    12,
     0,
     0
    ],
@@ -1243,7 +1243,7 @@
     2,
     2,
     0,
-    14,
+    15,
     0,
     0
    ],
@@ -1259,7 +1259,7 @@
     2,
     2,
     0,
-    15,
+    16,
     0,
     0
    ],
@@ -1387,7 +1387,7 @@
     2,
     2,
     0,
-    13,
+    14,
     0,
     0
    ],
@@ -1403,7 +1403,7 @@
     2,
     2,
     0,
-    12,
+    13,
     0,
     0
    ],
@@ -1459,7 +1459,7 @@
     1,
     1,
     0,
-    17,
+    18,
     0,
     0
    ],
@@ -1475,7 +1475,7 @@
     1,
     1,
     0,
-    18,
+    19,
     0,
     0
    ],
@@ -1491,7 +1491,7 @@
     2,
     2,
     0,
-    16,
+    17,
     0,
     0
    ],
@@ -1909,6 +1909,11 @@
    "Ağrı": {
     "adlar": [
      {
+      "ad": "@Zellliiis",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Zellliiis"
+     },
+     {
       "ad": "@Emine-b6c6m",
       "p": "yt",
       "link": "https://www.youtube.com/@Emine-b6c6m"
@@ -2019,8 +2024,8 @@
   "artis": 4
  },
  "gun": "2026-12-21",
- "guncelleme": "2026-12-21T14:17:55+03:00",
- "guncelleme_metin": "21.12.2026 14:17",
+ "guncelleme": "2026-12-21T15:18:00+03:00",
+ "guncelleme_metin": "21.12.2026 15:18",
  "yorum": "Konya 29 oyla zirvede, tacı takmış! Dünün yıldızı Şanlıurfa, bir günde 4 oy topladı! Daha 4 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -4306,7 +4311,7 @@
      "ad": "@Zellliiis",
      "p": "yt",
      "link": "https://www.youtube.com/@Zellliiis",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@Emine-b6c6m",
@@ -4985,6 +4990,16 @@
      "link": "https://www.instagram.com/azra.ksknbs"
     },
     {
+     "ad": "@Zellliiis",
+     "p": "yt",
+     "gun": 2,
+     "oy": 2,
+     "il": [
+      "Ağrı"
+     ],
+     "link": "https://www.youtube.com/@Zellliiis"
+    },
+    {
      "ad": "@ervaaltuner",
      "p": "ig",
      "gun": 1,
@@ -5036,16 +5051,6 @@
       "Kilis"
      ],
      "link": "https://www.instagram.com/tomris_htn.n"
-    },
-    {
-     "ad": "@ecemm_016",
-     "p": "ig",
-     "gun": 1,
-     "oy": 1,
-     "il": [
-      "Manisa"
-     ],
-     "link": "https://www.instagram.com/ecemm_016"
     }
    ]
   },
