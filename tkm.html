@@ -149,7 +149,8 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 <script>
 {
 const IMG={tas:'tkm/tas.png',kagit:'tkm/kagit.png',makas:'tkm/makas.png'},AD={tas:'Taş',kagit:'Kağıt',makas:'Makas'},HS=['tas','kagit','makas'];
-const RENK={tas:'#7FB2FF',kagit:'#FFE08A',makas:'#FF9F6B'},GRI='#5A4A7A';
+// Hamiyet elini açmadan harita renklenmez (cihan 22 Ara): oy veren iller tek açık renk, üstünde el simgesi
+const RENK={tas:'#7FB2FF',kagit:'#FFE08A',makas:'#FF9F6B'},GRI='#5A4A7A',OYLU='#B8A6D9';
 const SON={kazandi:['Yendi +1','#3CC85A'],berabere:['Berabere','#B9B6C2'],kaybetti:['Kaybetti','#E8322A']};
 const YENER={tas:'makas',kagit:'tas',makas:'kagit'};
 const up=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toLocaleUpperCase('tr-TR');
@@ -211,7 +212,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
   function ciz(){const t=TR[G],T=t.iller,H=t.hamiyet,bugun=G===SON_I;
     $('turad').textContent=(t.baslik||'')+(bugun&&SON_I>0?' (bugün)':'');$('turnot').textContent=t.not||'';$('tlh').textContent='TÜM İLLER · '+(t.baslik||'');
     $('geri').disabled=G===0;$('ileri').disabled=G===SON_I;
-    ILLER.forEach(p=>paths[p].setAttribute('fill',!T[p]?GRI:H?SON[sn(T[p].e,H)][1]:RENK[T[p].e]));
+    ILLER.forEach(p=>paths[p].setAttribute('fill',!T[p]?GRI:H?SON[sn(T[p].e,H)][1]:OYLU));
     ik.innerHTML='';
     Object.entries(T).forEach(([p,d])=>{if(!g.iller[p])return;const [cx,cy]=g.iller[p].c,s=31,im=document.createElementNS(NS,'image');
       im.setAttribute('href',IMG[d.e]);im.setAttribute('x',cx-s/2);im.setAttribute('y',cy-s/2);im.setAttribute('width',s);im.setAttribute('height',s);ik.appendChild(im)});
@@ -221,7 +222,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
       $('hel').innerHTML=`<img src="${IMG[H]}" alt="${AD[H]}">`;$('had').textContent=AD[H]+'!';
       $('hp').textContent=`${t.baslik||''}: Hamiyet ${AD[H]} açtı. ${AD[Object.keys(YENER).find(x=>YENER[x]===H)]} diyen iller yendi.`;
     }else{const n={tas:0,kagit:0,makas:0};Object.values(T).forEach(d=>n[d.e]++);
-      $('leg').innerHTML=HS.map(h=>`<span><span class="sw lg-${h}"></span> <img src="${IMG[h]}" alt=""> ${AD[h]} <b>${n[h]}</b> il</span>`).join('')+`<span><span class="sw" style="background:${GRI}"></span> Henüz oy yok <b>${81-nIl}</b> il</span>`;
+      $('leg').innerHTML=`<span><span class="sw" style="background:${OYLU}"></span> Oy veren <b>${nIl}</b> il:</span>`+HS.map(h=>`<span><img src="${IMG[h]}" alt=""> ${AD[h]} <b>${n[h]}</b></span>`).join('')+`<span><span class="sw" style="background:${GRI}"></span> Henüz oy yok <b>${81-nIl}</b> il</span><span>· Renkler Hamiyet elini açınca gelir</span>`;
       $('hel').textContent='?';$('had').textContent='Kilitli 🔒';
       $('hp').textContent=`Hamiyet elini seçti ve kilitledi. ${t.acilis?t.acilis+' videosunda':'Videoda'} açılacak.`}
     $('say').innerHTML=`<span style="background:#fff">${nIl} il · ${nOy} oy</span>`;
@@ -232,7 +233,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
     const acik=TR.slice(0,G+1).some(x=>x.hamiyet);
     $('pnot').textContent=acik?"Hamiyet'i yenen il her turda +1 puan alır":"Şimdilik herkes 0 puan · Hamiyet'i yenen il +1 puan alır";
     let sira=0,onceki=null;PU.forEach((r,i)=>{const k=r.n+'/'+r.o;if(k!==onceki){sira=i+1;onceki=k}r.sira=sira});
-    const satir=(r,b)=>{const d=T[r.p],s=d&&sn(d.e,H),renk=s?SON[s][1]:d?RENK[d.e]:'var(--ink)';
+    const satir=(r,b)=>{const d=T[r.p],s=d&&sn(d.e,H),renk=s?SON[s][1]:d?OYLU:'var(--ink)';
       return `<div class="row${b?'':' kucuk'}" data-p="${r.p}" title="Haritada göster" style="border-left:8px solid ${renk}"><span class="n">${esc(up(AD_IL[r.p]))}</span>${!b&&s?`<span class="etk" style="background:${SON[s][1]}">${SON[s][0]}</span>`:''}${d?`<img src="${IMG[d.e]}" alt="${AD[d.e]}"><span class="sy">${r.o} oy</span>`:'<span class="yok">oy yok</span>'}<span class="pt">${[...Array(HD.hedef).keys()].map(j=>`<i class="${j<r.n?'d':''}"></i>`).join('')}</span></div>`};
     $('pu').innerHTML=PU.slice(0,5).map(r=>satir(r,true)).join('');
     $('tl').innerHTML=PU.map(r=>satir(r,false)).join('');
