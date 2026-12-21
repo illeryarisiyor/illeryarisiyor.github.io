@@ -181,12 +181,14 @@ def yt_cek():
             adlar.append({'il': il, 'ad': ad.lstrip('@'), 'p': 'yt'})
 
     # 18 Ara (cihan onayı): ARTIMLI okuma. Her saat kanalın yorumları en yeniden eskiye okunur, bir önceki çalışmanın
-    # gördüğü en yeni yorumdan 2 saat öncesine gelince durulur (checkpoint oylar/yt-son.json). Gece 03:xx TSİ'de (ya da
+    # gördüğü en yeni yorumdan 2 saat öncesine gelince durulur (checkpoint oylar/yt-son.json). Gece 00:xx TSİ'de (ya da
     # checkpoint yoksa / YT_TAM=1) eskisi gibi TAM tarama: eski yorumların altına sonradan yazılan cevaplar ve düzenlenen
     # yorumlar ancak tam taramada görünür. Kayıtlar birleştirilerek tutulduğu için (birlestir/kaydet) sonuç aynıdır.
     cp = O / 'yt-son.json'
     son = json.loads(cp.read_text(encoding='utf-8')).get('son') if cp.exists() else None
-    tam = (not son) or os.environ.get('YT_TAM') == '1' or datetime.datetime.now(TZ).hour == 3
+    # cihan 21 Ara: tam sayım gece 00:xx'te (eskiden 03:xx). Gün 00:00'da kapanır; 00:05/00:17 turu dünün tüm oylarını
+    # sayar, böylece Buluşuyor, Efsane 11 ve TKM sonuçları 01:00 render'ından önce kesinleşir.
+    tam = (not son) or os.environ.get('YT_TAM') == '1' or datetime.datetime.now(TZ).hour == 0
     vset, en_yeni = set(vids), son or ''
     if not tam:
         sinir = (datetime.datetime.fromisoformat(son) - datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%S')
