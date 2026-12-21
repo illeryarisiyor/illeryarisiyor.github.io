@@ -1,6 +1,6 @@
 {
- "toplam_oy": 605,
- "youtube_oy": 479,
+ "toplam_oy": 607,
+ "youtube_oy": 481,
  "tiktok_oy": 4,
  "instagram_oy": 122,
  "facebook_oy": 0,
@@ -29,13 +29,13 @@
    "sira": 4,
    "plaka": 31,
    "il": "Hatay",
-   "oy": 22
+   "oy": 23
   },
   {
    "sira": 5,
-   "plaka": 65,
-   "il": "Van",
-   "oy": 22
+   "plaka": 42,
+   "il": "Konya",
+   "oy": 23
   }
  ],
  "iller": [
@@ -341,8 +341,8 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 22,
-   "youtube": 16,
+   "oy": 23,
+   "youtube": 17,
    "tiktok": 1,
    "instagram": 5,
    "facebook": 0,
@@ -451,12 +451,12 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 22,
-   "youtube": 17,
+   "oy": 23,
+   "youtube": 18,
    "tiktok": 0,
    "instagram": 5,
    "facebook": 0,
-   "sira": 6
+   "sira": 5
   },
   {
    "plaka": 43,
@@ -684,7 +684,7 @@
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
-   "sira": 5
+   "sira": 6
   },
   {
    "plaka": 66,
@@ -1186,12 +1186,24 @@
  "bugun": {
   "gun": "2026-12-21",
   "gun_metin": "21.12.2026",
-  "toplam_oy": 1,
-  "oy_alan_il": 1,
-  "sampiyon": "Aydın",
+  "toplam_oy": 3,
+  "oy_alan_il": 3,
+  "sampiyon": "Hatay",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 31,
+    "il": "Hatay",
+    "oy": 1
+   },
+   {
+    "sira": 2,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 1
+   },
+   {
+    "sira": 3,
     "plaka": 9,
     "il": "Aydın",
     "oy": 1
@@ -1202,13 +1214,49 @@
     1,
     1,
     0,
+    3,
+    0,
+    0
+   ],
+   "31": [
     1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "42": [
+    1,
+    1,
+    0,
+    2,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Aydın 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Hatay 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Konya": {
+    "adlar": [
+     {
+      "ad": "@kevserhsrogluayar1871",
+      "p": "yt",
+      "link": "https://www.youtube.com/@kevserhsrogluayar1871"
+     }
+    ],
+    "fazla": 0
+   },
+   "Hatay": {
+    "adlar": [
+     {
+      "ad": "@eminkenan5639",
+      "p": "yt",
+      "link": "https://www.youtube.com/@eminkenan5639"
+     }
+    ],
+    "fazla": 0
+   },
    "Aydın": {
     "adlar": [
      {
@@ -1227,8 +1275,8 @@
   "artis": 4
  },
  "gun": "2026-12-21",
- "guncelleme": "2026-12-21T08:01:04+03:00",
- "guncelleme_metin": "21.12.2026 08:01",
+ "guncelleme": "2026-12-21T08:18:04+03:00",
+ "guncelleme_metin": "21.12.2026 08:18",
  "yorum": "Trabzon 27 oyla zirvede, tacı takmış! Dünün yıldızı Şanlıurfa, bir günde 4 oy topladı! Daha 5 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -1348,6 +1396,11 @@
      "ad": "@bahoss_vlogs",
      "p": "yt",
      "link": "https://www.youtube.com/@bahoss_vlogs"
+    },
+    {
+     "ad": "@kevserhsrogluayar1871",
+     "p": "yt",
+     "link": "https://www.youtube.com/@kevserhsrogluayar1871"
     }
    ],
    "fazla": 0
@@ -2229,7 +2282,7 @@
      "ad": "@eminkenan5639",
      "p": "yt",
      "link": "https://www.youtube.com/@eminkenan5639",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@ahmet___sahan___",
