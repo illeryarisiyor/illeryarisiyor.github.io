@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="İller Hamiyet Teyze'ye karşı Taş-Kağıt-Makas oynuyor. İlini ve elini yorumlara yaz, ilinin eli haritada görünsün!">
+<link rel="icon" href="favicon.png">
+<title>Taş-Kağıt-Makas · İller Yarışıyor</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+header{text-align:center;padding:8px 0 4px}
+header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
+.sub{color:var(--mut);font-size:15px;margin-top:6px}.sub b{color:var(--txt)}
+.kural{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.45);color:var(--yel);font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:18px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;border:4px solid var(--ink);border-radius:999px;padding:7px 16px;background:#3C2660;color:var(--txt);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tab.on{background:var(--yel);color:var(--ink)}
+.mapcard{padding:12px;position:relative}
+#map{width:100%;height:auto;display:block}
+#map path{stroke:#1E122E;stroke-width:.9;transition:fill .35s}
+.legend{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut);padding:8px 8px 2px;flex-wrap:wrap}
+.legend img{width:22px;height:22px;vertical-align:-6px}
+.legend .sw{width:14px;height:14px;border-radius:4px;border:2px solid var(--ink);display:inline-block;vertical-align:-2px}
+.legend b{color:var(--txt)}
+.side{display:flex;flex-direction:column;gap:18px}
+.ham{padding:16px;text-align:center}
+.ham h2,.puan h2{margin:0 0 8px;color:var(--yel);font-size:26px}
+.ham .top{display:flex;align-items:center;gap:14px;justify-content:center}
+.ham .top img.f{width:80px;height:80px;border-radius:50%;border:4px solid var(--yel);box-shadow:0 0 0 4px var(--ink)}
+.ham .el{width:96px;height:96px;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:58px;color:var(--yel);background:#3C2660;border:4px solid var(--ink);border-radius:50%}
+.ham .el img{width:96px;height:96px}
+.ham .ad{font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;margin-top:8px;color:var(--txt)}
+.ham p{color:var(--mut);font-size:14px;margin:6px 0 0;line-height:1.4}
+.sayim{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.sayim span{border:3px solid var(--ink);border-radius:12px;padding:3px 9px;font-weight:700;font-size:14px;color:var(--ink)}
+.puan{padding:16px}
+.row{display:flex;align-items:center;gap:10px;background:#3C2660;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;margin-bottom:8px}
+.row .n{font-family:Fredoka,sans-serif;font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pt{display:flex;gap:3px}.row .pt i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#544278}
+.row .pt i.d{background:var(--yel)}
+.row img{width:26px;height:26px}
+.row.kucuk{padding:5px 10px;margin-bottom:5px;border-width:2px;border-radius:14px}.row.kucuk .n{font-size:15px}.row.kucuk img{width:22px;height:22px}
+.etk{font-size:11px;font-weight:700;color:#1E122E;border:2px solid var(--ink);border-radius:8px;padding:0 5px}
+.yok{font-size:11px;color:var(--mut)}
+.tumcard{margin-top:18px;padding:16px}.tumcard h2{margin:0 0 12px;text-align:center;color:var(--yel);font-size:26px}
+#tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 10px}
+[hidden]{display:none!important}
+.gunsec{display:flex;align-items:center;gap:8px;margin-bottom:10px}.gunorta{flex:1;text-align:left;line-height:1.2;order:3;margin-left:6px}.gunorta b{display:block;font-size:24px;color:var(--yel)}.gunorta small{color:var(--mut);font-size:13px}
+.gunsec .tab{background:var(--yel);color:var(--ink)}
+.gunsec .tab:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.6)}
+.tb tr.secgun td{outline:3px solid var(--yel);outline-offset:-3px}
+@media (max-width:600px){.gunsec .tab{font-size:13px;padding:6px 9px}.gunorta b{font-size:19px}}
+.hedef{text-align:center;font-size:14px;border:3px solid var(--ink);border-radius:14px;padding:7px 10px;margin-bottom:10px;background:#3C2660;color:var(--txt)}.hedef b{color:var(--yel)}
+.hedef.uzatma{background:#E8322A;color:#fff;font-weight:700;animation:nabiz2 1.6s ease-in-out infinite}.hedef.uzatma b{color:#FFE24D}
+.hedef.sampiyon{background:var(--yel);color:var(--ink);font-weight:700}.hedef.sampiyon b{color:var(--ink)}
+@keyframes nabiz2{50%{filter:brightness(1.15)}}@media (prefers-reduced-motion:reduce){.hedef.uzatma{animation:none}}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#241544;border:4px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.5);max-width:min(480px,94vw)}
+.tt{font-size:14px;color:var(--mut);margin-bottom:6px}.tt b{font-size:20px;color:var(--yel)}
+.tb{border-collapse:collapse;width:100%;font-size:14px}
+.tb th,.tb td{border:2px solid var(--ink);padding:4px 7px;text-align:center;white-space:nowrap}
+.tb th{background:#3C2660;font-weight:700}.tb th img{width:20px;height:20px;vertical-align:-5px;margin-right:3px}
+.tb td{background:rgba(60,38,96,.55)}.tb td.max{background:#3CC85A;color:#1E122E;font-weight:800}
+.tb td.bos{color:var(--mut);font-style:italic}.tb small{color:var(--mut)}
+.grid>*{min-width:0}
+#info{overflow-x:auto}
+@media (max-width:600px){.tb{font-size:12.5px}.tb th,.tb td{padding:3px 4px}.tb th img{display:none}.tb small{display:none}.tabs .tab{font-size:15px;padding:6px 12px}}
+.not{color:var(--mut);font-size:12.5px;text-align:center;margin-top:6px}
+#info{margin-top:12px;padding:10px 14px;font-size:15px;min-height:44px;color:var(--mut)}
+#info b{color:var(--txt)}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.row .sy{font-family:Fredoka,sans-serif;color:var(--yel);font-size:17px;min-width:44px;text-align:right}
+.lg-tas{background:#7FB2FF}.lg-kagit{background:#FFE08A}.lg-makas{background:#FF9F6B}
+</style>
+</head>
+<body>
+<nav class="ust">
+  <div class="ust-ic">
+    <a class="logo h" href="./">İller Yarışıyor</a>
+    <div class="menu">
+      <a href="./">Harita</a>
+      <a href="tkm.html" aria-current="page">✊ Taş-Kağıt-Makas</a>
+      <a href="efsane11.html">⚽ Efsane 11</a>
+      <a href="hakkinda.html#seriler">Seriler</a>
+      <a href="./#kazananlar">Yıldızlar</a>
+      <a href="hakkinda.html">Hakkında</a>
+      <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header>
+    <h1 class="h">TAŞ-KAĞIT-MAKAS</h1>
+    <div class="sub">İller Hamiyet'e karşı · <b>5 puana</b> ilk ulaşan il şampiyon · eşitlikte hedef uzar</div>
+    <div class="kural">✍️ Yorumlara ilini ve elini yaz: <b>"Ankara Makas"</b>. İlinde en çok yazılan el, ilinin eli olur.</div>
+  </header>
+  <div class="grid">
+    <div>
+      <div class="gunsec"><button class="tab h" id="geri" disabled title="İlk tur">◀ Önceki gün</button><button class="tab h" id="ileri" disabled title="Bugündesin, sonraki gün henüz yok">Sonraki gün ▶</button><div class="gunorta"><b class="h" id="turad">…</b><small id="turnot"></small></div></div>
+      <div class="card mapcard">
+        <svg id="map" role="img" aria-label="Taş-Kağıt-Makas il haritası"></svg>
+        <div class="legend" id="leg"></div>
+      </div>
+      <div class="card" id="info">Bir ilin üstüne gel ya da dokun: o ilde kaç kişinin taş, kağıt, makas yazdığı burada açılır.</div>
+    </div>
+    <div class="side">
+      <div class="card ham">
+        <h2 class="h">HAMİYET'İN ELİ</h2>
+        <div class="top"><img class="f" src="hamiyet.jpg" alt="Hamiyet Teyze"><div class="el">?</div></div>
+        <div class="ad">Kilitli 🔒</div>
+        <p id="hp">Hamiyet elini seçti ve kilitledi. Ertesi günün videosunda açılacak.</p>
+        <div class="sayim" id="say"></div>
+      </div>
+      <div class="card puan">
+        <h2 class="h" style="text-align:center">PUAN DURUMU</h2>
+        <div class="hedef">🎯 Hedef: <b>5 puan</b>. İlk puanlar Hamiyet elini açınca gelir.</div>
+        <div id="pu"></div>
+        <button class="tab h" id="tum" style="width:100%;margin-top:4px">▼ Tüm 81 ili göster</button>
+        <div class="not">Şimdilik herkes 0 puan · Hamiyet'i yenen il +1 puan alır</div>
+      </div>
+    </div>
+  </div>
+  <div class="card tumcard" id="tumliste" hidden>
+    <h2 class="h" id="tlh">TÜM İLLER</h2>
+    <div id="tl"></div>
+  </div>
+</div>
+<footer class="alt">
+  <div class="alt-ic">
+    <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
+    <div><a href="./">Harita</a> · <a href="tkm.html">Taş-Kağıt-Makas</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a></div>
+    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <div class="telif">© 2026 İller Yarışıyor · Harita sınırları: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> / © OpenStreetMap katkıcıları (CC BY-SA)</div>
+</footer>
+<div id="tip" hidden></div>
+<script>
+{
+const IMG={tas:'tkm/tas.png',kagit:'tkm/kagit.png',makas:'tkm/makas.png'},AD={tas:'Taş',kagit:'Kağıt',makas:'Makas'},HS=['tas','kagit','makas'];
+const RENK={tas:'#7FB2FF',kagit:'#FFE08A',makas:'#FF9F6B'},GRI='#5A4A7A';
+const up=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toLocaleUpperCase('tr-TR');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now()).then(r=>r.json()),fetch('tkm/tur.json?'+Date.now()).then(r=>r.json())]).then(([g,D,TUR])=>{
+  const AD_IL={};D.iller.forEach(x=>AD_IL[x.plaka]=x.il);const T=TUR.iller||{};
+  document.getElementById('turad').textContent=TUR.baslik||'';document.getElementById('turnot').textContent=TUR.not||'';document.getElementById('tlh').textContent='TÜM İLLER · '+(TUR.baslik||'');
+  if(TUR.acilis)document.getElementById('hp').textContent=`Hamiyet elini seçti ve kilitledi. ${TUR.acilis} videosunda açılacak.`;
+  const svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+  svg.setAttribute('viewBox',`-6 -10 ${g.w+12} ${g.h+18}`);
+  const top=p=>T[p]?HS.reduce((a,h)=>a+T[p].c[h],0):0;
+  function tablo(p){const t=T[p];
+    if(!t)return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b></div><p style="margin:4px 0;color:var(--mut)">Bu turda henüz yazan yok. Yorumlara "${esc(AD_IL[p])} Taş" gibi yaz, ilinin eli belli olsun!</p>`;
+    return `<div class="tt"><b class="h">${esc(up(AD_IL[p]))}</b> · ${top(p)} oy · 0 puan</div><table class="tb"><thead><tr><th>Tur</th>${HS.map(h=>`<th><img src="${IMG[h]}" alt="">${AD[h]}</th>`).join('')}<th>Durum</th></tr></thead><tbody><tr class="secgun"><td>${esc(TUR.baslik||'')}</td>${HS.map(h=>`<td class="${h===t.e?'max':''}">${t.c[h]}</td>`).join('')}<td>🔒 ${esc(TUR.acilis||'Videoda')} açılacak</td></tr></tbody></table>`}
+  Object.entries(g.iller).forEach(([p,v])=>{const el=document.createElementNS(NS,'path');
+    el.setAttribute('d',v.r.map(r=>'M'+r.map(q=>q.join(',')).join('L')+'Z').join(''));
+    el.setAttribute('fill',T[p]?RENK[T[p].e]:GRI);svg.appendChild(el);
+    el.addEventListener('click',()=>{document.getElementById('info').innerHTML=tablo(p)});
+    el.addEventListener('mousemove',e=>{if(matchMedia('(hover:none)').matches)return;tip.innerHTML=tablo(p);tip.hidden=false;
+      const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=Math.max(8,e.clientY-h-16);tip.style.left=x+'px';tip.style.top=y+'px'});
+    el.addEventListener('mouseleave',()=>{tip.hidden=true})});
+  const ik=document.createElementNS(NS,'g');ik.setAttribute('pointer-events','none');svg.appendChild(ik);
+  Object.entries(T).forEach(([p,t])=>{const [cx,cy]=g.iller[p].c,s=31,im=document.createElementNS(NS,'image');
+    im.setAttribute('href',IMG[t.e]);im.setAttribute('x',cx-s/2);im.setAttribute('y',cy-s/2);im.setAttribute('width',s);im.setAttribute('height',s);ik.appendChild(im)});
+  const n={tas:0,kagit:0,makas:0};Object.values(T).forEach(t=>n[t.e]++);const oy=Object.keys(T).reduce((a,p)=>a+top(p),0);
+  document.getElementById('leg').innerHTML=HS.map(h=>`<span><span class="sw lg-${h}"></span> <img src="${IMG[h]}" alt=""> ${AD[h]} <b>${n[h]}</b> il</span>`).join('')+`<span><span class="sw" style="background:${GRI}"></span> Henüz oy yok <b>${81-Object.keys(T).length}</b> il</span>`;
+  document.getElementById('say').innerHTML=`<span style="background:#fff">${Object.keys(T).length} il · ${oy} oy</span>`;
+  const L=Object.keys(g.iller).map(p=>({p,o:top(p)})).sort((a,b)=>b.o-a.o||AD_IL[a.p].localeCompare(AD_IL[b.p],'tr'));
+  const satir=(r,b)=>`<div class="row${b?'':' kucuk'}" style="border-left:8px solid ${T[r.p]?RENK[T[r.p].e]:'var(--ink)'}"><span class="n">${esc(up(AD_IL[r.p]))}</span>${T[r.p]?`<img src="${IMG[T[r.p].e]}" alt="${AD[T[r.p].e]}"><span class="sy">${r.o} oy</span>`:'<span class="yok">oy yok</span>'}<span class="pt">${[0,1,2,3,4].map(()=>'<i></i>').join('')}</span></div>`;
+  document.getElementById('pu').innerHTML=L.slice(0,5).map(r=>satir(r,true)).join('');
+  document.getElementById('tl').innerHTML=L.map(r=>satir(r,false)).join('');
+  let ac=false;const tb=document.getElementById('tum');
+  tb.addEventListener('click',()=>{ac=!ac;document.getElementById('tumliste').hidden=!ac;tb.textContent=ac?'▲ Tüm illeri gizle':'▼ Tüm 81 ili göster';if(ac)document.getElementById('tumliste').scrollIntoView({behavior:'smooth'})});
+  const qi=new URLSearchParams(location.search).get('il');if(qi)document.getElementById('info').innerHTML=tablo(qi);
+});
+}
+</script>
+<script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+ "tur": 1,
+ "baslik": "1. TUR",
+ "not": "1. tur oyları sayıldı · sonuç 22 Ara 19:00 videosunda",
+ "acilis": "22 Aralık 19:00",
+ "iller": {
+  "66": {
+   "c": {
+    "tas": 4,
+    "kagit": 0,
+    "makas": 1
+   },
+   "e": "tas"
+  },
+  "31": {
+   "c": {
+    "tas": 2,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  },
+  "16": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 1
+   },
+   "e": "makas"
+  },
+  "58": {
+   "c": {
+    "tas": 0,
+    "kagit": 0,
+    "makas": 1
+   },
+   "e": "makas"
+  },
+  "42": {
+   "c": {
+    "tas": 0,
+    "kagit": 0,
+    "makas": 1
+   },
+   "e": "makas"
+  },
+  "4": {
+   "c": {
+    "tas": 0,
+    "kagit": 0,
+    "makas": 1
+   },
+   "e": "makas"
+  },
+  "27": {
+   "c": {
+    "tas": 0,
+    "kagit": 1,
+    "makas": 0
+   },
+   "e": "kagit"
+  },
+  "74": {
+   "c": {
+    "tas": 0,
+    "kagit": 1,
+    "makas": 0
+   },
+   "e": "kagit"
+  },
+  "9": {
+   "c": {
+    "tas": 0,
+    "kagit": 1,
+    "makas": 0
+   },
+   "e": "kagit"
+  },
+  "70": {
+   "c": {
+    "tas": 0,
+    "kagit": 1,
+    "makas": 0
+   },
+   "e": "kagit"
+  },
+  "34": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  },
+  "60": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  },
+  "61": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  },
+  "59": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  },
+  "55": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  },
+  "54": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  },
+  "35": {
+   "c": {
+    "tas": 1,
+    "kagit": 0,
+    "makas": 0
+   },
+   "e": "tas"
+  }
+ }
+}
