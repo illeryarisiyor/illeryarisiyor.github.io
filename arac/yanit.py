@@ -211,6 +211,50 @@ def abone_uyarla(cevap, cid, tur, gizli=False):
     return cevap + sec(son, cid, 't') if gizli else cevap
 
 
+KISI_DOSYA = Path(__file__).resolve().parent.parent / 'izleme' / 'cevaplanan-kisiler.json'
+SADECE_ILK_CEVAP = True   # cihan 21 Ara: daha once cevap almis kisiye yeni otomatik cevap yok
+
+
+def _ozet_kim(sn):
+    k = (sn.get('authorChannelId') or {}).get('value') or ''
+    return hashlib.sha256(k.encode()).hexdigest()[:16] if k else ''
+
+
+def _bizim_cevap_var(th):
+    return any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL
+               for c in (th.get('replies') or {}).get('comments', []))
+
+
+def cevaplanan_kisiler(tok):
+    """Kanalin daha once cevap verdigi yorum yazarlari (ozet kimlik). Dosya yoksa tum yorumlardan bir kez kurulur."""
+    try:
+        return set(json.loads(KISI_DOSYA.read_text(encoding='utf-8')).get('ozet', []))
+    except Exception:
+        pass
+    ozet, pt = set(), None
+    try:
+        for _ in range(200):
+            r = yt(tok, 'commentThreads', part='snippet,replies', allThreadsRelatedToChannelId=KANAL, maxResults=100,
+                   textFormat='plainText', **({'pageToken': pt} if pt else {}))
+            for th in r.get('items', []):
+                if _bizim_cevap_var(th):
+                    o = _ozet_kim(th['snippet']['topLevelComment']['snippet'])
+                    if o:
+                        ozet.add(o)
+            pt = r.get('nextPageToken')
+            if not pt:
+                break
+        print('daha önce cevaplanan kişi (ilk kurulum):', len(ozet))
+    except Exception as e:
+        print('cevaplanan kişiler kurulamadı:', str(e)[:150])
+    return ozet
+
+
+def kisileri_yaz(ozet):
+    KISI_DOSYA.parent.mkdir(exist_ok=True)
+    KISI_DOSYA.write_text(json.dumps({'sayi': len(ozet), 'ozet': sorted(ozet)}, indent=0), encoding='utf-8')
+
+
 def kendi_mi(sn):
     """Kanalın (Hamiyet'in) kendi yazdığı hiçbir şeye cevap verilmez (cihan 23:52). Kanal kimliği eksik gelse bile
     ad ya da Hamiyet'in imza cümleleri yakalanır."""
@@ -258,6 +302,13 @@ def calis(deneme=False):
             verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
                          tuple(G.iller_bul_esnek(sn0.get('textOriginal') or '')[0]), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
     yapilan, atlanan = [], 0
+    kisi_set = cevaplanan_kisiler(tok) if SADECE_ILK_CEVAP else set()
+    for th in threads:   # bu turda gorulen, kanalin cevap verdigi diziler de kayda girer
+        if _bizim_cevap_var(th):
+            o = _ozet_kim(th['snippet']['topLevelComment']['snippet'])
+            if o:
+                kisi_set.add(o)
+    ilk_atlanan = 0
     # cihan 21 Ara: daha once cevap yazilan yorum kimlikleri (otomatik + elle push edilenler); YouTube listesi gec gosterebilir
     log_cid = {r.get('cid') for r in G.oku(LOG)} if LOG.exists() else set()
     abone_set = aboneler(tok) if ABONE_TESEKKUR else set()
@@ -278,6 +329,9 @@ def calis(deneme=False):
         cevaplar = (th.get('replies') or {}).get('comments', [])
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
             continue
+        if SADECE_ILK_CEVAP and _ozet_kim(sn) in kisi_set:
+            ilk_atlanan += 1
+            continue   # cihan 21 Ara: bu kisiye daha once cevap verildi
         metin = sn.get('textOriginal') or sn.get('textDisplay') or ''
         if th['snippet'].get('totalReplyCount', 0) > len(cevaplar):
             if deneme:
@@ -325,6 +379,11 @@ def calis(deneme=False):
         else:
             yt(tok, 'comments', govde={'snippet': {'parentId': th['id'], 'textOriginal': cevap}}, part='snippet')
         yapilan.append({'zaman': simdi.strftime('%Y-%m-%dT%H:%M:%S'), 'cid': ust['id'], 'video': vid, 'tur': tur})
+        if _ozet_kim(sn):
+            kisi_set.add(_ozet_kim(sn))
+    if SADECE_ILK_CEVAP and not deneme:
+        kisileri_yaz(kisi_set)
+    print(f'yanıt: daha önce cevap almış {ilk_atlanan} kişinin yorumu atlandı (sadece ilk cevap kuralı)')
     if yapilan and not deneme:
         yeni = not LOG.exists()
         with open(LOG, 'a', encoding='utf-8', newline='') as f:
