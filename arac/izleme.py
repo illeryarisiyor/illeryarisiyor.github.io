@@ -4,7 +4,10 @@ import csv, datetime, json
 from collections import Counter
 from pathlib import Path
 K = Path(__file__).resolve().parent.parent
-O, I = K / 'oylar', K / 'izleme'
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from veri import V   # ham kayıtlar gizli depoda (cihan 21 Ara)
+O, I = V / 'oylar', V / 'izleme'
 TZ = datetime.timezone(datetime.timedelta(hours=3))
 ESIK = {'gunluk_yorum': 500, 'saatlik_yorum': 150, 'kota_yuzde': 70, 'data_kb': 1500, 'elle_bekleyen': 40}
 

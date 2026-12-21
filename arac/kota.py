@@ -1,7 +1,10 @@
 """YouTube API kota sayacı (tahmini). Gün (Pasifik saati: YouTube kotası o saatte sıfırlanır) -> birim. izleme/kota.json"""
 import datetime, json
 from pathlib import Path
-F = Path(__file__).resolve().parent.parent / 'izleme' / 'kota.json'
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from veri import V   # gizli depo (cihan 21 Ara)
+F = V / 'izleme' / 'kota.json'
 _bekleyen = 0
 
 

@@ -22,7 +22,8 @@ import efsane11  # noqa: E402
 import kota  # noqa: E402  YouTube kota sayacı (izleme)  Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
 
 K = Path(__file__).resolve().parent.parent          # site kökü
-O = K / 'oylar'
+from veri import V   # ham kayıtlar gizli depoda (cihan 21 Ara)
+O = V / 'oylar'
 TZ = datetime.timezone(datetime.timedelta(hours=3))
 KANAL = 'UChQdKHcoI7gbrTQy7-_eVIg'                   # İller Yarışıyor
 ONDE_KIM_LISTE = 'https://www.youtube.com/playlist?list=PLaufU5RMLHW4'

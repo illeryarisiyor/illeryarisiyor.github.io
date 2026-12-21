@@ -22,7 +22,8 @@ YT_VIDEO = YT_VIDEOLAR[0]
 FB_VIDEOLAR = {}   # 21 Ara (cihan): Facebook bırakıldı, okunmuyor/cevaplanmıyor. Eski: 4649917968660537, 1853785672622702
 IG_BASLIK = "ilin hamiyet'i yenebilir mi"  # Instagram gönderisi açıklamasının ilk satırı (kat() ile)
 HEDEF = 100
-D = Path(__file__).resolve().parent.parent / 'tkm'
+from veri import V   # gizli depo (cihan 21 Ara)
+D = V / 'tkm'
 DURUM = D / 'evet.json'
 BAYRAK = D / 'EVET-100.txt'
 EVET_RE = re.compile(r'(?<![a-z])eve+t+(?![a-z])')

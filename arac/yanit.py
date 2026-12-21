@@ -26,7 +26,8 @@ SURE_SAAT = 48
 PAYLASIM_SAAT = 24   # cihan 18 Ara 21:48: yalnız son 24 saatte yayınlanan paylaşımların yorumlarına cevap (sayım etkilenmez)
 # cihan 21 Ara: bu videolar 24 saat sinirindan muaf, EVET 100/100 olana kadar (tkm/EVET-100.txt yazilinca) otomatik cevap alir
 UZUN_TAKIP = {'-Y5wL4he1yE'}   # TKM kisa tanitim
-EVET_BAYRAK = Path(__file__).resolve().parent.parent / 'tkm' / 'EVET-100.txt'
+from veri import V   # gizli depo (cihan 21 Ara)
+EVET_BAYRAK = V / 'tkm' / 'EVET-100.txt'
 LOG = G.O / 'yanit-log.csv'
 
 # Bunlar yorumda geçerse cevap verilmez (elle bakılır). KOK: kelime başı eşleşir; TAM: yalnız tam kelime.
@@ -166,7 +167,7 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
     return sec(H.EFSANE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e') + sec(H.ABONE, cid, 'a')
 
 
-ABONE_DOSYA = Path(__file__).resolve().parent.parent / 'izleme' / 'aboneler.json'
+ABONE_DOSYA = V / 'izleme' / 'aboneler.json'
 ABONE_TESEKKUR = True   # cihan 21 Ara
 
 
@@ -215,7 +216,7 @@ def abone_uyarla(cevap, cid, tur, gizli=False):
     return cevap + sec(son, cid, 't') if gizli else cevap
 
 
-KISI_DOSYA = Path(__file__).resolve().parent.parent / 'izleme' / 'cevaplanan-kisiler.json'
+KISI_DOSYA = V / 'izleme' / 'cevaplanan-kisiler.json'
 PENCERE_SAAT = (16, 17, 18)   # cihan 21 Ara: 16:00-19:00 TSI yogun saatler
 PENCERE_AZAMI = 20            # pencerede saatte en fazla cevap
 PENCERE_PAY = 3000            # 11:00-16:00 arasi bu kadar birim pencereye ayrilir

@@ -23,8 +23,12 @@ from collections import defaultdict
 from pathlib import Path
 
 K = Path(__file__).resolve().parent.parent
-O = K / 'oylar'
-E = K / 'efsane11'
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from veri import V   # ham kayıtlar gizli depoda (cihan 21 Ara)
+O = V / 'oylar'
+E = V / 'efsane11'          # ayar, kesin-N, son_video: gizli
+SONUC = K / 'efsane11' / 'sonuc.json'   # sitenin okuduğu sonuç: herkese açık
 TZ = datetime.timezone(datetime.timedelta(hours=3))
 HAM = O / 'efsane11-yt.csv'
 ALAN = ['cid', 'video', 'hafta', 'no', 'kisi', 'ad', 'zaman', 'p', 'link']   # p: yt / ig / fb; link: Facebook'ta yorumun adresi
@@ -230,6 +234,6 @@ def hesapla_yaz(now=None):
     sv = E / 'son_video.json'
     if sv.exists():
         out['son_video'] = json.loads(sv.read_text(encoding='utf-8')).get('url')
-    (E / 'sonuc.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    SONUC.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"efsane11: aktif hafta {aktif}, ham oy {len(rows)}")
     return out
