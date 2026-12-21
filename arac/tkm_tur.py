@@ -3,7 +3,7 @@ Saatlik "Harita guncelle" işinde çalışır (guncelle.yml).
 
   - "Ankara Makas" gibi yorumları okur (YouTube + Instagram), zamanına göre turlara dağıtır, tkm/turlar.json'u yazar (tkm.html okur).
   - Oy: kişi başına TURDA 1 (cihan 22 Ara: "her kişi için oy 1 kez, birden fazla yazsa da 1 kez sayılır"); ilk geçerli yorum sayılır.
-    YouTube ve Instagram'da aynı ad (büyük/küçük harf ve @ fark etmez) aynı kişidir. İlin eli en çok yazılan el; eşitlikte önce yazılan.
+    Farklı platform farklı kişi demektir (cihan 22 Ara): YouTube ve Instagram ayrı sayılır. İlin eli en çok yazılan el; eşitlikte önce yazılan.
   - Tur kapanıp okuma tamamlanınca sayım dondurulur (gizli depo: tkm/tur-NN.json); sonradan silinen/yazılan yorum sonucu değiştirmez.
   - Hamiyet'in eli gizli depodaki tkm/kilit.json'dadır; YALNIZ o turun videosu herkese açık olunca turlar.json'a girer.
     Bu depo ve iş günlüğü herkese açık: el, kazanan/kaybeden sayısı ya da kişi adı günlüğe ASLA yazdırılmaz.
@@ -159,13 +159,12 @@ def say(oylar):
 
 
 def tekille(oylar):
-    """Bir turun oyları: kişi başına ilk oy. Kişi = hesap kimliği ya da aynı görünen ad (platformlar arası)."""
+    """Bir turun oyları: kişi başına ilk oy. Kişi = platform + hesap."""
     out, gorulen = [], set()
     for o in sorted(oylar, key=lambda o: o['zaman']):
-        kim = {o['platform'] + ':' + o['kisi_ozet']} | ({'ad:' + o['ad'].lower()} if o['ad'] else set())
-        if not kim & gorulen:
-            out.append(o)
-        gorulen |= kim
+        kim = (o['platform'], o['kisi_ozet'])
+        if kim not in gorulen:
+            gorulen.add(kim); out.append(o)
     return out
 
 
