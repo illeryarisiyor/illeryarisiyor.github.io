@@ -173,7 +173,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
     if(mx<5)return {hedef:5,durum:'normal'};if(n>1)return {hedef:mx+1,durum:'uzatma',mx};return {hedef:mx,durum:'sampiyon',mx}}
   const svg=$('map'),NS='http://www.w3.org/2000/svg',tip=$('tip');
   svg.setAttribute('viewBox',`-6 -10 ${g.w+12} ${g.h+18}`);
-  let G=SON_I;const m=location.hash.match(/^#tur-(\d+)$/);if(m){const i=TR.findIndex(t=>String(t.tur)===m[1]);if(i>=0)G=i}
+  const SONAC=TR.map(t=>!!t.hamiyet).lastIndexOf(true);let G=SONAC>=0?SONAC:SON_I;const m=location.hash.match(/^#tur-(\d+)$/);if(m){const i=TR.findIndex(t=>String(t.tur)===m[1]);if(i>=0)G=i}
   function tablo(p){const t0=TR[G];
     const satirlar=TR.slice(0,SON_I+1).map((t,i)=>{const d=t.iller[p],sec=i===G?' class="secgun"':'';
       if(!d)return `<tr${sec}><td>${esc(t.baslik||'')}</td><td colspan="3" class="bos">oy yok</td><td class="bos">–</td></tr>`;
@@ -212,7 +212,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
   let ACIK=false;
   function ciz(){const t=TR[G],T=t.iller,H=t.hamiyet,bugun=G===SON_I;
     $('turad').textContent=(t.baslik||'')+(bugun&&SON_I>0?' (bugün)':'');$('turnot').textContent=t.not||'';$('tlh').textContent='TÜM İLLER · '+(t.baslik||'');
-    $('geri').disabled=G===0;$('ileri').disabled=G===SON_I;
+    $('geri').disabled=G===0;$('ileri').disabled=G===SON_I;$('ileri').textContent=G===SON_I-1?'Bugünkü tur ▶':'Sonraki gün ▶';
     ILLER.forEach(p=>paths[p].setAttribute('fill',!T[p]?GRI:H?SON[sn(T[p].e,H)][1]:OYLU));
     ik.innerHTML='';
     Object.entries(T).forEach(([p,d])=>{if(!g.iller[p])return;const [cx,cy]=g.iller[p].c,s=31,im=document.createElementNS(NS,'image');
@@ -241,7 +241,7 @@ Promise.all([al('turkiye.json'),al('data.json'),al('tkm/turlar.json').catch(()=>
     if(SEC)info(SEC);
   }
   $('geri').addEventListener('click',()=>{if(G>0){G--;history.replaceState(null,'','#tur-'+TR[G].tur);ciz()}});
-  $('ileri').addEventListener('click',()=>{if(G<SON_I){G++;history.replaceState(null,'',G===SON_I?location.pathname+location.search:'#tur-'+TR[G].tur);ciz()}});
+  $('ileri').addEventListener('click',()=>{if(G<SON_I){G++;history.replaceState(null,'','#tur-'+TR[G].tur);ciz()}});
   const tb=$('tum');tb.addEventListener('click',()=>{ACIK=!ACIK;$('tumliste').hidden=!ACIK;tb.textContent=ACIK?'▲ Tüm illeri gizle':'▼ Tüm 81 ili göster';if(ACIK)$('tumliste').scrollIntoView({behavior:'smooth'})});
   ciz();
   const qi=new URLSearchParams(location.search).get('il');if(qi&&g.iller[qi])info(qi);
