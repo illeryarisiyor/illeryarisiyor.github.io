@@ -4,6 +4,9 @@ Saatlik "Harita guncelle" işinde çalışır (guncelle.yml).
   - "Ankara Makas" gibi yorumları okur (YouTube + Instagram), zamanına göre turlara dağıtır, tkm/turlar.json'u yazar (tkm.html okur).
   - Oy: kişi başına TURDA 1 (cihan 22 Ara: "her kişi için oy 1 kez, birden fazla yazsa da 1 kez sayılır"); ilk geçerli yorum sayılır.
     Farklı platform farklı kişi demektir (cihan 22 Ara): YouTube ve Instagram ayrı sayılır. İlin eli en çok yazılan el; eşitlikte önce yazılan.
+  - Ayrı yorumlar birleşir (cihan 22 Ara: "ankara yazıyor, sonra bir tane daha mesaj oluşturup makas yapıyor, onları birleştir"):
+    aynı platform + kişi + turda yalnız il yazan yorum ile yalnız el yazan yorum tek oydur (sıra fark etmez), saati sonraki yorumunkidir.
+    Birden çok FARKLI il yazıp hangisi olduğu belli olmayan birleştirilmez. BIRLESIK_ILK'ten önceki turlara uygulanmaz.
   - Tur kapanıp okuma tamamlanınca sayım dondurulur (gizli depo: tkm/tur-NN.json); sonradan silinen/yazılan yorum sonucu değiştirmez.
   - Hamiyet'in eli gizli depodaki tkm/kilit.json'dadır; YALNIZ o turun videosu herkese açık olunca turlar.json'a girer.
     Bu depo ve iş günlüğü herkese açık: el, kazanan/kaybeden sayısı ya da kişi adı günlüğe ASLA yazdırılmaz.
@@ -22,23 +25,46 @@ from veri import V  # noqa: E402  gizli depo
 
 D = V / 'tkm'
 SITE = Path(__file__).resolve().parent.parent / 'tkm'
-ALAN = ['platform', 'kisi_ozet', 'ad', 'il', 'el', 'zaman', 'video', 'tur']
+ALAN = ['platform', 'kisi_ozet', 'ad', 'il', 'el', 'zaman', 'video', 'tur', 'birlesik']   # birlesik=1: il ve el ayrı yorumlardan; değilse boş
+BIRLESIK_ILK = 2   # 1. tur birleştirme kuralından önce açıklandı
 HS = ['tas', 'kagit', 'makas']
 EL = [('tas', r'tas+|✊|👊|🪨'), ('kagit', r'kag+[iı]?t+|kagi|✋|🖐|📄'), ('makas', r'makas+|makkas|✌|✂')]
 AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 PLAKA = {il: str(i + 1) for i, il in enumerate(G.ILLER)}
 
 
-def ayikla(metin):
-    """(il, el) ya da None. Tek el ve tek il yazılmış olmalı."""
+def coz(metin):
+    """(iller, eller): yorumda geçen il ve el listeleri."""
     k = G.kat(metin or '')
     eller = [e for e, r in EL if any(re.search(p if not p[0].isalpha() else r'(?<![a-z])' + p + r'(?![a-z])', k if p[0].isalpha() else metin or '')
                                      for p in r.split('|'))]
-    if len(eller) != 1:
-        return None
     temiz = re.sub(r'(?<![a-z])(tas+|kag+i?t+|kagi|makas+|makkas|eve+t+)(?![a-z])', ' ', k)
-    iller, _ = G.iller_bul_esnek(temiz)
-    return (iller[0], eller[0]) if len(iller) == 1 else None
+    return G.iller_bul_esnek(temiz)[0], eller
+
+
+def oylari_cikar(yorumlar):
+    """Zaman sıralı yorumlardan ('iller' ve 'eller' alanlı sözlükler) oylar ve birleştirilemeyen belirsiz (tur, platform, kişi) kümesi.
+    Tek yorumda il + el = oy. Yalnız il ve yalnız el yazan yorumlar, kişinin o turda henüz oyu yoksa birleşir."""
+    oylar, bekleyen = [], {}
+    for y in yorumlar:
+        iller, eller = y['iller'], y['eller']
+        o = {a: y[a] for a in ('platform', 'kisi_ozet', 'ad', 'zaman', 'video', 'tur')}
+        b = bekleyen.setdefault((y['tur'], y['platform'], y['kisi_ozet']), {'iller': [], 'el': None, 'oy': False})
+        if len(iller) == 1 and len(eller) == 1:
+            oylar.append(dict(o, il=iller[0], el=eller[0], birlesik='')); b['oy'] = True
+            continue
+        if b['oy'] or y['tur'] < BIRLESIK_ILK:
+            continue
+        if len(iller) == 1 and not eller:
+            if iller[0] not in b['iller']:
+                b['iller'].append(iller[0])
+        elif len(eller) == 1 and not iller:
+            b['el'] = b['el'] or eller[0]   # birden çok el yazdıysa ilki (ilk yazılan sayılır)
+        else:
+            continue
+        if b['el'] and len(b['iller']) == 1:
+            oylar.append(dict(o, il=b['iller'][0], el=b['el'], birlesik='1')); b['oy'] = True
+    return oylar, {kim for kim, b in bekleyen.items() if not b['oy'] and b['el'] and len(b['iller']) > 1}
 
 
 def tsi(z):
@@ -77,11 +103,24 @@ def sayfala(yol, **p):
 
 
 def baslik_tkm(s):
-    return 'tas kagit makas' in re.sub(r'[^a-z]+', ' ', G.kat(s or ''))
+    """Başlık/açıklama Taş-Kağıt-Makas'tan mı? 'Taş-Kağıt-Makas', 'taş kağıt makas', '#taşkağıtmakas' ve 'TKM' hepsi olur."""
+    k = G.kat(s or '')
+    return 'taskagitmakas' in re.sub(r'[^a-z]+', '', k) or bool(re.search(r'(?<![a-z])tkm(?![a-z])', k))
 
 
-def yt_oku(kaynak):
-    vids = list(kaynak['youtube'])
+def yorum_yok(e):
+    """403/404: yorumu kapalı ya da henüz yayında olmayan video. Kota dolması da 403'tür ama okuma hatasıdır, atlanmaz."""
+    if e.code == 404:
+        return True
+    try:
+        neden = json.loads(e.read())['error']['errors'][0]['reason']
+    except Exception:
+        return False
+    return e.code == 403 and neden in ('commentsDisabled', 'forbidden')
+
+
+def yt_oku(kaynak, sonuc=()):
+    vids = list(dict.fromkeys([*kaynak['youtube'], *(v for v in sonuc if v)]))
     # sonuç videoları da oy toplar: başlığında Taş-Kağıt-Makas geçen herkese açık videolar (API anahtarı yalnız herkese açıkları verir)
     son = yt('playlistItems', part='contentDetails,snippet', playlistId='UU' + G.KANAL[2:], maxResults=50).get('items', [])
     vids += [v['contentDetails']['videoId'] for v in son if baslik_tkm(v['snippet']['title']) and v['contentDetails']['videoId'] not in vids]
@@ -89,8 +128,8 @@ def yt_oku(kaynak):
         try:
             dizi = list(sayfala('commentThreads', part='snippet,replies', videoId=v, maxResults=100, textFormat='plainText'))
         except urllib.error.HTTPError as e:
-            if e.code in (403, 404) and v not in kaynak['youtube']:
-                continue   # yorumu kapalı ya da henüz yayında olmayan video
+            if v not in kaynak['youtube'] and yorum_yok(e):
+                continue
             raise
         for th in dizi:
             cs = [th['snippet']['topLevelComment']]
@@ -115,7 +154,7 @@ def ig_sayfa(tok, yol, **p):
             return
 
 
-def ig_oku(kaynak):
+def ig_oku(kaynak, sonuc=()):
     tok, igid = os.environ.get('IG_TOKEN'), os.environ.get('IG_ID')
     if not tok or not igid:
         raise RuntimeError('Instagram kimliği yok')
@@ -124,8 +163,8 @@ def ig_oku(kaynak):
         raise RuntimeError('yanlış Instagram hesabı')
     bas = tuple(G.kat(b) for b in kaynak['instagram_baslik'])
     for m in graph(tok, f'{igid}/media', fields='id,caption', limit=50).get('data', []):
-        ilk = (m.get('caption') or '').split('\n')[0]
-        if not (G.kat(ilk).startswith(bas) or baslik_tkm(ilk)):
+        yazi = m.get('caption') or ''   # tamamı: sonuç Reels'inde ad yalnız etikette (#taşkağıtmakas) geçiyor (22 Ara)
+        if not (G.kat(yazi).startswith(bas) or baslik_tkm(yazi)):
             continue
         for c in ig_sayfa(tok, f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,text,username,timestamp}', limit=100):
             for y in [c] + (c.get('replies') or {}).get('data', []):
@@ -206,22 +245,23 @@ def calis(cikti=None):
     ham, bozuk = [], set()
     for p, oku in (('youtube', yt_oku), ('instagram', ig_oku)):
         try:
-            L = list(oku(ayar['kaynak']))
+            L = list(oku(ayar['kaynak'], [t.get('video') for t in ayar['turlar']]))
             ham += L
             print(f'tkm tur: {p} {len(L)} yorum')
         except Exception as e:   # o platformun önceki kaydı korunur; hata metni adres/anahtar içerebilir, yazdırılmaz
             bozuk.add(p); print(f'tkm tur: {p} okunamadı: {type(e).__name__} {getattr(e, "code", "")}')
     eski = csv_oku()
-    yeni = []
+    yorumlar = []
     for p, v, kim, ad, metin, z in sorted(ham, key=lambda x: tsi(x[5])):
-        a = ayikla(metin)
-        if not a:
+        iller, eller = coz(metin)
+        if not iller and not eller:
             continue
         z, kisi = tsi(z), oz(p, kim)
         tur = next((t['tur'] for t in T if (not t['bas'] or t['bas'] < z) and z <= t['bit']), None)
         if tur is None:
             continue
-        yeni.append({'platform': p, 'kisi_ozet': kisi, 'ad': ad.strip().lstrip('@'), 'il': a[0], 'el': a[1], 'zaman': z, 'video': v, 'tur': tur})
+        yorumlar.append({'platform': p, 'kisi_ozet': kisi, 'ad': ad.strip().lstrip('@'), 'iller': iller, 'eller': eller, 'zaman': z, 'video': v, 'tur': tur})
+    yeni, belirsiz = oylari_cikar(yorumlar)
     kilit = json.loads((D / 'kilit.json').read_text(encoding='utf-8'))
     gizli = G.gizli()
     oylar, cikan, donan = [], [], {}
@@ -234,6 +274,8 @@ def calis(cikti=None):
         n0 = len(bu); bu = tekille(bu)
         if n0 > len(bu):
             print(f'tkm tur {n}: {n0 - len(bu)} yinelenen oy sayılmadı')
+        if n >= BIRLESIK_ILK:
+            print(f"tkm tur {n}: {sum(o.get('birlesik') == '1' for o in bu)} birleşik oy, {sum(k[0] == n for k in belirsiz)} belirsiz kişi birleştirilmedi")
         s = say(bu)
         if don:
             esit = {il: (x['sayim'], x['el']) for il, x in don.items()}
