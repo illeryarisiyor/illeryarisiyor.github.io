@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-22T06:17:53+03:00",
- "guncelleme_metin": "22.12.2026 06:17",
+ "guncelleme": "2026-12-22T08:17:48+03:00",
+ "guncelleme_metin": "22.12.2026 08:17",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 19,
+   "toplam": 20,
    "adaylar": [
     {
      "no": 1,
@@ -836,7 +836,7 @@
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 3,
+     "oy": 4,
      "adlar": [
       {
        "ad": "@Berkaygültekingd5os",
@@ -856,7 +856,8 @@
      ],
      "gunluk": {
       "2026-12-19": 2,
-      "2026-12-20": 1
+      "2026-12-20": 1,
+      "2026-12-22": 1
      }
     },
     {
@@ -1130,6 +1131,21 @@
        }
       ]
      }
+    },
+    "2026-12-22": {
+     "toplam": 1,
+     "oy": {
+      "2": 1
+     },
+     "adlar": {
+      "2": [
+       {
+        "ad": "@YusufAltinisik-b4s",
+        "p": "yt",
+        "link": "https://www.youtube.com/@YusufAltinisik-b4s"
+       }
+      ]
+     }
     }
    },
    "onde": [
@@ -1141,7 +1157,7 @@
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 3
+     "oy": 4
     },
     {
      "no": 9,
