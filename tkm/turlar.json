@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T08:17:49+03:00",
+ "guncelleme": "2026-12-22T08:36:59+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -245,7 +245,21 @@
    "baslik": "2. TUR",
    "not": "22 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "23 Aralık 08:00",
-   "iller": {}
+   "iller": {
+    "70": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "ig:@doruk.saygi2"
+      ]
+     }
+    }
+   }
   }
  ]
 }
