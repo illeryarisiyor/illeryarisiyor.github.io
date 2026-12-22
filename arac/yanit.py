@@ -263,6 +263,86 @@ def kisileri_yaz(ozet):
     KISI_DOSYA.write_text(json.dumps({'sayi': len(ozet), 'ozet': sorted(ozet)}, indent=0), encoding='utf-8')
 
 
+TKM_OYUN = {'IgEgyJfMHNs'}   # cihan 22 Ara: TKM oyun videoları (başlıkta 'taş kağıt makas' geçenler de)
+TKM_GUN = 7                  # TKM oyun paylaşımları 7 gün takip edilir
+TKM_EL_AD = {'tas': 'Taş', 'kagit': 'Kağıt', 'makas': 'Makas'}
+
+
+def tkm_mu(baslik, vid=''):
+    b = G.kat(baslik or '')
+    return vid in TKM_OYUN or ('tas' in b and 'kagit' in b and 'makas' in b) or 'taskagitmakas' in b.replace(' ', '').replace('-', '')
+
+
+from collections import defaultdict
+_TKM_TURLAR = None
+
+
+def tkm_tur_no(z):
+    """Yorum zamanının (ISO) TKM turu: sayımla aynı ölçü (tkm_tur.turlar). Ayar okunamazsa TSİ günü."""
+    global _TKM_TURLAR
+    zz = zaman(z).isoformat(timespec='seconds')
+    try:
+        if _TKM_TURLAR is None:
+            import tkm_tur as TT
+            ayar = json.loads((TT.D / 'ayar.json').read_text(encoding='utf-8'))
+            _TKM_TURLAR = TT.turlar(ayar, datetime.datetime.now(TZ).isoformat(timespec='seconds'))
+        t = next((t['tur'] for t in _TKM_TURLAR if (not t['bas'] or t['bas'] < zz) and zz <= t['bit']), None)
+        if t is not None:
+            return t
+    except Exception:
+        _TKM_TURLAR = []
+    return 999   # tur bilinmiyor: birleştirme serbest
+
+
+def tkm_kararlar(L):
+    """Bir kişinin bir platformda bir TURDAKİ yorumları [(cid, zaman, metin)] -> {cid: (tip, il, el) ya da None}.
+    Sayımın kendisi kullanılır (tkm_tur.coz + oylari_cikar, cihan 22 Ara): tek yorumda il+el = oy; ayrı yazılan tek il ve
+    tek el birleşir; birden çok il yazan belirsizdir (cevap yok, elle)."""
+    import tkm_tur as TT
+    L = sorted(L, key=lambda x: x[1])
+    tur = tkm_tur_no(L[0][1]) if L else 0
+    yy, par = [], {}
+    for cid, z, m in L:
+        i, e = TT.coz(m); par[cid] = (i, e)
+        yy.append(dict(iller=i, eller=e, platform='p', kisi_ozet='k', ad='', zaman=z, video=cid, tur=tur))
+    oylar, belirsiz = TT.oylari_cikar(yy)
+    oy = oylar[0] if oylar else None   # sayılan: ilk oy
+    out = {}
+    for cid, z, m in L:
+        i, e = par[cid]
+        if len(i) > 1 or len(e) > 1 or belirsiz:
+            out[cid] = None   # elle
+        elif oy and cid == oy['video']:
+            out[cid] = ('birlesti' if oy['birlesik'] else 'tam', oy['il'], oy['el'])
+        elif oy and oy['birlesik'] and z <= oy['zaman'] and (i or e):
+            out[cid] = ('birlesti', oy['il'], oy['el'])
+        elif oy:
+            out[cid] = ('tekrar', oy['il'], oy['el'])
+        elif i and e:
+            out[cid] = None
+        elif i:
+            out[cid] = ('il', i[0], None)
+        elif e:
+            out[cid] = ('el', None, e[0])
+        else:
+            out[cid] = ('genel', None, None)
+    return out
+
+
+def tkm_cevabi(metin, cid, karar):
+    """TKM oyun yorumu cevabı. Hamiyet'in eli ve sonuç ASLA söylenmez. Soru, uzun yorum, belirsiz: None (elle)."""
+    if not karar or '?' in metin or len(metin) > 120:
+        return None
+    if karar[0] == 'genel' and re.search(r'(?<![a-z])eve+t+(?![a-z])', G.kat(metin)):
+        return None   # EVET yorumu: tkm_evet.py'nin EVET cevabı kalsın
+    tip, il, el = karar
+    el = TKM_EL_AD.get(el, el)
+    v = dict(il=il or '', il_in=H.tamlayan(il) if il else '', el=el or '', el_i=(el or '') + "'ı")
+    L = {'tam': H.TKM_IL_EL, 'birlesti': H.TKM_BIRLESTI, 'tekrar': H.TKM_TEKRAR, 'il': H.TKM_IL_ELSIZ,
+         'el': H.TKM_EL_ILSIZ, 'genel': H.TKM_GENEL}[tip]
+    return sec(L, cid).format(**v)
+
+
 def kendi_mi(sn):
     """Kanalın (Hamiyet'in) kendi yazdığı hiçbir şeye cevap verilmez (cihan 23:52). Kanal kimliği eksik gelse bile
     ad ya da Hamiyet'in imza cümleleri yakalanır."""
@@ -330,11 +410,27 @@ def calis(deneme=False):
     abone_set = aboneler(tok) if ABONE_TESEKKUR else set()
     # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
     # pencerede: once ilk kez yazanlar (en yeni once), sonra daha once cevap almislar (en yeni once)
-    for th in sorted(threads, key=lambda x: (ilk_mi(x) if (pencere or gece) else True, x['snippet']['topLevelComment']['snippet']['publishedAt']), reverse=True):
-        if len(yapilan) >= tavan or K.bugun() + 50 > kota_esik:
+    _tkm = lambda x: tkm_mu(baslik.get(x['snippet'].get('videoId', ''), ''), x['snippet'].get('videoId', ''))
+    tkm_sayi = 0
+    tkm_grup = defaultdict(list)   # (yazar, tur) -> yorumlar: TÜM TKM videoları birlikte (sayımla aynı ölçü)
+    for x in threads:
+        if _tkm(x):
+            s0 = x['snippet']['topLevelComment']['snippet']
+            a0 = (s0.get('authorChannelId') or {}).get('value') or s0.get('authorDisplayName') or ''
+            tkm_grup[(a0, tkm_tur_no(s0['publishedAt']))].append((x['snippet']['topLevelComment']['id'], s0['publishedAt'], s0.get('textOriginal') or ''))
+    tkm_karar = {}
+    for L in tkm_grup.values():
+        tkm_karar.update(tkm_kararlar(L))
+    for th in sorted(threads, key=lambda x: (_tkm(x), ilk_mi(x) if (pencere or gece) else True, x['snippet']['topLevelComment']['snippet']['publishedAt']), reverse=True):
+        if K.bugun() + 50 > kota_esik:
             break
         _vid = th['snippet'].get('videoId', '')
-        if yayin.get(_vid, simdi) < pay_esik and not (_vid in UZUN_TAKIP and not EVET_BAYRAK.exists()):
+        tkm = _tkm(th)   # cihan 22 Ara: TKM oyun videosunda her yoruma cevap
+        if not tkm and len(yapilan) - tkm_sayi >= tavan:
+            continue
+        if tkm and yayin.get(_vid, simdi) >= simdi - datetime.timedelta(days=TKM_GUN):
+            pass
+        elif yayin.get(_vid, simdi) < pay_esik and not (_vid in UZUN_TAKIP and not EVET_BAYRAK.exists()):
             continue   # 24 saatten eski paylaşım: cevap yok
         ust = th['snippet']['topLevelComment']
         sn = ust['snippet']
@@ -346,7 +442,7 @@ def calis(deneme=False):
         cevaplar = (th.get('replies') or {}).get('comments', [])
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
             continue
-        if SADECE_ILK_CEVAP and not pencere and _ozet_kim(sn) in kisi_set:
+        if SADECE_ILK_CEVAP and not pencere and not tkm and _ozet_kim(sn) in kisi_set:
             if gece and donen < donen_tavan:
                 donen += 1   # gece: kalan kota payi icinde eski kisiye de cevap
             else:
@@ -366,6 +462,12 @@ def calis(deneme=False):
         kisi = G.ozet((sn.get('authorDisplayName') or '').strip())
         if E.efsane_mi(baslik.get(vid, '')):
             cevap, tur = efsane_cevabi(metin, ust['id'], kisi, t, ham), 'efsane11'
+        elif tkm:
+            cevap, tur = tkm_cevabi(metin, ust['id'], tkm_karar.get(ust['id'])), 'tkm-oyun'
+            if not cevap and vid and (tkm_karar.get(ust['id']) or ('',))[0] == 'genel':   # EVET yorumu: eski EVET cevabı
+                import tkm_evet as TK
+                if vid in TK.YT_VIDEOLAR and TK.evet_mi(metin):
+                    cevap, tur = TK.sec(ust['id']), 'tkm'
         else:
             g = t.strftime('%Y-%m-%d')
             iller = G.iller_bul_esnek(metin)[0]
@@ -399,6 +501,7 @@ def calis(deneme=False):
         else:
             yt(tok, 'comments', govde={'snippet': {'parentId': th['id'], 'textOriginal': cevap}}, part='snippet')
         yapilan.append({'zaman': simdi.strftime('%Y-%m-%dT%H:%M:%S'), 'cid': ust['id'], 'video': vid, 'tur': tur})
+        tkm_sayi += tur == 'tkm-oyun'
         if _ozet_kim(sn):
             kisi_set.add(_ozet_kim(sn))
     if SADECE_ILK_CEVAP and not deneme:
@@ -446,9 +549,11 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
     hepsi = []   # (yorum, efsane_mi) — tüm Reels'lerden
     pay_esik = simdi - datetime.timedelta(hours=PAYLASIM_SAAT)
     for m in g(f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
-        if ig_zaman(m) < pay_esik:
-            continue   # 24 saatten eski paylaşım: cevap yok, yorumu da çekilmez
-        ef = E.efsane_mi((m.get('caption') or '').split('\n')[0])
+        tkm_m = tkm_mu(m.get('caption') or '')
+        ig_karar = None
+        if ig_zaman(m) < (simdi - datetime.timedelta(days=TKM_GUN) if tkm_m else pay_esik):
+            continue   # 24 saatten eski paylaşım (TKM oyunu 7 gün): cevap yok
+        ef = 'tkm' if tkm_m else E.efsane_mi((m.get('caption') or '').split('\n')[0])
         try:
             yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username}', limit=100).get('data', [])
         except Exception as e:
@@ -475,7 +580,17 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
             if not temiz_mi(metin):
                 atlanan += 1; print(f'[ELLE] hassas | {metin[:60]!r}') if deneme else None; continue
             kisi = G.ozet(ad)
-            if ef:
+            if ef == 'tkm':
+                if ig_karar is None:
+                    grup = defaultdict(list)
+                    for c2, ef2 in hepsi:
+                        if ef2 == 'tkm':
+                            grup[((c2.get('username') or '').lower(), tkm_tur_no(c2['timestamp']))].append((c2['id'], c2['timestamp'], c2.get('text') or ''))
+                    ig_karar = {}
+                    for L in grup.values():
+                        ig_karar.update(tkm_kararlar(L))
+                cevap = tkm_cevabi(metin, 'ig' + c['id'], ig_karar.get(c['id']))
+            elif ef:
                 cevap = efsane_cevabi(metin, 'ig' + c['id'], kisi, t, ham)
             else:
                 gg = t.strftime('%Y-%m-%d')

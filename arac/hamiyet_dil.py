@@ -109,6 +109,39 @@ EFSANE_TEKRAR = [
     "Bugün ilk oyun {ad} için sayıldı evladım ⚽ Yarın yeni gün, yeni oy! Sandık kapanana kadar her gün yazabilirsin.",
 ]
 # cihan 21 Ara: yazım hatasında hata denmez; 'X'i mi demek istedin? X olarak kabul ettim' (oy sayılır)
+# TAŞ-KAĞIT-MAKAS OYUN cevapları (cihan 22 Ara). Hamiyet'in eli kilitli: el ipucu ve sonuç YOK. Hep bir davetle biter.
+TKM_IL_EL = [
+    "{il_in} eli sandığa girdi evladım: {el}! ✊✋✌ Hemşehrilerini de çağır, {il} kalabalık olsun 😊",
+    "Aldım evladım, {il} için {el} dedin! Bakalım {il_in} çoğunluğu ne diyecek? Hemşehrine de haber ver 😊",
+    "Elini kaydettim evladım: {el}! {il_in} elini en çok yazılan seçim belirliyor, arkadaşlarını da getir ✊✋✌",
+    "Oyun alındı evladım, {il} {el} dedi! Sence hemşehrilerin de aynı eli mi seçer? 😊",
+    "{il} sahaya çıktı, elin sandıkta: {el}! Bir arkadaşını da çağır, birlikte oynayalım ✊✋✌",
+    "Kaydettim evladım, {il} adına {el}! Kim varsa hemşehrin, çağır gelsin, {il} güçlensin 😊",
+]
+TKM_IL_ELSIZ = [
+    "{il_in} oyunu aldım evladım! Şimdi elini de yaz: taş mı, kağıt mı, makas mı? ✊✋✌",
+    "{il} geldi, ne güzel! Elini de söyle evladım, taş mı kağıt mı makas mı? 😊",
+    "{il} burada! Bir de elini yazarsan oyuna girersin evladım: taş, kağıt ya da makas ✊✋✌",
+]
+TKM_EL_ILSIZ = [
+    "Elini gördüm evladım! Hangi ilden oynadığını da yaz, ikisini birleştirip sayarım 😊 Örneğin: Ankara Makas",
+    "{el_i} aldım evladım, şimdi ilini de yaz ki oyun sayılsın 😊 Örneğin: İzmir Taş ✊✋✌",
+]
+TKM_TEKRAR = [
+    "Bu turdaki oyun zaten sandıkta evladım: {il} {el} 😊 Her turda bir oy sayılıyor, hemşehrilerini de çağır!",
+    "Bu tur için elini zaten aldım evladım, {il} {el} olarak sayıldı 😊 Şimdi bir arkadaşını getir, o da oynasın ✊✋✌",
+]
+TKM_BIRLESTI = [
+    "{il} ile {el_i} birleştirdim evladım, oyun sayıldı! ✊✋✌ Hemşehrilerini de çağır, {il} kalabalık olsun 😊",
+    "İki yorumunu birleştirdim evladım: {il} {el}! Oyun sayıldı 😊 Bir arkadaşını da getir, o da oynasın",
+    "Anladım evladım, {il} adına {el}! İki yorumunu birleştirip saydım ✊✋✌ Bakalım {il_in} çoğunluğu ne diyecek?",
+]
+TKM_GENEL = [
+    "Yorumun için sağ ol evladım! Sen de oyna: ilini ve elini yaz, örneğin İzmir Taş ✊✋✌",
+    "Hoş geldin evladım! İlini ve seçimini birlikte yazarsan oyuna girersin, örneğin Konya Kağıt 😊",
+    "Sağ ol evladım! Hangi ilden oynuyorsun? İlini ve elini yaz, birlikte görelim ✊✋✌",
+]
+
 TAHMIN_SORU = [
     "{il_bel} demek istedin evladım? 😊 {il} olarak kabul ettim, oyun sayıldı!",
     "{il_bel} demek istedin evladım? Ben öyle anladım, {il} olarak kabul ettim 😊 Oyun sayıldı!",
