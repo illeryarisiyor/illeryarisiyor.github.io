@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T16:17:54+03:00",
+ "guncelleme": "2026-12-22T17:17:58+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -256,6 +256,19 @@
      "k": {
       "tas": [
        "yt:@KübraYetkin-m9r"
+      ]
+     }
+    },
+    "4": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@kuzenfutbol123"
       ]
      }
     },
