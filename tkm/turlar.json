@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T10:17:44+03:00",
+ "guncelleme": "2026-12-22T11:18:12+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -246,6 +246,164 @@
    "not": "22 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "23 Aralık 08:00",
    "iller": {
+    "2": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@KübraYetkin-m9r"
+      ]
+     }
+    },
+    "7": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@talha.erkaya"
+      ]
+     }
+    },
+    "13": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@zerrinrec.ৎ"
+      ]
+     }
+    },
+    "16": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@Atakan-ci2sz"
+      ]
+     }
+    },
+    "23": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Yıldız-y9m4k"
+      ]
+     }
+    },
+    "27": {
+     "c": {
+      "tas": 0,
+      "kagit": 2,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@KANTEBEY",
+       "yt:@MesutKılıç-p6z"
+      ]
+     }
+    },
+    "37": {
+     "c": {
+      "tas": 2,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@YıldırayErtop",
+       "yt:@blackasa-wyw"
+      ]
+     }
+    },
+    "42": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@EylülelifYaman"
+      ]
+     }
+    },
+    "53": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@zeynepayar3913"
+      ]
+     }
+    },
+    "63": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Gurbet-t2r"
+      ]
+     }
+    },
+    "64": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@liduskaaツ"
+      ]
+     }
+    },
+    "67": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@ElleryWinxs"
+      ]
+     }
+    },
     "70": {
      "c": {
       "tas": 0,
