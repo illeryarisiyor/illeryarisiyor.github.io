@@ -1,8 +1,8 @@
 {
- "toplam_oy": 941,
- "youtube_oy": 740,
+ "toplam_oy": 944,
+ "youtube_oy": 742,
  "tiktok_oy": 4,
- "instagram_oy": 197,
+ "instagram_oy": 198,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -11,7 +11,7 @@
    "sira": 1,
    "plaka": 42,
    "il": "Konya",
-   "oy": 43
+   "oy": 45
   },
   {
    "sira": 2,
@@ -207,7 +207,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 58
+   "sira": 59
   },
   {
    "plaka": 18,
@@ -437,7 +437,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 60
+   "sira": 61
   },
   {
    "plaka": 41,
@@ -452,8 +452,8 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 43,
-   "youtube": 35,
+   "oy": 45,
+   "youtube": 37,
    "tiktok": 0,
    "instagram": 8,
    "facebook": 0,
@@ -562,12 +562,12 @@
   {
    "plaka": 53,
    "il": "Rize",
-   "oy": 4,
+   "oy": 5,
    "youtube": 3,
    "tiktok": 0,
-   "instagram": 1,
+   "instagram": 2,
    "facebook": 0,
-   "sira": 61
+   "sira": 58
   },
   {
    "plaka": 54,
@@ -787,7 +787,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 59
+   "sira": 60
   },
   {
    "plaka": 76,
@@ -1029,7 +1029,7 @@
     1,
     1,
     0,
-    50,
+    51,
     0,
     0
    ],
@@ -1205,7 +1205,7 @@
     1,
     1,
     0,
-    51,
+    49,
     0,
     0
    ],
@@ -1341,7 +1341,7 @@
     1,
     1,
     0,
-    49,
+    50,
     0,
     0
    ]
@@ -1351,7 +1351,7 @@
  "bugun": {
   "gun": "2026-12-22",
   "gun_metin": "22.12.2026",
-  "toplam_oy": 179,
+  "toplam_oy": 182,
   "oy_alan_il": 66,
   "sampiyon": "Konya",
   "ilk5": [
@@ -1359,7 +1359,7 @@
     "sira": 1,
     "plaka": 42,
     "il": "Konya",
-    "oy": 11
+    "oy": 13
    },
    {
     "sira": 2,
@@ -1423,7 +1423,7 @@
     1,
     1,
     0,
-    56,
+    57,
     0,
     0
    ],
@@ -1455,7 +1455,7 @@
     1,
     1,
     0,
-    53,
+    54,
     0,
     0
    ],
@@ -1463,7 +1463,7 @@
     1,
     0,
     0,
-    47,
+    48,
     1,
     0
    ],
@@ -1471,7 +1471,7 @@
     1,
     1,
     0,
-    52,
+    53,
     0,
     0
    ],
@@ -1487,7 +1487,7 @@
     1,
     1,
     0,
-    50,
+    51,
     0,
     0
    ],
@@ -1543,7 +1543,7 @@
     1,
     0,
     0,
-    51,
+    52,
     1,
     0
    ],
@@ -1559,7 +1559,7 @@
     1,
     1,
     0,
-    58,
+    59,
     0,
     0
    ],
@@ -1567,7 +1567,7 @@
     2,
     0,
     0,
-    43,
+    44,
     2,
     0
    ],
@@ -1607,7 +1607,7 @@
     1,
     1,
     0,
-    48,
+    49,
     0,
     0
    ],
@@ -1615,7 +1615,7 @@
     1,
     1,
     0,
-    45,
+    46,
     0,
     0
    ],
@@ -1623,7 +1623,7 @@
     1,
     1,
     0,
-    44,
+    45,
     0,
     0
    ],
@@ -1652,8 +1652,8 @@
     0
    ],
    "42": [
-    11,
-    8,
+    13,
+    10,
     0,
     1,
     3,
@@ -1663,7 +1663,7 @@
     1,
     1,
     0,
-    49,
+    50,
     0,
     0
    ],
@@ -1703,7 +1703,7 @@
     1,
     1,
     0,
-    57,
+    58,
     0,
     0
    ],
@@ -1711,16 +1711,16 @@
     2,
     0,
     0,
-    41,
+    42,
     2,
     0
    ],
    "53": [
-    1,
+    2,
     1,
     0,
-    59,
-    0,
+    38,
+    1,
     0
    ],
    "54": [
@@ -1743,7 +1743,7 @@
     2,
     0,
     0,
-    39,
+    40,
     2,
     0
    ],
@@ -1839,7 +1839,7 @@
     1,
     0,
     0,
-    55,
+    56,
     1,
     0
    ],
@@ -1855,7 +1855,7 @@
     1,
     0,
     0,
-    54,
+    55,
     1,
     0
    ],
@@ -1871,7 +1871,7 @@
     1,
     1,
     0,
-    46,
+    47,
     0,
     0
    ],
@@ -1879,7 +1879,7 @@
     2,
     1,
     0,
-    42,
+    43,
     1,
     0
    ],
@@ -1895,7 +1895,7 @@
     2,
     2,
     0,
-    38,
+    39,
     0,
     0
    ],
@@ -1903,7 +1903,7 @@
     2,
     1,
     0,
-    40,
+    41,
     1,
     0
    ],
@@ -1916,7 +1916,7 @@
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Konya 11 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Konya 13 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bitlis": {
     "adlar": [
@@ -1964,6 +1964,16 @@
       "ad": "@tograa_124",
       "p": "ig",
       "link": "https://www.instagram.com/tograa_124"
+     },
+     {
+      "ad": "@demirciozlem5470",
+      "p": "yt",
+      "link": "https://www.youtube.com/@demirciozlem5470"
+     },
+     {
+      "ad": "@Ecrin_dayi",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Ecrin_dayi"
      },
      {
       "ad": "@RemziTataroglu",
@@ -2969,6 +2979,11 @@
       "ad": "@zeynepayar3913",
       "p": "yt",
       "link": "https://www.youtube.com/@zeynepayar3913"
+     },
+     {
+      "ad": "@m.yasir.gok",
+      "p": "ig",
+      "link": "https://www.instagram.com/m.yasir.gok"
      }
     ],
     "fazla": 0
@@ -3151,9 +3166,9 @@
   "artis": 11
  },
  "gun": "2026-12-22",
- "guncelleme": "2026-12-22T23:17:50+03:00",
- "guncelleme_metin": "22.12.2026 23:17",
- "yorum": "Konya 43 oyla zirvede, tacı takmış! Dünün yıldızı İzmir, bir günde 11 oy topladı! Daha 0 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-22T23:52:48+03:00",
+ "guncelleme_metin": "22.12.2026 23:52",
+ "yorum": "Konya 45 oyla zirvede, tacı takmış! Dünün yıldızı İzmir, bir günde 11 oy topladı! Daha 0 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -3252,7 +3267,7 @@
      "ad": "@demirciozlem5470",
      "p": "yt",
      "link": "https://www.youtube.com/@demirciozlem5470",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@gulcan_sevgili75",
@@ -3293,7 +3308,8 @@
     {
      "ad": "@Ecrin_dayi",
      "p": "yt",
-     "link": "https://www.youtube.com/@Ecrin_dayi"
+     "link": "https://www.youtube.com/@Ecrin_dayi",
+     "oy": 2
     },
     {
      "ad": "@ŞafakKazık",
@@ -6675,6 +6691,11 @@
      "ad": "@zeynepayar3913",
      "p": "yt",
      "link": "https://www.youtube.com/@zeynepayar3913"
+    },
+    {
+     "ad": "@m.yasir.gok",
+     "p": "ig",
+     "link": "https://www.instagram.com/m.yasir.gok"
     }
    ],
    "fazla": 0
