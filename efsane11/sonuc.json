@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-22T14:17:55+03:00",
- "guncelleme_metin": "22.12.2026 14:17",
+ "guncelleme": "2026-12-22T15:18:12+03:00",
+ "guncelleme_metin": "22.12.2026 15:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 20,
+   "toplam": 21,
    "adaylar": [
     {
      "no": 1,
@@ -934,9 +934,17 @@
     {
      "no": 7,
      "ad": "Sabri Sarıoğlu",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@ElleryWinxs",
+       "p": "yt",
+       "link": "https://www.youtube.com/@ElleryWinxs"
+      }
+     ],
+     "gunluk": {
+      "2026-12-22": 1
+     }
     },
     {
      "no": 8,
@@ -1133,9 +1141,10 @@
      }
     },
     "2026-12-22": {
-     "toplam": 1,
+     "toplam": 2,
      "oy": {
-      "2": 1
+      "2": 1,
+      "7": 1
      },
      "adlar": {
       "2": [
@@ -1143,6 +1152,13 @@
         "ad": "@YusufAltinisik-b4s",
         "p": "yt",
         "link": "https://www.youtube.com/@YusufAltinisik-b4s"
+       }
+      ],
+      "7": [
+       {
+        "ad": "@ElleryWinxs",
+        "p": "yt",
+        "link": "https://www.youtube.com/@ElleryWinxs"
        }
       ]
      }
@@ -1240,5 +1256,5 @@
    "durum": "bekliyor"
   }
  ],
- "son_video": "https://youtube.com/shorts/_5x5VYra72A"
+ "son_video": "https://youtube.com/shorts/NpTlRcWo8BU"
 }
