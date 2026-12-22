@@ -1,6 +1,6 @@
 {
- "toplam_oy": 786,
- "youtube_oy": 642,
+ "toplam_oy": 788,
+ "youtube_oy": 644,
  "tiktok_oy": 4,
  "instagram_oy": 140,
  "facebook_oy": 0,
@@ -102,12 +102,12 @@
   {
    "plaka": 7,
    "il": "Antalya",
-   "oy": 8,
-   "youtube": 7,
+   "oy": 9,
+   "youtube": 8,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 36
+   "sira": 34
   },
   {
    "plaka": 8,
@@ -177,7 +177,7 @@
    "tiktok": 1,
    "instagram": 0,
    "facebook": 0,
-   "sira": 35
+   "sira": 36
   },
   {
    "plaka": 15,
@@ -441,12 +441,12 @@
   {
    "plaka": 41,
    "il": "Kocaeli",
-   "oy": 6,
-   "youtube": 4,
+   "oy": 7,
+   "youtube": 5,
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 42
+   "sira": 41
   },
   {
    "plaka": 42,
@@ -746,7 +746,7 @@
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
-   "sira": 41
+   "sira": 42
   },
   {
    "plaka": 72,
@@ -756,7 +756,7 @@
    "tiktok": 0,
    "instagram": 0,
    "facebook": 0,
-   "sira": 34
+   "sira": 35
   },
   {
    "plaka": 73,
@@ -1115,7 +1115,7 @@
     1,
     1,
     0,
-    41,
+    39,
     0,
     0
    ],
@@ -1211,7 +1211,7 @@
     1,
     1,
     0,
-    39,
+    40,
     0,
     0
    ],
@@ -1243,7 +1243,7 @@
     1,
     1,
     0,
-    40,
+    41,
     0,
     0
    ],
@@ -1349,8 +1349,8 @@
  "bugun": {
   "gun": "2026-12-22",
   "gun_metin": "22.12.2026",
-  "toplam_oy": 24,
-  "oy_alan_il": 19,
+  "toplam_oy": 26,
+  "oy_alan_il": 20,
   "sampiyon": "Konya",
   "ilk5": [
    {
@@ -1373,14 +1373,14 @@
    },
    {
     "sira": 4,
-    "plaka": 37,
-    "il": "Kastamonu",
+    "plaka": 7,
+    "il": "Antalya",
     "oy": 2
    },
    {
     "sira": 5,
-    "plaka": 67,
-    "il": "Zonguldak",
+    "plaka": 37,
+    "il": "Kastamonu",
     "oy": 2
    }
   ],
@@ -1389,15 +1389,15 @@
     1,
     1,
     0,
-    18,
+    19,
     0,
     0
    ],
    "7": [
-    1,
-    1,
+    2,
+    2,
     0,
-    15,
+    4,
     0,
     0
    ],
@@ -1405,7 +1405,7 @@
     1,
     1,
     0,
-    12,
+    13,
     0,
     0
    ],
@@ -1413,7 +1413,7 @@
     1,
     1,
     0,
-    7,
+    8,
     0,
     0
    ],
@@ -1421,7 +1421,7 @@
     1,
     1,
     0,
-    10,
+    11,
     0,
     0
    ],
@@ -1437,7 +1437,7 @@
     1,
     1,
     0,
-    13,
+    14,
     0,
     0
    ],
@@ -1445,7 +1445,7 @@
     1,
     1,
     0,
-    11,
+    12,
     0,
     0
    ],
@@ -1453,7 +1453,7 @@
     2,
     2,
     0,
-    4,
+    5,
     0,
     0
    ],
@@ -1461,7 +1461,15 @@
     1,
     1,
     0,
-    9,
+    10,
+    0,
+    0
+   ],
+   "41": [
+    1,
+    1,
+    0,
+    16,
     0,
     0
    ],
@@ -1477,7 +1485,7 @@
     1,
     1,
     0,
-    14,
+    15,
     0,
     0
    ],
@@ -1485,7 +1493,7 @@
     1,
     1,
     0,
-    16,
+    17,
     0,
     0
    ],
@@ -1493,7 +1501,7 @@
     1,
     1,
     0,
-    8,
+    9,
     0,
     0
    ],
@@ -1501,7 +1509,7 @@
     1,
     1,
     0,
-    6,
+    7,
     0,
     0
    ],
@@ -1517,7 +1525,7 @@
     1,
     1,
     0,
-    19,
+    20,
     0,
     0
    ],
@@ -1525,7 +1533,7 @@
     2,
     2,
     0,
-    5,
+    6,
     0,
     0
    ],
@@ -1533,12 +1541,12 @@
     1,
     0,
     0,
-    17,
+    18,
     1,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Konya 2 oyla önde! Ama 5 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Konya 2 oyla önde! Ama 6 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bitlis": {
     "adlar": [
@@ -1676,6 +1684,11 @@
       "ad": "@talha.erkaya",
       "p": "yt",
       "link": "https://www.youtube.com/@talha.erkaya"
+     },
+     {
+      "ad": "@ROUTE07TOURING",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ROUTE07TOURING"
      }
     ],
     "fazla": 0
@@ -1686,6 +1699,16 @@
       "ad": "@Eylül-Kocael",
       "p": "yt",
       "link": "https://www.youtube.com/@Eylül-Kocael"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kocaeli": {
+    "adlar": [
+     {
+      "ad": "@EmirDemir-j3c",
+      "p": "yt",
+      "link": "https://www.youtube.com/@EmirDemir-j3c"
      }
     ],
     "fazla": 0
@@ -1763,8 +1786,8 @@
   "artis": 11
  },
  "gun": "2026-12-22",
- "guncelleme": "2026-12-22T11:18:12+03:00",
- "guncelleme_metin": "22.12.2026 11:18",
+ "guncelleme": "2026-12-22T12:17:55+03:00",
+ "guncelleme_metin": "22.12.2026 12:17",
  "yorum": "Konya 34 oyla zirvede, tacı takmış! Dünün yıldızı İzmir, bir günde 11 oy topladı! Daha 2 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3880,6 +3903,11 @@
      "ad": "@talha.erkaya",
      "p": "yt",
      "link": "https://www.youtube.com/@talha.erkaya"
+    },
+    {
+     "ad": "@ROUTE07TOURING",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ROUTE07TOURING"
     }
    ],
    "fazla": 0
@@ -4310,6 +4338,11 @@
      "ad": "@svl.hm4128",
      "p": "ig",
      "link": "https://www.instagram.com/svl.hm4128"
+    },
+    {
+     "ad": "@EmirDemir-j3c",
+     "p": "yt",
+     "link": "https://www.youtube.com/@EmirDemir-j3c"
     }
    ],
    "fazla": 0
