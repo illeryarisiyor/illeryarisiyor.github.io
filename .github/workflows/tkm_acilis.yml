@@ -1,0 +1,91 @@
+name: TKM sonuc acilisi
+# cihan 22 Ara: Tas-Kagit-Makas sonucu sitede video ile ayni anda acilsin (saatlik isi beklemesin).
+# 07:45 TSI'de baslar, 08:00 videosu herkese acik olunca turu acar. Acilacak tur yoksa hemen biter.
+# Bekleme ayri istedir ve "harita" sirasina girmez: girseydi saatlik guncellemeyi bekletirdi. Yalniz yazan is siraya girer.
+on:
+  schedule:
+    - cron: '45 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    concurrency:
+      group: tkm-acilis-bekle
+      cancel-in-progress: false
+    outputs:
+      acik: ${{ steps.b.outputs.acik }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Gizli ham kayitlar (oy-kayitlari)
+        uses: actions/checkout@v4
+        with:
+          repository: illeryarisiyor/oy-kayitlari
+          token: ${{ secrets.VERI_TOKEN }}
+          path: veri
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Video yayina girene kadar bekle
+        id: b
+        run: python arac/tkm_acilis.py bekle
+  ac:
+    needs: bekle
+    if: needs.bekle.outputs.acik == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: harita
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Gizli ham kayitlar (oy-kayitlari)
+        uses: actions/checkout@v4
+        with:
+          repository: illeryarisiyor/oy-kayitlari
+          token: ${{ secrets.VERI_TOKEN }}
+          path: veri
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Turu ac
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: |
+          # YouTube API videoyu oEmbed'den biraz gec acik gosterebilir: acilmadiysa kisa arayla yeniden dene
+          for i in 1 2 3 4; do
+            python arac/tkm_tur.py
+            python arac/tkm_acilis.py bul | grep -q 'yok' && exit 0
+            sleep 30
+          done
+          echo "tur acilmadi, saatlik is yeniden deneyecek"
+      - name: Kaydet
+        run: |
+          git config --global user.name "harita-bot"
+          git config --global user.email "harita-bot@users.noreply.github.com"
+          # 1) ham kayitlar -> gizli depo
+          cd veri
+          git add tkm izleme/kota.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "TKM sonuc acilisi"
+            ok=0; for i in 1 2 3 4; do git pull -q --rebase -X theirs origin HEAD && git push -q && ok=1 && break; sleep 10; done
+            [ $ok = 1 ] || exit 1
+          fi
+          cd ..
+          # 2) sitenin gosterdigi sonuc -> herkese acik depo
+          git add tkm/turlar.json
+          git diff --cached --quiet && exit 0
+          git commit -m "TKM sonuc acilisi"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 10; done
+          exit 1
