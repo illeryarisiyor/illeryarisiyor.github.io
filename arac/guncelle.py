@@ -703,14 +703,19 @@ def guncelle():
 
 if __name__ == '__main__':
     if '--yt-cek' in sys.argv:
+        # 22 Ara: YouTube okunamasa da (kota bitti, 403, ağ) Instagram okunur ve harita yine hesaplanır.
+        # Hata günlükte ve Actions özetinde açıkça görünür (::error::); checkpoint ilerlemediği için sonraki tur yeniden dener.
         if os.environ.get('YT_API_KEY'):
-            yt_cek()
+            try:
+                yt_cek()
+            except Exception as e:
+                print(f'::error::YOUTUBE OKUNAMADI (bu turda YouTube oyları eklenmedi, sonraki tur yeniden dener): {str(e)[:300]}')
         else:
-            print('YT_API_KEY yok: YouTube API okuması atlandı')
+            print('::warning::YT_API_KEY yok: YouTube API okuması atlandı')
         try:
             ig_cek()
         except Exception as e:
-            print('instagram okuma hatası (harita etkilenmez):', e)
+            print(f'::error::INSTAGRAM OKUNAMADI (harita etkilenmez): {str(e)[:300]}')
         # 21 Ara (cihan): Facebook bırakıldı, yorumları artık okunmuyor. Eski fb-api.csv oyları sayılmaya devam eder.
         kota.yaz()
     if '--sadece-kazananlar' in sys.argv:
