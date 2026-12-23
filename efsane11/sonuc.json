@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-23T19:18:15+03:00",
- "guncelleme_metin": "23.12.2026 19:18",
+ "guncelleme": "2026-12-23T20:18:14+03:00",
+ "guncelleme_metin": "23.12.2026 20:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 31,
+   "toplam": 32,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 8,
+     "oy": 9,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -830,13 +830,18 @@
        "ad": "@kabaklichar15kabak",
        "p": "yt",
        "link": "https://www.youtube.com/@kabaklichar15kabak"
+      },
+      {
+       "ad": "@berkay_kozak",
+       "p": "ig",
+       "link": "https://www.instagram.com/berkay_kozak"
       }
      ],
      "gunluk": {
       "2026-12-19": 3,
       "2026-12-20": 2,
       "2026-12-21": 2,
-      "2026-12-23": 1
+      "2026-12-23": 2
      }
     },
     {
@@ -1220,9 +1225,9 @@
      }
     },
     "2026-12-23": {
-     "toplam": 9,
+     "toplam": 10,
      "oy": {
-      "1": 1,
+      "1": 2,
       "2": 2,
       "6": 2,
       "7": 3,
@@ -1234,6 +1239,11 @@
         "ad": "@kabaklichar15kabak",
         "p": "yt",
         "link": "https://www.youtube.com/@kabaklichar15kabak"
+       },
+       {
+        "ad": "@berkay_kozak",
+        "p": "ig",
+        "link": "https://www.instagram.com/berkay_kozak"
        }
       ],
       "2": [
@@ -1291,7 +1301,7 @@
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 8
+     "oy": 9
     },
     {
      "no": 2,
