@@ -212,3 +212,35 @@ def cevap_temiz_mi(c):
         if w in CEVAPTA_TAM or any(w.startswith(k) or w2.startswith(k) for k in CEVAPTA_KOK):
             return False
     return True
+
+
+# cihan 23 Ara: yılbaşı videolarına özel cevaplar (hep yılbaşı havası + destek/abone çağrısı).
+# Kural: hiçbir ile "başköşe senin" denmez (videonun sorusu), videoda olmayan söz verilmez, ödül yok.
+YILBASI = [
+    "Kapı çaldı, bir de baktım {den} misafir gelmiş! Yeni yıl sofrasına hoş geldin evladım 🎄 Abone ol da yeni yıla daha mutlu gireyim 🔔",
+    "{il} yazıldı, yılbaşı defterime not ettim evladım! 🎄 Abone olup destek olursan yeni yıla birlikte gireriz 🔔",
+    "{den} yeni yıl selamı geldi, ışıklar bir kez daha yandı! ✨ Beni yeni yılda da yalnız bırakma, abone ol evladım 🔔",
+    "Yılbaşı sofrası kuruluyor, {il_in} selamı da sofraya kondu! 🎄 Abone olup destek ver, soframız kalabalık olsun evladım 🔔",
+    "{il} dedin, gönlüme yılbaşı ışığı yaktın evladım! ✨ Yeni yıla destekle girelim, abone olmayı unutma 🔔",
+    "Yeni yılda kapımı {il} çaldı, buyur evladım! 🎁 Abone olursan yeni yılda da hep bir arada oluruz 🔔",
+    "{den} gelen bu sıcak selamla yılbaşı şimdiden başladı! 🎄 Bir abone de senden olsun, yeni yıl hediyem o olsun evladım 🔔",
+    "Yılbaşı defterime {il} eklendi evladım! ✨ Arkadaşlarını da çağır, abone olun, yeni yıla kalabalık girelim 🔔",
+    # cihan 23 Ara 20:20: esprili olsun ("Konum atıyorum evladım, arkadaşlarını da topla gel")
+    "Konum atıyorum evladım, {den} arkadaşlarını da topla gel! 🎄 Gelirken abone olmayı unutma, kapıda soruyorum 🔔",
+    "{il} geldiyse çaydanlığı bir daha dolduruyorum! ☕🎄 Abone olmayan çayını içmeden gitmesin, ol bakalım evladım 🔔",
+    "Yılbaşı hindisi yok ama {il_in} hatırına bir tepsi börek açtım! 🎄 Sen de abone ol, börek soğumasın evladım 🔔",
+    "Kapıyı çalan {il} mi? Dur bir saçımı düzelteyim, yılbaşı misafiri bu! 🎄 Abone ol evladım, ben de hazırlanayım 🔔",
+    "Noel Baba bacadan, {il} kapıdan geldi! 🎅 Bakalım hangisi önce abone olacak evladım 🔔",
+    "{den} ses geldi, komşular da duydu! 🎄 Abone ol evladım, yılbaşı gecesi bizim kapı hep açık 🔔",
+    "Yılbaşında çekirdek çıtlatmaya bekliyorum evladım, {il} de gelsin! 🎄 Gelmeden abone olmayı unutma 🔔",
+    "Yılbaşında karanlıkta kaldım evladım, {il} abone olsun da ışıklar yansın! 😄🎄🔔",
+    "Yılbaşı dileğim belli evladım: yeni yıla 1000 aboneyle girmek! {il} de dileğime ortak olsun, abone ol 🎄🔔",
+]
+YILBASI_ABONE = [
+    "Kapı çaldı, bir de baktım {den} abonemiz gelmiş! Yeni yıl sofrasına hoş geldin, desteğin için sağ ol evladım 🎄🧡",
+    "{il} yazıldı, yılbaşı defterime not ettim! Abonemiz olduğun için yeni yıla gönlüm şen giriyor evladım 🎄🧡",
+    "{den} yeni yıl selamı geldi! Aramızda olduğun için teşekkürler, arkadaşlarını da çağır, yeni yıla kalabalık girelim ✨🧡",
+    "{il} dedin, gönlüme yılbaşı ışığı yaktın! Desteğin için sağ ol evladım, eşe dosta da haber ver 🎄🧡",
+    "Konum atıyorum evladım, {den} arkadaşlarını da topla gel! Abonemizsin, sana kapı hep açık 🎄🧡",
+    "{il} geldiyse çaydanlığı bir daha dolduruyorum! Abonemiz olduğun için çayın benden evladım ☕🧡",
+]

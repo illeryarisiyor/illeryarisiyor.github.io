@@ -273,6 +273,24 @@ def tkm_mu(baslik, vid=''):
     return vid in TKM_OYUN or ('tas' in b and 'kagit' in b and 'makas' in b) or 'taskagitmakas' in b.replace(' ', '').replace('-', '')
 
 
+YILBASI_VIDEO = {'MRianTcqc_I', 'l9urg-KXY_4', 'WZdCfL8ikiY', 'iVqaXWIU7Sc', 'GGETlHst33c'}   # cihan 23 Ara: yılbaşı duyurusu + 4 kısa
+
+
+def yilbasi_mu(baslik, vid=''):
+    return vid in YILBASI_VIDEO or 'yilbasi' in G.kat(baslik or '')
+
+
+def yilbasi_cevabi(metin, cid, abone=False):
+    """Tek il yazan yoruma yılbaşına özel cevap; diğerleri (soru, iki il, tahmin) normal yoldan gider."""
+    if len(metin) > 90 or '?' in metin:
+        return None
+    iller, tahmin = G.iller_bul_esnek(metin)
+    if tahmin or len(iller) != 1:
+        return None
+    il = iller[0]
+    return sec(H.YILBASI_ABONE if abone else H.YILBASI, cid, 'yb').format(il=il, den=H.cikma(il), il_in=H.tamlayan(il))
+
+
 from collections import defaultdict
 _TKM_TURLAR = None
 
@@ -485,7 +503,13 @@ def calis(deneme=False):
         yazar = (sn.get('authorChannelId') or {}).get('value') or ''
         abone_mi = bool(yazar) and hashlib.sha256(yazar.encode()).hexdigest()[:16] in abone_set
         dedi = bool(ABONE_DEDI_RE.search(G.kat(metin)))
-        if cevap and abone_mi:
+        if cevap and tur == 'il' and yilbasi_mu(baslik.get(vid, ''), vid):
+            yb = yilbasi_cevabi(metin, ust['id'], abone_mi or dedi)
+            if yb:
+                cevap, tur = yb, 'yilbasi'
+        if tur == 'yilbasi':
+            pass
+        elif cevap and abone_mi:
             cevap = abone_uyarla(cevap, ust['id'], tur)
         elif cevap and dedi:
             cevap = abone_uyarla(cevap, ust['id'], tur, gizli=True)
@@ -554,6 +578,8 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
         if ig_zaman(m) < (simdi - datetime.timedelta(days=TKM_GUN) if tkm_m else pay_esik):
             continue   # 24 saatten eski paylaşım (TKM oyunu 7 gün): cevap yok
         ef = 'tkm' if tkm_m else E.efsane_mi((m.get('caption') or '').split('\n')[0])
+        if not ef and yilbasi_mu(m.get('caption') or ''):
+            ef = 'yilbasi'
         try:
             yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username}', limit=100).get('data', [])
         except Exception as e:
@@ -590,7 +616,7 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
                     for L in grup.values():
                         ig_karar.update(tkm_kararlar(L))
                 cevap = tkm_cevabi(metin, 'ig' + c['id'], ig_karar.get(c['id']))
-            elif ef:
+            elif ef and ef != 'yilbasi':
                 cevap = efsane_cevabi(metin, 'ig' + c['id'], kisi, t, ham)
             else:
                 gg = t.strftime('%Y-%m-%d')
@@ -599,6 +625,8 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
                     continue
                 once = {il for il in iller if any(d < gg for d in gunler.get((kisi, il), ()))}
                 cevap = il_cevabi(metin, 'ig' + c['id'], kisi, once)
+                if cevap and ef == 'yilbasi':
+                    cevap = yilbasi_cevabi(metin, 'ig' + c['id']) or cevap
                 if cevap:
                     verilen.add((kisi, tuple(iller), gg))
             if not cevap or not H.cevap_temiz_mi(cevap):
