@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T20:18:14+03:00",
+ "guncelleme": "2026-12-23T21:18:09+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -736,6 +736,19 @@
      "k": {
       "kagit": [
        "ig:@ahmet___sahan___"
+      ]
+     }
+    },
+    "32": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@hakkitoprakci4244"
       ]
      }
     },
