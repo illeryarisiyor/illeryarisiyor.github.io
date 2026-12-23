@@ -99,11 +99,20 @@ def kap_durum(kap):
         return {'status_code': 'YOK', 'status': str(e)[:120]}
 
 
-def kap_olustur(veri, aciklama):
+def kapak_acik(url):
+    """Kapak adresi oturumsuz 200 + gercek JPEG donuyor mu (planli YouTube videosunun kapagi yayina kadar 404)."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as r:
+            return r.status == 200 and r.read(2) == b'\xff\xd8'
+    except OSError:
+        return False
+
+
+def kap_olustur(veri, aciklama, kapak=None):
     for deneme in range(6):
         try:
             k = _istek(f'{G}/{IGID}/media', {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': aciklama,
-                                             'share_to_feed': 'true', 'access_token': TOK})
+                                             'share_to_feed': 'true', 'access_token': TOK, **({'cover_url': kapak} if kapak else {})})
             time.sleep(3)
             _istek(f'https://rupload.facebook.com/ig-api-upload/{V}/{k["id"]}', govde=veri,
                    basliklar={'Authorization': 'OAuth ' + TOK, 'offset': '0', 'file_size': str(len(veri)),
@@ -157,12 +166,22 @@ def yayin():
         if m:
             durum[kd] = dict(ds, yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='onceden yayinlanmis bulundu')
             kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); continue
+        if p.get('kapak_url'):   # kapakli kayit: kap yayin aninda hazirlanir, kapak acilmadan paylasilmaz
+            bekle = (z - simdi()).total_seconds()
+            if bekle > 0:
+                log(kd, f'kapakli kayit, saatine {int(bekle // 60)} dk var, bekleniyor'); time.sleep(bekle)
+            for _ in range(10):
+                if kapak_acik(p['kapak_url']):
+                    break
+                time.sleep(60)
+            else:
+                log(kd, 'KAPAK ADRESI ACIK DEGIL, sonraki tur tekrar denenecek'); continue
         kap = ds.get('kap')
         if kap and kap_durum(kap).get('status_code') != 'FINISHED':
             kap = None
         if not kap:
             log(kd, f'@{hesap} icin kap hazirlaniyor, yayin {p["zaman"]}')
-            kap = kap_olustur(video(p), p['aciklama'])
+            kap = kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))
             if not kap:
                 log(kd, 'KAP HAZIRLANAMADI, sonraki tur tekrar denenecek'); continue
             durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir')
@@ -196,7 +215,7 @@ def kontrol():
             p = next((x for x in plan if x['kimlik'] == kd), None)
             if not p:
                 sonuc.setdefault('deneme', {})[kd] = 'planda yok'; continue
-            kap = kap_olustur(video(p), p['aciklama'])   # YAYINLANMAZ: kap 24 saatte kendiliginden duser
+            kap = kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))   # YAYINLANMAZ: kap 24 saatte kendiliginden duser
             sonuc.setdefault('deneme', {})[kd] = f'kap {kap} FINISHED (yayinlanmadi)' if kap else 'kap hazirlanamadi'
     log(json.dumps(sonuc, ensure_ascii=False))
     (D / 'kontrol.json').write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding='utf-8')
