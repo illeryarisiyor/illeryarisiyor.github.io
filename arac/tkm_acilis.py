@@ -1,7 +1,7 @@
 """TAŞ-KAĞIT-MAKAS sonucu video ile aynı anda açılsın (cihan 22 Ara: "haritada videoyla aynı saatte açıklanmalı").
 tkm_acilis.yml çalıştırır.
   bekle : oyu kapanmış, videosu yazılmış ama siteye açılmamış en yeni turu bulur; videosu herkese açık olana kadar 30 sn'de bir
-          oEmbed'e bakar (kota harcamaz, en çok 60 dk). Açılınca GITHUB_OUTPUT'a acik=1 yazar.
+          oEmbed'e bakar (kota harcamaz, en çok 90 dk). Açılınca GITHUB_OUTPUT'a acik=1 yazar.
   bul   : yalnız bekleyen tur var mı, onu yazar (deneme).
 Eli burası açmaz, tkm_tur.py açar. İş günlüğü herkese açık: el ve yayınlanmamış videonun kimliği yazdırılmaz."""
 import datetime, json, os, sys, time
@@ -20,7 +20,10 @@ def bekleyen():
     return max(L, key=lambda t: t['tur']) if L else None
 
 
-def bekle(dakika=60):
+def bekle(dakika=90):
+    # saatlik işten tetiklenince yalnız sabah saatinde bekle (gün boyu boşuna çalışmasın)
+    if os.environ.get('GITHUB_EVENT_NAME') == 'workflow_run' and datetime.datetime.now(T.G.TZ).hour != 7:
+        print('tkm acilis: sabah saati değil'); return False
     t = bekleyen()
     if not t:
         print('tkm acilis: açılacak tur yok'); return False

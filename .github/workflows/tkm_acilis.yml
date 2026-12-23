@@ -1,17 +1,22 @@
 name: TKM sonuc acilisi
 # cihan 22 Ara: Tas-Kagit-Makas sonucu sitede video ile ayni anda acilsin (saatlik isi beklemesin).
-# 07:45 TSI'de baslar, 08:00 videosu herkese acik olunca turu acar. Acilacak tur yoksa hemen biter.
+# Sabah videosu herkese acik olunca turu acar (en cok 90 dk bekler). Acilacak tur yoksa ya da coktan acildiysa hemen biter.
+# Uc tetik: 07:00 ve 07:25 TSI (GitHub zamanlayicisi; 23 Ara'da 7 saat gecikti) + guvenilir olan 07:17 saatlik guncellemesinin bitisi.
 # Bekleme ayri istedir ve "harita" sirasina girmez: girseydi saatlik guncellemeyi bekletirdi. Yalniz yazan is siraya girer.
 on:
   schedule:
-    - cron: '45 4 * * *'
+    - cron: '0 4 * * *'
+    - cron: '25 4 * * *'
+  workflow_run:   # saatlik is; tkm_acilis.py yalniz 07:00-07:59 TSI arasindakini kullanir
+    workflows: ["Harita guncelle"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   bekle:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     concurrency:
       group: tkm-acilis-bekle
       cancel-in-progress: false
@@ -63,6 +68,8 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: |
+          # Onceki calistirma turu coktan actiysa ikinci kez yazma
+          python arac/tkm_acilis.py bul | grep -q 'yok' && exit 0
           # YouTube API videoyu oEmbed'den biraz gec acik gosterebilir: acilmadiysa kisa arayla yeniden dene
           for i in 1 2 3 4; do
             python arac/tkm_tur.py
