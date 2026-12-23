@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-23T14:18:12+03:00",
- "guncelleme_metin": "23.12.2026 14:18",
+ "guncelleme": "2026-12-23T15:18:35+03:00",
+ "guncelleme_metin": "23.12.2026 15:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 25,
+   "toplam": 27,
    "adaylar": [
     {
      "no": 1,
@@ -913,7 +913,7 @@
     {
      "no": 6,
      "ad": "Mert Müldür",
-     "oy": 4,
+     "oy": 5,
      "adlar": [
       {
        "ad": "@Xyloryxbs",
@@ -934,13 +934,18 @@
        "ad": "@albayrqk_osman",
        "p": "ig",
        "link": "https://www.instagram.com/albayrqk_osman"
+      },
+      {
+       "ad": "@titan-editt",
+       "p": "yt",
+       "link": "https://www.youtube.com/@titan-editt"
       }
      ],
      "gunluk": {
       "2026-12-19": 1,
       "2026-12-21": 1,
       "2026-12-22": 1,
-      "2026-12-23": 1
+      "2026-12-23": 2
      }
     },
     {
@@ -972,9 +977,17 @@
     {
      "no": 8,
      "ad": "Ümit Davala",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@demircanruzgar2017",
+       "p": "ig",
+       "link": "https://www.instagram.com/demircanruzgar2017"
+      }
+     ],
+     "gunluk": {
+      "2026-12-23": 1
+     }
     },
     {
      "no": 9,
@@ -1195,10 +1208,11 @@
      }
     },
     "2026-12-23": {
-     "toplam": 3,
+     "toplam": 5,
      "oy": {
-      "6": 1,
-      "7": 2
+      "6": 2,
+      "7": 2,
+      "8": 1
      },
      "adlar": {
       "6": [
@@ -1206,6 +1220,11 @@
         "ad": "@albayrqk_osman",
         "p": "ig",
         "link": "https://www.instagram.com/albayrqk_osman"
+       },
+       {
+        "ad": "@titan-editt",
+        "p": "yt",
+        "link": "https://www.youtube.com/@titan-editt"
        }
       ],
       "7": [
@@ -1219,6 +1238,13 @@
         "p": "ig",
         "link": "https://www.instagram.com/chess_and_kemal"
        }
+      ],
+      "8": [
+       {
+        "ad": "@demircanruzgar2017",
+        "p": "ig",
+        "link": "https://www.instagram.com/demircanruzgar2017"
+       }
       ]
      }
     }
@@ -1230,13 +1256,13 @@
      "oy": 7
     },
     {
-     "no": 2,
-     "ad": "Zeki Çelik",
-     "oy": 4
-    },
-    {
      "no": 6,
      "ad": "Mert Müldür",
+     "oy": 5
+    },
+    {
+     "no": 2,
+     "ad": "Zeki Çelik",
      "oy": 4
     }
    ],
@@ -1315,5 +1341,5 @@
    "durum": "bekliyor"
   }
  ],
- "son_video": "https://youtube.com/shorts/NpTlRcWo8BU"
+ "son_video": "https://youtube.com/shorts/RRqkDqUtp8U"
 }
