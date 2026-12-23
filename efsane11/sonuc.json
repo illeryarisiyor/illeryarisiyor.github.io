@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-23T13:18:03+03:00",
- "guncelleme_metin": "23.12.2026 13:18",
+ "guncelleme": "2026-12-23T14:18:12+03:00",
+ "guncelleme_metin": "23.12.2026 14:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 24,
+   "toplam": 25,
    "adaylar": [
     {
      "no": 1,
@@ -946,7 +946,7 @@
     {
      "no": 7,
      "ad": "Sabri Sarıoğlu",
-     "oy": 2,
+     "oy": 3,
      "adlar": [
       {
        "ad": "@ElleryWinxs",
@@ -957,11 +957,16 @@
        "ad": "@alivefa4776",
        "p": "ig",
        "link": "https://www.instagram.com/alivefa4776"
+      },
+      {
+       "ad": "@chess_and_kemal",
+       "p": "ig",
+       "link": "https://www.instagram.com/chess_and_kemal"
       }
      ],
      "gunluk": {
       "2026-12-22": 1,
-      "2026-12-23": 1
+      "2026-12-23": 2
      }
     },
     {
@@ -1190,10 +1195,10 @@
      }
     },
     "2026-12-23": {
-     "toplam": 2,
+     "toplam": 3,
      "oy": {
       "6": 1,
-      "7": 1
+      "7": 2
      },
      "adlar": {
       "6": [
@@ -1208,6 +1213,11 @@
         "ad": "@alivefa4776",
         "p": "ig",
         "link": "https://www.instagram.com/alivefa4776"
+       },
+       {
+        "ad": "@chess_and_kemal",
+        "p": "ig",
+        "link": "https://www.instagram.com/chess_and_kemal"
        }
       ]
      }
