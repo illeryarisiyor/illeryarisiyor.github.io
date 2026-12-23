@@ -565,7 +565,11 @@ def yorum(v):
         s += f" Dünün yıldızı da yine {gl['sampiyon']}!"
     elif gl.get('sampiyon'):
         s += f" Dünün yıldızı {gl['sampiyon']}, bir günde {gl['ilk5'][0]['oy']} oy topladı!"
-    s += f" Daha {81 - v['oy_alan_il']} il soluk duruyor; ilin oradaysa yaz, haritaya çıkar!"
+    soluk = 81 - v['oy_alan_il']
+    if soluk > 0:
+        s += f" Daha {soluk} il soluk duruyor; ilin oradaysa yaz, haritaya çıkar!"
+    else:   # cihan 24 Ara: 81 ilin hepsi oy aldı, 'Daha 0 il soluk' yazmasın
+        s += " 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı!"
     return s + ABONE
 
 
