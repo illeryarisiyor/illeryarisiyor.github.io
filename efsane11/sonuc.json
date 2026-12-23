@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-23T17:18:14+03:00",
- "guncelleme_metin": "23.12.2026 17:18",
+ "guncelleme": "2026-12-23T18:18:25+03:00",
+ "guncelleme_metin": "23.12.2026 18:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 29,
+   "toplam": 31,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 7,
+     "oy": 8,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -825,12 +825,18 @@
        "ad": "@QulamƏmirov",
        "p": "yt",
        "link": "https://www.youtube.com/@QulamƏmirov"
+      },
+      {
+       "ad": "@kabaklichar15kabak",
+       "p": "yt",
+       "link": "https://www.youtube.com/@kabaklichar15kabak"
       }
      ],
      "gunluk": {
       "2026-12-19": 3,
       "2026-12-20": 2,
-      "2026-12-21": 2
+      "2026-12-21": 2,
+      "2026-12-23": 1
      }
     },
     {
@@ -957,7 +963,7 @@
     {
      "no": 7,
      "ad": "Sabri Sarıoğlu",
-     "oy": 3,
+     "oy": 4,
      "adlar": [
       {
        "ad": "@ElleryWinxs",
@@ -977,7 +983,7 @@
      ],
      "gunluk": {
       "2026-12-22": 1,
-      "2026-12-23": 2
+      "2026-12-23": 3
      }
     },
     {
@@ -1214,14 +1220,22 @@
      }
     },
     "2026-12-23": {
-     "toplam": 7,
+     "toplam": 9,
      "oy": {
+      "1": 1,
       "2": 2,
       "6": 2,
-      "7": 2,
+      "7": 3,
       "8": 1
      },
      "adlar": {
+      "1": [
+       {
+        "ad": "@kabaklichar15kabak",
+        "p": "yt",
+        "link": "https://www.youtube.com/@kabaklichar15kabak"
+       }
+      ],
       "2": [
        {
         "ad": "@BarbarosCilli",
@@ -1256,6 +1270,11 @@
         "ad": "@chess_and_kemal",
         "p": "ig",
         "link": "https://www.instagram.com/chess_and_kemal"
+       },
+       {
+        "ad": "@ElleryWinxs",
+        "p": "yt",
+        "link": "https://www.youtube.com/@ElleryWinxs"
        }
       ],
       "8": [
@@ -1272,7 +1291,7 @@
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 7
+     "oy": 8
     },
     {
      "no": 2,
