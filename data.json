@@ -1,8 +1,8 @@
 {
- "toplam_oy": 951,
+ "toplam_oy": 952,
  "youtube_oy": 748,
  "tiktok_oy": 4,
- "instagram_oy": 199,
+ "instagram_oy": 200,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -23,7 +23,7 @@
    "sira": 3,
    "plaka": 61,
    "il": "Trabzon",
-   "oy": 35
+   "oy": 36
   },
   {
    "sira": 4,
@@ -642,10 +642,10 @@
   {
    "plaka": 61,
    "il": "Trabzon",
-   "oy": 35,
+   "oy": 36,
    "youtube": 26,
    "tiktok": 0,
-   "instagram": 9,
+   "instagram": 10,
    "facebook": 0,
    "sira": 3
   },
@@ -1431,24 +1431,30 @@
  "bugun": {
   "gun": "2026-12-23",
   "gun_metin": "23.12.2026",
-  "toplam_oy": 3,
-  "oy_alan_il": 3,
-  "sampiyon": "Ağrı",
+  "toplam_oy": 4,
+  "oy_alan_il": 4,
+  "sampiyon": "Trabzon",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 61,
+    "il": "Trabzon",
+    "oy": 1
+   },
+   {
+    "sira": 2,
     "plaka": 4,
     "il": "Ağrı",
     "oy": 1
    },
    {
-    "sira": 2,
+    "sira": 3,
     "plaka": 6,
     "il": "Ankara",
     "oy": 1
    },
    {
-    "sira": 3,
+    "sira": 4,
     "plaka": 43,
     "il": "Kütahya",
     "oy": 1
@@ -1459,7 +1465,7 @@
     1,
     1,
     0,
-    1,
+    2,
     0,
     0
    ],
@@ -1467,7 +1473,7 @@
     1,
     0,
     0,
-    2,
+    3,
     1,
     0
    ],
@@ -1475,13 +1481,31 @@
     1,
     1,
     0,
-    3,
+    4,
     0,
+    0
+   ],
+   "61": [
+    1,
+    0,
+    0,
+    1,
+    1,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Ağrı 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Trabzon 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Trabzon": {
+    "adlar": [
+     {
+      "ad": "@abduschaplin",
+      "p": "ig",
+      "link": "https://www.instagram.com/abduschaplin"
+     }
+    ],
+    "fazla": 0
+   },
    "Ankara": {
     "adlar": [
      {
@@ -1516,8 +1540,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-23",
- "guncelleme": "2026-12-23T08:17:59+03:00",
- "guncelleme_metin": "23.12.2026 08:17",
+ "guncelleme": "2026-12-23T09:17:51+03:00",
+ "guncelleme_metin": "23.12.2026 09:17",
  "yorum": "Konya 45 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! Daha 0 il soluk duruyor; ilin oradaysa yaz, haritaya çıkar! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2223,6 +2247,11 @@
      "ad": "@sonay_sahinoglu_61",
      "p": "ig",
      "link": "https://www.instagram.com/sonay_sahinoglu_61"
+    },
+    {
+     "ad": "@abduschaplin",
+     "p": "ig",
+     "link": "https://www.instagram.com/abduschaplin"
     }
    ],
    "fazla": 0
