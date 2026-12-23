@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T18:18:26+03:00",
+ "guncelleme": "2026-12-23T19:18:16+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -685,14 +685,15 @@
     },
     "23": {
      "c": {
-      "tas": 1,
+      "tas": 2,
       "kagit": 0,
       "makas": 0
      },
      "e": "tas",
      "k": {
       "tas": [
-       "yt:@İceZokaraa"
+       "yt:@İceZokaraa",
+       "yt:@meralaydn3680"
       ]
      }
     },
