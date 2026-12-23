@@ -1,8 +1,8 @@
 {
- "toplam_oy": 1135,
+ "toplam_oy": 1137,
  "youtube_oy": 834,
  "tiktok_oy": 4,
- "instagram_oy": 297,
+ "instagram_oy": 299,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -182,10 +182,10 @@
   {
    "plaka": 15,
    "il": "Burdur",
-   "oy": 1,
+   "oy": 2,
    "youtube": 0,
    "tiktok": 0,
-   "instagram": 1,
+   "instagram": 2,
    "facebook": 0,
    "sira": 81
   },
@@ -262,12 +262,12 @@
   {
    "plaka": 23,
    "il": "Elazığ",
-   "oy": 28,
+   "oy": 29,
    "youtube": 26,
    "tiktok": 0,
-   "instagram": 2,
+   "instagram": 3,
    "facebook": 0,
-   "sira": 10
+   "sira": 9
   },
   {
    "plaka": 24,
@@ -587,7 +587,7 @@
    "tiktok": 1,
    "instagram": 15,
    "facebook": 0,
-   "sira": 9
+   "sira": 10
   },
   {
    "plaka": 56,
@@ -1359,15 +1359,15 @@
  "bugun": {
   "gun": "2026-12-24",
   "gun_metin": "24.12.2026",
-  "toplam_oy": 6,
-  "oy_alan_il": 6,
+  "toplam_oy": 8,
+  "oy_alan_il": 7,
   "sampiyon": "Elazığ",
   "ilk5": [
    {
     "sira": 1,
     "plaka": 23,
     "il": "Elazığ",
-    "oy": 1
+    "oy": 2
    },
    {
     "sira": 2,
@@ -1411,6 +1411,14 @@
     1,
     0
    ],
+   "15": [
+    1,
+    0,
+    0,
+    7,
+    1,
+    0
+   ],
    "20": [
     1,
     0,
@@ -1420,11 +1428,11 @@
     0
    ],
    "23": [
-    1,
-    1,
-    0,
+    2,
     1,
     0,
+    1,
+    1,
     0
    ],
    "51": [
@@ -1444,7 +1452,7 @@
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Elazığ 1 oyla önde! Ama 6 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Elazığ 2 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Sinop": {
     "adlar": [
@@ -1462,6 +1470,11 @@
       "ad": "@AlperGüneş-z1g",
       "p": "yt",
       "link": "https://www.youtube.com/@AlperGüneş-z1g"
+     },
+     {
+      "ad": "@aratkrmz23",
+      "p": "ig",
+      "link": "https://www.instagram.com/aratkrmz23"
      }
     ],
     "fazla": 0
@@ -1496,6 +1509,16 @@
     ],
     "fazla": 0
    },
+   "Burdur": {
+    "adlar": [
+     {
+      "ad": "@ekoo_1507",
+      "p": "ig",
+      "link": "https://www.instagram.com/ekoo_1507"
+     }
+    ],
+    "fazla": 0
+   },
    "Niğde": {
     "adlar": [
      {
@@ -1514,8 +1537,8 @@
   "artis": 9
  },
  "gun": "2026-12-24",
- "guncelleme": "2026-12-24T00:18:38+03:00",
- "guncelleme_metin": "24.12.2026 00:18",
+ "guncelleme": "2026-12-24T01:18:11+03:00",
+ "guncelleme_metin": "24.12.2026 01:18",
  "yorum": "Konya 52 oyla zirvede, tacı takmış! Dünün yıldızı Samsun, bir günde 9 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -4009,7 +4032,8 @@
     {
      "ad": "@aratkrmz23",
      "p": "ig",
-     "link": "https://www.instagram.com/aratkrmz23"
+     "link": "https://www.instagram.com/aratkrmz23",
+     "oy": 2
     }
    ],
    "fazla": 0
@@ -5629,6 +5653,11 @@
      "ad": "@nurcan.1543_",
      "p": "ig",
      "link": "https://www.instagram.com/nurcan.1543_"
+    },
+    {
+     "ad": "@ekoo_1507",
+     "p": "ig",
+     "link": "https://www.instagram.com/ekoo_1507"
     }
    ],
    "fazla": 0
