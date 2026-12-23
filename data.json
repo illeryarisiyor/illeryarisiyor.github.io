@@ -1,8 +1,8 @@
 {
- "toplam_oy": 1137,
+ "toplam_oy": 1138,
  "youtube_oy": 834,
  "tiktok_oy": 4,
- "instagram_oy": 299,
+ "instagram_oy": 300,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -252,12 +252,12 @@
   {
    "plaka": 22,
    "il": "Edirne",
-   "oy": 10,
+   "oy": 11,
    "youtube": 9,
    "tiktok": 0,
-   "instagram": 1,
+   "instagram": 2,
    "facebook": 0,
-   "sira": 43
+   "sira": 41
   },
   {
    "plaka": 23,
@@ -577,7 +577,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 42
+   "sira": 43
   },
   {
    "plaka": 55,
@@ -607,7 +607,7 @@
    "tiktok": 0,
    "instagram": 4,
    "facebook": 0,
-   "sira": 41
+   "sira": 42
   },
   {
    "plaka": 58,
@@ -1537,8 +1537,8 @@
   "artis": 9
  },
  "gun": "2026-12-24",
- "guncelleme": "2026-12-24T01:18:11+03:00",
- "guncelleme_metin": "24.12.2026 01:18",
+ "guncelleme": "2026-12-24T02:18:05+03:00",
+ "guncelleme_metin": "24.12.2026 02:18",
  "yorum": "Konya 52 oyla zirvede, tacı takmış! Dünün yıldızı Samsun, bir günde 9 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -4449,6 +4449,11 @@
      "ad": "@İceZokaraa",
      "p": "yt",
      "link": "https://www.youtube.com/@İceZokaraa"
+    },
+    {
+     "ad": "@saetokuny",
+     "p": "ig",
+     "link": "https://www.instagram.com/saetokuny"
     }
    ],
    "fazla": 0
