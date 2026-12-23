@@ -288,7 +288,7 @@ def yilbasi_cevabi(metin, cid, abone=False):
     if tahmin or len(iller) != 1:
         return None
     il = iller[0]
-    return sec(H.YILBASI_ABONE if abone else H.YILBASI, cid, 'yb').format(il=il, den=H.cikma(il), il_in=H.tamlayan(il))
+    return sec(H.YILBASI_ABONE if abone else H.YILBASI, cid, 'yb').format(il=il, den=H.cikma(il), il_in=H.tamlayan(il), da=_da(il))
 
 
 from collections import defaultdict
