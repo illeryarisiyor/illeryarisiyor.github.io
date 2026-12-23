@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-23T12:17:59+03:00",
- "guncelleme_metin": "23.12.2026 12:17",
+ "guncelleme": "2026-12-23T13:18:03+03:00",
+ "guncelleme_metin": "23.12.2026 13:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 23,
+   "toplam": 24,
    "adaylar": [
     {
      "no": 1,
@@ -946,16 +946,22 @@
     {
      "no": 7,
      "ad": "Sabri Sarıoğlu",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@ElleryWinxs",
        "p": "yt",
        "link": "https://www.youtube.com/@ElleryWinxs"
+      },
+      {
+       "ad": "@alivefa4776",
+       "p": "ig",
+       "link": "https://www.instagram.com/alivefa4776"
       }
      ],
      "gunluk": {
-      "2026-12-22": 1
+      "2026-12-22": 1,
+      "2026-12-23": 1
      }
     },
     {
@@ -1184,9 +1190,10 @@
      }
     },
     "2026-12-23": {
-     "toplam": 1,
+     "toplam": 2,
      "oy": {
-      "6": 1
+      "6": 1,
+      "7": 1
      },
      "adlar": {
       "6": [
@@ -1194,6 +1201,13 @@
         "ad": "@albayrqk_osman",
         "p": "ig",
         "link": "https://www.instagram.com/albayrqk_osman"
+       }
+      ],
+      "7": [
+       {
+        "ad": "@alivefa4776",
+        "p": "ig",
+        "link": "https://www.instagram.com/alivefa4776"
        }
       ]
      }

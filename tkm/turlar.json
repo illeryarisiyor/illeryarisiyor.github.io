@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T12:17:59+03:00",
+ "guncelleme": "2026-12-23T13:18:03+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -628,6 +628,22 @@
    "not": "23 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "24 Aralık 08:00",
    "iller": {
+    "3": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "tas": [
+       "yt:@SenolKeleş-k4i"
+      ],
+      "makas": [
+       "yt:@Rüzgar_coltmain"
+      ]
+     }
+    },
     "6": {
      "c": {
       "tas": 0,
@@ -638,6 +654,19 @@
      "k": {
       "kagit": [
        "ig:@furkannkq"
+      ]
+     }
+    },
+    "19": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@bulii-g6f"
       ]
      }
     },
@@ -654,6 +683,32 @@
       ]
      }
     },
+    "28": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Eray-c5w"
+      ]
+     }
+    },
+    "38": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@ezgiylmaz96"
+      ]
+     }
+    },
     "47": {
      "c": {
       "tas": 0,
@@ -667,16 +722,45 @@
       ]
      }
     },
+    "57": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@BugraGokmen-f7u"
+      ]
+     }
+    },
     "61": {
      "c": {
       "tas": 1,
-      "kagit": 0,
+      "kagit": 1,
       "makas": 0
      },
      "e": "tas",
      "k": {
       "tas": [
        "ig:@abduschaplin"
+      ],
+      "kagit": [
+       "yt:@dawnpromptai"
+      ]
+     }
+    },
+    "65": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@wearecrushboysFAN-k6b"
       ]
      }
     },
