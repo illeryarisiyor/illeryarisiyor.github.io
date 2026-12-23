@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T07:17:41+03:00",
+ "guncelleme": "2026-12-23T08:17:59+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -243,8 +243,9 @@
   {
    "tur": 2,
    "baslik": "2. TUR",
-   "not": "Oylar sayıldı · sonuç 23 Aralık 08:00 videosunda",
+   "not": "Kesin sonuç · Hamiyet 23 Aralık 08:00 videosunda açtı",
    "acilis": "23 Aralık 08:00",
+   "hamiyet": "makas",
    "iller": {
     "2": {
      "c": {
@@ -626,7 +627,21 @@
    "baslik": "3. TUR",
    "not": "23 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "24 Aralık 08:00",
-   "iller": {}
+   "iller": {
+    "6": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "ig:@furkannkq"
+      ]
+     }
+    }
+   }
   }
  ]
 }
