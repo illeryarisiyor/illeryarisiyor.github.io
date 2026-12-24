@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T07:46:16+03:00",
+ "guncelleme": "2026-12-24T08:17:52+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -946,6 +946,19 @@
    "not": "24 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "25 Aralık 08:00",
    "iller": {
+    "3": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Rüzgar_coltmain"
+      ]
+     }
+    },
     "23": {
      "c": {
       "tas": 1,
@@ -956,6 +969,19 @@
      "k": {
       "tas": [
        "yt:@AlperGüneş-z1g"
+      ]
+     }
+    },
+    "71": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Arasiştelann"
       ]
      }
     }
