@@ -1,6 +1,6 @@
 {
- "toplam_oy": 1283,
- "youtube_oy": 914,
+ "toplam_oy": 1286,
+ "youtube_oy": 917,
  "tiktok_oy": 4,
  "instagram_oy": 365,
  "facebook_oy": 0,
@@ -292,8 +292,8 @@
   {
    "plaka": 26,
    "il": "Eskişehir",
-   "oy": 13,
-   "youtube": 10,
+   "oy": 14,
+   "youtube": 11,
    "tiktok": 0,
    "instagram": 3,
    "facebook": 0,
@@ -362,12 +362,12 @@
   {
    "plaka": 33,
    "il": "Mersin",
-   "oy": 26,
-   "youtube": 21,
+   "oy": 27,
+   "youtube": 22,
    "tiktok": 0,
    "instagram": 5,
    "facebook": 0,
-   "sira": 18
+   "sira": 17
   },
   {
    "plaka": 34,
@@ -387,7 +387,7 @@
    "tiktok": 0,
    "instagram": 11,
    "facebook": 0,
-   "sira": 17
+   "sira": 18
   },
   {
    "plaka": 36,
@@ -612,8 +612,8 @@
   {
    "plaka": 58,
    "il": "Sivas",
-   "oy": 24,
-   "youtube": 20,
+   "oy": 25,
+   "youtube": 21,
    "tiktok": 0,
    "instagram": 4,
    "facebook": 0,
@@ -1359,8 +1359,8 @@
  "bugun": {
   "gun": "2026-12-24",
   "gun_metin": "24.12.2026",
-  "toplam_oy": 153,
-  "oy_alan_il": 60,
+  "toplam_oy": 156,
+  "oy_alan_il": 61,
   "sampiyon": "Konya",
   "ilk5": [
    {
@@ -1407,7 +1407,7 @@
     3,
     0,
     0,
-    21,
+    23,
     3,
     0
    ],
@@ -1447,7 +1447,7 @@
     1,
     0,
     0,
-    48,
+    49,
     1,
     0
    ],
@@ -1455,7 +1455,7 @@
     1,
     0,
     0,
-    59,
+    60,
     1,
     0
    ],
@@ -1463,7 +1463,7 @@
     3,
     3,
     0,
-    19,
+    21,
     0,
     0
    ],
@@ -1487,7 +1487,7 @@
     3,
     1,
     0,
-    16,
+    18,
     2,
     0
    ],
@@ -1495,7 +1495,7 @@
     3,
     2,
     0,
-    18,
+    20,
     1,
     0
    ],
@@ -1535,7 +1535,7 @@
     3,
     2,
     0,
-    22,
+    24,
     1,
     0
    ],
@@ -1551,7 +1551,7 @@
     1,
     1,
     0,
-    50,
+    51,
     0,
     0
    ],
@@ -1559,7 +1559,7 @@
     2,
     1,
     0,
-    25,
+    27,
     1,
     0
    ],
@@ -1569,6 +1569,14 @@
     0,
     31,
     1,
+    0
+   ],
+   "26": [
+    1,
+    1,
+    0,
+    48,
+    0,
     0
    ],
    "27": [
@@ -1604,10 +1612,10 @@
     0
    ],
    "33": [
+    3,
     2,
-    1,
     0,
-    26,
+    16,
     1,
     0
    ],
@@ -1615,7 +1623,7 @@
     2,
     2,
     0,
-    27,
+    28,
     0,
     0
    ],
@@ -1655,7 +1663,7 @@
     1,
     0,
     0,
-    60,
+    61,
     1,
     0
    ],
@@ -1735,7 +1743,7 @@
     1,
     0,
     0,
-    51,
+    52,
     1,
     0
    ],
@@ -1756,10 +1764,10 @@
     0
    ],
    "58": [
-    2,
-    2,
+    3,
+    3,
     0,
-    28,
+    17,
     0,
     0
    ],
@@ -1767,7 +1775,7 @@
     1,
     1,
     0,
-    52,
+    53,
     0,
     0
    ],
@@ -1783,7 +1791,7 @@
     2,
     1,
     0,
-    23,
+    25,
     1,
     0
    ],
@@ -1799,7 +1807,7 @@
     2,
     0,
     0,
-    24,
+    26,
     2,
     0
    ],
@@ -1807,7 +1815,7 @@
     3,
     0,
     0,
-    17,
+    19,
     3,
     0
    ],
@@ -1815,7 +1823,7 @@
     1,
     1,
     0,
-    53,
+    54,
     0,
     0
    ],
@@ -1823,7 +1831,7 @@
     3,
     2,
     0,
-    20,
+    22,
     1,
     0
    ],
@@ -1831,7 +1839,7 @@
     1,
     0,
     0,
-    55,
+    56,
     1,
     0
    ],
@@ -1839,7 +1847,7 @@
     1,
     1,
     0,
-    54,
+    55,
     0,
     0
    ],
@@ -1847,7 +1855,7 @@
     1,
     0,
     0,
-    49,
+    50,
     1,
     0
    ],
@@ -1855,7 +1863,7 @@
     1,
     0,
     0,
-    58,
+    59,
     1,
     0
    ],
@@ -1863,7 +1871,7 @@
     1,
     1,
     0,
-    56,
+    57,
     0,
     0
    ],
@@ -1871,7 +1879,7 @@
     1,
     0,
     0,
-    57,
+    58,
     1,
     0
    ]
@@ -2080,6 +2088,11 @@
    },
    "Mersin": {
     "adlar": [
+     {
+      "ad": "@mehmetoyunda-shorts",
+      "p": "yt",
+      "link": "https://www.youtube.com/@mehmetoyunda-shorts"
+     },
      {
       "ad": "@elif_kan33",
       "p": "ig",
@@ -2473,6 +2486,16 @@
     ],
     "fazla": 0
    },
+   "Eskişehir": {
+    "adlar": [
+     {
+      "ad": "@laviniawq26",
+      "p": "yt",
+      "link": "https://www.youtube.com/@laviniawq26"
+     }
+    ],
+    "fazla": 0
+   },
    "Kahramanmaraş": {
     "adlar": [
      {
@@ -2609,6 +2632,11 @@
       "ad": "@ceyhunyarar9939",
       "p": "yt",
       "link": "https://www.youtube.com/@ceyhunyarar9939"
+     },
+     {
+      "ad": "@Aras-f2z7x",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Aras-f2z7x"
      }
     ],
     "fazla": 0
@@ -2951,8 +2979,8 @@
   "artis": 9
  },
  "gun": "2026-12-24",
- "guncelleme": "2026-12-24T22:18:00+03:00",
- "guncelleme_metin": "24.12.2026 22:18",
+ "guncelleme": "2026-12-24T23:18:15+03:00",
+ "guncelleme_metin": "24.12.2026 23:18",
  "yorum": "Konya 67 oyla zirvede, tacı takmış! Dünün yıldızı Samsun, bir günde 9 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3914,7 +3942,7 @@
      "ad": "@mehmetoyunda-shorts",
      "p": "yt",
      "link": "https://www.youtube.com/@mehmetoyunda-shorts",
-     "oy": 3
+     "oy": 4
     },
     {
      "ad": "@Asel-f8d8w",
@@ -5862,6 +5890,11 @@
      "ad": "@semraasil77",
      "p": "ig",
      "link": "https://www.instagram.com/semraasil77"
+    },
+    {
+     "ad": "@laviniawq26",
+     "p": "yt",
+     "link": "https://www.youtube.com/@laviniawq26"
     }
    ],
    "fazla": 0
@@ -6640,6 +6673,11 @@
      "ad": "@ceyhunyarar9939",
      "p": "yt",
      "link": "https://www.youtube.com/@ceyhunyarar9939"
+    },
+    {
+     "ad": "@Aras-f2z7x",
+     "p": "yt",
+     "link": "https://www.youtube.com/@Aras-f2z7x"
     }
    ],
    "fazla": 0
@@ -8245,14 +8283,15 @@
      "link": "https://www.youtube.com/@macsevmez"
     },
     {
-     "ad": "@VoleyboltopuOfficalTV-r8m",
+     "ad": "@mehmetoyunda-shorts",
      "p": "yt",
      "gun": 4,
-     "oy": 4,
+     "oy": 5,
      "il": [
-      "Şanlıurfa"
+      "Mersin",
+      "Sakarya"
      ],
-     "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m"
+     "link": "https://www.youtube.com/@mehmetoyunda-shorts"
     }
    ]
   },
