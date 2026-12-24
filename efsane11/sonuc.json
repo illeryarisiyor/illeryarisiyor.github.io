@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-24T16:17:59+03:00",
- "guncelleme_metin": "24.12.2026 16:17",
+ "guncelleme": "2026-12-24T17:18:13+03:00",
+ "guncelleme_metin": "24.12.2026 17:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,7 +784,7 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 36,
+   "toplam": 37,
    "adaylar": [
     {
      "no": 1,
@@ -932,16 +932,22 @@
     {
      "no": 5,
      "ad": "Recep Çetin",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@muhammedyusuf2151",
        "p": "ig",
        "link": "https://www.instagram.com/muhammedyusuf2151"
+      },
+      {
+       "ad": "@kaanm_54",
+       "p": "ig",
+       "link": "https://www.instagram.com/kaanm_54"
       }
      ],
      "gunluk": {
-      "2026-12-21": 1
+      "2026-12-21": 1,
+      "2026-12-24": 1
      }
     },
     {
@@ -1325,10 +1331,11 @@
      }
     },
     "2026-12-24": {
-     "toplam": 3,
+     "toplam": 4,
      "oy": {
       "1": 1,
       "2": 1,
+      "5": 1,
       "7": 1
      },
      "adlar": {
@@ -1344,6 +1351,13 @@
         "ad": "@AlperGüneş-z1g",
         "p": "yt",
         "link": "https://www.youtube.com/@AlperGüneş-z1g"
+       }
+      ],
+      "5": [
+       {
+        "ad": "@kaanm_54",
+        "p": "ig",
+        "link": "https://www.instagram.com/kaanm_54"
        }
       ],
       "7": [
