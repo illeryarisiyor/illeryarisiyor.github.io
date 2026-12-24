@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # başka klasörden yüklense de (bulusuyor, kutu) efsane11 bulunsun
 import efsane11  # noqa: E402
+import ek_oyun  # noqa: E402  gizli depodaki ek oyun (yoksa etkisiz)
 import kota  # noqa: E402  YouTube kota sayacı (izleme)  Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
 
 K = Path(__file__).resolve().parent.parent          # site kökü
@@ -147,12 +148,13 @@ def api(yol, **p):
 
 def yt_cek():
     """Kanalın herkese açık tüm videolarındaki yorum ve yanıtlardan il oylarını toplar (kanalın kendi yorumları hariç)."""
-    vids, tok, efs, efs_son = [], None, set(), []
+    vids, tok, efs, efs_son, eko = [], None, set(), [], set()
     while True:
         r = api('playlistItems', part='contentDetails,snippet', playlistId='UU' + KANAL[2:], maxResults=50, **({'pageToken': tok} if tok else {}))
         vids += [i['contentDetails']['videoId'] for i in r.get('items', [])]
         # başlığında "Efsane 11" geçen videolar haritaya SAYILMAZ; yorumları Efsane 11 sandığına gider (cihan, 15 Ara)
         efs |= {i['contentDetails']['videoId'] for i in r.get('items', []) if efsane11.efsane_mi(i['snippet'].get('title'))}
+        eko |= {i['contentDetails']['videoId'] for i in r.get('items', []) if ek_oyun.bu_mu(i['snippet'].get('title'))}
         # 'Videoya git' d??mesi i?in: yaln?z yay?nlanm?? (videoPublishedAt olan) Efsane 11 videolar?; planl?/?zel say?lmaz
         efs_son += [(i['contentDetails']['videoPublishedAt'], i['contentDetails']['videoId']) for i in r.get('items', [])
                     if i['contentDetails'].get('videoPublishedAt') and efsane11.efsane_mi(i['snippet'].get('title'))]
@@ -176,7 +178,8 @@ def yt_cek():
             efs_yeni.append({'cid': cid, 'video': v, 'kisi': ozet(ad), 'ad': ad.lstrip('@'), 'p': 'yt', 'zaman': t,
                              'metin': sn.get('textOriginal') or sn.get('textDisplay') or ''})
             return
-        for il in iller_bul_esnek(sn.get('textOriginal') or sn.get('textDisplay') or '')[0]:
+        metin = sn.get('textOriginal') or sn.get('textDisplay') or ''
+        for il in iller_bul_esnek(ek_oyun.haritaya(metin) if v in eko else metin)[0]:
             yeni.append({'platform': 'youtube', 'il': il, 'kisi': ozet(ad), 'zaman': t})
             adlar.append({'il': il, 'ad': ad.lstrip('@'), 'p': 'yt'})
 
@@ -271,6 +274,7 @@ def ig_cek():
     medya = g(f'{igid}/media', fields='id,caption,timestamp', limit=50).get('data', [])
     for m in medya:
         ef = efsane11.efsane_mi((m.get('caption') or '').split('\n')[0])
+        eko = ek_oyun.bu_mu(m.get('caption'))
         yorumlar = []
         try:
             r = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,text,username,timestamp}', limit=100)
@@ -286,7 +290,7 @@ def ig_cek():
             if ef:
                 efs.append({'cid': 'ig' + c['id'], 'video': 'ig' + m['id'], 'kisi': ozet(ad), 'ad': ad, 'p': 'ig', 'zaman': t, 'metin': c.get('text') or ''})
                 continue
-            for il in iller_bul_esnek(c.get('text') or '')[0]:
+            for il in iller_bul_esnek(ek_oyun.haritaya(c.get('text') or '') if eko else c.get('text') or '')[0]:
                 yeni.append({'platform': 'instagram', 'il': il, 'kisi': ozet(ad), 'zaman': t})
                 adlar.append({'il': il, 'ad': ad, 'p': 'ig'})
     eski = oku(O / 'ig-api.csv')

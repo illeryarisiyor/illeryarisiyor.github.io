@@ -65,6 +65,16 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/tkm_tur.py 2>&1 | tee /tmp/tkm-tur.log
+      - name: Ek oyun (gizli depoda; yoksa bir sey yapmaz)
+        continue-on-error: true
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python arac/ek_oyun.py 2>&1 | tee /tmp/ek-oyun.log
       - name: Yeni bolum hikayesi (IG + FB)
         # cihan 20 Ara: YouTube'da yayina giren her video icin @illeryarisiyor.ai ve Iller Yarisiyor sayfasinda hikaye.
         continue-on-error: true
@@ -96,6 +106,8 @@ jobs:
           # 2) sitenin gosterdigi sonuclar -> herkese acik depo
           git add data.json kazananlar.json efsane11/sonuc.json tkm/turlar.json
           git add hikaye/ 2>/dev/null || true
+          git add dev/ 2>/dev/null || true   # ek oyun acilinca sayfasi ve menudeki sekmesi
+          git add -- '*.html'
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 10; done

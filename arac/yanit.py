@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guncelle as G  # noqa: E402
 import kota as K  # noqa: E402
 import efsane11 as E  # noqa: E402
+import ek_oyun as X  # noqa: E402  gizli depodaki ek oyun (yoksa etkisiz)
 
 KANAL = G.KANAL
 TZ = G.TZ
@@ -406,6 +407,7 @@ def calis(deneme=False):
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in (th.get('replies') or {}).get('comments', [])) \
                 or th['snippet'].get('totalReplyCount', 0) > len((th.get('replies') or {}).get('comments', [])):
             verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
+                         ('ek-oyun',) if X.bu_mu(baslik.get(th['snippet'].get('videoId'), '')) else
                          tuple(G.iller_bul_esnek(sn0.get('textOriginal') or '')[0]), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
     yapilan, atlanan = [], 0
     kisi_set = cevaplanan_kisiler(tok) if SADECE_ILK_CEVAP else set()
@@ -486,6 +488,14 @@ def calis(deneme=False):
                 import tkm_evet as TK
                 if vid in TK.YT_VIDEOLAR and TK.evet_mi(metin):
                     cevap, tur = TK.sec(ust['id']), 'tkm'
+        elif X.bu_mu(baslik.get(vid, '')):   # ek oyun: aynı kişiye günde tek cevap
+            anahtar = (kisi, ('ek-oyun',), t.strftime('%Y-%m-%d'))
+            if anahtar in verilen:
+                continue
+            cevap, tur = X.EK.cevap(metin, ust['id'], sec, H), 'ek-oyun'
+            if cevap:
+                cevap += sec(H.ABONE[:1] + H.ABONE[2:5], ust['id'], 'a')   # 'iline destek' ve 'sandık' geçenler hariç
+                verilen.add(anahtar)
         else:
             g = t.strftime('%Y-%m-%d')
             iller = G.iller_bul_esnek(metin)[0]
@@ -578,6 +588,8 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
         if ig_zaman(m) < (simdi - datetime.timedelta(days=TKM_GUN) if tkm_m else pay_esik):
             continue   # 24 saatten eski paylaşım (TKM oyunu 7 gün): cevap yok
         ef = 'tkm' if tkm_m else E.efsane_mi((m.get('caption') or '').split('\n')[0])
+        if not ef and X.bu_mu(m.get('caption')):
+            ef = 'ek-oyun'
         if not ef and yilbasi_mu(m.get('caption') or ''):
             ef = 'yilbasi'
         try:
@@ -589,7 +601,8 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
     verilen, yapilan, atlanan = set(), 0, 0
     for c, ef in hepsi:
         if any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])):
-            verilen.add((G.ozet((c.get('username') or '').strip()), tuple(G.iller_bul_esnek(c.get('text') or '')[0]),
+            verilen.add((G.ozet((c.get('username') or '').strip()),
+                         ('ek-oyun',) if ef == 'ek-oyun' else tuple(G.iller_bul_esnek(c.get('text') or '')[0]),
                          ig_zaman(c).strftime('%Y-%m-%d')))
     for c, ef in sorted(hepsi, key=lambda x: x[0]['timestamp'], reverse=True):
             if yapilan >= azami:
@@ -616,6 +629,14 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
                     for L in grup.values():
                         ig_karar.update(tkm_kararlar(L))
                 cevap = tkm_cevabi(metin, 'ig' + c['id'], ig_karar.get(c['id']))
+            elif ef == 'ek-oyun':
+                anahtar = (kisi, ('ek-oyun',), t.strftime('%Y-%m-%d'))
+                if anahtar in verilen:
+                    continue
+                cevap = X.EK.cevap(metin, 'ig' + c['id'], sec, H)
+                if cevap:
+                    cevap += sec(H.ABONE[:1] + H.ABONE[2:5], 'ig' + c['id'], 'a')
+                    verilen.add(anahtar)
             elif ef and ef != 'yilbasi':
                 cevap = efsane_cevabi(metin, 'ig' + c['id'], kisi, t, ham)
             else:
