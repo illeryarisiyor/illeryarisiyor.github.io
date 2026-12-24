@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T10:17:59+03:00",
+ "guncelleme": "2026-12-24T11:18:00+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -956,6 +956,19 @@
      "k": {
       "kagit": [
        "yt:@Rüzgar_coltmain"
+      ]
+     }
+    },
+    "9": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@HümeyraAkpınar-h5w"
       ]
      }
     },
