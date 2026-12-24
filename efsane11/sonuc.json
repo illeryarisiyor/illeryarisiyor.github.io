@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-24T15:18:17+03:00",
- "guncelleme_metin": "24.12.2026 15:18",
+ "guncelleme": "2026-12-24T16:17:59+03:00",
+ "guncelleme_metin": "24.12.2026 16:17",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 33,
+   "toplam": 36,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 10,
+     "oy": 11,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -840,19 +840,25 @@
        "ad": "@emirberksavas",
        "p": "yt",
        "link": "https://www.youtube.com/@emirberksavas"
+      },
+      {
+       "ad": "@Halil-BMW",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Halil-BMW"
       }
      ],
      "gunluk": {
       "2026-12-19": 3,
       "2026-12-20": 2,
       "2026-12-21": 2,
-      "2026-12-23": 3
+      "2026-12-23": 3,
+      "2026-12-24": 1
      }
     },
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 6,
+     "oy": 7,
      "adlar": [
       {
        "ad": "@Berkaygültekingd5os",
@@ -873,13 +879,19 @@
        "ad": "@BarbarosCilli",
        "p": "yt",
        "link": "https://www.youtube.com/@BarbarosCilli"
+      },
+      {
+       "ad": "@AlperGüneş-z1g",
+       "p": "yt",
+       "link": "https://www.youtube.com/@AlperGüneş-z1g"
       }
      ],
      "gunluk": {
       "2026-12-19": 2,
       "2026-12-20": 1,
       "2026-12-22": 1,
-      "2026-12-23": 2
+      "2026-12-23": 2,
+      "2026-12-24": 1
      }
     },
     {
@@ -973,7 +985,7 @@
     {
      "no": 7,
      "ad": "Sabri Sarıoğlu",
-     "oy": 4,
+     "oy": 5,
      "adlar": [
       {
        "ad": "@ElleryWinxs",
@@ -989,11 +1001,17 @@
        "ad": "@chess_and_kemal",
        "p": "ig",
        "link": "https://www.instagram.com/chess_and_kemal"
+      },
+      {
+       "ad": "@sanerayar7130",
+       "p": "yt",
+       "link": "https://www.youtube.com/@sanerayar7130"
       }
      ],
      "gunluk": {
       "2026-12-22": 1,
-      "2026-12-23": 3
+      "2026-12-23": 3,
+      "2026-12-24": 1
      }
     },
     {
@@ -1305,18 +1323,49 @@
        }
       ]
      }
+    },
+    "2026-12-24": {
+     "toplam": 3,
+     "oy": {
+      "1": 1,
+      "2": 1,
+      "7": 1
+     },
+     "adlar": {
+      "1": [
+       {
+        "ad": "@Halil-BMW",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Halil-BMW"
+       }
+      ],
+      "2": [
+       {
+        "ad": "@AlperGüneş-z1g",
+        "p": "yt",
+        "link": "https://www.youtube.com/@AlperGüneş-z1g"
+       }
+      ],
+      "7": [
+       {
+        "ad": "@sanerayar7130",
+        "p": "yt",
+        "link": "https://www.youtube.com/@sanerayar7130"
+       }
+      ]
+     }
     }
    },
    "onde": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 10
+     "oy": 11
     },
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 6
+     "oy": 7
     },
     {
      "no": 6,
