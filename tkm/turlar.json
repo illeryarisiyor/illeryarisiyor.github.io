@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T23:18:16+03:00",
+ "guncelleme": "2026-12-25T00:18:22+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -943,7 +943,7 @@
   {
    "tur": 4,
    "baslik": "4. TUR",
-   "not": "24 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "not": "Oylar sayıldı · sonuç 25 Aralık 08:00 videosunda",
    "acilis": "25 Aralık 08:00",
    "iller": {
     "3": {
@@ -1022,6 +1022,19 @@
       "tas": [
        "yt:@AlperGüneş-z1g",
        "ig:@aratkrmz23"
+      ]
+     }
+    },
+    "26": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@laviniawq26"
       ]
      }
     },
@@ -1117,6 +1130,13 @@
      }
     }
    }
+  },
+  {
+   "tur": 5,
+   "baslik": "5. TUR",
+   "not": "25 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "acilis": "26 Aralık 08:00",
+   "iller": {}
   }
  ]
 }
