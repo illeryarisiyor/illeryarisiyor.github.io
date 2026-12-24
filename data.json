@@ -1,6 +1,6 @@
 {
- "toplam_oy": 1292,
- "youtube_oy": 923,
+ "toplam_oy": 1293,
+ "youtube_oy": 924,
  "tiktok_oy": 4,
  "instagram_oy": 365,
  "facebook_oy": 0,
@@ -27,14 +27,14 @@
   },
   {
    "sira": 4,
-   "plaka": 63,
-   "il": "Şanlıurfa",
-   "oy": 39
+   "plaka": 31,
+   "il": "Hatay",
+   "oy": 40
   },
   {
    "sira": 5,
-   "plaka": 31,
-   "il": "Hatay",
+   "plaka": 63,
+   "il": "Şanlıurfa",
    "oy": 39
   }
  ],
@@ -342,12 +342,12 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 39,
-   "youtube": 28,
+   "oy": 40,
+   "youtube": 29,
    "tiktok": 1,
    "instagram": 10,
    "facebook": 0,
-   "sira": 5
+   "sira": 4
   },
   {
    "plaka": 32,
@@ -667,7 +667,7 @@
    "tiktok": 0,
    "instagram": 8,
    "facebook": 0,
-   "sira": 4
+   "sira": 5
   },
   {
    "plaka": 64,
@@ -1093,7 +1093,7 @@
     4,
     3,
     0,
-    7,
+    6,
     1,
     0
    ],
@@ -1293,7 +1293,7 @@
     4,
     3,
     0,
-    6,
+    7,
     1,
     0
    ],
@@ -1383,18 +1383,45 @@
  "bugun": {
   "gun": "2026-12-25",
   "gun_metin": "25.12.2026",
-  "toplam_oy": 0,
-  "oy_alan_il": 0,
-  "sampiyon": null,
-  "ilk5": [],
-  "oylar": {},
-  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol! Abone olmayı da unutma evladım! 🔔",
-  "isteyenler": {}
+  "toplam_oy": 1,
+  "oy_alan_il": 1,
+  "sampiyon": "Hatay",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 31,
+    "il": "Hatay",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "31": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Hatay 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Hatay": {
+    "adlar": [
+     {
+      "ad": "@YusufTuzluoğlu",
+      "p": "yt",
+      "link": "https://www.youtube.com/@YusufTuzluoğlu"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": null,
  "gun": "2026-12-25",
- "guncelleme": "2026-12-25T01:17:58+03:00",
- "guncelleme_metin": "25.12.2026 01:17",
+ "guncelleme": "2026-12-25T02:18:06+03:00",
+ "guncelleme_metin": "25.12.2026 02:18",
  "yorum": "Konya 68 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3245,6 +3272,11 @@
      "ad": "@TombikBulut",
      "p": "yt",
      "link": "https://www.youtube.com/@TombikBulut"
+    },
+    {
+     "ad": "@YusufTuzluoğlu",
+     "p": "yt",
+     "link": "https://www.youtube.com/@YusufTuzluoğlu"
     }
    ],
    "fazla": 0
