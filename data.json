@@ -1,6 +1,6 @@
 {
- "toplam_oy": 1138,
- "youtube_oy": 834,
+ "toplam_oy": 1139,
+ "youtube_oy": 835,
  "tiktok_oy": 4,
  "instagram_oy": 300,
  "facebook_oy": 0,
@@ -122,8 +122,8 @@
   {
    "plaka": 9,
    "il": "Aydın",
-   "oy": 9,
-   "youtube": 8,
+   "oy": 10,
+   "youtube": 9,
    "tiktok": 0,
    "instagram": 1,
    "facebook": 0,
@@ -1359,8 +1359,8 @@
  "bugun": {
   "gun": "2026-12-24",
   "gun_metin": "24.12.2026",
-  "toplam_oy": 8,
-  "oy_alan_il": 7,
+  "toplam_oy": 9,
+  "oy_alan_il": 8,
   "sampiyon": "Elazığ",
   "ilk5": [
    {
@@ -1389,8 +1389,8 @@
    },
    {
     "sira": 5,
-    "plaka": 2,
-    "il": "Adıyaman",
+    "plaka": 9,
+    "il": "Aydın",
     "oy": 1
    }
   ],
@@ -1399,7 +1399,7 @@
     1,
     0,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1411,11 +1411,19 @@
     1,
     0
    ],
+   "9": [
+    1,
+    1,
+    0,
+    5,
+    0,
+    0
+   ],
    "15": [
     1,
     0,
     0,
-    7,
+    8,
     1,
     0
    ],
@@ -1423,7 +1431,7 @@
     1,
     0,
     0,
-    6,
+    7,
     1,
     0
    ],
@@ -1509,6 +1517,16 @@
     ],
     "fazla": 0
    },
+   "Aydın": {
+    "adlar": [
+     {
+      "ad": "@BadeÖzkan-o9i",
+      "p": "yt",
+      "link": "https://www.youtube.com/@BadeÖzkan-o9i"
+     }
+    ],
+    "fazla": 0
+   },
    "Burdur": {
     "adlar": [
      {
@@ -1537,8 +1555,8 @@
   "artis": 9
  },
  "gun": "2026-12-24",
- "guncelleme": "2026-12-24T02:18:05+03:00",
- "guncelleme_metin": "24.12.2026 02:18",
+ "guncelleme": "2026-12-24T03:18:03+03:00",
+ "guncelleme_metin": "24.12.2026 03:18",
  "yorum": "Konya 52 oyla zirvede, tacı takmış! Dünün yıldızı Samsun, bir günde 9 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5408,7 +5426,8 @@
     {
      "ad": "@BadeÖzkan-o9i",
      "p": "yt",
-     "link": "https://www.youtube.com/@BadeÖzkan-o9i"
+     "link": "https://www.youtube.com/@BadeÖzkan-o9i",
+     "oy": 2
     },
     {
      "ad": "@yigit_osman_bulan",
