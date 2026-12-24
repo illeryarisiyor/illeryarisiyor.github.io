@@ -1,8 +1,8 @@
 {
- "toplam_oy": 1141,
+ "toplam_oy": 1142,
  "youtube_oy": 836,
  "tiktok_oy": 4,
- "instagram_oy": 301,
+ "instagram_oy": 302,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -107,7 +107,7 @@
    "tiktok": 0,
    "instagram": 2,
    "facebook": 0,
-   "sira": 35
+   "sira": 36
   },
   {
    "plaka": 8,
@@ -552,12 +552,12 @@
   {
    "plaka": 52,
    "il": "Ordu",
-   "oy": 12,
+   "oy": 13,
    "youtube": 10,
    "tiktok": 0,
-   "instagram": 2,
+   "instagram": 3,
    "facebook": 0,
-   "sira": 36
+   "sira": 35
   },
   {
    "plaka": 53,
@@ -933,7 +933,7 @@
     1,
     0,
     0,
-    47,
+    48,
     1,
     0
    ],
@@ -1205,7 +1205,7 @@
     1,
     1,
     0,
-    48,
+    47,
     0,
     0
    ],
@@ -1359,8 +1359,8 @@
  "bugun": {
   "gun": "2026-12-24",
   "gun_metin": "24.12.2026",
-  "toplam_oy": 11,
-  "oy_alan_il": 10,
+  "toplam_oy": 12,
+  "oy_alan_il": 11,
   "sampiyon": "Elazığ",
   "ilk5": [
    {
@@ -1389,8 +1389,8 @@
    },
    {
     "sira": 5,
-    "plaka": 57,
-    "il": "Sinop",
+    "plaka": 52,
+    "il": "Ordu",
     "oy": 1
    }
   ],
@@ -1399,7 +1399,7 @@
     1,
     0,
     0,
-    8,
+    9,
     1,
     0
    ],
@@ -1415,7 +1415,7 @@
     1,
     1,
     0,
-    7,
+    8,
     0,
     0
    ],
@@ -1423,7 +1423,7 @@
     1,
     0,
     0,
-    10,
+    11,
     1,
     0
    ],
@@ -1431,7 +1431,7 @@
     1,
     0,
     0,
-    9,
+    10,
     1,
     0
    ],
@@ -1455,7 +1455,15 @@
     1,
     0,
     0,
-    6,
+    7,
+    1,
+    0
+   ],
+   "52": [
+    1,
+    0,
+    0,
+    5,
     1,
     0
    ],
@@ -1463,7 +1471,7 @@
     1,
     0,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1533,6 +1541,16 @@
     ],
     "fazla": 0
    },
+   "Ordu": {
+    "adlar": [
+     {
+      "ad": "@kuxeyy_9231",
+      "p": "ig",
+      "link": "https://www.instagram.com/kuxeyy_9231"
+     }
+    ],
+    "fazla": 0
+   },
    "Adıyaman": {
     "adlar": [
      {
@@ -1591,8 +1609,8 @@
   "artis": 9
  },
  "gun": "2026-12-24",
- "guncelleme": "2026-12-24T06:18:02+03:00",
- "guncelleme_metin": "24.12.2026 06:18",
+ "guncelleme": "2026-12-24T07:17:57+03:00",
+ "guncelleme_metin": "24.12.2026 07:17",
  "yorum": "Konya 52 oyla zirvede, tacı takmış! Dünün yıldızı Samsun, bir günde 9 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -4973,6 +4991,11 @@
      "ad": "@EmineYavuz-v1q",
      "p": "yt",
      "link": "https://www.youtube.com/@EmineYavuz-v1q"
+    },
+    {
+     "ad": "@kuxeyy_9231",
+     "p": "ig",
+     "link": "https://www.instagram.com/kuxeyy_9231"
     }
    ],
    "fazla": 0
