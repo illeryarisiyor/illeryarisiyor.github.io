@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T09:17:58+03:00",
+ "guncelleme": "2026-12-24T10:17:59+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -982,6 +982,19 @@
      "k": {
       "makas": [
        "yt:@Eray-c5w"
+      ]
+     }
+    },
+    "47": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@KaderOlam-g1r"
       ]
      }
     },
