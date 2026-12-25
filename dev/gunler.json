@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T16:19:13+03:00",
+ "guncelleme": "2026-12-25T17:19:15+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3974,
+ "kalan": 3951,
  "bitti": null,
  "yemekler": [
   {
@@ -146,25 +146,30 @@
    "baslik": "1. GÜN",
    "tarih": "25 Aralık",
    "acik": true,
-   "vurus": 26,
-   "kalan": 3974,
+   "vurus": 49,
+   "kalan": 3951,
    "gizli": {
     "var": true
    },
    "yemek": {
     "kofte": {
-     "n": 2,
-     "v": 4,
+     "n": 3,
+     "v": 12,
      "k": [
       [
        "ig:@taylanemiraygun",
        "",
-       2
+       3
       ],
       [
        "ig:@resmiye_ekici_",
        "",
-       2
+       3
+      ],
+      [
+       "yt:@MehmetTül-h9w",
+       "İzmir",
+       6
       ]
      ]
     },
@@ -180,8 +185,8 @@
      ]
     },
     "dis": {
-     "n": 9,
-     "v": 13,
+     "n": 10,
+     "v": 15,
      "k": [
       [
        "ig:@mvlt_efe_ozn",
@@ -209,16 +214,6 @@
        2
       ],
       [
-       "yt:@eseskiki-w3q",
-       "Eskişehir",
-       1
-      ],
-      [
-       "yt:@erenayince6157",
-       "Yozgat",
-       1
-      ],
-      [
        "yt:@CD-H.Demirci",
        "Konya",
        1
@@ -227,16 +222,36 @@
        "ig:@acik8387",
        "Hatay",
        1
+      ],
+      [
+       "yt:@fatmayazici3951",
+       "",
+       1
+      ],
+      [
+       "ig:@forkydream0",
+       "Aydın",
+       2
+      ],
+      [
+       "yt:@Kayracan-o1g9o",
+       "",
+       1
       ]
      ]
     },
     "sucuk": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 6,
      "k": [
       [
        "ig:@nigrxarda_2821",
        "Afyonkarahisar",
+       4
+      ],
+      [
+       "yt:@BarbarosCilli",
+       "Zonguldak",
        2
       ]
      ]
@@ -269,7 +284,7 @@
      "k": [
       [
        "ig:@bir_kucuksazan",
-       "",
+       "Amasya",
        1
       ]
      ]
@@ -284,13 +299,82 @@
        1
       ]
      ]
+    },
+    "zeytin": {
+     "n": 2,
+     "v": 6,
+     "k": [
+      [
+       "yt:@erenayince6157",
+       "Yozgat",
+       2
+      ],
+      [
+       "yt:@GDGF-ali",
+       "Manisa",
+       4
+      ]
+     ]
+    },
+    "boyoz": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@glzrebru",
+       "Tokat",
+       1
+      ]
+     ]
+    },
+    "leblebi": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@eseskiki-w3q",
+       "Eskişehir",
+       1
+      ]
+     ]
+    },
+    "sambali": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@Arasiştelann",
+       "Kırıkkale",
+       1
+      ]
+     ]
     }
    }
   }
  ],
  "kisiler": [
   {
+   "ad": "yt:@MehmetTül-h9w",
+   "puan": 6
+  },
+  {
+   "ad": "ig:@nigrxarda_2821",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@GDGF-ali",
+   "puan": 4
+  },
+  {
+   "ad": "ig:@resmiye_ekici_",
+   "puan": 3
+  },
+  {
    "ad": "ig:@taylanemiraygun",
+   "puan": 3
+  },
+  {
+   "ad": "ig:@abdhilal61",
    "puan": 2
   },
   {
@@ -298,19 +382,19 @@
    "puan": 2
   },
   {
-   "ad": "ig:@resmiye_ekici_",
+   "ad": "yt:@BarbarosCilli",
    "puan": 2
   },
   {
-   "ad": "ig:@abdhilal61",
+   "ad": "yt:@erenayince6157",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@forkydream0",
    "puan": 2
   },
   {
    "ad": "ig:@mvlt_efe_ozn",
-   "puan": 2
-  },
-  {
-   "ad": "ig:@nigrxarda_2821",
    "puan": 2
   },
   {
@@ -334,6 +418,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@Arasiştelann",
+   "puan": 1
+  },
+  {
    "ad": "ig:@bir_kucuksazan",
    "puan": 1
   },
@@ -342,11 +430,19 @@
    "puan": 1
   },
   {
-   "ad": "yt:@erenayince6157",
+   "ad": "yt:@eseskiki-w3q",
    "puan": 1
   },
   {
-   "ad": "yt:@eseskiki-w3q",
+   "ad": "yt:@fatmayazici3951",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@glzrebru",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Kayracan-o1g9o",
    "puan": 1
   },
   {
