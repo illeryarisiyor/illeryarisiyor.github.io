@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T18:18:26+03:00",
+ "guncelleme": "2026-12-25T19:18:32+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1282,6 +1282,19 @@
      "k": {
       "makas": [
        "ig:@aylin_yildirim37"
+      ]
+     }
+    },
+    "47": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@macsevmez"
       ]
      }
     },
