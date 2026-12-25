@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T23:18:21+03:00",
+ "guncelleme": "2026-12-26T00:18:51+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3902,
+ "kalan": 3887,
  "bitti": null,
  "yemekler": [
   {
@@ -145,9 +145,9 @@
    "gun": "2026-12-25",
    "baslik": "1. GÜN",
    "tarih": "25 Aralık",
-   "acik": true,
-   "vurus": 98,
-   "kalan": 3902,
+   "acik": false,
+   "vurus": 113,
+   "kalan": 3887,
    "gizli": {
     "var": true
    },
@@ -195,8 +195,8 @@
      ]
     },
     "dis": {
-     "n": 17,
-     "v": 22,
+     "n": 18,
+     "v": 24,
      "k": [
       [
        "ig:@mvlt_efe_ozn",
@@ -282,22 +282,32 @@
        "ig:@aomerdemircioglu",
        "Osmaniye",
        1
+      ],
+      [
+       "ig:@ibrahimkaramahmutoglu753",
+       "Manisa",
+       2
       ]
      ]
     },
     "sucuk": {
-     "n": 2,
-     "v": 6,
+     "n": 3,
+     "v": 15,
      "k": [
       [
        "ig:@nigrxarda_2821",
        "Afyonkarahisar",
-       4
+       6
       ],
       [
        "yt:@BarbarosCilli",
        "Zonguldak",
-       2
+       3
+      ],
+      [
+       "ig:@taha.kartal03",
+       "Afyonkarahisar",
+       6
       ]
      ]
     },
@@ -456,8 +466,42 @@
        2
       ]
      ]
+    },
+    "incir": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "ig:@direk_miracresul",
+       "Aydın",
+       2
+      ]
+     ]
+    },
+    "mandalina": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "ig:@ben_ve_hayameb.ler",
+       "Muğla",
+       2
+      ]
+     ]
     }
    }
+  },
+  {
+   "gun": "2026-12-26",
+   "baslik": "2. GÜN",
+   "tarih": "26 Aralık",
+   "acik": true,
+   "vurus": 0,
+   "kalan": 3887,
+   "gizli": {
+    "var": true
+   },
+   "yemek": {}
   }
  ],
  "kisiler": [
@@ -466,8 +510,12 @@
    "puan": 8
   },
   {
-   "ad": "ig:@taylanemiraygun",
-   "puan": 4
+   "ad": "ig:@nigrxarda_2821",
+   "puan": 6
+  },
+  {
+   "ad": "ig:@taha.kartal03",
+   "puan": 6
   },
   {
    "ad": "ig:@ali_eren_ylmz48",
@@ -498,10 +546,6 @@
    "puan": 4
   },
   {
-   "ad": "ig:@nigrxarda_2821",
-   "puan": 4
-  },
-  {
    "ad": "ig:@resmiye_ekici_",
    "puan": 4
   },
@@ -510,8 +554,16 @@
    "puan": 4
   },
   {
+   "ad": "ig:@taylanemiraygun",
+   "puan": 4
+  },
+  {
    "ad": "yt:@tepebasionderspor",
    "puan": 4
+  },
+  {
+   "ad": "yt:@BarbarosCilli",
+   "puan": 3
   },
   {
    "ad": "ig:@abdhilal61",
@@ -522,7 +574,11 @@
    "puan": 2
   },
   {
-   "ad": "yt:@BarbarosCilli",
+   "ad": "ig:@ben_ve_hayameb.ler",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@direk_miracresul",
    "puan": 2
   },
   {
@@ -531,6 +587,10 @@
   },
   {
    "ad": "ig:@forkydream0",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@ibrahimkaramahmutoglu753",
    "puan": 2
   },
   {
