@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T20:18:52+03:00",
+ "guncelleme": "2026-12-25T21:18:29+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -185,8 +185,8 @@
      ]
     },
     "dis": {
-     "n": 12,
-     "v": 18,
+     "n": 11,
+     "v": 16,
      "k": [
       [
        "ig:@mvlt_efe_ozn",
@@ -242,11 +242,6 @@
        "ig:@doruk.saygi2",
        "Karaman",
        1
-      ],
-      [
-       "ig:@seco_caponee45",
-       "Manisa",
-       2
       ]
      ]
     },
@@ -367,6 +362,17 @@
        "yt:@MerttBs_1",
        "",
        1
+      ]
+     ]
+    },
+    "uzum": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "ig:@seco_caponee45",
+       "Manisa",
+       2
       ]
      ]
     }
