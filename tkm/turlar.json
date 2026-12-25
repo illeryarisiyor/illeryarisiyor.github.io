@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T07:17:54+03:00",
+ "guncelleme": "2026-12-25T08:00:43+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -943,8 +943,9 @@
   {
    "tur": 4,
    "baslik": "4. TUR",
-   "not": "Oylar sayıldı · sonuç 25 Aralık 08:00 videosunda",
+   "not": "Kesin sonuç · Hamiyet 25 Aralık 08:00 videosunda açtı",
    "acilis": "25 Aralık 08:00",
+   "hamiyet": "tas",
    "iller": {
     "3": {
      "c": {
