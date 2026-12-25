@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T15:19:30+03:00",
+ "guncelleme": "2026-12-25T16:19:13+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3983,
+ "kalan": 3974,
  "bitti": null,
  "yemekler": [
   {
@@ -146,8 +146,8 @@
    "baslik": "1. GÜN",
    "tarih": "25 Aralık",
    "acik": true,
-   "vurus": 17,
-   "kalan": 3983,
+   "vurus": 26,
+   "kalan": 3974,
    "gizli": {
     "var": true
    },
@@ -180,8 +180,8 @@
      ]
     },
     "dis": {
-     "n": 3,
-     "v": 6,
+     "n": 9,
+     "v": 13,
      "k": [
       [
        "ig:@mvlt_efe_ozn",
@@ -197,6 +197,36 @@
        "ig:@umut.k.h",
        "İzmir",
        2
+      ],
+      [
+       "yt:@macsevmez",
+       "Mardin",
+       1
+      ],
+      [
+       "ig:@s.yavuzozturk",
+       "İzmir",
+       2
+      ],
+      [
+       "yt:@eseskiki-w3q",
+       "Eskişehir",
+       1
+      ],
+      [
+       "yt:@erenayince6157",
+       "Yozgat",
+       1
+      ],
+      [
+       "yt:@CD-H.Demirci",
+       "Konya",
+       1
+      ],
+      [
+       "ig:@acik8387",
+       "Hatay",
+       1
       ]
      ]
     },
@@ -232,6 +262,28 @@
        1
       ]
      ]
+    },
+    "tandir": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@bir_kucuksazan",
+       "",
+       1
+      ]
+     ]
+    },
+    "midye": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@kayra_diner",
+       "Bursa",
+       1
+      ]
+     ]
     }
    }
   }
@@ -262,6 +314,10 @@
    "puan": 2
   },
   {
+   "ad": "ig:@s.yavuzozturk",
+   "puan": 2
+  },
+  {
    "ad": "ig:@tekeli___tughan__",
    "puan": 2
   },
@@ -270,7 +326,35 @@
    "puan": 2
   },
   {
+   "ad": "ig:@acik8387",
+   "puan": 1
+  },
+  {
    "ad": "yt:@AlperGüneş-z1g",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@bir_kucuksazan",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@CD-H.Demirci",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@erenayince6157",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@eseskiki-w3q",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@kayra_diner",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@macsevmez",
    "puan": 1
   }
  ]
