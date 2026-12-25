@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ege'nin üstünde bir dev uyuyor! Yorumlara bir Ege yemeği yaz, devi birlikte kaçıralım. Canlı can, vuruşlar ve puan sıralaması burada.">
+<link rel="icon" href="favicon.png">
+<title>Devi Uyandır · İller Yarışıyor</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+header{text-align:center;padding:8px 0 4px}
+header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
+.sub{color:var(--mut);font-size:15px;margin-top:6px}.sub b{color:var(--txt)}
+.kural{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.45);color:var(--yel);font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:18px}.grid>*{min-width:0}
+.sol{display:flex;flex-direction:column;gap:18px}
+.devk{overflow:hidden;position:relative}
+.devk .ust2{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px 0}
+.devk h2{margin:0;font-size:24px;color:var(--yel)}
+.can{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(38px,6vw,58px);line-height:1;color:var(--txt);font-variant-numeric:tabular-nums}.can small{font-size:.42em;color:var(--mut)}
+.bar{position:relative;height:34px;border:4px solid var(--ink);border-radius:999px;background:#3C2660;margin:10px 20px 0;box-shadow:inset 0 4px 0 rgba(0,0,0,.25)}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:linear-gradient(180deg,#8DF09B,#3CC85A 45%,#1F9A45);transition:width 1.4s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:60px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:parla 2.8s linear infinite}
+.bar.az i{background:linear-gradient(180deg,#FF9A8A,#F0402E 45%,#B31F1F)}
+.bar b{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--yel);border-radius:3px;box-shadow:0 0 0 2px var(--ink)}
+.devk p{margin:0;padding:12px 20px 16px;color:var(--mut);font-size:15px;line-height:1.5}.devk p b{color:var(--txt)}
+.sahne{position:relative;height:330px;margin-top:14px;overflow:hidden;background:radial-gradient(circle at 50% 78%,rgba(120,90,220,.75),transparent 58%),linear-gradient(#150D33,#33206B 62%,#1C4B3C 62.3%,#123528)}
+.sahne .yz{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:goz 2.6s ease-in-out infinite}
+.ay{position:absolute;right:7%;top:20px;width:54px;height:54px;border-radius:50%;box-shadow:inset -13px -5px 0 0 #FFE9A8;transform:rotate(-20deg)}
+.devg{position:absolute;left:61%;bottom:10px;width:270px;margin-left:-135px;transform-origin:50% 100%;animation:nefes 3.6s ease-in-out infinite}
+.devg img{display:block;width:100%;height:auto;transform-origin:50% 100%}.devg.vur img{animation:vur .38s}
+.at{position:absolute;left:0;top:0;width:var(--b);height:var(--b);margin:calc(var(--b)/-2) 0 0 calc(var(--b)/-2);pointer-events:none;will-change:transform}
+.at img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.at::before{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,var(--k1,transparent),transparent 66%)}
+.arti{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
+.akis{position:absolute;left:12px;bottom:12px;width:min(270px,37%);display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.akis div,.kat{--k1:transparent}
+.akis div{display:flex;align-items:center;gap:6px;background:rgba(20,12,44,.86);border:2px solid var(--ink);border-radius:12px;padding:3px 8px;font-size:13px;font-weight:600;color:#fff;animation:gir .35s}
+.akis img{width:24px;height:24px;object-fit:contain;flex:none}.akis span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.akis b{font-family:Fredoka,sans-serif;color:var(--yel);white-space:nowrap}
+.k2{--k1:rgba(36,132,240,.95);--k2:#82DCFF}.k3{--k1:rgba(255,184,16,.95);--k2:#FFF082}.k6{--k1:rgba(240,44,34,.98);--k2:#FFC828}
+.akis .k2,#kim .k2{border-color:#2484F0;box-shadow:0 0 9px rgba(60,160,255,.75)}
+.akis .k3,#kim .k3{border-color:#FFB810;box-shadow:0 0 10px rgba(255,190,40,.8)}
+.akis .k6,#kim .k6{border-color:#FF5A2A;box-shadow:0 0 12px rgba(255,90,30,.95);background:linear-gradient(90deg,#7A1420,#A8401A)}
+.rz{display:inline-block;font:700 12px/1.45 Fredoka,sans-serif;color:var(--ink);border-radius:7px;padding:0 6px;margin-left:4px;background:linear-gradient(180deg,#fff,var(--k2) 40%,var(--k1))}
+.akis b.rz{color:var(--ink)}
+.k6 .rz,.akis .k6 b.rz,.rz.k6{background:linear-gradient(0deg,#F02C22,#FFC828);color:#fff;text-shadow:0 1px 2px #5A0B0B}
+.kursuk{padding:16px 14px 0;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(255,200,60,.2),transparent 62%),rgba(36,21,68,.92)}
+.kursuk h2{margin:0;color:var(--yel);font-size:24px;text-align:center}
+.kurs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;max-width:640px;margin:0 auto}
+.ks{display:flex;flex-direction:column;align-items:center;min-width:0}
+.ks .sl{height:clamp(96px,17vw,150px);width:auto;max-width:100%;object-fit:contain;animation:salin 3s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
+.ks:nth-child(2) .sl{animation-delay:-1s}.ks:nth-child(3) .sl{animation-delay:-2s}
+.blk{position:relative;width:100%;border:4px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;color:var(--ink);text-align:center;padding:9px 6px 10px;overflow:hidden;background:linear-gradient(100deg,var(--c3),var(--c2) 22%,var(--c1) 38%,var(--c2) 58%,var(--c3))}
+.blk::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--c1);border-bottom:2px solid rgba(255,255,255,.7)}
+.blk::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:parla2 4.5s ease-in-out infinite}
+.blk .no{display:grid;place-items:center;width:44px;height:44px;margin:8px auto 5px;border-radius:50%;border:4px solid var(--ink);background:#FFFAE8;font:700 25px/1 Fredoka,sans-serif}
+.blk .ad{font-weight:700;font-size:clamp(12px,2.1vw,16px);line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blk .pu{font:700 clamp(15px,2.6vw,20px)/1.2 Fredoka,sans-serif;margin-top:3px}.blk small{display:block;font-size:12px;font-weight:600;opacity:.8}
+.blk .soru{font:700 44px/1.05 Fredoka,sans-serif;animation:sal 2.6s ease-in-out infinite}.blk .yi{width:26px;height:26px;object-fit:contain;vertical-align:-6px}
+.y1{--c1:#FFEE82;--c2:#F7B214;--c3:#B06806}.y2{--c1:#FAFCFF;--c2:#B0BCD4;--c3:#7C88A8}.y3{--c1:#FFCEA0;--c2:#D47E3E;--c3:#9A5424}
+.y1 .blk{min-height:176px}.y2 .blk{min-height:144px}.y3 .blk{min-height:124px}
+.gunsec{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tab{font-family:Fredoka,sans-serif;font-weight:700;font-size:16px;border:4px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--yel);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tab:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.6)}
+.tab:focus-visible,.ym:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gunorta{line-height:1.2;margin-left:6px}.gunorta b{display:block;font-size:24px;color:var(--yel)}.gunorta small{color:var(--mut);font-size:13px}
+.yem{padding:16px}
+.yem h2,.puan h2,.nasil h2{margin:0 0 4px;color:var(--yel);font-size:24px}
+.yem .alt2{color:var(--mut);font-size:14px;margin:0 0 12px}
+#yl{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.ym{font:inherit;color:var(--txt);background:#3C2660;border:3px solid var(--ink);border-radius:18px;padding:10px 8px;text-align:center;position:relative}
+.ym[data-y]{cursor:pointer}.ym[data-y]:hover{filter:brightness(1.15)}.ym.sec{border-color:var(--yel)}
+.ym img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 4px}
+.ym .a{font-weight:700;font-size:14.5px;line-height:1.2;display:block}
+.gz{margin:0 0 12px;padding:9px 14px;border:3px solid var(--ink);border-radius:16px;background:#3C2660;font-size:15px;line-height:1.4}.gz b{color:var(--yel)}
+#kim small.x{color:var(--yel);font-weight:700}
+.ym.k3{border-color:#FFB810;background:radial-gradient(circle at 50% 38%,rgba(255,240,130,.55),rgba(255,184,16,.28) 45%,#4A2C5E 78%);box-shadow:0 0 16px rgba(255,190,40,.6);overflow:hidden}
+.ym.k3::before{content:"";position:absolute;left:50%;top:42px;width:190px;height:190px;margin:-95px;background:repeating-conic-gradient(rgba(255,226,110,.5) 0 14deg,transparent 14deg 40deg);border-radius:50%;-webkit-mask:radial-gradient(#000 20%,transparent 68%);mask:radial-gradient(#000 20%,transparent 68%);animation:don 14s linear infinite}
+.ym>*{position:relative}.ym.k3 img{animation:zip 1.6s ease-in-out infinite}
+.ym .kr{position:absolute;right:5px;top:5px;font-size:15px;transform:rotate(8deg);border:2px solid var(--ink)}
+.gz{display:flex;align-items:center;gap:12px}.gz .ku{display:flex;gap:6px;flex:none}
+.ku span{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;border:3px solid var(--ink);background:linear-gradient(160deg,#FFF082,#FFB810 55%,#C97A08);color:var(--ink);font:700 27px/1 Fredoka,sans-serif;animation:sal 2.4s ease-in-out infinite}
+.ku span:nth-child(2){animation-delay:.2s}.ku span:nth-child(3){animation-delay:.4s}.ku img{width:36px;height:36px;object-fit:contain}
+.kombo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px;text-align:center}
+.kombo div{border:3px solid var(--ink);border-radius:14px;padding:8px 4px;font-size:12.5px;line-height:1.25;font-weight:600;color:var(--ink);background:linear-gradient(170deg,#fff,var(--k2) 35%,var(--k1))}
+.kombo b{display:block;font:700 26px/1 Fredoka,sans-serif}.kombo .k6{color:#fff;background:linear-gradient(0deg,#D01F1C,#FF6A1E 55%,#FFC828);text-shadow:0 1px 3px #5A0B0B;animation:alev 1.1s ease-in-out infinite}
+.row .yi{width:26px;height:26px;object-fit:contain;flex:none}
+@keyframes parla{from{transform:translateX(-80px)}to{transform:translateX(900px)}}
+@keyframes parla2{0%,55%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+@keyframes goz{50%{opacity:.2}}
+@keyframes nefes{50%{transform:scale(1.025,1.04)}}
+@keyframes vur{20%{transform:scale(1.12,.86)}55%{transform:scale(.95,1.07) rotate(2deg)}}
+@keyframes gir{from{transform:translateY(16px);opacity:0}}
+@keyframes salin{50%{transform:translateY(-6px)}}
+@keyframes don{to{transform:rotate(1turn)}}
+@keyframes zip{50%{transform:scale(1.12) rotate(4deg)}}
+@keyframes sal{0%,70%,100%{transform:none}78%{transform:rotate(-9deg)}86%{transform:rotate(8deg)}94%{transform:rotate(-4deg)}}
+@keyframes alev{50%{box-shadow:0 0 20px rgba(255,110,30,.95)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ym .v{display:block;font-size:13px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}.ym .v b{color:var(--yel);font-size:15px}
+.ym.bos{background:rgba(60,38,96,.4)}.ym.bos img{opacity:.55}
+.ym .em{font-size:44px;line-height:64px;height:64px;display:block;margin-bottom:4px}
+#kim{margin-top:12px;font-size:14px;color:var(--mut);line-height:2}#kim>b{color:var(--yel);margin-right:4px}
+#kim span{display:inline-block;background:#3C2660;border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin:0 4px 0 0;color:var(--txt);font-weight:600;line-height:1.7;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}
+.puan{padding:16px}.puan h2{text-align:center}
+.not{color:var(--mut);font-size:13px;text-align:center;margin:0 0 10px;line-height:1.4}
+.row{display:flex;align-items:center;gap:8px;background:#3C2660;border:2px solid var(--ink);border-radius:14px;padding:5px 10px;margin-bottom:5px;font-size:15px}
+.row .s{color:var(--mut);min-width:24px;font-variant-numeric:tabular-nums}.row .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.row .p{font-family:Fredoka,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.ilk{padding:9px 12px;border-width:3px;border-radius:18px;font-size:17px;border-left:8px solid var(--yel)}.row.ilk .s{font-size:22px}
+.row small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.nasil{padding:16px 20px;font-size:15px;line-height:1.55}.nasil ul{margin:6px 0 0;padding-left:20px}.nasil li{margin-bottom:4px}
+svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+[hidden]{display:none!important}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media (max-width:600px){.sahne{height:300px}.devg{left:50%;width:210px;margin-left:-105px;bottom:62px}.akis{left:8px;right:8px;width:auto;bottom:8px}.akis div:nth-last-child(n+3){display:none}.devk .ust2{padding:14px 14px 0}.bar{margin:10px 14px 0}.devk p{padding:12px 14px 14px}.kursuk{padding:14px 8px 0}.gz{flex-direction:column;text-align:center;gap:9px;font-size:14px;padding:9px 10px}.gz .ku{gap:4px}.ku span{width:34px;height:34px;font-size:20px;border-radius:10px}.ku img{width:26px;height:26px}#yl{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ym{padding:8px 4px}.ym .a{font-size:13px}.gunorta{order:3;width:100%;margin:4px 0 0}.tab{font-size:14px;padding:6px 10px}}
+</style>
+</head>
+<body>
+<nav class="ust">
+  <div class="ust-ic">
+    <a class="logo h" href="./">İller Yarışıyor</a>
+    <div class="menu">
+      <a href="./">Harita</a>
+      <a href="tkm.html">✊ Taş-Kağıt-Makas</a>
+      <a href="dev.html" aria-current="page">👹 Devi Uyandır</a>
+      <a href="efsane11.html">⚽ Efsane 11</a>
+      <a href="hakkinda.html#seriler">Seriler</a>
+      <a href="./#kazananlar">Yıldızlar</a>
+      <a href="hakkinda.html">Hakkında</a>
+      <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header>
+    <h1 class="h">DEVİ UYANDIR</h1>
+    <div class="sub" id="alt">Dev uyuyor…</div>
+    <div class="kural" id="kural"></div>
+  </header>
+  <div class="grid">
+    <div class="sol">
+      <div class="card devk">
+        <div class="ust2"><h2 class="h">DEVİN CANI</h2><div class="can"><span id="kalan">…</span> <small id="tam"></small></div></div>
+        <div class="bar" id="bar"><i id="dolu"></i><b id="esik"></b></div>
+        <div class="sahne" id="sahne"><div class="ay"></div><div class="devg" id="devg"><img id="dimg" src="dev/uyuyan.webp" alt="Uyuyan dev" width="760" height="753"></div><div class="akis" id="akis" aria-hidden="true"></div></div>
+        <p id="durum"></p>
+      </div>
+      <div class="gunsec"><button class="tab" id="geri" disabled>◀ Önceki gün</button><button class="tab" id="ileri" disabled>Sonraki gün ▶</button><div class="gunorta"><b class="h" id="gunad"></b><small id="gunnot"></small></div></div>
+      <div class="card kursuk" id="kursuk" hidden>
+        <h2 class="h">İLK 3 ATEŞLER!</h2>
+        <p class="not">Günün 3 gizli yemeğinin her birini <b>ilk yazan</b> kişi kürsüye çıkar. Dev o gün 500'ün altına inerse son atış onların!</p>
+        <div class="kurs" id="kurs"></div>
+      </div>
+      <div class="card yem">
+        <h2 class="h" id="yh"></h2>
+        <p class="alt2" id="yn"></p>
+        <p class="gz" id="gz" hidden></p>
+        <div id="yl"></div>
+        <div id="kim" hidden></div>
+      </div>
+    </div>
+    <div class="sol">
+      <div class="card puan">
+        <h2 class="h">PUAN SIRALAMASI</h2>
+        <p class="not">Yanındaki simge, kişinin en son yazdığı yemek.</p>
+        <div id="pu"></div>
+        <button class="tab" id="tum" style="width:100%;margin-top:6px" hidden></button>
+      </div>
+      <div class="card nasil">
+        <h2 class="h">NASIL OYNANIR?</h2>
+        <div class="kombo"><div class="k2"><b>2x</b>Dev senin bölgende</div><div class="k3"><b>3x</b>Gizli 3 yemeğin üçü de</div><div class="k6"><b>6x</b>İkisi birden</div></div>
+        <ul id="nasil"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="alt">
+  <div class="alt-ic">
+    <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
+    <div><a href="./">Harita</a> · <a href="tkm.html">Taş-Kağıt-Makas</a> · <a href="dev.html">Devi Uyandır</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a></div>
+    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <div class="telif">© 2026 İller Yarışıyor</div>
+</footer>
+<script>
+{
+const $=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bin=n=>n.toLocaleString('tr-TR');
+const PL={yt:'<svg class="pl" viewBox="0 0 24 24" aria-label="YouTube"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg>',ig:'<svg class="pl" viewBox="0 0 24 24" aria-label="Instagram"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>'};
+const IM=id=>`dev/${id}.webp`,YI=id=>id==='dis'?'<span class="yi" style="font-size:20px;line-height:26px;text-align:center;flex:none">🍽️</span>':`<img class="yi" src="${IM(id)}" alt="">`;
+const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(x)};
+// dev/gunler.json: saatlik iş yazar (kişi puanı, gün gün yemekler, kalan can)
+(window.DEV_VERI?Promise.resolve(window.DEV_VERI):fetch('dev/gunler.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()})).then(V=>{
+  const GN=V.gunler,SON=GN.length-1,can=V.bolge.can,az=V.kalan<V.final;let G=SON,SEC=null,ACIK=false;
+  const zam=V.guncelleme.slice(11,16);
+  $('alt').innerHTML=`Dev <b>${esc(V.bolge.ad)}</b>'nin üstünde · her saat güncellenir · son güncelleme <b>${zam}</b>`;
+  $('kural').innerHTML=V.bitti?'💥 Son atış yeni videoda!':`✍️ Yorumlara <b>İLİN + ${esc(V.bolge.ad.toLocaleUpperCase('tr'))} YEMEĞİ</b> yaz, deve fırlatalım!`;
+  const DUR=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(DUR)$('kalan').textContent=bin(V.kalan);else{const t0=performance.now(),say=t=>{const u=Math.min(1,(t-t0)/1400),e=1-(1-u)**3;$('kalan').textContent=bin(Math.round(can+(V.kalan-can)*e));if(u<1)requestAnimationFrame(say)};requestAnimationFrame(say)}
+  $('tam').textContent='/ '+bin(can);
+  $('dolu').style.width='100%';setTimeout(()=>{$('dolu').style.width=100*V.kalan/can+'%'},60);$('esik').style.left=100*V.final/can+'%';$('bar').classList.toggle('az',az);
+  if(az){$('dimg').src=IM('uyaniyor');$('dimg').alt='Uyanan dev';$('dimg').height=670}
+  $('durum').innerHTML=V.bitti?`Devin canı <b>${V.final}</b>'ün altına indi! Gizli yemekleri ilk yazan 3 kişi, üstünde adı yazan silahlarla son atışı videoda yapacak.`
+    :az?`Can <b>${V.final}</b>'ün altında! Gün bitince gizli yemekleri ilk yazan 3 kişi son atışı yapacak.`
+    :`Can <b>${V.final}</b>'ün altına inince günün gizli yemeklerini ilk yazan 3 kişi, üstünde adı yazan silahla devi kaçırır.`;
+  $('nasil').innerHTML=`<li>Yorumlara memleketini ve listedeki yemeklerden birini yaz.</li><li>Yemeği kaç kişi yazarsa <b>puanın</b> o olur. 10 kişi yazdıysa herkes 10 puan alır, dev 100 vuruş yer.</li><li><b>2x kombo:</b> Dev senin bölgendeyse puanın ikiye katlanır (${V.bolge.iller.map(esc).join(', ')}). O gün ilini yazmadıysan daha önce yorumlara yazdığın ilk il geçerli olur, onu da bilmiyorsak bölge dışı sayılırsın.</li><li><b>3x kombo:</b> Hamiyet her gün listeden 3 gizli yemek seçer, <b>üçü de 3x puan</b> verir. Yemekler ertesi günün videosunda açılır. İkisi birden <b>6x</b>!</li><li>Listede olmayan yemek 1 puandır.</li><li>Her gün <b>bir yemek</b> hakkın var, ertesi gün yine yaz.</li><li><b>Son atış:</b> Dev 500'ün altına indiği gün, 3 gizli yemeğin her birini <b>ilk yazan</b> kişi kürsüye çıkar. Gizli yemeği kimse yazmadıysa o yer, günün en çok yazılan yemeğini ilk yazana gider.</li>`;
+  const KAT=(y,n,p)=>{const m=Math.round(p/(y==='dis'?1:n));return m>=6?6:m>=3?3:m>=2?2:1};
+  const SONY={};GN.forEach(g=>Object.entries(g.yemek).forEach(([y,x])=>x.k.forEach(([ad])=>{SONY[ad]=y})));
+  function ciz(){const g=GN[G],y=g.yemek;
+    $('gunad').textContent=g.baslik+(g.acik?' (bugün)':'');$('gunnot').textContent=g.tarih+(g.acik?" · gece 00:00'a kadar yazabilirsin":` · kapandı, devin canı ${bin(g.kalan)} kaldı`);
+    $('geri').disabled=G===0;$('ileri').disabled=G===SON;
+    const L=V.yemekler.map((x,i)=>({...x,i,n:(y[x.id]||{n:0}).n})).sort((a,b)=>b.n-a.n||a.i-b.i),kisiN=Object.values(y).reduce((a,x)=>a+x.n,0);
+    $('yh').textContent=kisiN?`${bin(g.vurus)} VURUŞ`:'İLK VURUŞ SENDEN OLSUN';
+    $('yn').textContent=kisiN?`${kisiN} kişi yazdı. Yemeğe dokun, yazanların adları açılsın.`:`Listedeki ${V.yemekler.length} yemekten birini yorumlara yaz.`;
+    const d=(y.dis||{n:0}).n,z=g.gizli||{},zi=z.yemekler||[],zy=zi.map(i=>V.yemekler.find(x=>x.id===i)).filter(Boolean);
+    kursu(z);$('gz').hidden=!zy.length&&!z.var;$('gz').innerHTML=zy.length?`<span class="ku">${zy.map(x=>`<span><img src="${IM(x.id)}" alt=""></span>`).join('')}</span><span>Hamiyet'in gizli yemekleri: <b>${zy.map(x=>esc(x.ad)).join(', ')}</b>! Yazanların puanı 3 kat sayıldı.</span>`:`<span class="ku"><span>?</span><span>?</span><span>?</span></span><span>Hamiyet <b>3 gizli yemek</b> seçti, hepsi <b>3x</b>! Sonraki videoda açılacaklar, 3x o zaman eklenecek.</span>`;
+    $('yl').innerHTML=L.map(x=>x.n?`<button class="ym${SEC===x.id?' sec':''}${zi.includes(x.id)?' k3':''}" data-y="${x.id}">${zi.includes(x.id)?'<span class="rz k3 kr">3x</span>':''}<img src="${IM(x.id)}" alt=""><span class="a">${esc(x.ad)}</span><span class="v">${x.n} kişi = <b>${bin(y[x.id].v)}</b> vuruş</span></button>`
+      :`<div class="ym bos"><img src="${IM(x.id)}" alt=""><span class="a">${esc(x.ad)}</span><span class="v">henüz yok</span></div>`).join('')
+      +(d?`<button class="ym${SEC==='dis'?' sec':''}" data-y="dis"><span class="em">🍽️</span><span class="a">Liste dışı</span><span class="v">${d} kişi = <b>${d?y.dis.v:0}</b> vuruş</span></button>`:'');
+    const s=SEC&&y[SEC],k=$('kim');k.hidden=!s;
+    if(s){const ad=SEC==='dis'?'Liste dışı':V.yemekler.find(x=>x.id===SEC).ad;k.innerHTML=`<b>${esc(ad)}</b> yazanlar: ${s.k.map(([x,il,p])=>{const m=KAT(SEC,s.n,p);return `<span class="k${m}">${kisi(x)}${il?' · '+esc(il):''} <small class="x">+${p}</small>${m>1?`<b class="rz">${m}x</b>`:''}</span>`}).join('')}${s.n>s.k.length?` <small>+${s.n-s.k.length} kişi adını göstermiyor</small>`:''}`}
+  }
+  const S=[['roket','Roket'],['mancinik','Dev mancınık'],['top','Dev top']];
+  function kursu(z){const K=z.kursu;$('kursuk').hidden=!z.var;if(!z.var)return;
+    $('kurs').innerHTML=[1,0,2].map(i=>{const x=K&&K[i],y=x&&V.yemekler.find(q=>q.id===x[2]);
+      return `<div class="ks y${i+1}"><img class="sl" src="${IM(S[i][0])}" alt="${S[i][1]}"><div class="blk"><div class="no">${i+1}</div>${x?`<div class="ad">${kisi(x[0])}</div><small>${esc(x[1])}</small><div class="pu"><img class="yi" src="${IM(y.id)}" alt=""> ${esc(y.ad)}</div>${x[3]?'':'<small>en çok yazılan</small>'}`:K?'<div class="ad">Bu yer boş kaldı</div>':'<div class="soru">?</div><small>Sonraki videoda açılacak</small>'}</div></div>`}).join('')}
+  function puanlar(){const K=V.kisiler;
+    if(!K.length){$('pu').innerHTML='<p class="not">Henüz kimse yazmadı. İlk sıra boş!</p>';return}
+    let s=0,o=null;const R=K.map((x,i)=>{if(i<3)s=i+1;else if(i===3||x.puan!==o)s=i+1;o=x.puan;
+      return `<div class="row"><span class="s">${i<3?['🥇','🥈','🥉'][i]:s}</span>${SONY[x.ad]?YI(SONY[x.ad]):''}<span class="n">${kisi(x.ad)}</span><span class="p">${bin(x.puan)}</span></div>`});
+    $('pu').innerHTML=R.slice(0,ACIK?undefined:13).join('');$('tum').hidden=K.length<=13;$('tum').textContent=ACIK?'▲ Kısalt':`▼ ${K.length} kişinin hepsi`}
+  // sahne: seçili günün gerçek katkıları sırayla deve uçar (ekranda değilken durur)
+  const sh=$('sahne');for(let i=0;i<22;i++){const z=document.createElement('i');z.className='yz';z.style.cssText=`left:${(i*37+11)%97}%;top:${(i*23+5)%52}%;animation-delay:-${i*.31}s;opacity:.8`;sh.prepend(z)}
+  let gor=false,sira=[],sg=-1,ix=0;new IntersectionObserver(e=>{gor=e[0].isIntersecting}).observe(sh);
+  function at(){if(!gor||document.hidden)return;
+    if(sg!==G){sg=G;ix=0;sira=Object.entries(GN[G].yemek).flatMap(([y,x])=>x.k.map(([ad,il,p])=>({y,ad,il,p,m:KAT(y,x.n,p)})));for(let i=sira.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[sira[i],sira[j]]=[sira[j],sira[i]]}$('akis').innerHTML=''}
+    if(!sira.length)return;const o=sira[ix++%sira.length],w=sh.clientWidth,h=sh.clientHeight,sol=ix%2,b={1:46,2:54,3:66,6:86}[o.m],dr=$('devg'),hx=dr.offsetLeft+dr.offsetWidth/2,hy=dr.offsetTop+dr.offsetHeight*.5,x0=sol?-b:w+b,y0=h*.5,d=document.createElement('div');
+    d.className='at k'+o.m;d.style.setProperty('--b',b+'px');d.innerHTML=o.y==='dis'?`<span style="position:relative;font-size:${b*.8}px;line-height:1">🍽️</span>`:`<img src="${IM(o.y)}" alt="">`;sh.append(d);
+    const kf=[];for(let i=0;i<=12;i++){const u=i/12;kf.push({transform:`translate(${x0+(hx-x0)*u}px,${(1-u)*(1-u)*y0+2*(1-u)*u*(-h*.12)+u*u*hy}px) rotate(${(sol?1:-1)*360*u}deg)`})}
+    d.animate(kf,{duration:900,easing:'linear'}).onfinish=()=>{d.remove();dr.classList.remove('vur');void dr.offsetWidth;dr.classList.add('vur');
+      const a=document.createElement('div');a.className='arti';a.style.cssText=`left:${hx+(sol?-50:50)}px;top:${hy-30}px;font-size:${{1:26,2:31,3:38,6:50}[o.m]}px;color:${{1:'#fff',2:'#82DCFF',3:'#FFD84A',6:'#FF8A2A'}[o.m]}`;a.textContent='+'+o.p+(o.m>1?`  ${o.m}x`:'');sh.append(a);
+      a.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-90%) scale(1.15)',opacity:1,offset:.25},{transform:'translate(-50%,-230%) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>a.remove();
+      const L=$('akis'),r=document.createElement('div');r.className='k'+o.m;r.innerHTML=`${o.y==='dis'?'🍽️':`<img src="${IM(o.y)}" alt="">`}<span>${kisi(o.ad)}${o.il?' · '+esc(o.il):''}</span>${o.m>1?`<b class="rz">${o.m}x</b>`:''}<b>+${o.p}</b>`;L.append(r);while(L.children.length>5)L.firstChild.remove()}}
+  if(!DUR){setInterval(at,1250);setTimeout(at,500)}
+  $('yl').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;SEC=SEC===b.dataset.y?null:b.dataset.y;ciz();if(SEC)$('kim').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  $('geri').addEventListener('click',()=>{if(G>0){G--;SEC=null;ciz()}});$('ileri').addEventListener('click',()=>{if(G<SON){G++;SEC=null;ciz()}});
+  $('tum').addEventListener('click',()=>{ACIK=!ACIK;puanlar()});
+  ciz();puanlar();
+}).catch(e=>{$('durum').textContent='Sayılar şu an yüklenemedi, birazdan yeniden dene.'});
+}
+</script>
+<script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

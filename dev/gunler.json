@@ -1,0 +1,134 @@
+{
+ "guncelleme": "2026-12-25T14:18:17+03:00",
+ "bolge": {
+  "id": "ege",
+  "ad": "Ege",
+  "can": 4000,
+  "iller": [
+   "İzmir",
+   "Manisa",
+   "Aydın",
+   "Muğla",
+   "Denizli",
+   "Uşak",
+   "Kütahya",
+   "Afyonkarahisar"
+  ]
+ },
+ "final": 500,
+ "kalan": 4000,
+ "bitti": null,
+ "yemekler": [
+  {
+   "id": "boyoz",
+   "ad": "Boyoz"
+  },
+  {
+   "id": "kofte",
+   "ad": "Köfte"
+  },
+  {
+   "id": "incir",
+   "ad": "İncir"
+  },
+  {
+   "id": "midye",
+   "ad": "Midye"
+  },
+  {
+   "id": "gevrek",
+   "ad": "Gevrek"
+  },
+  {
+   "id": "sucuk",
+   "ad": "Sucuk"
+  },
+  {
+   "id": "kumru",
+   "ad": "Kumru"
+  },
+  {
+   "id": "lokma",
+   "ad": "Lokma"
+  },
+  {
+   "id": "bal",
+   "ad": "Çam balı"
+  },
+  {
+   "id": "mandalina",
+   "ad": "Mandalina"
+  },
+  {
+   "id": "copsis",
+   "ad": "Çöp şiş"
+  },
+  {
+   "id": "kaymak",
+   "ad": "Kaymak"
+  },
+  {
+   "id": "tandir",
+   "ad": "Tandır"
+  },
+  {
+   "id": "leblebi",
+   "ad": "Leblebi"
+  },
+  {
+   "id": "tarhana",
+   "ad": "Tarhana"
+  },
+  {
+   "id": "cokertme",
+   "ad": "Çökertme"
+  },
+  {
+   "id": "mesir",
+   "ad": "Mesir"
+  },
+  {
+   "id": "uzum",
+   "ad": "Üzüm"
+  },
+  {
+   "id": "zeytin",
+   "ad": "Zeytin"
+  },
+  {
+   "id": "cimcik",
+   "ad": "Cimcik"
+  },
+  {
+   "id": "enginar",
+   "ad": "Enginar"
+  },
+  {
+   "id": "sambali",
+   "ad": "Şambali"
+  },
+  {
+   "id": "hashas",
+   "ad": "Haşhaşlı"
+  },
+  {
+   "id": "kabak",
+   "ad": "Kabak çiçeği"
+  }
+ ],
+ "gunler": [
+  {
+   "gun": "2026-12-25",
+   "baslik": "1. GÜN",
+   "tarih": "25 Aralık",
+   "acik": true,
+   "vurus": 0,
+   "kalan": 4000,
+   "gizli": {
+    "var": true
+   },
+   "yemek": {}
+  }
+ ],
+ "kisiler": []
+}
