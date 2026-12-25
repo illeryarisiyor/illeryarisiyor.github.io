@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T00:18:51+03:00",
+ "guncelleme": "2026-12-26T01:18:25+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3887,
+ "kalan": 3882,
  "bitti": null,
  "yemekler": [
   {
@@ -496,12 +496,56 @@
    "baslik": "2. GÜN",
    "tarih": "26 Aralık",
    "acik": true,
-   "vurus": 0,
-   "kalan": 3887,
+   "vurus": 5,
+   "kalan": 3882,
    "gizli": {
     "var": true
    },
-   "yemek": {}
+   "yemek": {
+    "pasta": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@AlperGüneş-z1g",
+       "Elazığ",
+       1
+      ]
+     ]
+    },
+    "kofte": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@sulo_gdkl61",
+       "Trabzon",
+       1
+      ]
+     ]
+    },
+    "dis": {
+     "n": 3,
+     "v": 3,
+     "k": [
+      [
+       "ig:@rks_team_osmaniye80",
+       "Osmaniye",
+       1
+      ],
+      [
+       "ig:@mehmetemin.sanv",
+       "Hatay",
+       1
+      ],
+      [
+       "ig:@ahmet___sahan___",
+       "Hatay",
+       1
+      ]
+     ]
+    }
+   }
   }
  ],
  "kisiler": [
@@ -570,6 +614,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@AlperGüneş-z1g",
+   "puan": 2
+  },
+  {
    "ad": "yt:@AzraTugce2015",
    "puan": 2
   },
@@ -626,7 +674,7 @@
    "puan": 1
   },
   {
-   "ad": "yt:@AlperGüneş-z1g",
+   "ad": "ig:@ahmet___sahan___",
    "puan": 1
   },
   {
@@ -690,7 +738,19 @@
    "puan": 1
   },
   {
+   "ad": "ig:@mehmetemin.sanv",
+   "puan": 1
+  },
+  {
    "ad": "yt:@PoppyPlaytime-c5h",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@rks_team_osmaniye80",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@sulo_gdkl61",
    "puan": 1
   }
  ]
