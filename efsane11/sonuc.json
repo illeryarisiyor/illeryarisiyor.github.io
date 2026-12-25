@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-25T19:18:31+03:00",
- "guncelleme_metin": "25.12.2026 19:18",
+ "guncelleme": "2026-12-25T20:18:46+03:00",
+ "guncelleme_metin": "25.12.2026 20:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 42,
+   "toplam": 46,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 13,
+     "oy": 16,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -855,6 +855,16 @@
        "ad": "@emirh.an2616",
        "p": "ig",
        "link": "https://www.instagram.com/emirh.an2616"
+      },
+      {
+       "ad": "@06akif1905",
+       "p": "ig",
+       "link": "https://www.instagram.com/06akif1905"
+      },
+      {
+       "ad": "@sanerayar7130",
+       "p": "yt",
+       "link": "https://www.youtube.com/@sanerayar7130"
       }
      ],
      "gunluk": {
@@ -863,7 +873,7 @@
       "2026-12-21": 2,
       "2026-12-23": 3,
       "2026-12-24": 2,
-      "2026-12-25": 1
+      "2026-12-25": 4
      }
     },
     {
@@ -923,7 +933,7 @@
     {
      "no": 4,
      "ad": "Hamit Altıntop",
-     "oy": 2,
+     "oy": 3,
      "adlar": [
       {
        "ad": "@bekiraltntas3276",
@@ -934,10 +944,16 @@
        "ad": "@hi_mi431",
        "p": "ig",
        "link": "https://www.instagram.com/hi_mi431"
+      },
+      {
+       "ad": "@efe.hacker",
+       "p": "yt",
+       "link": "https://www.youtube.com/@efe.hacker"
       }
      ],
      "gunluk": {
-      "2026-12-21": 2
+      "2026-12-21": 2,
+      "2026-12-25": 1
      }
     },
     {
@@ -1411,9 +1427,10 @@
      }
     },
     "2026-12-25": {
-     "toplam": 1,
+     "toplam": 5,
      "oy": {
-      "1": 1
+      "1": 4,
+      "4": 1
      },
      "adlar": {
       "1": [
@@ -1421,6 +1438,28 @@
         "ad": "@emirh.an2616",
         "p": "ig",
         "link": "https://www.instagram.com/emirh.an2616"
+       },
+       {
+        "ad": "@06akif1905",
+        "p": "ig",
+        "link": "https://www.instagram.com/06akif1905"
+       },
+       {
+        "ad": "@AlperYumuk-i2r",
+        "p": "yt",
+        "link": "https://www.youtube.com/@AlperYumuk-i2r"
+       },
+       {
+        "ad": "@sanerayar7130",
+        "p": "yt",
+        "link": "https://www.youtube.com/@sanerayar7130"
+       }
+      ],
+      "4": [
+       {
+        "ad": "@efe.hacker",
+        "p": "yt",
+        "link": "https://www.youtube.com/@efe.hacker"
        }
       ]
      }
@@ -1430,7 +1469,7 @@
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 13
+     "oy": 16
     },
     {
      "no": 2,
