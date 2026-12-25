@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T21:18:24+03:00",
+ "guncelleme": "2026-12-25T22:18:26+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1334,6 +1334,19 @@
      "k": {
       "kagit": [
        "ig:@zehra.forreal"
+      ]
+     }
+    },
+    "61": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@emirberksavas"
       ]
      }
     },

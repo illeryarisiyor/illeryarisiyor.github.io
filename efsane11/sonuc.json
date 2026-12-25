@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-25T21:18:24+03:00",
- "guncelleme_metin": "25.12.2026 21:18",
+ "guncelleme": "2026-12-25T22:18:26+03:00",
+ "guncelleme_metin": "25.12.2026 22:18",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 46,
+   "toplam": 48,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 16,
+     "oy": 17,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -865,6 +865,11 @@
        "ad": "@sanerayar7130",
        "p": "yt",
        "link": "https://www.youtube.com/@sanerayar7130"
+      },
+      {
+       "ad": "@RecepSarı-v4v",
+       "p": "yt",
+       "link": "https://www.youtube.com/@RecepSarı-v4v"
       }
      ],
      "gunluk": {
@@ -873,13 +878,13 @@
       "2026-12-21": 2,
       "2026-12-23": 3,
       "2026-12-24": 2,
-      "2026-12-25": 4
+      "2026-12-25": 5
      }
     },
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 8,
+     "oy": 9,
      "adlar": [
       {
        "ad": "@Berkaygültekingd5os",
@@ -912,7 +917,8 @@
       "2026-12-20": 1,
       "2026-12-22": 1,
       "2026-12-23": 2,
-      "2026-12-24": 2
+      "2026-12-24": 2,
+      "2026-12-25": 1
      }
     },
     {
@@ -1427,9 +1433,10 @@
      }
     },
     "2026-12-25": {
-     "toplam": 5,
+     "toplam": 7,
      "oy": {
-      "1": 4,
+      "1": 5,
+      "2": 1,
       "4": 1
      },
      "adlar": {
@@ -1453,6 +1460,18 @@
         "ad": "@sanerayar7130",
         "p": "yt",
         "link": "https://www.youtube.com/@sanerayar7130"
+       },
+       {
+        "ad": "@RecepSarı-v4v",
+        "p": "yt",
+        "link": "https://www.youtube.com/@RecepSarı-v4v"
+       }
+      ],
+      "2": [
+       {
+        "ad": "@BarbarosCilli",
+        "p": "yt",
+        "link": "https://www.youtube.com/@BarbarosCilli"
        }
       ],
       "4": [
@@ -1469,12 +1488,12 @@
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 16
+     "oy": 17
     },
     {
      "no": 2,
      "ad": "Zeki Çelik",
-     "oy": 8
+     "oy": 9
     },
     {
      "no": 7,
