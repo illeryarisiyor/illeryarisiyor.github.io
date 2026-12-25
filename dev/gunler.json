@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T14:18:17+03:00",
+ "guncelleme": "2026-12-25T15:19:30+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,102 +16,126 @@
   ]
  },
  "final": 500,
- "kalan": 4000,
+ "kalan": 3983,
  "bitti": null,
  "yemekler": [
   {
+   "no": 1,
    "id": "boyoz",
    "ad": "Boyoz"
   },
   {
+   "no": 2,
    "id": "kofte",
    "ad": "Köfte"
   },
   {
+   "no": 3,
    "id": "incir",
    "ad": "İncir"
   },
   {
+   "no": 4,
    "id": "midye",
    "ad": "Midye"
   },
   {
+   "no": 5,
    "id": "gevrek",
    "ad": "Gevrek"
   },
   {
+   "no": 6,
    "id": "sucuk",
    "ad": "Sucuk"
   },
   {
+   "no": 7,
    "id": "kumru",
    "ad": "Kumru"
   },
   {
+   "no": 8,
    "id": "lokma",
    "ad": "Lokma"
   },
   {
+   "no": 9,
    "id": "bal",
    "ad": "Çam balı"
   },
   {
+   "no": 10,
    "id": "mandalina",
    "ad": "Mandalina"
   },
   {
+   "no": 11,
    "id": "copsis",
    "ad": "Çöp şiş"
   },
   {
+   "no": 12,
    "id": "kaymak",
    "ad": "Kaymak"
   },
   {
+   "no": 13,
    "id": "tandir",
    "ad": "Tandır"
   },
   {
+   "no": 14,
    "id": "leblebi",
    "ad": "Leblebi"
   },
   {
+   "no": 15,
    "id": "tarhana",
    "ad": "Tarhana"
   },
   {
+   "no": 16,
    "id": "cokertme",
    "ad": "Çökertme"
   },
   {
+   "no": 17,
    "id": "mesir",
    "ad": "Mesir"
   },
   {
+   "no": 18,
    "id": "uzum",
    "ad": "Üzüm"
   },
   {
+   "no": 19,
    "id": "zeytin",
    "ad": "Zeytin"
   },
   {
+   "no": 20,
    "id": "cimcik",
    "ad": "Cimcik"
   },
   {
+   "no": 21,
    "id": "enginar",
    "ad": "Enginar"
   },
   {
+   "no": 22,
    "id": "sambali",
    "ad": "Şambali"
   },
   {
+   "no": 23,
    "id": "hashas",
    "ad": "Haşhaşlı"
   },
   {
+   "no": 24,
    "id": "kabak",
    "ad": "Kabak çiçeği"
   }
@@ -122,13 +146,132 @@
    "baslik": "1. GÜN",
    "tarih": "25 Aralık",
    "acik": true,
-   "vurus": 0,
-   "kalan": 4000,
+   "vurus": 17,
+   "kalan": 3983,
    "gizli": {
     "var": true
    },
-   "yemek": {}
+   "yemek": {
+    "kofte": {
+     "n": 2,
+     "v": 4,
+     "k": [
+      [
+       "ig:@taylanemiraygun",
+       "",
+       2
+      ],
+      [
+       "ig:@resmiye_ekici_",
+       "",
+       2
+      ]
+     ]
+    },
+    "tarhana": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "ig:@ali_eren_ylmz48",
+       "Muğla",
+       2
+      ]
+     ]
+    },
+    "dis": {
+     "n": 3,
+     "v": 6,
+     "k": [
+      [
+       "ig:@mvlt_efe_ozn",
+       "Afyonkarahisar",
+       2
+      ],
+      [
+       "ig:@abdhilal61",
+       "İzmir",
+       2
+      ],
+      [
+       "ig:@umut.k.h",
+       "İzmir",
+       2
+      ]
+     ]
+    },
+    "sucuk": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "ig:@nigrxarda_2821",
+       "Afyonkarahisar",
+       2
+      ]
+     ]
+    },
+    "cimcik": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "ig:@tekeli___tughan__",
+       "Kütahya",
+       2
+      ]
+     ]
+    },
+    "cokertme": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@AlperGüneş-z1g",
+       "Elazığ",
+       1
+      ]
+     ]
+    }
+   }
   }
  ],
- "kisiler": []
+ "kisiler": [
+  {
+   "ad": "ig:@taylanemiraygun",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@ali_eren_ylmz48",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@resmiye_ekici_",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@abdhilal61",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@mvlt_efe_ozn",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@nigrxarda_2821",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@tekeli___tughan__",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@umut.k.h",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@AlperGüneş-z1g",
+   "puan": 1
+  }
+ ]
 }

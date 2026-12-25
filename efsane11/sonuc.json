@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-25T14:18:11+03:00",
- "guncelleme_metin": "25.12.2026 14:18",
+ "guncelleme": "2026-12-25T15:19:22+03:00",
+ "guncelleme_metin": "25.12.2026 15:19",
  "aktif": 2,
  "mevkiler": [
   {
@@ -784,12 +784,12 @@
    "kapanis": "2026-12-25T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 41,
+   "toplam": 42,
    "adaylar": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 12,
+     "oy": 13,
      "adlar": [
       {
        "ad": "@TheAykul",
@@ -850,6 +850,11 @@
        "ad": "@AlperYumuk-i2r",
        "p": "yt",
        "link": "https://www.youtube.com/@AlperYumuk-i2r"
+      },
+      {
+       "ad": "@emirh.an2616",
+       "p": "ig",
+       "link": "https://www.instagram.com/emirh.an2616"
       }
      ],
      "gunluk": {
@@ -857,7 +862,8 @@
       "2026-12-20": 2,
       "2026-12-21": 2,
       "2026-12-23": 3,
-      "2026-12-24": 2
+      "2026-12-24": 2,
+      "2026-12-25": 1
      }
     },
     {
@@ -1403,13 +1409,28 @@
        }
       ]
      }
+    },
+    "2026-12-25": {
+     "toplam": 1,
+     "oy": {
+      "1": 1
+     },
+     "adlar": {
+      "1": [
+       {
+        "ad": "@emirh.an2616",
+        "p": "ig",
+        "link": "https://www.instagram.com/emirh.an2616"
+       }
+      ]
+     }
     }
    },
    "onde": [
     {
      "no": 1,
      "ad": "Gökhan Gönül",
-     "oy": 12
+     "oy": 13
     },
     {
      "no": 2,
