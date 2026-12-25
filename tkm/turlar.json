@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T10:17:59+03:00",
+ "guncelleme": "2026-12-25T11:18:06+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1151,6 +1151,32 @@
       ]
      }
     },
+    "16": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@EymenAdatepe-w7j"
+      ]
+     }
+    },
+    "21": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@ercancan643"
+      ]
+     }
+    },
     "37": {
      "c": {
       "tas": 0,
@@ -1161,6 +1187,19 @@
      "k": {
       "makas": [
        "ig:@aylin_yildirim37"
+      ]
+     }
+    },
+    "49": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@MiranTarhanCR7"
       ]
      }
     },
