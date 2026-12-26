@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T21:03:29+03:00",
+ "guncelleme": "2026-12-26T22:05:05+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1506,6 +1506,19 @@
      "k": {
       "kagit": [
        "yt:@AlperGüneş-z1g"
+      ]
+     }
+    },
+    "27": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "ig:@alihamzaagpak"
       ]
      }
     },
