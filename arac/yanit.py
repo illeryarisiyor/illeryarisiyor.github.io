@@ -234,6 +234,22 @@ def _bizim_cevap_var(th):
                for c in (th.get('replies') or {}).get('comments', []))
 
 
+def canli_bizim_mi(tok, tid):
+    """Göndermeden hemen önce diziye yeniden bakar: kanal bu arada (ör. Studio'dan) cevap yazmış mı? Okunamazsa True: çift yazma."""
+    try:
+        pt = None
+        for _ in range(5):
+            r = yt(tok, 'comments', part='snippet', parentId=tid, maxResults=100, textFormat='plainText', **({'pageToken': pt} if pt else {}))
+            if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in r.get('items', [])):
+                return True
+            pt = r.get('nextPageToken')
+            if not pt:
+                return False
+    except Exception as e:
+        print('canlı bakış yapılamadı, cevap yazılmadı:', str(e)[:100])
+    return True
+
+
 def cevaplanan_kisiler(tok):
     """Kanalin daha once cevap verdigi yorum yazarlari (ozet kimlik). Dosya yoksa tum yorumlardan bir kez kurulur."""
     try:
@@ -464,7 +480,7 @@ def calis(deneme=False):
             o = _ozet_kim(th['snippet']['topLevelComment']['snippet'])
             if o:
                 kisi_set.add(o)
-    ilk_atlanan = 0
+    ilk_atlanan = canli_atlanan = 0
     pencere = simdi.hour in PENCERE_SAAT
     tavan = PENCERE_AZAMI if pencere else AZAMI
     kota_esik = KOTA_ESIK - PENCERE_PAY if 11 <= simdi.hour < PENCERE_SAAT[0] else KOTA_ESIK
@@ -580,6 +596,13 @@ def calis(deneme=False):
             if deneme:
                 print(f'[ELLE] otomatik cevap yok | {t:%d.%m %H:%M} | {metin[:80]!r}')
             continue
+        # cihan 27 Ara: cevaplar önce Studio'dan; listeden sonra yazılmış olabilir, son anda canlı bak (dizi başına 1 birim)
+        bak = [th['id']]
+        if SADECE_ILK_CEVAP and not pencere and not tkm and _ozet_kim(sn) and _ozet_kim(sn) not in kisi_set:
+            bak += [x['id'] for x in threads if x['id'] != th['id'] and _ozet_kim(x['snippet']['topLevelComment']['snippet']) == _ozet_kim(sn)][:5]
+        if any(canli_bizim_mi(tok, i) for i in bak):
+            canli_atlanan += 1
+            continue
         if deneme:
             print(f'[DENEME] {tur} | {vid} | yorum: {metin[:60]!r}\n          -> {cevap}')
         else:
@@ -590,7 +613,7 @@ def calis(deneme=False):
             kisi_set.add(_ozet_kim(sn))
     if SADECE_ILK_CEVAP and not deneme:
         kisileri_yaz(kisi_set)
-    print(f'yanıt: daha önce cevap almış {ilk_atlanan} kişinin yorumu atlandı (sadece ilk cevap kuralı)')
+    print(f'yanıt: daha önce cevap almış {ilk_atlanan} kişinin yorumu atlandı (sadece ilk cevap kuralı); son anda kanal cevabı görülen: {canli_atlanan}')
     if yapilan and not deneme:
         yeni = not LOG.exists()
         with open(LOG, 'a', encoding='utf-8', newline='') as f:
