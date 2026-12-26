@@ -6,9 +6,10 @@ Sifre anahtari = sha256('ig-kuyruk|' + IG_TOKEN): yeni gizli anahtar gerekmez, v
 Kuyruga ekleme bilgisayardan: instagram-oauth\\ig_kuyruk.py (yalnizca panelde onayli videolar).
 
   python ig_bulut.py yayin     saati 75 dk icinde gelen ogeyi yukler, saatini bekler, yayinlar (Harita guncelle bitince calisir)
+  python ig_bulut.py temizle   yarida kalmis bulut-gecici- surum/etiketlerini siler (is akisinda her zaman calisir)
   python ig_bulut.py kontrol   her bilgisayar gonderiminde: sifre/sha/hesap kontrolu; deneme.txt varsa YAYINLAMADAN kap dener
 """
-import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,8 +23,20 @@ ONCE_DK = 75      # yayin saatinden en fazla bu kadar once yuklemeye baslar
 GEC_SAAT = 6      # saati bundan fazla gecmisse yayinlamaz, 'kacti' yazar (elle bakilsin)
 
 
+HAZIR_SAAT = 6    # buyuk video (yol: surum): kap yayina bu kadar kala hazirlanmaya baslar, her saat yeniden denenir
+BIRAK_SAAT = 12   # buyuk video: saati bu kadar gecerse birakilir
+KAP_SN = 600      # buyuk video: Instagram isleme beklemesi (deneme basina)
+REPO = os.environ.get('GITHUB_REPOSITORY', 'illeryarisiyor/illeryarisiyor.github.io')
+API = f'https://api.github.com/repos/{REPO}'
+ON_EK = 'bulut-gecici-'   # bilgisayardaki 'gecici-' surumlerinden ayri; temizlik yalniz buna dokunur
+GIZLI = set()     # gunluk herkese acik: bu metinler yazilmaz
+
+
 def log(*a):
-    print(time.strftime('%H:%M:%S'), *a, flush=True)
+    s = ' '.join(map(str, a))
+    for g in sorted(GIZLI | {TOK, os.environ.get('GH_TOKEN', '')} - {''}, key=len, reverse=True):
+        s = s.replace(g, '[gizli]')
+    print(time.strftime('%H:%M:%S'), s, flush=True)
 
 
 def simdi():
@@ -132,6 +145,134 @@ def kap_olustur(veri, aciklama, kapak=None):
     return None
 
 
+def gh(yontem, url, veri=None, tur='application/json', kabul='application/vnd.github+json'):
+    """(kod, govde). Anahtar yonlendirmede (dosya deposuna) gonderilmez."""
+    q = urllib.request.Request(url, data=json.dumps(veri).encode() if isinstance(veri, dict) else veri, method=yontem,
+                               headers={'Accept': kabul, 'User-Agent': 'ig-bot', 'Content-Type': tur})
+    q.add_unredirected_header('Authorization', 'Bearer ' + os.environ['GH_TOKEN'])
+    try:
+        with urllib.request.urlopen(q, timeout=900) as r:
+            b = r.read()
+            return r.status, b if kabul == 'application/octet-stream' else (json.loads(b) if b else {})
+    except urllib.error.HTTPError as e:
+        return e.code, {}
+
+
+def adres_boyu(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
+            return r.status, len(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, 0
+    except OSError:
+        return 0, 0
+
+
+def taslak_dosya(no, sha):
+    k, b = gh('GET', f'{API}/releases/assets/{int(no)}', kabul='application/octet-stream')
+    if k != 200:
+        raise RuntimeError(f'taslaktaki dosya alinamadi ({k})')
+    b = coz(veri=b)
+    if hashlib.sha256(b).hexdigest() != sha:
+        raise RuntimeError('taslaktaki dosyanin sha256 degeri tutmuyor')
+    return b
+
+
+def taslak_sil(p):
+    """Yayindan sonra. Yalniz bu kaydin TASLAK surumu; baska surume dokunmaz."""
+    try:
+        u = f"{API}/releases/{int(p['surum']['id'])}"; k, j = gh('GET', u)
+        if k == 200 and j.get('draft') and j.get('tag_name') == 'kuyruk-' + p['kimlik']:
+            k = gh('DELETE', u)[0]
+        log(p['kimlik'], 'taslak silme', k)
+    except Exception as e:
+        log(p['kimlik'], 'UYARI: taslak silinemedi', e)
+
+
+def temizle():
+    """Butun bulut-gecici- surum ve etiketlerini siler. ig-yayin sirasi tek is calistirdigi icin suren isi bozmaz."""
+    for _ in range(4):
+        k1, s = gh('GET', f'{API}/releases?per_page=100'); k2, e = gh('GET', f'{API}/git/matching-refs/tags/{ON_EK}')
+        if k1 == k2 == 200:
+            s = [x['id'] for x in s if x.get('tag_name', '').startswith(ON_EK)]; e = [x['ref'] for x in e if x['ref'].startswith('refs/tags/' + ON_EK)]
+            if not s and not e:
+                return True
+            for i in s:
+                gh('DELETE', f'{API}/releases/{i}')
+            for r in e:
+                gh('DELETE', f'{API}/git/{r}')
+        time.sleep(5)
+    log('UYARI: GECICI SURUM SILINEMEDI'); return False
+
+
+def kap_surum(p):
+    """Buyuk video: sifreli kopya taslak surumden alinir, birkac dakikaligina rastgele adli acik surume konur, kap hazirlanir, surum silinir. YAYINLAMAZ."""
+    veri, kapak = taslak_dosya(p['surum']['video'], p['sha256']), taslak_dosya(p['surum']['kapak'], p['kapak_sha256'])
+    et = ON_EK + secrets.token_hex(20); GIZLI.add(et); kap, adres = None, []
+    try:
+        k, r = gh('POST', API + '/releases', {'tag_name': et, 'target_commitish': 'main', 'name': et, 'body': '', 'draft': False, 'prerelease': True, 'make_latest': 'false'})
+        if k != 201:
+            raise RuntimeError(f'gecici surum acilamadi ({k})')
+        for b, son, tur in ((veri, '.mp4', 'video/mp4'), (kapak, '.jpg', 'image/jpeg')):
+            ad = secrets.token_hex(20) + son; GIZLI.add(ad)
+            k, j = gh('POST', f'https://uploads.github.com/repos/{REPO}/releases/{r["id"]}/assets?name={ad}', b, tur)
+            if k != 201:
+                raise RuntimeError(f'gecici dosya yuklenemedi ({k})')
+            adres.append(j['browser_download_url']); GIZLI.add(adres[-1])
+        for _ in range(12):
+            if adres_boyu(adres[0]) == (200, len(veri)) and adres_boyu(adres[1]) == (200, len(kapak)):
+                break
+            time.sleep(5)
+        else:
+            raise RuntimeError('gecici adres acilmadi')
+        for n in range(1, 3):
+            try:
+                kid = _istek(f'{G}/{IGID}/media', {'media_type': 'REELS', 'video_url': adres[0], 'cover_url': adres[1], 'caption': p['aciklama'],
+                                                  'share_to_feed': 'true', 'access_token': TOK})['id']
+            except RuntimeError as e:
+                log(p['kimlik'], 'kap denemesi', n, e); time.sleep(10); continue
+            bas, st = time.time(), {}
+            while time.time() - bas < KAP_SN:
+                st = kap_durum(kid)
+                if st.get('status_code') in ('FINISHED', 'ERROR', 'EXPIRED'):
+                    break
+                time.sleep(5)
+            log(p['kimlik'], 'kap denemesi', n, st.get('status_code'), st.get('status', ''))
+            if st.get('status_code') == 'FINISHED':
+                kap = kid; break
+    finally:
+        temizle()
+        for a in adres:
+            for _ in range(20):
+                if adres_boyu(a)[0] == 404:
+                    log(p['kimlik'], 'gecici adres kapandi (404)'); break
+                time.sleep(6)
+            else:
+                log(p['kimlik'], 'UYARI: GECICI ADRES HALA ACIK')
+    return kap
+
+
+def hazirlik(plan, durum):
+    """Yayina HAZIR_SAAT'ten az kalan buyuk videolarin kabini onceden hazirlar. Yayin dongusunden SONRA calisir."""
+    hata = 0
+    for p in sorted(plan, key=lambda x: x['zaman']):
+        kd = p['kimlik']; ds = durum.get(kd, {})
+        if p.get('yol') != 'surum' or ds.get('yayin') or ds.get('kacti'):
+            continue
+        try:
+            if not 0 < (datetime.fromisoformat(p['zaman']) - simdi()).total_seconds() <= HAZIR_SAAT * 3600:
+                continue
+            if ds.get('kap') and kap_durum(ds['kap']).get('status_code') == 'FINISHED':
+                continue
+            hesap_kontrol(); kap = kap_surum(p)
+            if not kap:
+                raise RuntimeError('kap hazirlanamadi, saat basi yeniden denenecek')
+            durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir'); log(kd, 'kap onceden hazir')
+        except Exception as e:
+            hata += 1; log(kd, 'HATA', e)
+    return hata
+
+
 def video(p):
     veri = coz(D / p['dosya'])
     if hashlib.sha256(veri).hexdigest() != p['sha256']:
@@ -149,56 +290,71 @@ def zaten_yayinda(aciklama):
     return None
 
 
-def yayin():
-    plan, durum = plan_oku(), durum_oku()
-    for p in sorted(plan, key=lambda x: x['zaman']):
-        kd = p['kimlik']; ds = durum.get(kd, {})
-        if ds.get('yayin') or ds.get('kacti'):
-            continue
-        z = datetime.fromisoformat(p['zaman']); fark = (z - simdi()).total_seconds()
-        if fark > ONCE_DK * 60:
-            continue
-        if -fark > GEC_SAAT * 3600:
-            durum[kd] = dict(ds, kacti=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: saati kacti')
-            log(kd, 'SAATI KACTI, yayinlanmadi'); continue
-        hesap = hesap_kontrol()
-        m = zaten_yayinda(p['aciklama'])
-        if m:
-            durum[kd] = dict(ds, yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='onceden yayinlanmis bulundu')
-            kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); continue
-        if p.get('kapak_url'):   # kapakli kayit: kap yayin aninda hazirlanir, kapak acilmadan paylasilmaz
-            bekle = (z - simdi()).total_seconds()
-            if bekle > 0:
-                log(kd, f'kapakli kayit, saatine {int(bekle // 60)} dk var, bekleniyor'); time.sleep(bekle)
-            for _ in range(10):
-                if kapak_acik(p['kapak_url']):
-                    break
-                time.sleep(60)
-            else:
-                log(kd, 'KAPAK ADRESI ACIK DEGIL, sonraki tur tekrar denenecek'); continue
-        kap = ds.get('kap')
-        if kap and kap_durum(kap).get('status_code') != 'FINISHED':
-            kap = None
-        if not kap:
-            if not (D / p['dosya']).exists():   # kopyasiz kayit (kuyruk_kapli_ekle.py): kap dustuyse yeniden yuklenemez, siradakiler durmasin
-                log(kd, 'KAP DUSMUS, KOPYA YOK, atlandi'); continue
-            log(kd, f'@{hesap} icin kap hazirlaniyor, yayin {p["zaman"]}')
-            kap = kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))
-            if not kap:
-                log(kd, 'KAP HAZIRLANAMADI, sonraki tur tekrar denenecek'); continue
-            durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir')
+def yayin_bir(p, durum):
+    kd = p['kimlik']; ds = durum.get(kd, {})
+    if ds.get('yayin') or ds.get('kacti'):
+        return
+    z = datetime.fromisoformat(p['zaman']); fark = (z - simdi()).total_seconds()
+    if fark > ONCE_DK * 60:
+        return
+    buyuk = p.get('yol') == 'surum'
+    if buyuk and -fark > BIRAK_SAAT * 3600:
+        durum[kd] = dict(ds, kacti=simdi().isoformat(timespec='seconds'), hata=f'{BIRAK_SAAT} saat icinde yayinlanamadi'); kaydet(durum, 'ig: HATA, birakildi')
+        raise RuntimeError(f'{BIRAK_SAAT} saat gecti, birakildi (taslak duruyor)')
+    if not buyuk and -fark > GEC_SAAT * 3600:
+        durum[kd] = dict(ds, kacti=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: saati kacti')
+        log(kd, 'SAATI KACTI, yayinlanmadi'); return
+    hesap = hesap_kontrol()
+    m = zaten_yayinda(p['aciklama'])
+    if m:
+        durum[kd] = dict(ds, yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='onceden yayinlanmis bulundu')
+        kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); buyuk and taslak_sil(p); return
+    if p.get('kapak_url'):   # kapakli kayit: kap yayin aninda hazirlanir, kapak acilmadan paylasilmaz
         bekle = (z - simdi()).total_seconds()
         if bekle > 0:
-            log(kd, f'yayin saatine {int(bekle // 60)} dk var, bekleniyor'); time.sleep(bekle)
-        m = zaten_yayinda(p['aciklama'])   # beklerken baska yoldan (eski Windows gorevi, elle) yayinlandiysa ikinci kez yayinlama
-        if m:
-            durum[kd] = dict(durum.get(kd, {}), yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='baska yoldan yayinlanmis')
-            kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); continue
-        r =_istek(f'{G}/{IGID}/media_publish', {'creation_id': kap, 'access_token': TOK})
-        m = al(r['id'], fields='permalink,timestamp')
-        durum[kd] = dict(durum.get(kd, {}), yayin=m.get('timestamp'), media=r['id'], link=m.get('permalink'))
-        kaydet(durum, 'ig: yayinlandi', sil=[p['dosya']])
-        log(kd, 'YAYINLANDI', m.get('permalink'))
+            log(kd, f'kapakli kayit, saatine {int(bekle // 60)} dk var, bekleniyor'); time.sleep(bekle)
+        for _ in range(10):
+            if kapak_acik(p['kapak_url']):
+                break
+            time.sleep(60)
+        else:
+            log(kd, 'KAPAK ADRESI ACIK DEGIL, sonraki tur tekrar denenecek'); return
+    kap = ds.get('kap')
+    if kap and kap_durum(kap).get('status_code') != 'FINISHED':
+        kap = None
+    if not kap:
+        if not buyuk and not (D / p['dosya']).exists():   # kopyasiz kayit (kuyruk_kapli_ekle.py): kap dustuyse yeniden yuklenemez, siradakiler durmasin
+            log(kd, 'KAP DUSMUS, KOPYA YOK, atlandi'); return
+        log(kd, f'@{hesap} icin kap hazirlaniyor, yayin {p["zaman"]}')
+        kap = kap_surum(p) if buyuk else kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))
+        if not kap:
+            log(kd, 'KAP HAZIRLANAMADI, sonraki tur tekrar denenecek'); return
+        durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir')
+    bekle = (z - simdi()).total_seconds()
+    if bekle > 0:
+        log(kd, f'yayin saatine {int(bekle // 60)} dk var, bekleniyor'); time.sleep(bekle)
+    m = zaten_yayinda(p['aciklama'])   # beklerken baska yoldan (eski Windows gorevi, elle) yayinlandiysa ikinci kez yayinlama
+    if m:
+        durum[kd] = dict(durum.get(kd, {}), yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='baska yoldan yayinlanmis')
+        kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); buyuk and taslak_sil(p); return
+    r =_istek(f'{G}/{IGID}/media_publish', {'creation_id': kap, 'access_token': TOK})
+    m = al(r['id'], fields='permalink,timestamp')
+    durum[kd] = dict(durum.get(kd, {}), yayin=m.get('timestamp'), media=r['id'], link=m.get('permalink'))
+    kaydet(durum, 'ig: yayinlandi', sil=[p['dosya']])
+    log(kd, 'YAYINLANDI', m.get('permalink'))
+    if buyuk:
+        taslak_sil(p)
+
+
+def yayin():
+    plan, durum, hata = plan_oku(), durum_oku(), 0
+    for p in sorted(plan, key=lambda x: x['zaman']):
+        try:
+            yayin_bir(p, durum)
+        except Exception as e:   # bir kaydin hatasi siradakileri durdurmasin; is yine kirmizi biter
+            hata += 1; log(p['kimlik'], 'HATA', e)
+    if hata + hazirlik(plan, durum):
+        sys.exit(1)
 
 
 def kontrol():
@@ -207,6 +363,8 @@ def kontrol():
     for p in plan:
         if durum.get(p['kimlik'], {}).get('yayin'):
             sonuc['ogeler'][p['kimlik']] = 'yayinda'; continue
+        if p.get('yol') == 'surum':
+            sonuc['ogeler'][p['kimlik']] = 'taslak surumde'; continue
         if not (D / p['dosya']).exists():
             sonuc['ogeler'][p['kimlik']] = f"kopya yok, kap {kap_durum(durum.get(p['kimlik'], {}).get('kap')).get('status_code')}"; continue
         try:
@@ -219,12 +377,15 @@ def kontrol():
             p = next((x for x in plan if x['kimlik'] == kd), None)
             if not p:
                 sonuc.setdefault('deneme', {})[kd] = 'planda yok'; continue
-            kap = kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))   # YAYINLANMAZ: kap 24 saatte kendiliginden duser
-            sonuc.setdefault('deneme', {})[kd] = f'kap {kap} FINISHED (yayinlanmadi)' if kap else 'kap hazirlanamadi'
+            try:
+                kap = kap_surum(p) if p.get('yol') == 'surum' else kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))   # YAYINLANMAZ: kap 24 saatte kendiliginden duser
+                sonuc.setdefault('deneme', {})[kd] = f'kap {kap} FINISHED (yayinlanmadi)' if kap else 'kap hazirlanamadi'
+            except Exception as e:
+                log(kd, 'deneme HATA', e); sonuc.setdefault('deneme', {})[kd] = 'HATA, ayrinti gunlukte'
     log(json.dumps(sonuc, ensure_ascii=False))
     (D / 'kontrol.json').write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding='utf-8')
     kaydet(durum, 'ig: kontrol', sil=['deneme.txt'])
 
 
 if __name__ == '__main__':
-    {'yayin': yayin, 'kontrol': kontrol}[sys.argv[1]]()
+    {'yayin': yayin, 'kontrol': kontrol, 'temizle': lambda: sys.exit(0 if temizle() else 1)}[sys.argv[1]]()

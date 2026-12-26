@@ -21,4 +21,12 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 ig_bulut.py kontrol
+      - name: Gecici surum temizligi
+        if: always()
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ig_bulut.py temizle
