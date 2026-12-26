@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-26T07:09:26+00:00",
+ "zaman": "2026-12-26T07:10:01+00:00",
  "hesap": "illeryarisiyor.ai",
  "ogeler": {
   "3a5067c527385d56": "yayinda",
@@ -31,6 +31,10 @@
   "42132c35d4a831d0": "tamam",
   "813d06055765e579": "tamam",
   "7f66b7e9661f317f": "tamam",
-  "8c3bec6283aefd2f": "tamam"
+  "8c3bec6283aefd2f": "tamam",
+  "e7fc339aa5e28ed9": "taslak surumde"
+ },
+ "deneme": {
+  "e7fc339aa5e28ed9": "kap 17949356556148183 FINISHED (yayinlanmadi)"
  }
 }
