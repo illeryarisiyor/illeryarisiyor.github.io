@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-26T16:03:54+03:00",
- "guncelleme_metin": "26.12.2026 16:03",
+ "guncelleme": "2026-12-26T17:04:04+03:00",
+ "guncelleme_metin": "26.12.2026 17:04",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,14 +1139,22 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 1,
+   "toplam": 3,
    "adaylar": [
     {
      "no": 1,
      "ad": "Caner Erkin",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@YusufEamr-e7n",
+       "p": "yt",
+       "link": "https://www.youtube.com/@YusufEamr-e7n"
+      }
+     ],
+     "gunluk": {
+      "2026-12-26": 1
+     }
     },
     {
      "no": 2,
@@ -1158,16 +1166,21 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@AliGogce-x5d1w",
        "p": "yt",
        "link": "https://www.youtube.com/@AliGogce-x5d1w"
+      },
+      {
+       "ad": "@AhmetNaim-v3j",
+       "p": "yt",
+       "link": "https://www.youtube.com/@AhmetNaim-v3j"
       }
      ],
      "gunluk": {
-      "2026-12-26": 1
+      "2026-12-26": 2
      }
     },
     {
@@ -1222,16 +1235,29 @@
    ],
    "gun_gun": {
     "2026-12-26": {
-     "toplam": 1,
+     "toplam": 3,
      "oy": {
-      "3": 1
+      "1": 1,
+      "3": 2
      },
      "adlar": {
+      "1": [
+       {
+        "ad": "@YusufEamr-e7n",
+        "p": "yt",
+        "link": "https://www.youtube.com/@YusufEamr-e7n"
+       }
+      ],
       "3": [
        {
         "ad": "@AliGogce-x5d1w",
         "p": "yt",
         "link": "https://www.youtube.com/@AliGogce-x5d1w"
+       },
+       {
+        "ad": "@AhmetNaim-v3j",
+        "p": "yt",
+        "link": "https://www.youtube.com/@AhmetNaim-v3j"
        }
       ]
      }
@@ -1241,6 +1267,11 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
+     "oy": 2
+    },
+    {
+     "no": 1,
+     "ad": "Caner Erkin",
      "oy": 1
     }
    ],

@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T16:04:00+03:00",
+ "guncelleme": "2026-12-26T17:04:10+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3797,
+ "kalan": 2610,
  "bitti": null,
  "yemekler": [
   {
@@ -146,10 +146,51 @@
    "baslik": "1. GÜN",
    "tarih": "25 Aralık",
    "acik": false,
-   "vurus": 113,
-   "kalan": 3887,
+   "vurus": 129,
+   "kalan": 2700,
    "gizli": {
-    "var": true
+    "var": true,
+    "yemekler": [
+     "tarhana",
+     "cimcik",
+     "copsis"
+    ],
+    "kursu": [
+     [
+      "ig:@ali_eren_ylmz48",
+      "Muğla",
+      "tarhana",
+      true,
+      250
+     ],
+     [
+      "ig:@tekeli___tughan__",
+      "Kütahya",
+      "cimcik",
+      true,
+      150
+     ],
+     [
+      "ig:@taylanemiraygun",
+      "",
+      "kofte",
+      false,
+      100
+     ]
+    ],
+    "atis": 500,
+    "hamiyet": {
+     "yorum": 66,
+     "begeni": 45,
+     "paylasim": 1,
+     "takip": 51,
+     "can": 671,
+     "toplam": {
+      "instagram": 153,
+      "youtube": 246
+     },
+     "not": "Beğeni ve paylaşım, oyunun ilk videosundan 26 Aralık saat 10:26 okumasına kadar sayıldı. YouTube paylaşımları gelince eklenecek."
+    }
    },
    "yemek": {
     "kofte": {
@@ -180,17 +221,17 @@
     },
     "tarhana": {
      "n": 2,
-     "v": 6,
+     "v": 18,
      "k": [
       [
        "ig:@ali_eren_ylmz48",
        "Muğla",
-       4
+       12
       ],
       [
        "yt:@AzraTugce2015",
        "Ankara",
-       2
+       6
       ]
      ]
     },
@@ -313,12 +354,12 @@
     },
     "cimcik": {
      "n": 1,
-     "v": 2,
+     "v": 6,
      "k": [
       [
        "ig:@tekeli___tughan__",
        "Kütahya",
-       2
+       6
       ]
      ]
     },
@@ -497,7 +538,7 @@
    "tarih": "26 Aralık",
    "acik": true,
    "vurus": 90,
-   "kalan": 3797,
+   "kalan": 2610,
    "gizli": {
     "var": true
    },
@@ -890,6 +931,10 @@
  ],
  "kisiler": [
   {
+   "ad": "ig:@ali_eren_ylmz48",
+   "puan": 12
+  },
+  {
    "ad": "yt:@MehmetTül-h9w",
    "puan": 8
   },
@@ -898,12 +943,16 @@
    "puan": 6
   },
   {
+   "ad": "yt:@AzraTugce2015",
+   "puan": 6
+  },
+  {
    "ad": "ig:@taha.kartal03",
    "puan": 6
   },
   {
-   "ad": "ig:@ali_eren_ylmz48",
-   "puan": 4
+   "ad": "ig:@tekeli___tughan__",
+   "puan": 6
   },
   {
    "ad": "ig:@asyaaaozenn",
@@ -983,10 +1032,6 @@
   },
   {
    "ad": "yt:@AlperGüneş-z1g",
-   "puan": 2
-  },
-  {
-   "ad": "yt:@AzraTugce2015",
    "puan": 2
   },
   {
@@ -1083,10 +1128,6 @@
   },
   {
    "ad": "ig:@s.yavuzozturk",
-   "puan": 2
-  },
-  {
-   "ad": "ig:@tekeli___tughan__",
    "puan": 2
   },
   {
