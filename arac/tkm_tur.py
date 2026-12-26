@@ -33,13 +33,24 @@ AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağusto
 PLAKA = {il: str(i + 1) for i, il in enumerate(G.ILLER)}
 
 
+ETIKET_RE = re.compile(r'^[\s\u200b-\u200f\u2060\ufeff]*@[iıİI]llerYar[iıİI]s[iıİI]yor(?:\.ai)?([^\W\d_]+)(?!\w)', re.I)
+
+
+def bitisik_il(metin):
+    """Kanal etiketine boşluksuz yazılan il: '@illeryarisiyorTekirdağ kağıt' -> ['Tekirdağ'] (cihan 26 Ara: başka kelimenin içi il sanılmasın).
+    Yalnız etikete yapışık ilk kelime, o da tam olarak il adıysa; ek ('Vanda'), yazım tahmini ve başka @adlar sayılmaz."""
+    m = ETIKET_RE.match(metin or '')
+    il = G.ADLAR.get(G.tekle(G.kat(m[1]))) if m else None
+    return [il] if il else []
+
+
 def coz(metin):
     """(iller, eller): yorumda geçen il ve el listeleri."""
     k = G.kat(metin or '')
     eller = [e for e, r in EL if any(re.search(p if not p[0].isalpha() else r'(?<![a-z])' + p + r'(?![a-z])', k if p[0].isalpha() else metin or '')
                                      for p in r.split('|'))]
     temiz = re.sub(r'(?<![a-z])(tas+|kag+i?t+|kagi|makas+|makkas|eve+t+)(?![a-z])', ' ', k)
-    return G.iller_bul_esnek(temiz)[0], eller
+    return G.iller_bul_esnek(temiz)[0] or bitisik_il(metin), eller
 
 
 def oylari_cikar(yorumlar):
