@@ -92,6 +92,16 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/ek_oyun.py 2>&1 | tee /tmp/ek-oyun.log
+      - name: Oy denetimi (gun kapaninca bagimsiz ikinci okuma)
+        # cihan 26 Ara: video uretilmeden once kontrol. Yalniz okur ve veri/denetim/son.json yazar; oy eklemez.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: |
+          if [ "$(TZ=Europe/Istanbul date +%H)" = "00" ]; then python arac/oy_denetimi.py oku 2>&1 | tee /tmp/denetim.log; fi
       - name: Yeni bolum hikayesi (IG + FB)
         # cihan 20 Ara: YouTube'da yayina giren her video icin @illeryarisiyor.ai ve Iller Yarisiyor sayfasinda hikaye.
         continue-on-error: true
