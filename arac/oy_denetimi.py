@@ -6,7 +6,8 @@ Sayımdan BAĞIMSIZ ikinci okuma: Instagram'da bir paylaşım 50 yorumu geçince
        gonderiler : platformun bildirdiği yorum sayısı, okunan, fark
        kayitsiz   : il yazdığı halde harita oylarında OLMAYAN yorumlar      -> --tamamla bunları kayda ekler, haritayı yeniden hesaplar
        ad_degisen : adını değiştirdiği için yeni kişi gibi görünen, oyu zaten sayılmış yorum sayısı (ad_degisen.py)
-       oyun       : Efsane 11 / Taş-Kağıt-Makas / canavar videosuna o oyunun kuralına göre GEÇERLİ yazıp kaydında olmayanlar (elle bakılır)
+       oyun       : o oyunun kuralına göre GEÇERLİ ama kaydında olmayan oylar; tkm kişi + tur, efsane yorum, canavar kişi + gün başına
+       elle_bak   : oya benzeyen ama oyunun çözemediği yorumlar (denetim sayımla aynı çözücüyü kullandığından bunları kendisi yakalayamaz)
   python arac/oy_denetimi.py kontrol GÜN [--oyun harita|efsane|tkm|canavar]   (kimlik ve internet istemez)
      GÜN'ün videosu üretilmeden önce çalışır. Çıkış 0: tamam. 1: eksik var, ÜRETME. 2: denetim yok/bayat, ÜRETME.
      Çıkış 0 olsa da 'UYARI' satırları videonun onay yazısına eklenir."""
@@ -60,7 +61,7 @@ def yt_gonderiler(gunler):
                     for c in cs:
                         s = c['snippet']; ad = (s.get('authorDisplayName') or '').strip()
                         if ad and (s.get('authorChannelId') or {}).get('value') != G.KANAL:
-                            ys.append((ad, s.get('textOriginal') or s.get('textDisplay') or '', tsi(s['publishedAt'])))
+                            ys.append((ad, s.get('textOriginal') or s.get('textDisplay') or '', tsi(s['publishedAt']), c['id']))
             yield dict(g, okunan=okunan, oyun=oyun_adi(g['baslik'])), ys
 
 
@@ -84,60 +85,127 @@ def ig_gonderiler(gunler):
             for y in [c] + alt:
                 okunan += 1; ad = (y.get('username') or '').strip()
                 if ad and ad.lower() != kendi:
-                    ys.append((ad, y.get('text') or '', tsi(y['timestamp'])))
+                    ys.append((ad, y.get('text') or '', tsi(y['timestamp']), 'ig' + y['id']))
         yield {'p': 'instagram', 'id': m['id'], 'link': m.get('permalink'), 'baslik': yazi.split('\n')[0][:90], 'bildirilen': m.get('comments_count') or 0,
                'okunan': okunan, 'oyun': oyun_adi(yazi, yazi.split('\n')[0])}, ys
 
 
+def kucuk(s):
+    return (s or '').strip().lstrip('@').lower()
+
+
 def kayitlar():
+    """(harita kayıtları, oyun -> tekil oy birimleri). Birim: tkm (platform, ad, tur), efsane (yorum kimliği,), canavar (platform, ad, gün)."""
     harita = [r for f in ('pc.csv', 'yt-api.csv', 'ig-api.csv', 'fb-api.csv') for r in G.oku(G.O / f)]
-    ad = lambda s: (s or '').strip().lstrip('@').lower()
-    pl = lambda s: {'yt': 'youtube', 'ig': 'instagram'}.get(s, s)
-    ham = {'efsane': [(pl(r['p'] or ('ig' if r['cid'].startswith('ig') else 'yt')), r) for r in G.efsane11.oku()],
-           'tkm': [(r['platform'], r) for r in G.oku(G.V / 'tkm' / 'oylar.csv')],
-           'canavar': [(r['platform'], r) for r in G.oku(G.V / 'dev' / 'oylar.csv')]}
-    # kişi ya adıyla ya da (ad değiştirdiyse) yorumunun saniyesiyle bulunur
-    oyun = {o: {(p, x) for p, r in L for x in (ad(r['ad']), r['zaman'][:19])} for o, L in ham.items()}
-    return harita, oyun, ad
+    tkm, dev = G.oku(G.V / 'tkm' / 'oylar.csv'), G.oku(G.V / 'dev' / 'oylar.csv')
+    birim = {'tkm': [((r['platform'], kucuk(r['ad']), int(r['tur'])), r['zaman'][:19]) for r in tkm],
+             'canavar': [((r['platform'], kucuk(r['ad']), r['gun']), r['zaman'][:19]) for r in dev],
+             'efsane': [((r['cid'],), r['zaman'][:19]) for r in G.efsane11.oku()]}
+    return harita, birim
 
 
-def gecerli(oyun, ys):
-    """Bir kişinin o videodaki yorumlarından (metin, zaman) oyunun kendi kuralına göre oy olanlar."""
-    ys = sorted(ys, key=lambda y: y[1])
-    if oyun == 'efsane':
-        a = G.efsane11.ayar()
-        return [(m, t) for m, t in ys if (h := G.efsane11.hafta_bul(a, t)) and G.efsane11.oy_coz(m, h.get('adaylar', []))]
-    if oyun == 'canavar':
-        return [(m, t) for m, t in ys if T.Y.temiz_mi(m)]
-    c = [(m, t, *T.coz(m)) for m, t in ys]
-    c = [x for x in c if len(x[2]) <= 1 and len(x[3]) <= 1 and (x[2] or x[3])]      # birden çok il ya da el: belirsiz
-    if len({x[2][0] for x in c if x[2]}) == 1 and any(x[3] for x in c):
-        return [(' + '.join(x[0] for x in c), c[-1][1])]
-    return []
+# geniş tarama: coz()'un tanımadığı bozuk el yazımları da elle bakılsın
+EL_GENIS = re.compile(r'(?<![a-z])(?:tas|kag|mak)|[✊👊🤛🤜🪨🗿✋🖐🤚📄📃🧻✌✂]')
+
+
+def tkm_bak(ys):
+    """(oylar, elle bakılacaklar). Turlar ve birleştirme oyunun kendi kodundan; kişinin yorumları BÜTÜN TKM paylaşımlarından birlikte."""
+    ayar = json.loads((G.V / 'tkm' / 'ayar.json').read_text(encoding='utf-8'))
+    turlar, L, genis = T.turlar(ayar, datetime.datetime.now(G.TZ).isoformat(timespec='seconds')), [], []
+    for y in ys:
+        z = y['zaman'] + '+03:00'
+        tur = next((t['tur'] for t in turlar if (not t['bas'] or t['bas'] < z) and z <= t['bit']), None)
+        if tur is None:
+            continue
+        y = dict(y, birim=(y['platform'], kucuk(y['ad']), tur)); iller, eller = T.coz(y['yorum'])
+        if iller or eller:
+            L.append({'platform': y['platform'], 'kisi_ozet': kucuk(y['ad']), 'ad': y['ad'], 'iller': iller, 'eller': eller, 'zaman': y['zaman'], 'video': y['gonderi'], 'tur': tur})
+        if EL_GENIS.search(G.tekle(G.kat(y['yorum']))) or EL_GENIS.search(y['yorum']):
+            genis.append(y)
+    oy = [{'birim': (o['platform'], o['kisi_ozet'], o['tur']), 'platform': o['platform'], 'ad': o['ad'], 'zaman': o['zaman'], 'gonderi': o['video'],
+           'yorum': f"{o['il']} {o['el']}"} for o in T.oylari_cikar(L)[0]]
+    return oy, genis
+
+
+def efsane_bak(ys):
+    a, oy, genis = G.efsane11.ayar(), [], []
+    for y in ys:
+        h = G.efsane11.hafta_bul(a, y['zaman'])
+        if not h:
+            continue
+        y = dict(y, birim=(y['cid'],)); aday = h.get('adaylar', [])
+        if G.efsane11.oy_coz(y['yorum'], aday):
+            oy.append(y); continue
+        k = re.sub(r'[^a-z0-9]+', ' ', G.kat(y['yorum'])).split()
+        adlar = {p for x in aday for p in re.sub(r'[^a-z]+', ' ', G.kat(x)).split() if len(p) >= 4}
+        if any(w.isdigit() for w in k) or any(len(w) >= 4 and G._mesafe(w, p) <= 1 for w in k for p in adlar):
+            genis.append(y)
+    return oy, genis
+
+
+def canavar_bak(ys):
+    EK, f = G.ek_oyun.yukle(), G.V / 'dev' / 'ayar.json'
+    if not EK or not f.exists():
+        return [], []
+    bolge = json.loads(f.read_text(encoding='utf-8'))['bolgeler'][-1]
+    bas = (bolge.get('bas') or min((y['zaman'] for y in ys), default=''))[:10]
+    oy = [dict(y, birim=(y['platform'], kucuk(y['ad']), y['zaman'][:10])) for y in ys
+          if y['zaman'][:10] >= bas and (EK.coz(y['yorum'], bolge['id']) or T.Y.temiz_mi(y['yorum']))]
+    genis = [{'birim': (r['platform'], kucuk(r['ad']), r['zaman'][:10]), 'platform': r['platform'], 'ad': r['ad'], 'zaman': r['zaman'][:19],
+              'gonderi': r['video'], 'yorum': r['yorum']} for r in G.oku(G.V / 'dev' / 'emin-degil.csv')]
+    return oy, genis
+
+
+def tkm_kaynagi():
+    """Başlığında oyunun adı geçmeyen TKM paylaşımları da (tkm/ayar.json: kaynaklar ve tur sonuç videoları) sayımdaki gibi tanınsın."""
+    f = G.V / 'tkm' / 'ayar.json'
+    if not f.exists():
+        return lambda g: False
+    a = json.loads(f.read_text(encoding='utf-8')); k = a.get('kaynak', {})
+    ids = {*k.get('youtube', []), *(t.get('video') for t in a.get('turlar', []))}; bas = tuple(G.kat(b) for b in k.get('instagram_baslik', []))
+    return lambda g: g['id'] in ids or (g['p'] == 'instagram' and bool(bas) and G.kat(g['baslik']).startswith(bas))
+
+
+def oyun_karsilastir(oyunlar, birim):
+    """(kayıtsız geçerli oylar, elle bakılacak yorumlar)."""
+    eksik, elle = [], []
+    for o, bak in (('tkm', tkm_bak), ('efsane', efsane_bak), ('canavar', canavar_bak)):
+        ys = sorted(oyunlar.get(o, []), key=lambda y: y['zaman'])
+        gorunen, var = {(y['platform'], kucuk(y['ad'])) for y in ys}, {b for b, _ in birim[o]}
+        # ad değiştiren: aynı platform + saniyede kayıtlı ama artık görünmeyen kişi (efsane yorum kimliğiyle bulunur, gerekmez)
+        eski = {(b[0], z, b[2]) for b, z in birim[o] if len(b) == 3 and b[:2] not in gorunen}
+        oy, genis = bak(ys); kisi_saniye = {}
+        for y in ys:
+            kisi_saniye.setdefault((y['platform'], kucuk(y['ad'])), set()).add(y['zaman'])
+        def kayitli(b):
+            return b in var or (len(b) == 3 and any((b[0], z, b[2]) in eski for z in kisi_saniye.get(b[:2], ())))
+        gor = set()
+        for x in oy:
+            if x['birim'] not in gor and not kayitli(x['birim']):
+                gor.add(x['birim']); eksik.append(dict(x, oyun=o, yorum=x['yorum'][:200]))
+        elle += [dict(x, oyun=o, yorum=x['yorum'][:200]) for x in genis if x['birim'] not in gor and not kayitli(x['birim'])]
+    return eksik, elle
 
 
 def karsilastir(gonderiler):
-    harita, oyun, ad = kayitlar()
-    var, out, yorumlar, diger = {G.anahtar(r) for r in harita}, [], [], []
+    harita, birim = kayitlar()
+    var, out, yorumlar, oyunlar, tkm_mi = {G.anahtar(r) for r in harita}, [], [], {}, tkm_kaynagi()
     for g, ys in gonderiler:
+        if g['oyun'] == 'harita' and tkm_mi(g):
+            g = dict(g, oyun='tkm')
         out.append(dict(g, fark=g['bildirilen'] - g['okunan']))
-        kisiler = {}
-        for kisi, metin, t in ys:
-            kisiler.setdefault(ad(kisi), (kisi, []))[1].append((metin, t))
+        for kisi, metin, t, cid in ys:
+            if g['oyun'] in birim:
+                oyunlar.setdefault(g['oyun'], []).append({'platform': g['p'], 'ad': kisi.lstrip('@'), 'zaman': t, 'cid': cid, 'gonderi': g['id'], 'yorum': metin})
             if g['oyun'] != 'efsane':
                 for il in G.iller_bul_esnek(G.ek_oyun.haritaya(metin) if g['oyun'] == 'canavar' else metin)[0]:
                     yorumlar.append({'platform': g['p'], 'il': il, 'kisi': G.ozet(kisi), 'zaman': t, 'ad': kisi.lstrip('@'), 'gonderi': g['id']})
-        for a, (kisi, y) in kisiler.items() if g['oyun'] in oyun else ():
-            kayit = oyun[g['oyun']]
-            if (g['p'], a) in kayit or any((g['p'], t) in kayit for _, t in y):
-                continue
-            diger += [{'oyun': g['oyun'], 'platform': g['p'], 'ad': kisi, 'gonderi': g['id'], 'zaman': t, 'yorum': m[:200]} for m, t in gecerli(g['oyun'], y)]
     degisen, kayitsiz = ad_degisen.bul(yorumlar, harita, G.anahtar), {}
     for r in sorted(yorumlar, key=lambda r: r['zaman']):
         k = G.anahtar(r)
         if k not in var and k not in degisen:
             kayitsiz.setdefault(k, r)
-    return out, list(kayitsiz.values()), diger, len(degisen)
+    return out, list(kayitsiz.values()), *oyun_karsilastir(oyunlar, birim), len(degisen)
 
 
 def tamamla(kayitsiz):
@@ -161,16 +229,16 @@ def oku(gunler, tamam):
                     hata.append(f'{ad} okunamadı: {type(e).__name__} {getattr(e, "code", "")}'.strip())
                 else:
                     time.sleep(10)
-    out, kayitsiz, diger, degisen = karsilastir(hepsi)
+    out, kayitsiz, diger, elle, degisen = karsilastir(hepsi)
     bulunan = len(kayitsiz)
     if tamam and kayitsiz:
         tamamla(kayitsiz); _, kayitsiz, *_ = karsilastir(hepsi)
     SON.parent.mkdir(exist_ok=True)
     SON.write_text(json.dumps({'basla': basla, 'hata': hata, 'gun_sayisi': gunler, 'tamamlanan': bulunan - len(kayitsiz), 'ad_degisen': degisen, 'gonderiler': out,
-                               'kayitsiz': kayitsiz, 'oyun': diger}, ensure_ascii=False, indent=1), encoding='utf-8')
+                               'kayitsiz': kayitsiz, 'oyun': diger, 'elle_bak': elle}, ensure_ascii=False, indent=1), encoding='utf-8')
     fark = [g for g in out if g['fark'] > PAY]
     print(f"oy denetimi: {len(out)} gönderi, {sum(g['okunan'] for g in out)} yorum okundu, {bulunan} eksik oy bulundu, {bulunan - len(kayitsiz)} tamamlandı, {degisen} ad değişikliği, "
-          f"{len(fark)} gönderide sayı farkı, hata: {hata or 'yok'}")
+          f"{len(fark)} gönderide sayı farkı, oyunlarda {len(diger)} kayıtsız oy, elle bakılacak {len(elle)} yorum, hata: {hata or 'yok'}")
 
 
 def kontrol(gun, oyun='harita'):
@@ -181,7 +249,7 @@ def kontrol(gun, oyun='harita'):
         print(f"DENETİM BAYAT: son okuma {d['basla']}, {gun} kapandıktan sonra olmalı"); return 2
     if d['hata']:
         print('DENETİM EKSİK:', '; '.join(d['hata'])); return 2
-    harita = {G.anahtar(r) for r in kayitlar()[0]}; kod = 0
+    harita, birim = kayitlar(); harita = {G.anahtar(r) for r in harita}; kod = 0
     eksik = [r for r in d['kayitsiz'] if r['zaman'][:10] <= gun and G.anahtar(r) not in harita]
     if eksik and oyun == 'harita':
         print(f'EKSİK: il yazmış {len(eksik)} kişi oylarda yok:', ', '.join(f"{r['il']} {n}" for r, n in ((dict(il=i), n) for i, n in Counter(r['il'] for r in eksik).items())))
@@ -191,9 +259,13 @@ def kontrol(gun, oyun='harita'):
             if g['fark'] > PAY:
                 print(f"UYARI: {g['p']} \"{g['baslik'][:50]}\" platform {g['bildirilen']} yorum bildiriyor, {g['okunan']} okunabildi")
     if oyun != 'harita':
-        y = [r for r in d['oyun'] if r['oyun'] == oyun and r['zaman'][:10] == gun]
+        var = {b for b, _ in birim[oyun]}          # denetimden sonra kaydedilmiş olabilir
+        L = lambda alan: [r for r in d.get(alan, []) if r['oyun'] == oyun and r['zaman'][:10] == gun and tuple(r['birim']) not in var]
+        y, elle = L('oyun'), L('elle_bak')
         if y:
-            print(f'UYARI: {len({(r['platform'], r['ad']) for r in y})} kişi {gun} günü bu oyuna geçerli oy yazmış ama kaydında yok; yorumlarına bakılmalı (veri/denetim/son.json, "oyun")')
+            print(f'EKSİK: {gun} günü {len(y)} geçerli {oyun} oyu kayıtta yok (veri/denetim/son.json, "oyun")'); kod = 1
+        if elle:
+            print(f'UYARI: {len(elle)} yorum elle bakılmalı (veri/denetim/son.json, "elle_bak")')
     if d['tamamlanan']:
         print(f"BİLGİ: {d['tamamlanan']} eksik oy denetimde bulunup eklendi")
     if not kod:
