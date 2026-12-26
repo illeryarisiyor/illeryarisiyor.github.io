@@ -78,6 +78,10 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/tkm_tur.py 2>&1 | tee /tmp/tkm-tur.log
+      - name: Illerin Gurur Tablosu
+        # cihan 26 Ara: her ilin kupalari tarihleriyle; o gunun kupasi Bulusuyor videosunun saatinden once yazilmaz.
+        continue-on-error: true
+        run: python arac/gurur.py 2>&1 | tee /tmp/gurur.log
       - name: Ek oyun (gizli depoda; yoksa bir sey yapmaz)
         continue-on-error: true
         env:
@@ -117,7 +121,7 @@ jobs:
           fi
           cd ..
           # 2) sitenin gosterdigi sonuclar -> herkese acik depo
-          git add data.json kazananlar.json efsane11/sonuc.json tkm/turlar.json
+          git add data.json kazananlar.json efsane11/sonuc.json tkm/turlar.json gurur.json
           git add hikaye/ 2>/dev/null || true
           git add dev/ 2>/dev/null || true   # ek oyun acilinca sayfasi ve menudeki sekmesi
           git add -- '*.html'

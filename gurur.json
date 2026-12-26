@@ -1,0 +1,247 @@
+{
+ "guncelleme": "2026-12-26T08:40:00+03:00",
+ "bekleyen": {
+  "gun": "2026-12-25",
+  "zaman": "2026-12-26T13:00+03:00"
+ },
+ "kayitlar": [
+  {
+   "gun": "2026-12-24",
+   "aciklama": "2026-12-25T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Konya",
+   "plaka": 42,
+   "oy": 68
+  },
+  {
+   "gun": "2026-12-24",
+   "aciklama": "2026-12-25T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Konya",
+   "plaka": 42,
+   "oy": 16
+  },
+  {
+   "gun": "2026-12-23",
+   "aciklama": "2026-12-24T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Konya",
+   "plaka": 42,
+   "oy": 52
+  },
+  {
+   "gun": "2026-12-23",
+   "aciklama": "2026-12-24T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Samsun",
+   "plaka": 55,
+   "oy": 9
+  },
+  {
+   "gun": "2026-12-22",
+   "aciklama": "2026-12-23T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Konya",
+   "plaka": 42,
+   "oy": 45
+  },
+  {
+   "gun": "2026-12-22",
+   "aciklama": "2026-12-23T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Konya",
+   "plaka": 42,
+   "oy": 13
+  },
+  {
+   "gun": "2026-12-21",
+   "aciklama": "2026-12-22T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 32
+  },
+  {
+   "gun": "2026-12-21",
+   "aciklama": "2026-12-22T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "İzmir",
+   "plaka": 35,
+   "oy": 11
+  },
+  {
+   "gun": "2026-12-20",
+   "aciklama": "2026-12-21T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Trabzon",
+   "plaka": 61,
+   "oy": 27
+  },
+  {
+   "gun": "2026-12-20",
+   "aciklama": "2026-12-21T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Şanlıurfa",
+   "plaka": 63,
+   "oy": 4
+  },
+  {
+   "gun": "2026-12-19",
+   "aciklama": "2026-12-20T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Trabzon",
+   "plaka": 61,
+   "oy": 24
+  },
+  {
+   "gun": "2026-12-19",
+   "aciklama": "2026-12-20T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Kars",
+   "plaka": 36,
+   "oy": 4
+  },
+  {
+   "gun": "2026-12-18",
+   "aciklama": "2026-12-19T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 22,
+   "video": "https://youtube.com/shorts/CazYavoQ3sY"
+  },
+  {
+   "gun": "2026-12-18",
+   "aciklama": "2026-12-19T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Trabzon",
+   "plaka": 61,
+   "oy": 5,
+   "video": "https://youtube.com/shorts/CazYavoQ3sY"
+  },
+  {
+   "gun": "2026-12-17",
+   "aciklama": "2026-12-18T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 21,
+   "video": "https://youtube.com/shorts/yhM4eNxqJ3I"
+  },
+  {
+   "gun": "2026-12-17",
+   "aciklama": "2026-12-18T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Kars",
+   "plaka": 36,
+   "oy": 5,
+   "video": "https://youtube.com/shorts/yhM4eNxqJ3I"
+  },
+  {
+   "gun": "2026-12-16",
+   "aciklama": "2026-12-17T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 20,
+   "video": "https://youtube.com/shorts/qwD1nyu5wwM"
+  },
+  {
+   "gun": "2026-12-16",
+   "aciklama": "2026-12-17T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Konya",
+   "plaka": 42,
+   "oy": 7,
+   "video": "https://youtube.com/shorts/qwD1nyu5wwM"
+  },
+  {
+   "gun": "2026-12-15",
+   "aciklama": "2026-12-16T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Trabzon",
+   "plaka": 61,
+   "oy": 13,
+   "video": "https://youtube.com/shorts/VAMxGpiDcU0"
+  },
+  {
+   "gun": "2026-12-15",
+   "aciklama": "2026-12-16T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Trabzon",
+   "plaka": 61,
+   "oy": 5,
+   "video": "https://youtube.com/shorts/VAMxGpiDcU0"
+  },
+  {
+   "gun": "2026-12-14",
+   "aciklama": "2026-12-15T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 10,
+   "video": "https://youtube.com/shorts/gUZc4WlTJnA"
+  },
+  {
+   "gun": "2026-12-14",
+   "aciklama": "2026-12-15T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Afyonkarahisar",
+   "plaka": 3,
+   "oy": 4,
+   "video": "https://youtube.com/shorts/gUZc4WlTJnA"
+  },
+  {
+   "gun": "2026-12-13",
+   "aciklama": "2026-12-14T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 8
+  },
+  {
+   "gun": "2026-12-13",
+   "aciklama": "2026-12-14T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Trabzon",
+   "plaka": 61,
+   "oy": 4
+  },
+  {
+   "gun": "2026-12-12",
+   "aciklama": "2026-12-13T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 6,
+   "video": "https://youtube.com/shorts/bR97wr3eohU"
+  },
+  {
+   "gun": "2026-12-12",
+   "aciklama": "2026-12-13T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Mardin",
+   "plaka": 47,
+   "oy": 6,
+   "video": "https://youtube.com/shorts/bR97wr3eohU"
+  },
+  {
+   "gun": "2026-12-11",
+   "aciklama": "2026-12-12T17:15+03:00",
+   "kupa": "yildiz",
+   "il": "Van",
+   "plaka": 65,
+   "oy": 1,
+   "video": "https://youtube.com/shorts/_AnnJdt8omI"
+  },
+  {
+   "gun": "2026-12-10",
+   "aciklama": "2026-12-12T17:15+03:00",
+   "kupa": "yildiz",
+   "il": "Bingöl",
+   "plaka": 12,
+   "oy": 2,
+   "video": "https://youtube.com/shorts/_AnnJdt8omI"
+  }
+ ]
+}
