@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T14:04:09+03:00",
+ "guncelleme": "2026-12-26T15:05:00+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1417,6 +1417,32 @@
       ]
      }
     },
+    "4": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@Kkrtay_04"
+      ]
+     }
+    },
+    "5": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@FatmaZengin-x8s"
+      ]
+     }
+    },
     "9": {
      "c": {
       "tas": 1,
@@ -1515,12 +1541,15 @@
      "c": {
       "tas": 0,
       "kagit": 1,
-      "makas": 0
+      "makas": 1
      },
      "e": "kagit",
      "k": {
       "kagit": [
        "yt:@GDGFToprak"
+      ],
+      "makas": [
+       "yt:@Zoktay-i4j2n"
       ]
      }
     },
@@ -1573,6 +1602,32 @@
      "k": {
       "tas": [
        "yt:@BarbarosCilli"
+      ]
+     }
+    },
+    "71": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Arasiştelann"
+      ]
+     }
+    },
+    "79": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@beşiktaş-v4c"
       ]
      }
     }
