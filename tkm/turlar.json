@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T17:04:05+03:00",
+ "guncelleme": "2026-12-26T18:04:22+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1453,6 +1453,19 @@
      "k": {
       "tas": [
        "yt:@HümeyraAkpınar-h5w"
+      ]
+     }
+    },
+    "16": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@efe.hacker"
       ]
      }
     },
