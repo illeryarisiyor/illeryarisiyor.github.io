@@ -65,21 +65,49 @@ def git(*a, kontrol=True):
     return subprocess.run(['git', *a], check=kontrol, capture_output=True, text=True)
 
 
-def kaydet(durum, mesaj, sil=()):
-    (D / 'durum.json').write_text(json.dumps(durum, ensure_ascii=False, indent=1), encoding='utf-8')
+BEKLEYEN, SILINECEK = {}, set()   # buluta henuz gonderilemeyen kayitlar / dosyalar
+
+
+def cek():
+    """Calisma dizinini kuyrugun GUNCEL haline getirir (is saatlerce bekleyebilir, bu arada bilgisayardan kayit eklenmis olabilir)."""
+    return git('fetch', '-q', '--depth', '1', 'origin', 'ig-kuyruk', kontrol=False).returncode == 0 and \
+        git('reset', '-q', '--hard', 'FETCH_HEAD', kontrol=False).returncode == 0
+
+
+def tazele(plan, durum):
+    """plan ve durum'u yerinde guncel hale getirir. Ag hatasinda eldekiyle surer."""
+    if not cek():
+        log('UYARI: kuyruk tazelenemedi, eldeki haliyle suruyor'); return
+    plan[:] = plan_oku()
+    d = durum_oku(); d.update(BEKLEYEN); durum.clear(); durum.update(d)
+
+
+def kaydet(durum, mesaj, sil=(), kd=None, dosyalar=None):
+    """Kuyrugun guncel halini alir, YALNIZ bu isin kaydini (kd) degistirir. Baskasinin arada ekledigi kayit ezilmez."""
+    if kd:
+        BEKLEYEN[kd] = durum[kd]
+    SILINECEK.update(sil)
     git('config', 'user.name', 'ig-bot'); git('config', 'user.email', 'ig-bot@users.noreply.github.com')
-    for s in sil:
-        if (D / s).exists():
-            git('rm', '-q', '--', s)
-    git('add', '-A')
-    if not git('diff', '--cached', '--quiet', kontrol=False).returncode:
+    for i in range(8):
+        if i:
+            time.sleep(5 * i)
+        if not cek():
+            continue
+        if BEKLEYEN:
+            d = durum_oku(); d.update(BEKLEYEN)
+            (D / 'durum.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+        for ad, metin in (dosyalar or {}).items():
+            (D / ad).write_text(metin, encoding='utf-8')
+        for s in SILINECEK:
+            (D / s).unlink(missing_ok=True)
+        git('add', '-A')
+        if git('diff', '--cached', '--quiet', kontrol=False).returncode:
+            git('commit', '-q', '-m', mesaj)
+            if git('push', '-q', 'origin', 'HEAD:ig-kuyruk', kontrol=False).returncode:
+                continue
+        BEKLEYEN.clear(); SILINECEK.clear()
+        d = durum_oku(); durum.clear(); durum.update(d)
         return
-    git('commit', '-q', '-m', mesaj)
-    for i in range(5):
-        if git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', 'ig-kuyruk', kontrol=False).returncode == 0 and \
-                git('push', '-q', 'origin', 'HEAD:ig-kuyruk', kontrol=False).returncode == 0:
-            return
-        time.sleep(10)
     log('UYARI: durum gonderilemedi')
 
 
@@ -255,7 +283,7 @@ def kap_surum(p):
 def hazirlik(plan, durum):
     """Yayina HAZIR_SAAT'ten az kalan buyuk videolarin kabini onceden hazirlar. Yayin dongusunden SONRA calisir."""
     hata = 0
-    for p in sorted(plan, key=lambda x: x['zaman']):
+    for p in sorted(list(plan), key=lambda x: x['zaman']):
         kd = p['kimlik']; ds = durum.get(kd, {})
         if p.get('yol') != 'surum' or ds.get('yayin') or ds.get('kacti'):
             continue
@@ -267,7 +295,10 @@ def hazirlik(plan, durum):
             hesap_kontrol(); kap = kap_surum(p)
             if not kap:
                 raise RuntimeError('kap hazirlanamadi, saat basi yeniden denenecek')
-            durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir'); log(kd, 'kap onceden hazir')
+            tazele(plan, durum); ds = durum.get(kd, {})
+            if p not in plan:
+                log(kd, 'kayit bu arada degismis, hazirlanan kap kullanilmadi'); continue
+            durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir', kd=kd); log(kd, 'kap onceden hazir')
         except Exception as e:
             hata += 1; log(kd, 'HATA', e)
     return hata
@@ -290,7 +321,13 @@ def zaten_yayinda(aciklama):
     return None
 
 
-def yayin_bir(p, durum):
+def guncel_kayit(p, plan, durum):
+    """Uzun beklemeden sonra kaydin guncel hali; kuyruktan silindiyse None."""
+    tazele(plan, durum)
+    return next((x for x in plan if x['kimlik'] == p['kimlik']), None)
+
+
+def yayin_bir(p, durum, plan):
     kd = p['kimlik']; ds = durum.get(kd, {})
     if ds.get('yayin') or ds.get('kacti'):
         return
@@ -299,16 +336,16 @@ def yayin_bir(p, durum):
         return
     buyuk = p.get('yol') == 'surum'
     if buyuk and -fark > BIRAK_SAAT * 3600:
-        durum[kd] = dict(ds, kacti=simdi().isoformat(timespec='seconds'), hata=f'{BIRAK_SAAT} saat icinde yayinlanamadi'); kaydet(durum, 'ig: HATA, birakildi')
+        durum[kd] = dict(ds, kacti=simdi().isoformat(timespec='seconds'), hata=f'{BIRAK_SAAT} saat icinde yayinlanamadi'); kaydet(durum, 'ig: HATA, birakildi', kd=kd)
         raise RuntimeError(f'{BIRAK_SAAT} saat gecti, birakildi (taslak duruyor)')
     if not buyuk and -fark > GEC_SAAT * 3600:
-        durum[kd] = dict(ds, kacti=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: saati kacti')
+        durum[kd] = dict(ds, kacti=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: saati kacti', kd=kd)
         log(kd, 'SAATI KACTI, yayinlanmadi'); return
     hesap = hesap_kontrol()
     m = zaten_yayinda(p['aciklama'])
     if m:
         durum[kd] = dict(ds, yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='onceden yayinlanmis bulundu')
-        kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); buyuk and taslak_sil(p); return
+        kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']], kd=kd); buyuk and taslak_sil(p); return
     if p.get('kapak_url'):   # kapakli kayit: kap yayin aninda hazirlanir, kapak acilmadan paylasilmaz
         bekle = (z - simdi()).total_seconds()
         if bekle > 0:
@@ -329,18 +366,25 @@ def yayin_bir(p, durum):
         kap = kap_surum(p) if buyuk else kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))
         if not kap:
             log(kd, 'KAP HAZIRLANAMADI, sonraki tur tekrar denenecek'); return
-        durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir')
+        y = guncel_kayit(p, plan, durum)
+        if y != p:   # hazirlarken silinmis/degismis: eski kap yeni kayda baglanmasin
+            log(kd, 'kayit bu arada degismis, guncel haliyle bakiliyor'); return yayin_bir(y, durum, plan) if y else None
+        ds = durum.get(kd, {})
+        durum[kd] = dict(ds, kap=kap, hazir=simdi().isoformat(timespec='seconds')); kaydet(durum, 'ig: kap hazir', kd=kd)
     bekle = (z - simdi()).total_seconds()
     if bekle > 0:
         log(kd, f'yayin saatine {int(bekle // 60)} dk var, bekleniyor'); time.sleep(bekle)
+        y = guncel_kayit(p, plan, durum)
+        if y != p or durum.get(kd, {}).get('kap', kap) != kap:   # beklerken silinmis/degismis
+            log(kd, 'kayit bu arada degismis, guncel haliyle bakiliyor'); return yayin_bir(y, durum, plan) if y else None
     m = zaten_yayinda(p['aciklama'])   # beklerken baska yoldan (eski Windows gorevi, elle) yayinlandiysa ikinci kez yayinlama
     if m:
         durum[kd] = dict(durum.get(kd, {}), yayin=m['timestamp'], media=m['id'], link=m.get('permalink'), not_='baska yoldan yayinlanmis')
-        kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']]); buyuk and taslak_sil(p); return
+        kaydet(durum, 'ig: yayinda bulundu', sil=[p['dosya']], kd=kd); buyuk and taslak_sil(p); return
     r =_istek(f'{G}/{IGID}/media_publish', {'creation_id': kap, 'access_token': TOK})
     m = al(r['id'], fields='permalink,timestamp')
     durum[kd] = dict(durum.get(kd, {}), yayin=m.get('timestamp'), media=r['id'], link=m.get('permalink'))
-    kaydet(durum, 'ig: yayinlandi', sil=[p['dosya']])
+    kaydet(durum, 'ig: yayinlandi', sil=[p['dosya']], kd=kd)
     log(kd, 'YAYINLANDI', m.get('permalink'))
     if buyuk:
         taslak_sil(p)
@@ -348,9 +392,12 @@ def yayin_bir(p, durum):
 
 def yayin():
     plan, durum, hata = plan_oku(), durum_oku(), 0
-    for p in sorted(plan, key=lambda x: x['zaman']):
+    for kd in [x['kimlik'] for x in sorted(plan, key=lambda x: x['zaman'])]:
+        p = next((x for x in plan if x['kimlik'] == kd), None)   # onceki kayit beklerken plan tazelenmis olabilir
+        if not p:
+            continue
         try:
-            yayin_bir(p, durum)
+            yayin_bir(p, durum, plan)
         except Exception as e:   # bir kaydin hatasi siradakileri durdurmasin; is yine kirmizi biter
             hata += 1; log(p['kimlik'], 'HATA', e)
     if hata + hazirlik(plan, durum):
@@ -383,8 +430,7 @@ def kontrol():
             except Exception as e:
                 log(kd, 'deneme HATA', e); sonuc.setdefault('deneme', {})[kd] = 'HATA, ayrinti gunlukte'
     log(json.dumps(sonuc, ensure_ascii=False))
-    (D / 'kontrol.json').write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding='utf-8')
-    kaydet(durum, 'ig: kontrol', sil=['deneme.txt'])
+    kaydet(durum, 'ig: kontrol', sil=['deneme.txt'], dosyalar={'kontrol.json': json.dumps(sonuc, ensure_ascii=False, indent=1)})
 
 
 if __name__ == '__main__':
