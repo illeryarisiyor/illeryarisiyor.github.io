@@ -180,6 +180,8 @@ def yayin():
         if kap and kap_durum(kap).get('status_code') != 'FINISHED':
             kap = None
         if not kap:
+            if not (D / p['dosya']).exists():   # kopyasiz kayit (kuyruk_kapli_ekle.py): kap dustuyse yeniden yuklenemez, siradakiler durmasin
+                log(kd, 'KAP DUSMUS, KOPYA YOK, atlandi'); continue
             log(kd, f'@{hesap} icin kap hazirlaniyor, yayin {p["zaman"]}')
             kap = kap_olustur(video(p), p['aciklama'], p.get('kapak_url'))
             if not kap:
@@ -205,6 +207,8 @@ def kontrol():
     for p in plan:
         if durum.get(p['kimlik'], {}).get('yayin'):
             sonuc['ogeler'][p['kimlik']] = 'yayinda'; continue
+        if not (D / p['dosya']).exists():
+            sonuc['ogeler'][p['kimlik']] = f"kopya yok, kap {kap_durum(durum.get(p['kimlik'], {}).get('kap')).get('status_code')}"; continue
         try:
             video(p); sonuc['ogeler'][p['kimlik']] = 'tamam'
         except Exception as e:
