@@ -810,7 +810,10 @@ def fb_calis(deneme=False, azami=10000, sure_saat=None):
 
 
 if __name__ == '__main__':
-    calis('--deneme' in sys.argv)
+    try:
+        calis('--deneme' in sys.argv)
+    except Exception as e:   # YouTube kotası dolsa da Instagram cevapları gider
+        print(f'::error::YOUTUBE CEVAPLARI GİTMEDİ (Instagram etkilenmez): {str(e)[:200]}')
     try:
         ig_calis('--deneme' in sys.argv)
     except Exception as e:
