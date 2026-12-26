@@ -140,7 +140,7 @@ def calis(deneme=False):
                 for m in graph(ftok, f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
                     if not G.kat((m.get('caption') or '').split('\n')[0]).startswith(G.kat(IG_BASLIK)):
                         continue
-                    for c in graph(ftok, f"{m['id']}/comments", fields='id,text,username,timestamp,replies{username}', limit=100).get('data', []):
+                    for c in G.ig_tumu(lambda yol, **p: graph(ftok, yol, **p), f"{m['id']}/comments", fields='id,text,username,timestamp,replies{username}', limit=100):
                         ad = (c.get('username') or '').lower()
                         if not ad or ad == kendi or not evet_mi(c.get('text')):
                             continue

@@ -258,6 +258,25 @@ def yt_cek():
         print('efsane11 kayıt hatası (harita etkilenmez):', e)
 
 
+def ig_tumu(g, yol, **p):
+    """Instagram listesinin bütün sayfaları: API bir seferde en çok 50 yorum verir, gerisi 'after' ile gelir.
+    İlk sayfa okunamazsa hata yükselir; sonraki sayfa okunamazsa o ana kadar okunanlar döner."""
+    out, son = [], None
+    while True:
+        try:
+            r = g(yol, **p, **({'after': son} if son else {}))
+        except Exception as e:
+            if son is None:
+                raise
+            print('instagram: sonraki sayfa okunamadı', yol, str(e)[:120]); return out
+        out += r.get('data', [])
+        s = r.get('paging') or {}
+        yeni = (s.get('cursors') or {}).get('after')
+        if not s.get('next') or not yeni or yeni == son:
+            return out
+        son = yeni
+
+
 def ig_cek():
     """Instagram (@illeryarisiyor.ai) Reels yorumları ve yanıtları (cihan 16 Ara: 'Instagram oyları da sayılsın').
     Aynı kurallar: il yazan -> harita oyu (platform 'instagram'); başlığında Efsane 11 geçen Reels -> Efsane sandığı.
@@ -277,10 +296,10 @@ def ig_cek():
         eko = ek_oyun.bu_mu(m.get('caption'))
         yorumlar = []
         try:
-            r = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,text,username,timestamp}', limit=100)
+            ust = ig_tumu(g, f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,text,username,timestamp}', limit=100)
         except Exception:
             continue
-        for c in r.get('data', []):
+        for c in ust:
             yorumlar.append(c); yorumlar += (c.get('replies') or {}).get('data', [])
         for c in yorumlar:
             ad = (c.get('username') or '').strip()

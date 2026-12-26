@@ -644,7 +644,7 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
         if not ef and yilbasi_mu(m.get('caption') or ''):
             ef = 'yilbasi'
         try:
-            yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username%s}' % (',text,timestamp' if ef == 'ek-oyun' else ''), limit=100).get('data', [])
+            yorumlar = G.ig_tumu(g, f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username%s}' % (',text,timestamp' if ef == 'ek-oyun' else ''), limit=100)
         except Exception as e:
             print('yorumlar okunamadı', m['id'], e); continue
         if ef == 'ek-oyun':
