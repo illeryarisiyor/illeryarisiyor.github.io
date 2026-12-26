@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-26T22:05:04+03:00",
- "guncelleme_metin": "26.12.2026 22:05",
+ "guncelleme": "2026-12-26T23:04:49+03:00",
+ "guncelleme_metin": "26.12.2026 23:04",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,21 +1139,26 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 9,
+   "toplam": 13,
    "adaylar": [
     {
      "no": 1,
      "ad": "Caner Erkin",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@YusufEamr-e7n",
        "p": "yt",
        "link": "https://www.youtube.com/@YusufEamr-e7n"
+      },
+      {
+       "ad": "@Berkaygültekingd5os",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Berkaygültekingd5os"
       }
      ],
      "gunluk": {
-      "2026-12-26": 1
+      "2026-12-26": 2
      }
     },
     {
@@ -1166,7 +1171,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 6,
+     "oy": 9,
      "adlar": [
       {
        "ad": "@AliGogce-x5d1w",
@@ -1197,10 +1202,25 @@
        "ad": "@AlperGüneş-z1g",
        "p": "yt",
        "link": "https://www.youtube.com/@AlperGüneş-z1g"
+      },
+      {
+       "ad": "@efe.hacker",
+       "p": "yt",
+       "link": "https://www.youtube.com/@efe.hacker"
+      },
+      {
+       "ad": "@BarbarosCilli",
+       "p": "yt",
+       "link": "https://www.youtube.com/@BarbarosCilli"
+      },
+      {
+       "ad": "@2121eymen",
+       "p": "yt",
+       "link": "https://www.youtube.com/@2121eymen"
       }
      ],
      "gunluk": {
-      "2026-12-26": 6
+      "2026-12-26": 9
      }
     },
     {
@@ -1271,10 +1291,10 @@
    ],
    "gun_gun": {
     "2026-12-26": {
-     "toplam": 9,
+     "toplam": 13,
      "oy": {
-      "1": 1,
-      "3": 6,
+      "1": 2,
+      "3": 9,
       "4": 1,
       "10": 1
      },
@@ -1284,6 +1304,11 @@
         "ad": "@YusufEamr-e7n",
         "p": "yt",
         "link": "https://www.youtube.com/@YusufEamr-e7n"
+       },
+       {
+        "ad": "@Berkaygültekingd5os",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Berkaygültekingd5os"
        }
       ],
       "3": [
@@ -1316,6 +1341,21 @@
         "ad": "@AlperGüneş-z1g",
         "p": "yt",
         "link": "https://www.youtube.com/@AlperGüneş-z1g"
+       },
+       {
+        "ad": "@efe.hacker",
+        "p": "yt",
+        "link": "https://www.youtube.com/@efe.hacker"
+       },
+       {
+        "ad": "@BarbarosCilli",
+        "p": "yt",
+        "link": "https://www.youtube.com/@BarbarosCilli"
+       },
+       {
+        "ad": "@2121eymen",
+        "p": "yt",
+        "link": "https://www.youtube.com/@2121eymen"
        }
       ],
       "4": [
@@ -1339,12 +1379,12 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 6
+     "oy": 9
     },
     {
      "no": 1,
      "ad": "Caner Erkin",
-     "oy": 1
+     "oy": 2
     },
     {
      "no": 4,
