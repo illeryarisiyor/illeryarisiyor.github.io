@@ -3,11 +3,13 @@ Sayımdan BAĞIMSIZ ikinci okuma: Instagram'da bir paylaşım 50 yorumu geçince
 
   python arac/oy_denetimi.py oku [--tamamla] [--gun-sayisi 14]   (kimlik ister; Actions'ta ya da bilgisayarda, sayımdan SONRA)
      Son videoların bütün yorum + yanıtlarını sonuna kadar okur ve veri/denetim/son.json yazar (gizli depo):
-       gonderiler : platformun bildirdiği yorum sayısı, okunan, fark
+       gonderiler : platformun bildirdiği yorum sayısı, okunan, fark, tam (sonuna kadar okundu mu; biri bile değilse kontrol 2 döner), neden
        kayitsiz   : il yazdığı halde harita oylarında OLMAYAN yorumlar      -> --tamamla bunları kayda ekler, haritayı yeniden hesaplar
        ad_degisen : adını değiştirdiği için yeni kişi gibi görünen, oyu zaten sayılmış yorum sayısı (ad_degisen.py)
        oyun       : o oyunun kuralına göre GEÇERLİ ama kaydında olmayan oylar; tkm kişi + tur, efsane yorum, canavar kişi + gün başına
        elle_bak   : oya benzeyen ama oyunun çözemediği yorumlar (denetim sayımla aynı çözücüyü kullandığından bunları kendisi yakalayamaz)
+     --gerekirse: yalnız dünün güvenilir okuması yoksa okur (okuma yarım kaldıysa sonraki saatlik turlar böylece kendiliğinden yeniden dener).
+       Günde en çok 4 deneme; 11:00'den önce en çok 3 (YouTube kotası 11:00'de yenilenir). Denemeler: veri/denetim/deneme.json
   python arac/oy_denetimi.py kontrol GÜN [--oyun harita|efsane|tkm|canavar]   (kimlik ve internet istemez)
      GÜN'ün videosu üretilmeden önce çalışır. Çıkış 0: tamam. 1: eksik var, ÜRETME. 2: denetim yok/bayat, ÜRETME.
      Çıkış 0 olsa da 'UYARI' satırları videonun onay yazısına eklenir."""
@@ -21,6 +23,7 @@ import guncelle as G  # noqa: E402
 import tkm_tur as T  # noqa: E402  yt()/ig_sayfa()/graph(): sayfaları sonuna kadar okur
 
 SON = G.V / 'denetim' / 'son.json'
+GUNLUK_DENEME = 4  # --gerekirse: günde en çok bu kadar okuma, biri 11:00 ve sonrasına saklanır
 PAY = 2            # platformun sayacı silinen/gizlenen yorumları da sayabiliyor: bu kadar fark uyarı bile olmaz
 
 
@@ -36,6 +39,54 @@ def oyun_adi(yazi, ilk=None):
     return 'tkm' if T.baslik_tkm(yazi) else 'harita'
 
 
+def okuyucu():
+    """oku(f): f() bir paylaşımı sonuna kadar okur. (yorumlar, okunan, tam, neden) döner; yarıda kalan paylaşım 'tam': False olur, asla sessizce geçilmez.
+    Kota/yetki hatasından (403, 429) ya da üst üste 3 okunamayan paylaşımdan sonra kalanlara istek atılmaz, onlar da okunamadı yazılır."""
+    d = {'dur': '', 'ust': 0}
+
+    def oku(f):
+        ys, say = [], [0]
+        if d['dur']:
+            return ys, 0, False, d['dur']
+        for deneme in (1, 2):
+            ys, say = [], [0]
+            try:
+                f(ys, say); d['ust'] = 0
+                return ys, say[0], True, ''
+            except Exception as e:                      # adres ve anahtar yazılmaz
+                kod = getattr(e, 'code', '')
+                if isinstance(e, urllib.error.HTTPError) and not say[0] and T.yorum_yok(e):
+                    return ys, 0, True, 'yorumu kapalı ya da kaldırılmış'
+                neden = f'{type(e).__name__} {kod}'.strip()
+                if kod in (403, 429):
+                    d['dur'] = neden
+                    break
+                if deneme == 1:
+                    time.sleep(10)
+        d['ust'] += 1
+        if d['ust'] >= 3:
+            d['dur'] = neden
+        return ys, say[0], False, neden
+    return oku
+
+
+def ig_hepsi(tok, yol, **p):
+    """T.ig_sayfa gibi; devamı olduğu halde devam işareti gelmezse yarım liste dönmez, hata verir."""
+    son = None
+    while True:
+        r = T.graph(tok, yol, **p, **({'after': son} if son else {}))
+        if 'data' not in r:
+            raise RuntimeError('yanıtta veri yok')
+        yield from r['data']
+        s = r.get('paging') or {}
+        if not s.get('next'):
+            return
+        yeni = (s.get('cursors') or {}).get('after')
+        if not yeni or yeni == son:
+            raise RuntimeError('devam sayfası alınamadı')
+        son = yeni
+
+
 def yt_gonderiler(gunler):
     """(gönderi, yorumlar) üretir; yalnız herkese açık videolar."""
     sinir = (datetime.datetime.now(G.TZ) - datetime.timedelta(days=gunler)).isoformat()
@@ -44,25 +95,26 @@ def yt_gonderiler(gunler):
         t = v['contentDetails'].get('videoPublishedAt')
         if t:
             vids[v['contentDetails']['videoId']] = (v['snippet'].get('title') or '', tsi(t))
-    ids = [i for i, (_, t) in vids.items() if t >= sinir]
+    ids, oku = [i for i, (_, t) in vids.items() if t >= sinir], okuyucu()
     for i in range(0, len(ids), 50):
         for x in T.yt('videos', part='statistics', id=','.join(ids[i:i + 50])).get('items', []):
             n = x['statistics'].get('commentCount')
             if n is None:      # yorumu kapalı
                 continue
             g = {'p': 'youtube', 'id': x['id'], 'baslik': vids[x['id']][0], 'bildirilen': int(n)}
-            ys, okunan = [], 0
-            if int(n):
-                for th in T.sayfala('commentThreads', part='snippet,replies', videoId=x['id'], maxResults=100, textFormat='plainText'):
+
+            def bir(ys, say, vid=x['id']):
+                for th in T.sayfala('commentThreads', part='snippet,replies', videoId=vid, maxResults=100, textFormat='plainText'):
                     cs, ic, k = [th['snippet']['topLevelComment']], (th.get('replies') or {}).get('comments', []), th['snippet'].get('totalReplyCount', 0)
                     if k:
                         cs += ic if len(ic) >= k else list(T.sayfala('comments', part='snippet', parentId=th['id'], maxResults=100, textFormat='plainText'))
-                    okunan += len(cs)
+                    say[0] += len(cs)
                     for c in cs:
                         s = c['snippet']; ad = (s.get('authorDisplayName') or '').strip()
                         if ad and (s.get('authorChannelId') or {}).get('value') != G.KANAL:
                             ys.append((ad, s.get('textOriginal') or s.get('textDisplay') or '', tsi(s['publishedAt']), c['id']))
-            yield dict(g, okunan=okunan, oyun=oyun_adi(g['baslik'])), ys
+            ys, okunan, tam, neden = oku(bir) if int(n) else ([], 0, True, '')
+            yield dict(g, okunan=okunan, tam=tam, neden=neden, oyun=oyun_adi(g['baslik'])), ys
 
 
 def ig_gonderiler(gunler):
@@ -73,21 +125,24 @@ def ig_gonderiler(gunler):
     if not kendi.startswith('illeryarisiyor'):
         raise RuntimeError('yanlış Instagram hesabı')
     sinir = (datetime.datetime.now(G.TZ) - datetime.timedelta(days=gunler)).isoformat()
-    for m in T.ig_sayfa(tok, f'{igid}/media', fields='id,caption,timestamp,permalink,comments_count', limit=50):
+    oku = okuyucu()
+    for m in ig_hepsi(tok, f'{igid}/media', fields='id,caption,timestamp,permalink,comments_count', limit=50):
         if tsi(m['timestamp']) < sinir:
             return             # yeniden eskiye sıralı
-        yazi = m.get('caption') or ''; ys, okunan = [], 0
+        yazi = m.get('caption') or ''
         # yanıtlar yorumla birlikte gelir (yorum başına ayrı istek 800'ü geçiyordu); yalnız devamı varsa ayrıca okunur
-        for c in T.ig_sayfa(tok, f"{m['id']}/comments", fields='id,text,username,timestamp,replies.limit(50){id,text,username,timestamp}', limit=50):
-            r = c.get('replies') or {}; alt = r.get('data') or []
-            if (r.get('paging') or {}).get('next'):
-                alt = list(T.ig_sayfa(tok, f"{c['id']}/replies", fields='id,text,username,timestamp', limit=50))
-            for y in [c] + alt:
-                okunan += 1; ad = (y.get('username') or '').strip()
-                if ad and ad.lower() != kendi:
-                    ys.append((ad, y.get('text') or '', tsi(y['timestamp']), 'ig' + y['id']))
+        def bir(ys, say, mid=m['id']):
+            for c in ig_hepsi(tok, f'{mid}/comments', fields='id,text,username,timestamp,replies.limit(50){id,text,username,timestamp}', limit=50):
+                r = c.get('replies') or {}; alt = r.get('data') or []
+                if (r.get('paging') or {}).get('next'):
+                    alt = list(ig_hepsi(tok, f"{c['id']}/replies", fields='id,text,username,timestamp', limit=50))
+                for y in [c] + alt:
+                    say[0] += 1; ad = (y.get('username') or '').strip()
+                    if ad and ad.lower() != kendi:
+                        ys.append((ad, y.get('text') or '', tsi(y['timestamp']), 'ig' + y['id']))
+        ys, okunan, tam, neden = oku(bir)
         yield {'p': 'instagram', 'id': m['id'], 'link': m.get('permalink'), 'baslik': yazi.split('\n')[0][:90], 'bildirilen': m.get('comments_count') or 0,
-               'okunan': okunan, 'oyun': oyun_adi(yazi, yazi.split('\n')[0])}, ys
+               'okunan': okunan, 'tam': tam, 'neden': neden, 'oyun': oyun_adi(yazi, yazi.split('\n')[0])}, ys
 
 
 def kucuk(s):
@@ -223,7 +278,10 @@ def oku(gunler, tamam):
     for ad, f in (('youtube', yt_gonderiler), ('instagram', ig_gonderiler)):
         for deneme in (1, 2):
             try:
-                hepsi += list(f(gunler)); break
+                L = list(f(gunler))
+                if not L:
+                    raise RuntimeError('hiç paylaşım gelmedi')
+                hepsi += L; break
             except Exception as e:                      # adres ve anahtar yazılmaz
                 if deneme == 2:
                     hata.append(f'{ad} okunamadı: {type(e).__name__} {getattr(e, "code", "")}'.strip())
@@ -231,24 +289,64 @@ def oku(gunler, tamam):
                     time.sleep(10)
     out, kayitsiz, diger, elle, degisen = karsilastir(hepsi)
     bulunan = len(kayitsiz)
-    if tamam and kayitsiz:
-        tamamla(kayitsiz); _, kayitsiz, *_ = karsilastir(hepsi)
+    if tamam:      # yalnız sonuna kadar okunan paylaşımların oyları eklenir; yarım kalanlar sonraki denemede okunur
+        saglam = {g['id'] for g in out if g['tam']}
+        ekle = [r for r in kayitsiz if r['gonderi'] in saglam]
+        if ekle:
+            tamamla(ekle); _, kayitsiz, *_ = karsilastir(hepsi)
     SON.parent.mkdir(exist_ok=True)
     SON.write_text(json.dumps({'basla': basla, 'hata': hata, 'gun_sayisi': gunler, 'tamamlanan': bulunan - len(kayitsiz), 'ad_degisen': degisen, 'gonderiler': out,
                                'kayitsiz': kayitsiz, 'oyun': diger, 'elle_bak': elle}, ensure_ascii=False, indent=1), encoding='utf-8')
-    fark = [g for g in out if g['fark'] > PAY]
+    fark, yarim = [g for g in out if g['fark'] > PAY], [g for g in out if not g['tam']]
     print(f"oy denetimi: {len(out)} gönderi, {sum(g['okunan'] for g in out)} yorum okundu, {bulunan} eksik oy bulundu, {bulunan - len(kayitsiz)} tamamlandı, {degisen} ad değişikliği, "
-          f"{len(fark)} gönderide sayı farkı, oyunlarda {len(diger)} kayıtsız oy, elle bakılacak {len(elle)} yorum, hata: {hata or 'yok'}")
+          f"{len(fark)} gönderide sayı farkı, {len(yarim)} gönderi yarım okundu, oyunlarda {len(diger)} kayıtsız oy, elle bakılacak {len(elle)} yorum, hata: {hata or 'yok'}")
+
+
+def guvenilmez(gun):
+    """GÜN için güvenilir bir okuma yoksa nedeni, varsa ''."""
+    if not SON.exists():
+        return 'DENETİM YOK: önce "oy_denetimi.py oku" çalışmalı'
+    d = json.loads(SON.read_text(encoding='utf-8'))
+    if d['basla'][:10] <= gun:
+        return f"DENETİM BAYAT: son okuma {d['basla']}, {gun} kapandıktan sonra olmalı"
+    if d['hata']:
+        return 'DENETİM EKSİK: ' + '; '.join(d['hata'])
+    yarim = [g for g in d['gonderiler'] if g.get('tam') is not True]
+    if yarim or not d['gonderiler']:
+        return (f"DENETİM GÜVENİLMEZ, OKUMA YARIM: {len(yarim)} paylaşım eksiksiz okunamadı ("
+                + ', '.join(f'{p} {n}' for p, n in Counter(g['p'] for g in yarim).items()) + ')')
+    return ''
+
+
+def deneme_hakki(simdi):
+    """Bu turda okuma denenebilir mi; denenebilirse hakkı okumadan ÖNCE yazar (yarıda ölen okuma da sayılsın)."""
+    p = SON.with_name('deneme.json')
+    try:
+        d = json.loads(p.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        d = {}
+    saatler = d['saatler'] if d.get('gun') == f'{simdi:%Y-%m-%d}' else []
+    if len(saatler) >= (GUNLUK_DENEME if simdi.hour >= 11 else GUNLUK_DENEME - 1):
+        return False
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps({'gun': f'{simdi:%Y-%m-%d}', 'saatler': saatler + [f'{simdi:%H:%M}']}), encoding='utf-8')
+    return True
+
+
+def gerekli_mi(simdi):
+    neden = guvenilmez(f'{simdi - datetime.timedelta(days=1):%Y-%m-%d}')
+    if not neden:
+        return False
+    hak = deneme_hakki(simdi)
+    print(('oy denetimi yeniden okunuyor: ' if hak else 'oy denetimi bu turda denenmedi (deneme hakkı doldu ya da 11:00 turuna saklandı): ') + neden)
+    return hak
 
 
 def kontrol(gun, oyun='harita'):
-    if not SON.exists():
-        print('DENETİM YOK: önce "oy_denetimi.py oku" çalışmalı'); return 2
+    neden = guvenilmez(gun)
+    if neden:
+        print(neden); return 2
     d = json.loads(SON.read_text(encoding='utf-8'))
-    if d['basla'][:10] <= gun:
-        print(f"DENETİM BAYAT: son okuma {d['basla']}, {gun} kapandıktan sonra olmalı"); return 2
-    if d['hata']:
-        print('DENETİM EKSİK:', '; '.join(d['hata'])); return 2
     harita, birim = kayitlar(); harita = {G.anahtar(r) for r in harita}; kod = 0
     eksik = [r for r in d['kayitsiz'] if r['zaman'][:10] <= gun and G.anahtar(r) not in harita]
     if eksik and oyun == 'harita':
@@ -277,8 +375,9 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     al = lambda k, v: a[a.index(k) + 1] if k in a else v
     if a[:1] == ['oku']:
-        oku(int(al('--gun-sayisi', 14)), '--tamamla' in a)
-        G.kota.yaz()
+        if '--gerekirse' not in a or gerekli_mi(datetime.datetime.now(G.TZ)):
+            oku(int(al('--gun-sayisi', 14)), '--tamamla' in a)
+            G.kota.yaz()
     elif a[:1] == ['kontrol'] and len(a) > 1 and re.fullmatch(r'\d{4}-\d\d-\d\d', a[1]):
         sys.exit(kontrol(a[1], al('--oyun', 'harita')))
     else:

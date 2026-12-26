@@ -13,11 +13,12 @@ Kayıtlar özet üzerinden birleştirilir (aynı platform+il+kişi+gün tek oy, 
 Kullanım:  python arac/guncelle.py [--yt-cek]      (YT_API_KEY ortam değişkeni --yt-cek için gerekir)
 Çıktı: data.json, oylar/sampiyonlar.csv
 """
-import csv, datetime, hashlib, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+import csv, datetime, hashlib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # başka klasörden yüklense de (bulusuyor, kutu) efsane11 bulunsun
+import ad_degisen  # noqa: E402
 import efsane11  # noqa: E402
 import ek_oyun  # noqa: E402  gizli depodaki ek oyun (yoksa etkisiz)
 import kota  # noqa: E402  YouTube kota sayacı (izleme)  Efsane 11 sandığı: ayrı sayım (arac/efsane11.py)
@@ -146,11 +147,73 @@ def api(yol, **p):
         return json.loads(r.read().decode())
 
 
+class YorumKapali(Exception):
+    """Videonun yorumları kapalı ya da video kaldırılmış: okunacak bir şey yok."""
+
+
+class KotaBitti(Exception):
+    """Kota/hız sınırı kısa aralarla denenince de geçmedi: bu turda YouTube'a daha fazla istek atılmaz."""
+
+
+def api_dene(yol, **p):
+    """api(); kota, sunucu ve ağ hatasında kısa arayla 2 kez daha dener (26 Ara 19:07: reddedilen istek 14 sn sonra geçti)."""
+    for bekle in (5, 15, None):
+        try:
+            return api(yol, **p)
+        except Exception as e:
+            neden, kod = '', getattr(e, 'code', 0)
+            if isinstance(e, urllib.error.HTTPError):
+                try:
+                    neden = json.loads(e.read())['error']['errors'][0]['reason']
+                except Exception:
+                    pass
+            if kod == 404 or neden == 'commentsDisabled':
+                raise YorumKapali(f'HTTP {kod} {neden}'.strip()) from None
+            kota_mi = kod == 429 or neden in ('quotaExceeded', 'dailyLimitExceeded', 'rateLimitExceeded', 'userRateLimitExceeded')
+            if kod and kod < 500 and not kota_mi:
+                raise RuntimeError(f'HTTP {kod} {neden}'.strip()) from None       # yeniden denemek işe yaramaz
+            if bekle is None:
+                if kota_mi:
+                    raise KotaBitti(f'HTTP {kod} {neden}'.strip()) from None
+                raise RuntimeError(f'{type(e).__name__} {kod or ""}'.strip()) from None
+            time.sleep(bekle)
+
+
+def tam_tarama_mi(cp, simdi):
+    """Bu turda tam tarama yapılacak mı; yapılacaksa denemeyi okumadan ÖNCE yazar (yarıda ölen tarama da sayılsın).
+    Gece 00:xx'te (ya da son yoksa); tamamlanamadıysa sonraki turlar yeniden dener: 11:00'den önce en çok 2, günde en çok 3 (kota 11:00'de yenilenir)."""
+    if os.environ.get('YT_TAM') == '1':
+        return True
+    bugun = f'{simdi:%Y-%m-%d}'
+    d = cp.get('tam_deneme') or {}
+    n = d.get('n', 0) if d.get('gun') == bugun else 0
+    yarim_kaldi = n > 0 and cp.get('tam_gun') != bugun
+    if not (simdi.hour == 0 or yarim_kaldi or not cp.get('son')) or n >= (3 if simdi.hour >= 11 else 2):
+        return False
+    cp['tam_deneme'] = {'gun': bugun, 'n': n + 1}
+    (O / 'yt-son.json').write_text(json.dumps(cp), encoding='utf-8')
+    return True
+
+
+def ad_degisen_ayikla(yeni, adlar):
+    """Kullanıcı adını değiştirenlerin zaten sayılmış oyları yeni kişi gibi eklenmesin (ad_degisen.py). Eski kayıtlara dokunmaz."""
+    d = ad_degisen.bul(yeni, [r for f in ('pc.csv', 'yt-api.csv', 'ig-api.csv') for r in oku(O / f)], anahtar)
+    if not d:
+        return yeni, adlar
+    print(f'ad değişikliği: {len(d)} oy yeniden eklenmedi')
+    kalan = [(y, a) for y, a in zip(yeni, adlar) if anahtar(y) not in d]
+    return [y for y, _ in kalan], [a for _, a in kalan]
+
+
 def yt_cek():
     """Kanalın herkese açık tüm videolarındaki yorum ve yanıtlardan il oylarını toplar (kanalın kendi yorumları hariç)."""
     vids, tok, efs, efs_son, eko = [], None, set(), [], set()
+    cp = O / 'yt-son.json'
+    durum = json.loads(cp.read_text(encoding='utf-8')) if cp.exists() else {}
+    simdi = datetime.datetime.now(TZ)
+    tam = tam_tarama_mi(durum, simdi)
     while True:
-        r = api('playlistItems', part='contentDetails,snippet', playlistId='UU' + KANAL[2:], maxResults=50, **({'pageToken': tok} if tok else {}))
+        r = api_dene('playlistItems', part='contentDetails,snippet', playlistId='UU' + KANAL[2:], maxResults=50, **({'pageToken': tok} if tok else {}))
         vids += [i['contentDetails']['videoId'] for i in r.get('items', [])]
         # başlığında "Efsane 11" geçen videolar haritaya SAYILMAZ; yorumları Efsane 11 sandığına gider (cihan, 15 Ara)
         efs |= {i['contentDetails']['videoId'] for i in r.get('items', []) if efsane11.efsane_mi(i['snippet'].get('title'))}
@@ -161,6 +224,8 @@ def yt_cek():
         tok = r.get('nextPageToken')
         if not tok:
             break
+    if not vids:
+        raise RuntimeError('video listesi boş geldi')      # boş listeyle tarama 'tam' sayılmasın, 'son' ilerlemesin
     try:
         efsane11.son_video_yaz(max(efs_son) if efs_son else None)
     except Exception as e:
@@ -187,17 +252,19 @@ def yt_cek():
     # gördüğü en yeni yorumdan 2 saat öncesine gelince durulur (checkpoint oylar/yt-son.json). Gece 00:xx TSİ'de (ya da
     # checkpoint yoksa / YT_TAM=1) eskisi gibi TAM tarama: eski yorumların altına sonradan yazılan cevaplar ve düzenlenen
     # yorumlar ancak tam taramada görünür. Kayıtlar birleştirilerek tutulduğu için (birlestir/kaydet) sonuç aynıdır.
-    cp = O / 'yt-son.json'
-    son = json.loads(cp.read_text(encoding='utf-8')).get('son') if cp.exists() else None
+    # 26 Ara (cihan: oy bir daha atlanmasın): yarıda kalan tam tarama 'tam' yazılmaz. Okunan oylar kaydedilir, yeni yorumlar yine artımlı
+    # okunur, sonraki turlar tam taramayı yeniden dener (tam_tarama_mi). 'tam_gun': tam taraması hatasız biten son gün.
+    son = durum.get('son')
     # cihan 21 Ara: tam sayım gece 00:xx'te (eskiden 03:xx). Gün 00:00'da kapanır; 00:05/00:17 turu dünün tüm oylarını
     # sayar, böylece Buluşuyor, Efsane 11 ve TKM sonuçları 01:00 render'ından önce kesinleşir.
-    tam = (not son) or os.environ.get('YT_TAM') == '1' or datetime.datetime.now(TZ).hour == 0
     vset, en_yeni = set(vids), son or ''
-    if not tam:
+
+    def artimli():
+        nonlocal en_yeni
         sinir = (datetime.datetime.fromisoformat(son) - datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%S')
         tok, sayfa = None, 0
         while sayfa < 30:
-            r = api('commentThreads', part='snippet,replies', allThreadsRelatedToChannelId=KANAL, order='time', maxResults=100,
+            r = api_dene('commentThreads', part='snippet,replies', allThreadsRelatedToChannelId=KANAL, order='time', maxResults=100,
                     textFormat='plainText', **({'pageToken': tok} if tok else {}))
             sayfa += 1
             bitti = False
@@ -218,44 +285,77 @@ def yt_cek():
             if bitti or not tok:
                 break
         print(f'youtube artımlı: {sayfa} sayfa (sınır {sinir})')
-    for v in (vids if tam else []):
+
+    def video_oku(v):
         tok = None
         while True:
-            try:
-                r = api('commentThreads', part='snippet,replies', videoId=v, maxResults=100, textFormat='plainText',
-                        **({'pageToken': tok} if tok else {}))
-            except Exception:
-                break  # yorumu kapalı ya da erişilemeyen video
+            r = api_dene('commentThreads', part='snippet,replies', videoId=v, maxResults=100, textFormat='plainText',
+                         **({'pageToken': tok} if tok else {}))
             for th in r.get('items', []):
                 ust = th['snippet']['topLevelComment']['snippet']
                 ekle(ust, th['snippet']['topLevelComment']['id'], v)
                 yan = (th.get('replies') or {}).get('comments', [])
+                for c in yan:
+                    ekle(c['snippet'], c['id'], v)
                 if th['snippet'].get('totalReplyCount', 0) > len(yan):
-                    t2, yan = None, []
+                    var, t2 = {c['id'] for c in yan}, None
                     while True:
-                        rr = api('comments', part='snippet', parentId=th['id'], maxResults=100, textFormat='plainText',
-                                 **({'pageToken': t2} if t2 else {}))
-                        yan += rr.get('items', [])
+                        try:
+                            rr = api_dene('comments', part='snippet', parentId=th['id'], maxResults=100, textFormat='plainText',
+                                          **({'pageToken': t2} if t2 else {}))
+                        except YorumKapali:
+                            break              # yorum bu arada silinmiş: yalnız bu yorum geçilir, videonun kalanı okunur
+                        for c in rr.get('items', []):
+                            if c['id'] not in var:
+                                ekle(c['snippet'], c['id'], v)
                         t2 = rr.get('nextPageToken')
                         if not t2:
                             break
-                for c in yan:
-                    ekle(c['snippet'], c['id'], v)
             tok = r.get('nextPageToken')
             if not tok:
                 break
+
+    eksik, ust_uste, neden = [], 0, ''
+    for i, v in enumerate(vids if tam else []):
+        try:
+            video_oku(v)
+            ust_uste = 0
+        except YorumKapali:
+            pass
+        except Exception as e:
+            eksik.append(v); ust_uste += 1; neden = str(e)
+            if isinstance(e, KotaBitti) or ust_uste == 3:
+                eksik += vids[i + 1:]        # kalanlara istek atılmaz
+                break
+    tamam = tam and not eksik
     if tam:
-        print('youtube TAM tarama')
+        print('youtube TAM tarama' if tamam else
+              f'::error::YOUTUBE TAM TARAMA YARIM KALDI: {len(vids)} videodan {len(eksik)} tanesi okunamadı ({neden}). Okunanlar kaydedildi, sonraki turlar yeniden dener')
+    hata = None
+    if not tamam:
+        try:
+            if not son:
+                raise RuntimeError('ilk tam tarama bitmeden artımlı okuma yapılamaz')
+            artimli()
+        except Exception as e:
+            hata = e
+    yeni, adlar = ad_degisen_ayikla(yeni, adlar)
     eski = oku(O / 'yt-api.csv')
     yaz(O / 'yt-api.csv', birlestir(eski + yeni))
-    cp.write_text(json.dumps({'son': max([en_yeni] + [y['zaman'] for y in yeni] + [y['zaman'] for y in efs_yeni]), 'tam': tam,
-                              'zaman': datetime.datetime.now(TZ).strftime('%Y-%m-%dT%H:%M:%S')}), encoding='utf-8')
+    # yeni yorumların okuması yarıda kaldıysa 'son' ilerlemez: sonraki tur aynı yerden yeniden okur
+    durum.update({'son': son if hata else max([en_yeni] + [y['zaman'] for y in yeni] + [y['zaman'] for y in efs_yeni]), 'tam': tamam,
+                  'zaman': datetime.datetime.now(TZ).strftime('%Y-%m-%dT%H:%M:%S')})
+    if tamam:
+        durum['tam_gun'] = f'{simdi:%Y-%m-%d}'
+    cp.write_text(json.dumps(durum), encoding='utf-8')
     ad_ekle(adlar)
     print(f'youtube api: {len(vids)} video, {len(yeni)} il eşleşmesi')
     try:
         print(f'efsane11: {len(efs)} video, {len(efs_yeni)} yorum, {efsane11.kaydet(efs_yeni)} yeni oy')
     except Exception as e:
         print('efsane11 kayıt hatası (harita etkilenmez):', e)
+    if hata:
+        raise hata
 
 
 def ig_tumu(g, yol, **p):
@@ -312,6 +412,7 @@ def ig_cek():
             for il in iller_bul_esnek(ek_oyun.haritaya(c.get('text') or '') if eko else c.get('text') or '')[0]:
                 yeni.append({'platform': 'instagram', 'il': il, 'kisi': ozet(ad), 'zaman': t})
                 adlar.append({'il': il, 'ad': ad, 'p': 'ig'})
+    yeni, adlar = ad_degisen_ayikla(yeni, adlar)
     eski = oku(O / 'ig-api.csv')
     yaz(O / 'ig-api.csv', birlestir(eski + yeni))
     ad_ekle(adlar)
