@@ -5,6 +5,19 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from veri import V   # gizli depo (cihan 21 Ara)
 F = V / 'izleme' / 'kota.json'
+PC = V / 'izleme' / 'kota-pc.json'   # bilgisayarın harcaması: {"gun": Pasifik günü, "birim": ayrılan}; bilgisayar harcamadan ÖNCE yazar
+LIMIT_YAZMA = 8000   # cihan: YouTube yazma işleri (cevap, etiket, kapak) günde toplam 8.000 birimde durur; kalan 2.000 oy sayımı ve denetimin
+
+
+def pasifik_gun(u=None):
+    """YouTube kota günü: Pasifik gece yarısı değişir (kışın 11:00, yaz saatinde 10:00 TSİ)."""
+    u = u or datetime.datetime.now(datetime.timezone.utc)
+
+    def pazar(ay, n):
+        d = datetime.datetime(u.year, ay, 1, tzinfo=datetime.timezone.utc)
+        return d + datetime.timedelta(days=(6 - d.weekday()) % 7 + 7 * (n - 1))
+    yaz_ = pazar(3, 2) + datetime.timedelta(hours=10) <= u < pazar(11, 1) + datetime.timedelta(hours=9)
+    return (u - datetime.timedelta(hours=7 if yaz_ else 8)).strftime('%Y-%m-%d')
 _bekleyen = 0
 
 
@@ -15,7 +28,7 @@ def ekle(birim):
 
 def bugun():
     """Bugunun (Pasifik gunu) tahmini kullanimi: kaydedilen + bu calistirmada bekleyen."""
-    gun = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+    gun = pasifik_gun()
     try:
         d = json.loads(F.read_text(encoding='utf-8')) if F.exists() else {}
     except Exception:
@@ -23,13 +36,36 @@ def bugun():
     return d.get(gun, 0) + _bekleyen
 
 
+def toplam():
+    """GitHub + bilgisayar, bugünkü toplam. Kayıtlardan biri okunamazsa None: yazma işleri durur (güvenli taraf)."""
+    try:
+        d = json.loads(F.read_text(encoding='utf-8'))
+        p = json.loads(PC.read_text(encoding='utf-8'))
+        gun = pasifik_gun()
+        if p['gun'] > gun:
+            return None
+        return int(d.get(gun, 0)) + _bekleyen + (int(p['birim']) if p['gun'] == gun else 0)
+    except Exception:
+        return None
+
+
+def yazabilir(birim=50, esik=LIMIT_YAZMA):
+    t = toplam()
+    return t is not None and t + birim <= esik
+
+
 def yaz():
     global _bekleyen
     if not _bekleyen:
         return
-    gun = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+    gun = pasifik_gun()
     F.parent.mkdir(exist_ok=True)
-    d = json.loads(F.read_text(encoding='utf-8')) if F.exists() else {}
+    try:
+        d = json.loads(F.read_text(encoding='utf-8')) if F.exists() else {}
+        d[gun] = int(d.get(gun, 0))
+    except Exception:   # bozuk kaydın üstüne yazma: toplam() None kalsın, cevaplar dursun; sayım sürer
+        print('::error::KOTA KAYDI BOZUK (izleme/kota.json): YouTube cevapları durdu, oy sayımı sürüyor')
+        return
     d[gun] = d.get(gun, 0) + _bekleyen
     d = dict(sorted(d.items())[-30:])
     F.write_text(json.dumps(d, indent=0), encoding='utf-8')

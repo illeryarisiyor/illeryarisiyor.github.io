@@ -470,7 +470,7 @@ def calis(deneme=False):
     kota_esik = KOTA_ESIK - PENCERE_PAY if 11 <= simdi.hour < PENCERE_SAAT[0] else KOTA_ESIK
     gece = simdi.hour >= 19 or simdi.hour < 11   # cihan 21 Ara: kota artarsa 19:00 sonrasi eski kisilere de
     kalan_saat = ((11 - simdi.hour) % 24) or 1
-    donen_tavan = max(0, int((KOTA_ESIK - K.bugun()) / 50 / kalan_saat)) if gece else 0
+    donen_tavan = max(0, int((KOTA_ESIK - (KOTA_ESIK if K.toplam() is None else K.toplam())) / 50 / kalan_saat)) if gece else 0
     donen = 0
     ilk_mi = lambda x: _ozet_kim(x['snippet']['topLevelComment']['snippet']) not in kisi_set
     # cihan 21 Ara: daha once cevap yazilan yorum kimlikleri (otomatik + elle push edilenler); YouTube listesi gec gosterebilir
@@ -490,8 +490,8 @@ def calis(deneme=False):
     for L in tkm_grup.values():
         tkm_karar.update(tkm_kararlar(L))
     for th in sorted(threads, key=lambda x: (_tkm(x), ilk_mi(x) if (pencere or gece) else True, x['snippet']['topLevelComment']['snippet']['publishedAt']), reverse=True):
-        if K.bugun() + 50 > kota_esik:
-            break
+        if not K.yazabilir(50, kota_esik):   # GitHub + bilgisayar toplamı
+            print('YouTube cevapları durdu: günlük toplam', K.toplam(), '/', kota_esik); break
         _vid = th['snippet'].get('videoId', '')
         tkm = _tkm(th)   # cihan 22 Ara: TKM oyun videosunda her yoruma cevap
         if not tkm and len(yapilan) - tkm_sayi >= tavan:

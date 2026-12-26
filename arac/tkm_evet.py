@@ -167,7 +167,7 @@ def calis(deneme=False):
     gos = min(sayi, HEDEF)
     bs = d.get('basliklar') or {YT_VIDEOLAR[0]: d.get('baslik_sayi')}
     for vid_ in (YT_VIDEOLAR if tok else []):
-        if gos == bs.get(vid_):
+        if gos == bs.get(vid_) or not K.yazabilir(50):
             continue
         try:
             v = Y.yt(tok, 'videos', part='snippet', id=vid_).get('items', [])
