@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T07:18:03+03:00",
+ "guncelleme": "2026-12-26T08:18:32+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1135,8 +1135,8 @@
   {
    "tur": 5,
    "baslik": "5. TUR",
-   "not": "Oylar sayıldı · sonuç 26 Aralık 08:00 videosunda",
-   "acilis": "26 Aralık 08:00",
+   "not": "Oylar sayıldı · sonuç 26 Aralık 11:00 videosunda",
+   "acilis": "26 Aralık 11:00",
    "iller": {
     "4": {
      "c": {
@@ -1396,7 +1396,21 @@
    "baslik": "6. TUR",
    "not": "26 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "27 Aralık 08:00",
-   "iller": {}
+   "iller": {
+    "22": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@NurgülErdoğan-h1u"
+      ]
+     }
+    }
+   }
   }
  ]
 }

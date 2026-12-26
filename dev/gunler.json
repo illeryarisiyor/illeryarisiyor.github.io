@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T07:18:08+03:00",
+ "guncelleme": "2026-12-26T08:18:38+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3882,
+ "kalan": 3881,
  "bitti": null,
  "yemekler": [
   {
@@ -496,8 +496,8 @@
    "baslik": "2. GÜN",
    "tarih": "26 Aralık",
    "acik": true,
-   "vurus": 5,
-   "kalan": 3882,
+   "vurus": 6,
+   "kalan": 3881,
    "gizli": {
     "var": true
    },
@@ -525,8 +525,8 @@
      ]
     },
     "dis": {
-     "n": 3,
-     "v": 3,
+     "n": 2,
+     "v": 2,
      "k": [
       [
        "ig:@rks_team_osmaniye80",
@@ -537,7 +537,24 @@
        "ig:@mehmetemin.sanv",
        "Hatay",
        1
-      ],
+      ]
+     ]
+    },
+    "zeytin": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@NurgülErdoğan-h1u",
+       "Edirne",
+       1
+      ]
+     ]
+    },
+    "lokma": {
+     "n": 1,
+     "v": 1,
+     "k": [
       [
        "ig:@ahmet___sahan___",
        "Hatay",
@@ -739,6 +756,10 @@
   },
   {
    "ad": "ig:@mehmetemin.sanv",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@NurgülErdoğan-h1u",
    "puan": 1
   },
   {
