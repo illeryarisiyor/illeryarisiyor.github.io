@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ege'nin üstünde bir dev uyuyor! Yorumlara bir Ege yemeği yaz, devi birlikte kaçıralım. Canlı can, vuruşlar ve puan sıralaması burada.">
+<meta name="description" content="Bir bölgenin üstünde dev uyuyor! Yorumlara o bölgenin bir yemeğini yaz, devi birlikte kaçıralım. Canlı can, vuruşlar ve puan sıralaması burada.">
 <link rel="icon" href="favicon.png">
 <title>Devi Uyandır · İller Yarışıyor</title>
 <link rel="stylesheet" href="ortak.css">
@@ -34,6 +34,10 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .at::before{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,var(--k1,transparent),transparent 66%)}
 .arti{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
 .akis{position:absolute;left:12px;bottom:12px;width:min(270px,37%);display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.hsv{position:absolute;left:12px;top:12px;width:min(330px,45%);background:rgba(20,12,44,.88);border:2px solid #FF8A2A;border-radius:14px;padding:6px 8px 7px;box-shadow:0 0 12px rgba(255,138,42,.45);color:#fff;pointer-events:none;z-index:2}.hsv[hidden]{display:none}
+.hsv .hb{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.2}.hsv .hb img{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;flex:none}.hsv .hb span{flex:1;min-width:0}.hsv .hb strong{display:block;font-family:Fredoka,sans-serif;font-size:15px;color:var(--yel)}.hsv .hb b{font-family:Fredoka,sans-serif;font-size:18px;color:#FFB066;white-space:nowrap}
+.hsv .hg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}.hsv .hg div{display:flex;align-items:center;gap:4px;background:#3C2660;border-radius:9px;padding:3px 7px;font-size:12.5px;white-space:nowrap}.hsv .hg span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.hsv .hg b{font-family:Fredoka,sans-serif;color:#FFB066}
+.sahne.hv{height:372px}
 .akis div,.kat{--k1:transparent}
 .akis div{display:flex;align-items:center;gap:6px;background:rgba(20,12,44,.86);border:2px solid var(--ink);border-radius:12px;padding:3px 8px;font-size:13px;font-weight:600;color:#fff;animation:gir .35s}
 .akis img{width:24px;height:24px;object-fit:contain;flex:none}.akis span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.akis b{font-family:Fredoka,sans-serif;color:var(--yel);white-space:nowrap}
@@ -119,9 +123,10 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .row small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
 .nasil{padding:16px 20px;font-size:15px;line-height:1.55}.nasil ul{margin:6px 0 0;padding-left:20px}.nasil li{margin-bottom:4px}
 svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+.bsec{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.bsec a{text-decoration:none;color:#1b1027}.bsec a[aria-current]{pointer-events:none}
 [hidden]{display:none!important}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
-@media (max-width:600px){.sahne{height:300px}.devg{left:50%;width:210px;margin-left:-105px;bottom:62px}.akis{left:8px;right:8px;width:auto;bottom:8px}.akis div:nth-last-child(n+3){display:none}.devk .ust2{padding:14px 14px 0}.bar{margin:10px 14px 0}.devk p{padding:12px 14px 14px}.kursuk{padding:14px 8px 0}.gz{flex-direction:column;text-align:center;gap:9px;font-size:14px;padding:9px 10px}.gz .ku{gap:4px}.ku span{width:34px;height:34px;font-size:20px;border-radius:10px}.ku img{width:26px;height:26px}#yl{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ym{padding:8px 4px}.ym .nu{left:2px;top:2px;min-width:25px;height:25px;font-size:15px;line-height:21px;padding:0 4px}.ym img{width:58px;height:58px}.ym .a{font-size:13px}.gunorta{order:3;width:100%;margin:4px 0 0}.tab{font-size:14px;padding:6px 10px}}
+@media (max-width:600px){.sahne{height:300px}.sahne.hv{height:392px}.hsv{left:8px;right:8px;top:8px;width:auto}.sahne.hv .ay{display:none}.devg{left:50%;width:210px;margin-left:-105px;bottom:62px}.akis{left:8px;right:8px;width:auto;bottom:8px}.akis div:nth-last-child(n+3){display:none}.devk .ust2{padding:14px 14px 0}.bar{margin:10px 14px 0}.devk p{padding:12px 14px 14px}.kursuk{padding:14px 8px 0}.gz{flex-direction:column;text-align:center;gap:9px;font-size:14px;padding:9px 10px}.gz .ku{gap:4px}.ku span{width:34px;height:34px;font-size:20px;border-radius:10px}.ku img{width:26px;height:26px}#yl{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ym{padding:8px 4px}.ym .nu{left:2px;top:2px;min-width:25px;height:25px;font-size:15px;line-height:21px;padding:0 4px}.ym img{width:58px;height:58px}.ym .a{font-size:13px}.gunorta{order:3;width:100%;margin:4px 0 0}.tab{font-size:14px;padding:6px 10px}}
 .ks:has(.atc).y1 .blk{min-height:232px}.ks:has(.atc).y2 .blk{min-height:212px}
 .atc{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:99px;background:#FF8A2A;color:#1b1027;font-weight:800;font-size:14px;white-space:nowrap}
 </style>
@@ -148,13 +153,14 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
     <h1 class="h">DEVİ UYANDIR</h1>
     <div class="sub" id="alt">Dev uyuyor…</div>
     <div class="kural" id="kural"></div>
+    <div class="bsec" id="bsec" hidden></div>
   </header>
   <div class="grid">
     <div class="sol">
       <div class="card devk">
         <div class="ust2"><h2 class="h">DEVİN CANI</h2><div class="can"><span id="kalan">…</span> <small id="tam"></small></div></div>
         <div class="bar" id="bar"><i id="dolu"></i></div>
-        <div class="sahne" id="sahne"><div class="ay"></div><div class="devg" id="devg"><img id="dimg" src="dev/uyuyan.webp" alt="Uyuyan dev" width="760" height="753"></div><div class="akis" id="akis" aria-hidden="true"></div></div>
+        <div class="sahne" id="sahne"><div class="ay"></div><div class="devg" id="devg"><img id="dimg" src="dev/uyuyan.webp" alt="Uyuyan dev" width="760" height="753"></div><div class="hsv" id="hsv" hidden></div><div class="akis" id="akis" aria-hidden="true"></div></div>
         <p id="durum"></p>
       </div>
       <div class="gunsec"><button class="tab" id="geri" disabled>◀ Önceki gün</button><button class="tab" id="ileri" disabled>Sonraki gün ▶</button><div class="gunorta"><b class="h" id="gunad"></b><small id="gunnot"></small></div></div>
@@ -208,20 +214,24 @@ const bin=n=>n.toLocaleString('tr-TR');
 const PL={yt:'<svg class="pl" viewBox="0 0 24 24" aria-label="YouTube"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg>',ig:'<svg class="pl" viewBox="0 0 24 24" aria-label="Instagram"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>'};
 const EMO={dis:'🍽️',pasta:'🎂'},EAD={dis:'Liste dışı',pasta:'Pasta'};
 const IM=id=>`dev/${id}.webp`,YI=id=>EMO[id]?`<span class="yi" style="font-size:20px;line-height:26px;text-align:center;flex:none">${EMO[id]}</span>`:`<img class="yi" src="${IM(id)}" alt="">`;
+// 'Ege'nin, Akdeniz'in, İç Anadolu'nun' / 'Ege'den, Anadolu'dan'
+const ek=(ad,t)=>{const k=ad.toLocaleLowerCase('tr'),v=(k.match(/[aıoueiöü]/g)||['e']).pop(),i={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'}[v];return esc(ad)+"'"+(t==='in'?(/[aıoueiöü]$/.test(k)?'n':'')+i+'n':(/[fstkçşhp]$/.test(k)?'t':'d')+('aıou'.includes(v)?'a':'e')+'n')};
+const ESKI=(/^[a-z]+$/.exec(new URLSearchParams(location.search).get('bolge')||'')||[])[0],DOS=ESKI?`gunler-${ESKI}`:'gunler';
 const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(x)};
 // dev/gunler.json: saatlik iş yazar (kişi puanı, gün gün yemekler, kalan can)
-(window.DEV_VERI?Promise.resolve(window.DEV_VERI):fetch('dev/gunler.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()})).then(V=>{
+(window.DEV_VERI?Promise.resolve(window.DEV_VERI):fetch(`dev/${DOS}.json?`+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()})).then(V=>{
   const KAC=V.bitti&&V.gunler.some(g=>g.gun===V.bitti&&((g.gizli||{}).atis||(g.gizli||{}).hamiyet)),GN=V.gunler,SON=GN.length-1,can=V.bolge.can,az=V.kalan<V.final;let G=SON,SEC=null,ACIK=false;
   const zam=V.guncelleme.slice(11,16);
-  $('alt').innerHTML=`Dev <b>${esc(V.bolge.ad)}</b>'nin üstünde · her saat güncellenir · son güncelleme <b>${zam}</b>`;
-  $('kural').innerHTML=KAC?`💥 Dev ${esc(V.bolge.ad)}'den kaçtı!`:V.bitti?'💥 Son atış yeni videoda!':`✍️ Yorumlara <b>İLİN + ${esc(V.bolge.ad.toLocaleUpperCase('tr'))} YEMEĞİ</b> yaz ya da yemeğin <b>numarasını</b>, deve fırlatalım!`;
+  $('alt').innerHTML=ESKI?`Dev ${ek(V.bolge.ad,'den')} kaçtı, burası o günlerin kaydı`:`Dev <b>${ek(V.bolge.ad,'in')}</b> üstünde · her saat güncellenir · son güncelleme <b>${zam}</b>`;
+  $('kural').innerHTML=KAC?`💥 Dev ${ek(V.bolge.ad,'den')} kaçtı!`:V.bitti?'💥 Son atış yeni videoda!':`✍️ Yorumlara <b>İLİN + ${esc(V.bolge.ad.toLocaleUpperCase('tr'))} YEMEĞİ</b> yaz ya da yemeğin <b>numarasını</b>, deve fırlatalım!`;
+  const BS=ESKI?[`<a class="tab" href="dev.html">◀ Devin şimdiki bölgesi</a>`]:(V.onceki||[]).map(b=>`<a class="tab" href="dev.html?bolge=${esc(b.id)}">💥 ${ek(b.ad,'den')} kaçtı: sonuçlar</a>`);$('bsec').hidden=!BS.length;$('bsec').innerHTML=BS.join('');
   const DUR=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(DUR)$('kalan').textContent=bin(V.kalan);else{const t0=performance.now(),say=t=>{const u=Math.min(1,(t-t0)/1400),e=1-(1-u)**3;$('kalan').textContent=bin(Math.round(can+(V.kalan-can)*e));if(u<1)requestAnimationFrame(say)};requestAnimationFrame(say)}
   $('tam').textContent='/ '+bin(can);
   $('dolu').style.width='100%';setTimeout(()=>{$('dolu').style.width=100*V.kalan/can+'%'},60);$('bar').classList.toggle('az',az);
   if(az){$('dimg').src=IM('uyaniyor');$('dimg').alt='Uyanan dev';$('dimg').height=670}
   $('durum').innerHTML=KAC?((GN.find(g=>g.gun===V.bitti).gizli||{}).atis?`Kürsüdeki 3 kişi son atışı yaptı, dev kaçtı!`:`Son vuruş yapıldı, dev kaçtı!`):V.bitti?`Dev kaçmak üzere! Gizli yemekleri bilen ilk 3 kişi son atışı yeni videoda yapacak.`
-    :`Her gün gizli yemekleri bilen ilk 3 kişi canavara toplam <b>500</b> hasar verir: <b>250, 150, 100</b>!${az?' Dev kaçmak üzere!':''}`;
+    :`Her gün gizli yemekleri bilen ilk 3 kişi canavara toplam <b>500</b> hasar verir: <b>250, 150, 100</b>!${az?' Dev kaçmak üzere!':''}${V.tasinan?` Önceki bölgeden artan <b>${bin(V.tasinan)}</b> vuruş, dev gelir gelmez canından düştü.`:''}`;
   $('nasil').innerHTML=`<li>Yorumlara memleketini ve listedeki yemeklerden birini yaz. Yemeğin <b>adı da olur, numarası da</b>. İkisini yazarsan yemeğin adı geçerli olur.</li><li>Yemeği kaç kişi yazarsa <b>puanın</b> o olur. 10 kişi yazdıysa herkes 10 puan alır, dev 100 vuruş yer.</li><li><b>2x kombo:</b> Dev senin bölgendeyse puanın ikiye katlanır (${V.bolge.iller.map(esc).join(', ')}). O gün ilini yazmadıysan daha önce yorumlara yazdığın ilk il geçerli olur, onu da bilmiyorsak ilin <b>-</b> görünür ve bölge dışı sayılırsın.</li><li><b>3x kombo:</b> Hamiyet her gün listeden 3 gizli yemek seçer, <b>üçü de 3x puan</b> verir. Yemekler ertesi günün videosunda açılır. İkisi birden <b>6x</b>!</li><li>Listede olmayan yemek 1 puandır. Yemek yazmadan yorum yapanlar da oyunda: onlar için deve pasta atılır, o da 1 puandır.</li><li>Her gün <b>bir yemek</b> hakkın var, ertesi gün yine yaz.</li><li><b>Günün ilk 3'ü:</b> 3 gizli yemeğin her birini <b>ilk yazan</b> kişi kürsüye çıkar. Üçü canavara <b>her gün</b> toplam 500 hasar verir: 250, 150, 100. Bu atışlar puan sıralamasına eklenmez. Gizli yemeği kimse yazmadıysa o yer, günün en çok yazılan yemeğini ilk yazana gider.</li><li>Canı bitince dev başka bölgeye kaçar.</li>`;
   const KAT=(y,n,p)=>{const m=Math.round(p/(EMO[y]?1:n));return m>=6?6:m>=3?3:m>=2?2:1};
   const SONY={};GN.forEach(g=>Object.entries(g.yemek).forEach(([y,x])=>x.k.forEach(([ad])=>{SONY[ad]=y})));
@@ -229,7 +239,7 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(
     $('gunad').textContent=g.baslik+(g.acik?' (bugün)':'');$('gunnot').textContent=g.tarih+(g.acik?" · gece 00:00'a kadar yazabilirsin":` · kapandı, devin canı ${bin(g.kalan)} kaldı`);
     $('geri').disabled=G===0;$('ileri').disabled=G===SON;
     const L=V.yemekler.map((x,i)=>({...x,i,n:(y[x.id]||{n:0}).n})).sort((a,b)=>b.n-a.n||a.i-b.i),kisiN=Object.values(y).reduce((a,x)=>a+x.n,0);
-    hamiyet((g.gizli||{}).hamiyet);
+    hamiyet((g.gizli||{}).hamiyet);sahneh();
     $('yh').textContent=kisiN?`${bin(g.vurus)} VURUŞ${(g.gizli||{}).atis?` + ${bin(g.gizli.atis)} ÖZEL ATIŞ`:''}`:'İLK VURUŞ SENDEN OLSUN';
     $('yn').textContent=kisiN?`${kisiN} kişi yazdı. Yemeğe dokun, yazanların adları açılsın.`:`Listedeki ${V.yemekler.length} yemekten birinin adını ya da numarasını yorumlara yaz.`;
     const z=g.gizli||{},zi=z.yemekler||[],zy=zi.map(i=>V.yemekler.find(x=>x.id===i)).filter(Boolean);
@@ -246,6 +256,9 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(
     $('hmy').textContent='İlk vuruşu Hamiyet yaptı, herkes yardımına koştu! Bu vuruş kimsenin puanına eklenmez.';$('hmc').textContent=`-${bin(h.can)} can`;
     $('hms').innerHTML=HM.map(([a,i,ad,c])=>h[a]==null?`<div class="yk"><i>${i}</i><b>yakında</b><span>${ad}</span></div>`:`<div><i>${i}</i><b>${bin(h[a])}</b><span>${ad}</span><em>-${bin(h[a]*c)} can</em></div>`).join('');
     const T=h.toplam||{},tt=[T.youtube&&`YouTube'da ${bin(T.youtube)}`,T.instagram&&`Instagram'da ${bin(T.instagram)}`].filter(Boolean).join(', '),nt=[tt&&`Toplam ${tt} kişi olduk.`,h.not].filter(Boolean).join(' ');$('hmn').hidden=!nt;$('hmn').textContent=nt}
+  // sahnedeki kutu: seçili günün vuruşu; o gün henüz açıklanmadıysa açıklanan son gününki, tarihiyle
+  function sahneh(){let i=G;const hh=i=>{const h=(GN[i].gizli||{}).hamiyet;return h&&h.can?h:null};while(i>0&&!hh(i))i--;const h=hh(i);$('hsv').hidden=!h;$('sahne').classList.toggle('hv',!!h);if(!h)return;
+    $('hsv').innerHTML=`<div class="hb"><img src="hamiyet.jpg" alt=""><span><strong>Hamiyet'in vuruşu</strong>${esc(GN[i].tarih)}</span><b>-${bin(h.can)} can</b></div><div class="hg">${HM.filter(([a])=>h[a]!=null).map(([a,e,ad,c])=>`<div>${e}<span>${bin(h[a])} ${ad}</span><b>-${bin(h[a]*c)}</b></div>`).join('')}</div>`}
   function kursu(z){const K=z.kursu;$('kursuk').hidden=!z.var;if(!z.var)return;
     $('kurs').innerHTML=[1,0,2].map(i=>{const x=K&&K[i],y=x&&V.yemekler.find(q=>q.id===x[2]);
       return `<div class="ks y${i+1}"><img class="sl" src="${IM(S[i][0])}" alt="${S[i][1]}"><div class="blk"><div class="no">${i+1}</div>${x?`<div class="ad">${kisi(x[0])}</div><small>${esc(x[1]||'-')}</small><div class="pu"><img class="yi" src="${IM(y.id)}" alt=""> ${esc(y.ad)}</div>${x[3]?'':'<small>en çok yazılan</small>'}${x[4]?`<div class="atc">-${x[4]} can</div>`:''}`:K?'<div class="ad">Bu yer boş kaldı</div>':'<div class="soru">?</div><small>Sonraki videoda açılacak</small>'}</div></div>`}).join('')}
@@ -258,14 +271,14 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(
   const sh=$('sahne');for(let i=0;i<22;i++){const z=document.createElement('i');z.className='yz';z.style.cssText=`left:${(i*37+11)%97}%;top:${(i*23+5)%52}%;animation-delay:-${i*.31}s;opacity:.8`;sh.prepend(z)}
   let gor=false,sira=[],sg=-1,ix=0;new IntersectionObserver(e=>{gor=e[0].isIntersecting}).observe(sh);
   function at(){if(!gor||document.hidden)return;
-    if(sg!==G){sg=G;ix=0;sira=Object.entries(GN[G].yemek).flatMap(([y,x])=>x.k.map(([ad,il,p])=>({y,ad,il,p,m:KAT(y,x.n,p)})));for(let i=sira.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[sira[i],sira[j]]=[sira[j],sira[i]]}$('akis').innerHTML=''}
+    if(sg!==G){sg=G;ix=0;sira=Object.entries(GN[G].yemek).flatMap(([y,x])=>x.k.map(([ad,il,p])=>({y,ad,il,p,m:KAT(y,x.n,p)})));for(let i=sira.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[sira[i],sira[j]]=[sira[j],sira[i]]}const hv=(GN[G].gizli||{}).hamiyet;if(hv&&hv.can)sira.unshift(...HM.filter(([a])=>hv[a]).map(([a,e,ad,c])=>({h:1,e,ad:`${bin(hv[a])} ${ad}`,p:hv[a]*c,m:3})));$('akis').innerHTML=''}
     if(!sira.length)return;const o=sira[ix++%sira.length],w=sh.clientWidth,h=sh.clientHeight,sol=ix%2,b={1:46,2:54,3:66,6:86}[o.m],dr=$('devg'),hx=dr.offsetLeft+dr.offsetWidth/2,hy=dr.offsetTop+dr.offsetHeight*.5,x0=sol?-b:w+b,y0=h*.5,d=document.createElement('div');
-    d.className='at k'+o.m;d.style.setProperty('--b',b+'px');d.innerHTML=EMO[o.y]?`<span style="position:relative;font-size:${b*.8}px;line-height:1">${EMO[o.y]}</span>`:`<img src="${IM(o.y)}" alt="">`;sh.append(d);
+    d.className='at k'+o.m;d.style.setProperty('--b',b+'px');d.innerHTML=o.h||EMO[o.y]?`<span style="position:relative;font-size:${b*.8}px;line-height:1">${o.h?o.e:EMO[o.y]}</span>`:`<img src="${IM(o.y)}" alt="">`;sh.append(d);
     const kf=[];for(let i=0;i<=12;i++){const u=i/12;kf.push({transform:`translate(${x0+(hx-x0)*u}px,${(1-u)*(1-u)*y0+2*(1-u)*u*(-h*.12)+u*u*hy}px) rotate(${(sol?1:-1)*360*u}deg)`})}
     d.animate(kf,{duration:900,easing:'linear'}).onfinish=()=>{d.remove();dr.classList.remove('vur');void dr.offsetWidth;dr.classList.add('vur');
-      const a=document.createElement('div');a.className='arti';a.style.cssText=`left:${hx+(sol?-50:50)}px;top:${hy-30}px;font-size:${{1:26,2:31,3:38,6:50}[o.m]}px;color:${{1:'#fff',2:'#82DCFF',3:'#FFD84A',6:'#FF8A2A'}[o.m]}`;a.textContent='+'+o.p+(o.m>1?`  ${o.m}x`:'');sh.append(a);
+      const a=document.createElement('div');a.className='arti';a.style.cssText=`left:${hx+(sol?-50:50)}px;top:${hy-30}px;font-size:${{1:26,2:31,3:38,6:50}[o.m]}px;color:${{1:'#fff',2:'#82DCFF',3:'#FFD84A',6:'#FF8A2A'}[o.m]}`;a.textContent=o.h?'-'+bin(o.p):'+'+o.p+(o.m>1?`  ${o.m}x`:'');sh.append(a);
       a.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-90%) scale(1.15)',opacity:1,offset:.25},{transform:'translate(-50%,-230%) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>a.remove();
-      const L=$('akis'),r=document.createElement('div');r.className='k'+o.m;r.innerHTML=`${EMO[o.y]?EMO[o.y]:`<img src="${IM(o.y)}" alt="">`}<span>${kisi(o.ad)} · ${esc(o.il||'-')}</span>${o.m>1?`<b class="rz">${o.m}x</b>`:''}<b>+${o.p}</b>`;L.append(r);while(L.children.length>5)L.firstChild.remove()}}
+      const L=$('akis'),r=document.createElement('div');r.className='k'+o.m;r.innerHTML=o.h?`<i style="font-style:normal;font-size:18px">${o.e}</i><span>Hamiyet · ${o.ad}</span><b>-${bin(o.p)}</b>`:`${EMO[o.y]?EMO[o.y]:`<img src="${IM(o.y)}" alt="">`}<span>${kisi(o.ad)} · ${esc(o.il||'-')}</span>${o.m>1?`<b class="rz">${o.m}x</b>`:''}<b>+${o.p}</b>`;L.append(r);while(L.children.length>5)L.firstChild.remove()}}
   if(!DUR){setInterval(at,1250);setTimeout(at,500)}
   $('yl').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;SEC=SEC===b.dataset.y?null:b.dataset.y;ciz();if(SEC)$('kim').scrollIntoView({behavior:'smooth',block:'nearest'})});
   $('geri').addEventListener('click',()=>{if(G>0){G--;SEC=null;ciz()}});$('ileri').addEventListener('click',()=>{if(G<SON){G++;SEC=null;ciz()}});
