@@ -113,6 +113,12 @@ jobs:
           set -o pipefail
           pip install -q pillow fonttools
           python arac/hikaye.py 2>&1 | tee /tmp/hikaye.log
+      - name: Sekmelerdeki bolum listeleri (videolar.json)
+        # cihan 27 Ara: her sekmenin altinda kendi serisi. Herkese acik RSS okunur, YouTube API kotasi harcamaz.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python arac/videolar.py 2>&1 | tee /tmp/videolar.log
       - name: Performans olcumu
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -134,6 +140,7 @@ jobs:
           git add data.json kazananlar.json efsane11/sonuc.json tkm/turlar.json gurur.json
           git add hikaye/ 2>/dev/null || true
           git add dev/ 2>/dev/null || true   # ek oyun acilinca sayfasi ve menudeki sekmesi
+          git add videolar.json 2>/dev/null || true
           git add -- '*.html'
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"
