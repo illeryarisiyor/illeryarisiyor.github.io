@@ -71,11 +71,12 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .yem{padding:16px}
 .yem h2,.puan h2,.nasil h2{margin:0 0 4px;color:var(--yel);font-size:24px}
 .yem .alt2{color:var(--mut);font-size:14px;margin:0 0 12px}
-#yl{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+#yl{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
 .ym{font:inherit;color:var(--txt);background:#3C2660;border:3px solid var(--ink);border-radius:18px;padding:10px 8px;text-align:center;position:relative}
 .ym[data-y]{cursor:pointer}.ym[data-y]:hover{filter:brightness(1.15)}.ym.sec{border-color:var(--yel)}
 .ym img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 4px}
 .ym .a{font-weight:700;font-size:14.5px;line-height:1.2;display:block}
+.ym .v.hs{display:flex;flex-direction:column;gap:3px;margin-top:4px;font-size:13px;line-height:1.35;color:var(--txt)}.ym .hs .rz{font-size:11.5px;line-height:1.2;padding:1px 5px;margin:0;color:var(--ink);display:inline-block}.ym .hs .tp{font-size:15px}.ym .hs .tp b{font-size:20px}
 .gz{margin:0 0 12px;padding:9px 14px;border:3px solid var(--ink);border-radius:16px;background:#3C2660;font-size:15px;line-height:1.4}.gz b{color:var(--yel)}
 #kim small.x{color:var(--yel);font-weight:700}
 .ym.k3{border-color:#FFB810;background:radial-gradient(circle at 50% 38%,rgba(255,240,130,.55),rgba(255,184,16,.28) 45%,#4A2C5E 78%);box-shadow:0 0 16px rgba(255,190,40,.6);overflow:hidden}
@@ -129,6 +130,7 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 @media (max-width:600px){.sahne{height:300px}.sahne.hv{height:392px}.hsv{left:8px;right:8px;top:8px;width:auto}.sahne.hv .ay{display:none}.devg{left:50%;width:210px;margin-left:-105px;bottom:62px}.akis{left:8px;right:8px;width:auto;bottom:8px}.akis div:nth-last-child(n+3){display:none}.devk .ust2{padding:14px 14px 0}.bar{margin:10px 14px 0}.devk p{padding:12px 14px 14px}.kursuk{padding:14px 8px 0}.gz{flex-direction:column;text-align:center;gap:9px;font-size:14px;padding:9px 10px}.gz .ku{gap:4px}.ku span{width:34px;height:34px;font-size:20px;border-radius:10px}.ku img{width:26px;height:26px}#yl{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ym{padding:8px 4px}.ym .nu{left:2px;top:2px;min-width:25px;height:25px;font-size:15px;line-height:21px;padding:0 4px}.ym img{width:58px;height:58px}.ym .a{font-size:13px}.gunorta{order:3;width:100%;margin:4px 0 0}.tab{font-size:14px;padding:6px 10px}}
 .ks:has(.atc).y1 .blk{min-height:232px}.ks:has(.atc).y2 .blk{min-height:212px}
 .atc{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:99px;background:#FF8A2A;color:#1b1027;font-weight:800;font-size:14px;white-space:nowrap}
+@media (max-width:600px){#yl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -237,6 +239,11 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(
     :`Her gün gizli yemekleri bilen ilk 3 kişi canavara toplam <b>500</b> hasar verir: <b>250, 150, 100</b>!${az?' Dev kaçmak üzere!':''}${V.tasinan?` Önceki bölgeden artan <b>${bin(V.tasinan)}</b> vuruş, dev gelir gelmez canından düştü.`:''}`;
   $('nasil').innerHTML=`<li>Yorumlara memleketini ve listedeki yemeklerden birini yaz. Yemeğin <b>adı da olur, numarası da</b>. İkisini yazarsan yemeğin adı geçerli olur.</li><li>Yemeği kaç kişi yazarsa <b>puanın</b> o olur. 10 kişi yazdıysa herkes 10 puan alır, dev 100 vuruş yer.</li><li><b>2x kombo:</b> Dev senin bölgendeyse puanın ikiye katlanır (${V.bolge.iller.map(esc).join(', ')}). O gün ilini yazmadıysan daha önce yorumlara yazdığın ilk il geçerli olur, onu da bilmiyorsak ilin <b>-</b> görünür ve bölge dışı sayılırsın.</li><li><b>3x kombo:</b> Hamiyet her gün listeden 3 gizli yemek seçer, <b>üçü de 3x puan</b> verir. Yemekler ertesi günün videosunda açılır. İkisi birden <b>6x</b>!</li><li>Listede olmayan yemek 1 puandır. Yemek yazmadan yorum yapanlar da oyunda: onlar için deve pasta atılır, o da 1 puandır.</li><li>Her gün <b>bir yemek</b> hakkın var, ertesi gün yine yaz.</li><li><b>Günün ilk 3'ü:</b> 3 gizli yemeğin her birini <b>ilk yazan</b> kişi kürsüye çıkar. Üçü canavara <b>her gün</b> toplam 500 hasar verir: 250, 150, 100. Bu atışlar puan sıralamasına eklenmez. Gizli yemeği kimse yazmadıysa o yer, günün en çok yazılan yemeğini ilk yazana gider.</li><li>Canı bitince dev başka bölgeye kaçar.</li>`;
   const KAT=(y,n,p)=>{const m=Math.round(p/(EMO[y]?1:n));return m>=6?6:m>=3?3:m>=2?2:1};
+  // kart hesabı: kişi x puan, açıklanmış gizli yemeğin ve bölgeden yazanların eki, toplam (ekler toplamdan bulunur, adı gizli olanlar da sayılır)
+  const HESAP=(i,o,gizli)=>{const p=EMO[i]?1:o.n,t=o.n*p,c=gizli?3:1,b=o.v/(c*p)-o.n,L=[`${o.n} kişi × ${p} puan`];
+    if(c>1)L.push(`<b class="rz k3">3x</b> gizli yemek: +${bin(t*2)}`);
+    if(b>0)L.push(`<b class="rz k2">2x</b> ${ek(V.bolge.ad,'den')} ${b} kişi: +${bin(b*p*c)}`);
+    return `<span class="v hs">${L.map(x=>`<span>${x}</span>`).join('')}<span class="tp">= <b>${bin(o.v)}</b> vuruş</span></span>`};
   const SONY={};GN.forEach(g=>Object.entries(g.yemek).forEach(([y,x])=>x.k.forEach(([ad])=>{SONY[ad]=y})));
   function ciz(){const g=GN[G],y=g.yemek;
     $('gunad').textContent=g.baslik+(g.acik?' (bugün)':'');$('gunnot').textContent=g.tarih+(g.acik?" · gece 00:00'a kadar yazabilirsin":` · kapandı, devin canı ${bin(g.kalan)} kaldı`);
@@ -247,9 +254,9 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(
     $('yn').textContent=kisiN?`${kisiN} kişi yazdı. Yemeğe dokun, yazanların adları açılsın.`:`Listedeki ${V.yemekler.length} yemekten birinin adını ya da numarasını yorumlara yaz.`;
     const z=g.gizli||{},zi=z.yemekler||[],zy=zi.map(i=>V.yemekler.find(x=>x.id===i)).filter(Boolean);
     kursu(z);$('gz').hidden=!zy.length&&!z.var;$('gz').innerHTML=zy.length?`<span class="ku">${zy.map(x=>`<span><img src="${IM(x.id)}" alt=""></span>`).join('')}</span><span>Hamiyet'in gizli yemekleri: <b>${zy.map(x=>esc(x.ad)).join(', ')}</b>! Yazanların puanı 3 kat sayıldı.</span>`:`<span class="ku"><span>?</span><span>?</span><span>?</span></span><span>Hamiyet <b>3 gizli yemek</b> seçti, hepsi <b>3x</b>! Sonraki videoda açılacaklar, 3x o zaman eklenecek.</span>`;
-    $('yl').innerHTML=L.map(x=>x.n?`<button class="ym${SEC===x.id?' sec':''}${zi.includes(x.id)?' k3':''}" data-y="${x.id}">${zi.includes(x.id)?'<span class="rz k3 kr">3x</span>':''}<span class="nu">${x.no||x.i+1}</span><img src="${IM(x.id)}" alt=""><span class="a">${esc(x.ad)}</span><span class="v">${x.n} kişi = <b>${bin(y[x.id].v)}</b> vuruş</span></button>`
+    $('yl').innerHTML=L.map(x=>x.n?`<button class="ym${SEC===x.id?' sec':''}${zi.includes(x.id)?' k3':''}" data-y="${x.id}">${zi.includes(x.id)?'<span class="rz k3 kr">3x</span>':''}<span class="nu">${x.no||x.i+1}</span><img src="${IM(x.id)}" alt=""><span class="a">${esc(x.ad)}</span>${HESAP(x.id,y[x.id],zi.includes(x.id))}</button>`
       :`<div class="ym bos"><span class="nu">${x.no||x.i+1}</span><img src="${IM(x.id)}" alt=""><span class="a">${esc(x.ad)}</span><span class="v">henüz yok</span></div>`).join('')
-      +Object.keys(EMO).map(i=>y[i]&&y[i].n?`<button class="ym${SEC===i?' sec':''}" data-y="${i}"><span class="em">${EMO[i]}</span><span class="a">${EAD[i]}</span><span class="v">${y[i].n} kişi = <b>${y[i].v}</b> vuruş</span></button>`:'').join('');
+      +Object.keys(EMO).map(i=>y[i]&&y[i].n?`<button class="ym${SEC===i?' sec':''}" data-y="${i}"><span class="em">${EMO[i]}</span><span class="a">${EAD[i]}</span>${HESAP(i,y[i])}</button>`:'').join('');
     const s=SEC&&y[SEC],k=$('kim');k.hidden=!s;
     if(s){const ad=EAD[SEC]||V.yemekler.find(x=>x.id===SEC).ad;k.innerHTML=`${SEC==='pasta'?'<b>Pasta</b> atanlar (yemek yazmadan yorum yapanlar):':`<b>${esc(ad)}</b> yazanlar:`} ${s.k.map(([x,il,p])=>{const m=KAT(SEC,s.n,p);return `<span class="k${m}">${kisi(x)} · ${esc(il||'-')} <small class="x">+${p}</small>${m>1?`<b class="rz">${m}x</b>`:''}</span>`}).join('')}${s.n>s.k.length?` <small>+${s.n-s.k.length} kişi adını göstermiyor</small>`:''}`}
   }
