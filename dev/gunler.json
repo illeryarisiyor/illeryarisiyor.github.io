@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T15:05:06+03:00",
+ "guncelleme": "2026-12-26T16:04:00+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3801,
+ "kalan": 3797,
  "bitti": null,
  "yemekler": [
   {
@@ -496,8 +496,8 @@
    "baslik": "2. GÜN",
    "tarih": "26 Aralık",
    "acik": true,
-   "vurus": 86,
-   "kalan": 3801,
+   "vurus": 90,
+   "kalan": 3797,
    "gizli": {
     "var": true
    },
@@ -590,8 +590,8 @@
      ]
     },
     "dis": {
-     "n": 17,
-     "v": 18,
+     "n": 18,
+     "v": 19,
      "k": [
       [
        "ig:@rks_team_osmaniye80",
@@ -676,6 +676,11 @@
       [
        "ig:@aaslaneymenn",
        "Kastamonu",
+       1
+      ],
+      [
+       "ig:@kim_bu_cocuk987",
+       "Elazığ",
        1
       ]
      ]
@@ -854,13 +859,18 @@
      ]
     },
     "incir": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 4,
      "k": [
       [
        "yt:@MirayTinastepe",
        "",
-       1
+       2
+      ],
+      [
+       "ig:@selvibatuhanaras",
+       "Yozgat",
+       2
       ]
      ]
     },
@@ -1040,6 +1050,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@MirayTinastepe",
+   "puan": 2
+  },
+  {
    "ad": "ig:@mustafa._vural90",
    "puan": 2
   },
@@ -1061,6 +1075,10 @@
   },
   {
    "ad": "yt:@Rüzgar_coltmain",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@selvibatuhanaras",
    "puan": 2
   },
   {
@@ -1204,6 +1222,10 @@
    "puan": 1
   },
   {
+   "ad": "ig:@kim_bu_cocuk987",
+   "puan": 1
+  },
+  {
    "ad": "yt:@Kralbabasteal",
    "puan": 1
   },
@@ -1221,10 +1243,6 @@
   },
   {
    "ad": "yt:@merveilaydatumer2940",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@MirayTinastepe",
    "puan": 1
   },
   {

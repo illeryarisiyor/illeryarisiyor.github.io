@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-26T15:04:59+03:00",
- "guncelleme_metin": "26.12.2026 15:04",
+ "guncelleme": "2026-12-26T16:03:54+03:00",
+ "guncelleme_metin": "26.12.2026 16:03",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 0,
+   "toplam": 1,
    "adaylar": [
     {
      "no": 1,
@@ -1158,9 +1158,17 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@AliGogce-x5d1w",
+       "p": "yt",
+       "link": "https://www.youtube.com/@AliGogce-x5d1w"
+      }
+     ],
+     "gunluk": {
+      "2026-12-26": 1
+     }
     },
     {
      "no": 4,
@@ -1212,8 +1220,30 @@
      "gunluk": {}
     }
    ],
-   "gun_gun": {},
-   "onde": [],
+   "gun_gun": {
+    "2026-12-26": {
+     "toplam": 1,
+     "oy": {
+      "3": 1
+     },
+     "adlar": {
+      "3": [
+       {
+        "ad": "@AliGogce-x5d1w",
+        "p": "yt",
+        "link": "https://www.youtube.com/@AliGogce-x5d1w"
+       }
+      ]
+     }
+    }
+   },
+   "onde": [
+    {
+     "no": 3,
+     "ad": "Ferdi Kadıoğlu",
+     "oy": 1
+    }
+   ],
    "kapanis_metin": "1 Ocak Cuma gece 24:00"
   },
   {

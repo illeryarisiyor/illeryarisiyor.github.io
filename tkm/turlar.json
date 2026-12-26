@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T15:05:00+03:00",
+ "guncelleme": "2026-12-26T16:03:55+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1458,14 +1458,15 @@
     },
     "22": {
      "c": {
-      "tas": 1,
+      "tas": 2,
       "kagit": 0,
       "makas": 0
      },
      "e": "tas",
      "k": {
       "tas": [
-       "yt:@NurgülErdoğan-h1u"
+       "yt:@NurgülErdoğan-h1u",
+       "ig:@uzyusufcan"
       ]
      }
     },
