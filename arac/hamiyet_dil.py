@@ -247,3 +247,52 @@ YILBASI_ABONE = [
     "{il} geldiyse çaydanlığı bir daha dolduruyorum! Abonemiz olduğun için çayın benden evladım ☕🧡",
     "Yılbaşında çekirdek çıtlatmaya bekliyorum evladım, {il} {da} gelsin! Desteğin için sağ ol 🎄🧡",
 ]
+
+
+# DEV OYUNU cevapları (26 Ara): birlik beraberlik + eğlenceli Hamiyet. Yalnız oyunun videolarında; seçim yanit.dev_cevabi.
+# 'abone ol' ve 'çağır' geçen HERKES cümleleri yalnız yemek yazana gider (ötekine yemek hatırlatılır, cevapta tek çağrı olsun).
+# {NIN} / {YE} = devin oturduğu bölgenin ekli adı; bölge bilinmiyorsa bu cümleler seçilmez.
+BOLGE_EK = {   # sade ad: (-nin, -ye)
+    'ege': ("Ege'nin", "Ege'ye"), 'marmara': ("Marmara'nın", "Marmara'ya"), 'akdeniz': ("Akdeniz'in", "Akdeniz'e"),
+    'karadeniz': ("Karadeniz'in", "Karadeniz'e"), 'icanadolu': ("İç Anadolu'nun", "İç Anadolu'ya"),
+    'doguanadolu': ("Doğu Anadolu'nun", "Doğu Anadolu'ya"),
+    'guneydogu': ("Güneydoğu'nun", "Güneydoğu'ya"), 'guneydoguanadolu': ("Güneydoğu'nun", "Güneydoğu'ya"),
+}
+DEV_DESTEK = [   # başka bölgeden yazana
+    "{NIN} derdi hepimizin derdi evladım! Dev bir bölgeye oturdu sandı, karşısında 81 ili buldu 😄❤",
+    "Komşunun damına dev konmuş, sen durur musun hiç! Yüreğine sağlık evladım 💪",
+    "Yol uzun ama gönül yakın evladım. Desteğin {YE} çaydan önce vardı ☕😄",
+    "Dev haritaya bakıp \"burası kaç kişi?\" diye sormuş. Hepimiz dedim evladım! 😄",
+    "Biz böyleyiz evladım, birimizin kapısı çalınsa hepimiz terlikle koşarız 🩴❤",
+    "Uzaktan bir el uzandı, {NIN} yüzü güldü. O el senin elin evladım 🤝",
+]
+DEV_EV = [   # devin oturduğu bölgeden yazana
+    "Dayan evladım, arkanda koca Türkiye var! Dev horlasın, biz geliyoruz 😄💪",
+    "Yalnız değilsin evladım, 81 il pijamasıyla yola çıktı! 😄❤",
+    "Sen kapıyı aç, çayı koy evladım. Gerisini hep beraber hallederiz ☕💪",
+    "Ev sahibi sensin, misafir çağırmadan geldi! Merak etme evladım, onu el birliğiyle uğurlarız 😄",
+]
+DEV_YEMEK = [
+    "Bir tabak senden, bir tabak komşudan. Dev bu sofranın altından kalkamaz evladım! 😄",
+    "Bizim sofrada herkese yer var evladım, bir tek o horlayan deve yok! 😄❤",
+    "Tencereler birleşti, kapaklar davul oldu evladım! Bu gürültüye dev mi dayanır 🥁😄",
+    "Tarifler ayrı, sofra bir evladım. Attığın yemek tam isabet! 🎯❤",
+    "Eline sağlık evladım! Her ilden bir kaşık gelince dev kemerini gevşetti bile 😄",
+    "Sen attın, 81 il \"afiyet olsun\" dedi evladım! 😄💪",
+]
+DEV_HERKES = [
+    "Damlaya damlaya göl olur, yorum yorum dev kaçar evladım! 😄💪",
+    "O dev kocaman ama biz kalabalığız evladım. Üstelik hepimiz inatçıyız! 😄❤",
+    "Bir elin nesi var, 81 ilin sesi var evladım! 👏😄",
+    "Devin boyu uzun olabilir, bizim gönlümüz daha geniş evladım ❤",
+    "Tek yürek olduk mu dev yastığını alır gider evladım! 😄💪",
+    "Türkiye bir aile evladım, sen de bugün sofraya omuz verdin. Ablan gurur duydu ❤",
+    "Omuz omuza verdik, dev yatağında ters döndü evladım! Abone ol da kaçışını birlikte izleyelim 😄🔔",   # abone olana gitmez
+    "Bir kişi daha, bir ses daha evladım! Arkadaşını da çağır, dev kalabalıktan hiç hoşlanmıyor 😄❤",
+]
+DEV_HATIRLAT = [   # il yazıp yemek yazmayana, cevabın sonuna sırayla
+    "Bir de listeden yemek seç, tabağın boş gitmesin 🍲",
+    "Yanına bir yemek de yaz, sofra tamam olsun 🍲",
+    "Şimdi bir de yemek yaz, deve ne ikram edeceğiz? 😄",
+    "Listeden bir yemek de yaz, tencereyi ocağa koyayım 🍲",
+]

@@ -292,6 +292,44 @@ def yilbasi_cevabi(metin, cid, abone=False):
     return sec(H.YILBASI_ABONE if abone else H.YILBASI, cid, 'yb').format(il=il, den=H.cikma(il), il_in=H.tamlayan(il), da=_da(il))
 
 
+DEV_SON = 8   # aynı videoda son kaç cevabın cümlesi yeniden seçilmesin
+
+
+def dev_bolge():
+    """Devin oturduğu bölge: ((-nin, -ye) ya da None, illeri). Oyunun kendi verisinden; okunamazsa (None, ())."""
+    try:
+        b = json.loads((X.EK.D / 'ayar.json').read_text(encoding='utf-8'))['bolgeler'][-1]
+        return H.BOLGE_EK.get(re.sub(r'[^a-z]', '', G.kat(b['ad']))), tuple(X.EK.ILLER.get(b['id'], ()))
+    except Exception:
+        return None, ()
+
+
+def dev_cevabi(metin, cid, son, abone=False, hatirlat=True, bolge=None):
+    """Oyun videosu cevabının metni. Yemek yazdıysa YEMEK, devin bölgesindense EV, başka bölgedense DESTEK; hepsine HERKES eklenir.
+    son: bu videodaki cevaplarımız (eskiden yeniye); seçilen cümle sonuna eklenir. abone: 'abone ol' geçen cümle seçilmez.
+    hatirlat: yemek yazmayana sonunda yemek hatırlatılır (bugün başka yorumda yazdıysa False)."""
+    ek, ev = bolge or dev_bolge()
+    iller = G.iller_bul_esnek(X.haritaya(metin))[0]
+    yemek = X.EK.coz(metin)
+    if yemek:
+        ozel = H.DEV_YEMEK
+    elif iller and ev:
+        ozel = H.DEV_EV if any(i in ev for i in iller) else H.DEV_DESTEK
+    else:
+        ozel = []
+    L = [c for c in ozel + H.DEV_HERKES if (ek or '{' not in c) and not (abone and 'abone ol' in c.lower())
+         and (yemek or not re.search('abone ol|çağır,', c.lower()))]
+    L = [c.format(NIN=ek[0], YE=ek[1]) if ek else c for c in L]
+    sira = {c: max((i for i, s in enumerate(son) if s.startswith(c)), default=-1) for c in L}   # en son ne zaman kullanıldı
+    yeni = [c for c in L if sira[c] < len(son) - DEV_SON]
+    c = sec(yeni, cid, 'dv') if yeni else min(L, key=sira.get)
+    if hatirlat and not yemek:   # en uzun süredir kullanılmayan hatırlatma
+        en = {x: max((i for i, s in enumerate(son) if x in s), default=-1) for x in H.DEV_HATIRLAT}
+        c += ' ' + sec([x for x in en if en[x] == min(en.values())], cid, 'dh')
+    son.append(c)
+    return c
+
+
 from collections import defaultdict
 _TKM_TURLAR = None
 
@@ -409,6 +447,16 @@ def calis(deneme=False):
             verilen.add((G.ozet((sn0.get('authorDisplayName') or '').strip()),
                          ('ek-oyun',) if X.bu_mu(baslik.get(th['snippet'].get('videoId'), '')) else
                          tuple(G.iller_bul_esnek(sn0.get('textOriginal') or '')[0]), zaman(sn0['publishedAt']).strftime('%Y-%m-%d')))
+    dev_son = {}   # video -> oyun videosundaki cevaplarımız, eskiden yeniye
+    for c in sorted((c for th in threads if X.bu_mu(baslik.get(th['snippet'].get('videoId'), ''))
+                     for c in (th.get('replies') or {}).get('comments', [])
+                     if (c['snippet'].get('authorChannelId') or {}).get('value') == KANAL), key=lambda c: c['snippet']['publishedAt']):
+        dev_son.setdefault(c['snippet'].get('videoId'), []).append(c['snippet'].get('textOriginal') or c['snippet'].get('textDisplay') or '')
+    dev_yedi = set()   # (yazar, gün): oyun videolarında o gün yemek yazmış olanlar
+    for th in threads:
+        s0 = th['snippet']['topLevelComment']['snippet']
+        if X.bu_mu(baslik.get(th['snippet'].get('videoId'), '')) and X.EK.coz(s0.get('textOriginal') or ''):
+            dev_yedi.add((_ozet_kim(s0), zaman(s0['publishedAt']).date()))
     yapilan, atlanan = [], 0
     kisi_set = cevaplanan_kisiler(tok) if SADECE_ILK_CEVAP else set()
     for th in threads:   # bu turda gorulen, kanalin cevap verdigi diziler de kayda girer
@@ -492,9 +540,8 @@ def calis(deneme=False):
             anahtar = (kisi, ('ek-oyun',), t.strftime('%Y-%m-%d'))
             if anahtar in verilen:
                 continue
-            cevap, tur = X.EK.cevap(metin, ust['id'], sec, H), 'ek-oyun'
+            cevap, tur = X.EK.cevap(metin, ust['id'], sec, H), 'ek-oyun'   # kime cevap verileceğini oyun söyler, metni aşağıda
             if cevap:
-                cevap += sec(H.ABONE[:1] + H.ABONE[2:5], ust['id'], 'a')   # 'iline destek' ve 'sandık' geçenler hariç
                 verilen.add(anahtar)
         else:
             g = t.strftime('%Y-%m-%d')
@@ -517,6 +564,9 @@ def calis(deneme=False):
             yb = yilbasi_cevabi(metin, ust['id'], abone_mi or dedi)
             if yb:
                 cevap, tur = yb, 'yilbasi'
+        if cevap and tur == 'ek-oyun':
+            cevap = dev_cevabi(metin, ust['id'], dev_son.setdefault(vid, []), abone_mi or dedi,
+                               (_ozet_kim(sn), t.date()) not in dev_yedi and (abone_mi or not dedi))
         if tur == 'yilbasi':
             pass
         elif cevap and abone_mi:
@@ -581,6 +631,7 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
     def ig_zaman(c):
         return datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
     hepsi = []   # (yorum, efsane_mi) — tüm Reels'lerden
+    dev_son = {}   # yorum -> gönderisindeki oyun cevaplarımız
     pay_esik = simdi - datetime.timedelta(hours=PAYLASIM_SAAT)
     for m in g(f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
         tkm_m = tkm_mu(m.get('caption') or '')
@@ -593,10 +644,16 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
         if not ef and yilbasi_mu(m.get('caption') or ''):
             ef = 'yilbasi'
         try:
-            yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username}', limit=100).get('data', [])
+            yorumlar = g(f"{m['id']}/comments", fields='id,text,username,timestamp,replies{id,username%s}' % (',text,timestamp' if ef == 'ek-oyun' else ''), limit=100).get('data', [])
         except Exception as e:
             print('yorumlar okunamadı', m['id'], e); continue
+        if ef == 'ek-oyun':
+            son = [r.get('text') or '' for r in sorted((r for c in yorumlar for r in (c.get('replies') or {}).get('data', [])
+                                                        if (r.get('username') or '').lower() == kendi), key=lambda r: r.get('timestamp') or '')]
+            dev_son.update({c['id']: son for c in yorumlar})   # aynı gönderinin yorumları aynı listeyi paylaşır
         hepsi += [(c, ef) for c in yorumlar]
+    dev_yedi = {((c.get('username') or '').lower(), ig_zaman(c).date()) for c, ef in hepsi
+                if ef == 'ek-oyun' and X.EK.coz(c.get('text') or '')}   # oyunda o gün yemek yazmış olanlar
     # Daha önce cevapladıklarımız: aynı kişiye aynı gün aynı il için tekrar cevap verilmez
     verilen, yapilan, atlanan = set(), 0, 0
     for c, ef in hepsi:
@@ -635,7 +692,8 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
                     continue
                 cevap = X.EK.cevap(metin, 'ig' + c['id'], sec, H)
                 if cevap:
-                    cevap += sec(H.ABONE[:1] + H.ABONE[2:5], 'ig' + c['id'], 'a')
+                    cevap = dev_cevabi(metin, 'ig' + c['id'], dev_son[c['id']], bool(ABONE_DEDI_RE.search(G.kat(metin))),
+                                       (ad.lower(), t.date()) not in dev_yedi)
                     verilen.add(anahtar)
             elif ef and ef != 'yilbasi':
                 cevap = efsane_cevabi(metin, 'ig' + c['id'], kisi, t, ham)
