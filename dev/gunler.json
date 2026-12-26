@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T11:03:41+03:00",
+ "guncelleme": "2026-12-26T12:04:23+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3868,
+ "kalan": 3859,
  "bitti": null,
  "yemekler": [
   {
@@ -496,19 +496,24 @@
    "baslik": "2. GÜN",
    "tarih": "26 Aralık",
    "acik": true,
-   "vurus": 19,
-   "kalan": 3868,
+   "vurus": 28,
+   "kalan": 3859,
    "gizli": {
     "var": true
    },
    "yemek": {
     "pasta": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 2,
      "k": [
       [
        "yt:@AlperGüneş-z1g",
        "Elazığ",
+       1
+      ],
+      [
+       "yt:@Suedafanıolanbiri",
+       "Kırşehir",
        1
       ]
      ]
@@ -632,13 +637,40 @@
      ]
     },
     "cimcik": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 6,
      "k": [
       [
        "yt:@Capy61",
        "Tekirdağ",
+       2
+      ],
+      [
+       "ig:@yusufemir_byn",
+       "Kütahya",
+       4
+      ]
+     ]
+    },
+    "kumru": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@ilay_damisimmm",
+       "Bolu",
        1
+      ]
+     ]
+    },
+    "uzum": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@GünaySerin",
+       "Manisa",
+       2
       ]
      ]
     }
@@ -703,6 +735,10 @@
    "puan": 4
   },
   {
+   "ad": "ig:@yusufemir_byn",
+   "puan": 4
+  },
+  {
    "ad": "yt:@BarbarosCilli",
    "puan": 3
   },
@@ -727,6 +763,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@Capy61",
+   "puan": 2
+  },
+  {
    "ad": "ig:@direk_miracresul",
    "puan": 2
   },
@@ -736,6 +776,10 @@
   },
   {
    "ad": "ig:@forkydream0",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@GünaySerin",
    "puan": 2
   },
   {
@@ -799,10 +843,6 @@
    "puan": 1
   },
   {
-   "ad": "yt:@Capy61",
-   "puan": 1
-  },
-  {
    "ad": "yt:@CD-H.Demirci",
    "puan": 1
   },
@@ -843,6 +883,10 @@
    "puan": 1
   },
   {
+   "ad": "ig:@ilay_damisimmm",
+   "puan": 1
+  },
+  {
    "ad": "yt:@Kayracan-o1g9o",
    "puan": 1
   },
@@ -880,6 +924,10 @@
   },
   {
    "ad": "ig:@rks_team_osmaniye80",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Suedafanıolanbiri",
    "puan": 1
   },
   {
