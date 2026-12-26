@@ -73,6 +73,14 @@ EKLER_K = kat(EKLER)
 IL_RE = re.compile(r"(?<![a-z0-9])(" + '|'.join(sorted(map(re.escape, ADLAR), key=len, reverse=True)) + r")" + EKLER_K + r"(?![a-z0-9])")
 
 
+ETIKET_RE = re.compile(r'^([\s\u200b-\u200f\u2060\ufeff]*@[iıİI]llerYar[iıİI]s[iıİI]yor(?:\.ai)?)([^\W\d_]+)(?!\w)', re.I)
+
+def etiket_ayir(metin):
+    """Kanal etiketine boşluksuz yazılan ilin önüne boşluk koyar: '@illeryarisiyorTekirdağ' -> '@illeryarisiyor Tekirdağ' (cihan 26 Ara).
+    Yalnız etikete yapışık ilk kelimenin tamamı il adıysa; başka kelimenin içi ('vandal'), ekli yazım ve başka @adlar il sayılmaz."""
+    m = ETIKET_RE.match(metin or '')
+    return m[1] + ' ' + metin[m.start(2):] if m and tekle(kat(m[2])) in ADLAR else metin
+
 def iller_bul(metin):
     return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(tekle(kat(metin)))})
 
@@ -120,6 +128,7 @@ def il_adaylar(metin):
 
 def iller_bul_esnek(metin):
     """(iller, tahmin_mi): önce kesin eşleşme, yoksa tek il tahmini."""
+    metin = etiket_ayir(metin)
     b = iller_bul(metin)
     if b:
         return b, bool(KIRIL_RE.search(metin or '')) and len(b) == 1   # Kiril yazım: 'şunu mu demek istedin' cevabı
@@ -244,7 +253,7 @@ def yt_cek():
                              'metin': sn.get('textOriginal') or sn.get('textDisplay') or ''})
             return
         metin = sn.get('textOriginal') or sn.get('textDisplay') or ''
-        for il in iller_bul_esnek(ek_oyun.haritaya(metin) if v in eko else metin)[0]:
+        for il in iller_bul_esnek(ek_oyun.haritaya(etiket_ayir(metin)) if v in eko else metin)[0]:
             yeni.append({'platform': 'youtube', 'il': il, 'kisi': ozet(ad), 'zaman': t})
             adlar.append({'il': il, 'ad': ad.lstrip('@'), 'p': 'yt'})
 
@@ -409,7 +418,7 @@ def ig_cek():
             if ef:
                 efs.append({'cid': 'ig' + c['id'], 'video': 'ig' + m['id'], 'kisi': ozet(ad), 'ad': ad, 'p': 'ig', 'zaman': t, 'metin': c.get('text') or ''})
                 continue
-            for il in iller_bul_esnek(ek_oyun.haritaya(c.get('text') or '') if eko else c.get('text') or '')[0]:
+            for il in iller_bul_esnek(ek_oyun.haritaya(etiket_ayir(c.get('text') or '')) if eko else c.get('text') or '')[0]:
                 yeni.append({'platform': 'instagram', 'il': il, 'kisi': ozet(ad), 'zaman': t})
                 adlar.append({'il': il, 'ad': ad, 'p': 'ig'})
     yeni, adlar = ad_degisen_ayikla(yeni, adlar)
