@@ -655,6 +655,7 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
         return datetime.datetime.strptime(c['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).astimezone(TZ)
     hepsi = []   # (yorum, efsane_mi) — tüm Reels'lerden
     dev_son = {}   # yorum -> gönderisindeki oyun cevaplarımız
+    gonderi = {}   # yorum -> gönderi
     pay_esik = simdi - datetime.timedelta(hours=PAYLASIM_SAAT)
     for m in g(f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
         tkm_m = tkm_mu(m.get('caption') or '')
@@ -675,12 +676,15 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
                                                         if (r.get('username') or '').lower() == kendi), key=lambda r: r.get('timestamp') or '')]
             dev_son.update({c['id']: son for c in yorumlar})   # aynı gönderinin yorumları aynı listeyi paylaşır
         hepsi += [(c, ef) for c in yorumlar]
+        gonderi.update({c['id']: m['id'] for c in yorumlar})
     dev_yedi = {((c.get('username') or '').lower(), ig_zaman(c).date()) for c, ef in hepsi
                 if ef == 'ek-oyun' and X.EK.coz(c.get('text') or '')}   # oyunda o gün yemek yazmış olanlar
     # Daha önce cevapladıklarımız: aynı kişiye aynı gün aynı il için tekrar cevap verilmez
     verilen, yapilan, atlanan = set(), 0, 0
+    cevapli = set()   # (kişi, gönderi): il yorumunda bir gönderide kişiye tek cevap (iki ayrı il yazsa da)
     for c, ef in hepsi:
         if any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])):
+            cevapli.add((G.ozet((c.get('username') or '').strip()), gonderi[c['id']]))
             verilen.add((G.ozet((c.get('username') or '').strip()),
                          ('ek-oyun',) if ef == 'ek-oyun' else tuple(G.iller_bul_esnek(c.get('text') or '')[0]),
                          ig_zaman(c).strftime('%Y-%m-%d')))
@@ -723,14 +727,14 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
             else:
                 gg = t.strftime('%Y-%m-%d')
                 iller = G.iller_bul_esnek(metin)[0]
-                if (kisi, tuple(iller), gg) in verilen:
+                if (kisi, tuple(iller), gg) in verilen or (kisi, gonderi[c['id']]) in cevapli:
                     continue
                 once = {il for il in iller if any(d < gg for d in gunler.get((kisi, il), ()))}
                 cevap = il_cevabi(metin, 'ig' + c['id'], kisi, once)
                 if cevap and ef == 'yilbasi':
                     cevap = yilbasi_cevabi(metin, 'ig' + c['id']) or cevap
                 if cevap:
-                    verilen.add((kisi, tuple(iller), gg))
+                    verilen.add((kisi, tuple(iller), gg)); cevapli.add((kisi, gonderi[c['id']]))
             if not cevap or not H.cevap_temiz_mi(cevap):
                 atlanan += 1; print(f'[ELLE] cevap yok | {metin[:60]!r}') if deneme else None; continue
             if deneme:
