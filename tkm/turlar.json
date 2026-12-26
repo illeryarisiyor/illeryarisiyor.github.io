@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T10:04:19+03:00",
+ "guncelleme": "2026-12-26T11:01:11+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1135,8 +1135,9 @@
   {
    "tur": 5,
    "baslik": "5. TUR",
-   "not": "Oylar sayıldı · sonuç 26 Aralık 11:00 videosunda",
+   "not": "Kesin sonuç · Hamiyet 26 Aralık 11:00 videosunda açtı",
    "acilis": "26 Aralık 11:00",
+   "hamiyet": "makas",
    "iller": {
     "4": {
      "c": {
@@ -1423,6 +1424,19 @@
      "k": {
       "tas": [
        "yt:@NurgülErdoğan-h1u"
+      ]
+     }
+    },
+    "36": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@ZehraYücedağ-h1q"
       ]
      }
     }
