@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T18:04:22+03:00",
+ "guncelleme": "2026-12-26T19:03:16+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1469,6 +1469,19 @@
       ]
      }
     },
+    "21": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@ercancan643"
+      ]
+     }
+    },
     "22": {
      "c": {
       "tas": 2,
@@ -1487,12 +1500,15 @@
      "c": {
       "tas": 1,
       "kagit": 0,
-      "makas": 0
+      "makas": 1
      },
      "e": "tas",
      "k": {
       "tas": [
        "ig:@ahmet___sahan___"
+      ],
+      "makas": [
+       "yt:@YarenGüzel-f8m"
       ]
      }
     },
