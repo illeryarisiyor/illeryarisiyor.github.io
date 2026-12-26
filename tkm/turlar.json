@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T00:08:55+03:00",
+ "guncelleme": "2026-12-27T01:04:03+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1720,7 +1720,21 @@
    "baslik": "7. TUR",
    "not": "27 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "28 Aralık 08:00",
-   "iller": {}
+   "iller": {
+    "22": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@uzyusufcan"
+      ]
+     }
+    }
+   }
   }
  ]
 }
