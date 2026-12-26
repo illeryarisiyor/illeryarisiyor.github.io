@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T08:18:32+03:00",
+ "guncelleme": "2026-12-26T09:03:18+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1397,6 +1397,19 @@
    "not": "26 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "27 Aralık 08:00",
    "iller": {
+    "3": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Akaisa_animation"
+      ]
+     }
+    },
     "22": {
      "c": {
       "tas": 1,

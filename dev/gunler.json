@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T08:18:38+03:00",
+ "guncelleme": "2026-12-26T09:03:23+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 3881,
+ "kalan": 3876,
  "bitti": null,
  "yemekler": [
   {
@@ -496,8 +496,8 @@
    "baslik": "2. GÜN",
    "tarih": "26 Aralık",
    "acik": true,
-   "vurus": 6,
-   "kalan": 3881,
+   "vurus": 11,
+   "kalan": 3876,
    "gizli": {
     "var": true
    },
@@ -514,19 +514,24 @@
      ]
     },
     "kofte": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 4,
      "k": [
       [
        "ig:@sulo_gdkl61",
        "Trabzon",
-       1
+       2
+      ],
+      [
+       "yt:@BeytullahzeynepasafBeytullahze",
+       "Kahramanmaraş",
+       2
       ]
      ]
     },
     "dis": {
-     "n": 2,
-     "v": 2,
+     "n": 3,
+     "v": 3,
      "k": [
       [
        "ig:@rks_team_osmaniye80",
@@ -536,6 +541,11 @@
       [
        "ig:@mehmetemin.sanv",
        "Hatay",
+       1
+      ],
+      [
+       "yt:@Nihal-t7u9i",
+       "Antalya",
        1
       ]
      ]
@@ -558,6 +568,17 @@
       [
        "ig:@ahmet___sahan___",
        "Hatay",
+       1
+      ]
+     ]
+    },
+    "bal": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@mert01ygt",
+       "Adana",
        1
       ]
      ]
@@ -643,6 +664,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@BeytullahzeynepasafBeytullahze",
+   "puan": 2
+  },
+  {
    "ad": "ig:@direk_miracresul",
    "puan": 2
   },
@@ -672,6 +697,10 @@
   },
   {
    "ad": "yt:@Rüstemberat-o3d",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@sulo_gdkl61",
    "puan": 2
   },
   {
@@ -759,6 +788,14 @@
    "puan": 1
   },
   {
+   "ad": "ig:@mert01ygt",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Nihal-t7u9i",
+   "puan": 1
+  },
+  {
    "ad": "yt:@NurgülErdoğan-h1u",
    "puan": 1
   },
@@ -768,10 +805,6 @@
   },
   {
    "ad": "ig:@rks_team_osmaniye80",
-   "puan": 1
-  },
-  {
-   "ad": "ig:@sulo_gdkl61",
    "puan": 1
   }
  ]
