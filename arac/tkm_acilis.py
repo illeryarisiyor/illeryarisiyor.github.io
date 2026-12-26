@@ -4,7 +4,7 @@ tkm_acilis.yml çalıştırır.
           oEmbed'e bakar (kota harcamaz, en çok 90 dk). Açılınca GITHUB_OUTPUT'a acik=1 yazar.
   bul   : yalnız bekleyen tur var mı, onu yazar (deneme).
 Eli burası açmaz, tkm_tur.py açar. İş günlüğü herkese açık: el ve yayınlanmamış videonun kimliği yazdırılmaz."""
-import datetime, json, os, sys, time
+import datetime, json, os, re, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,13 +20,35 @@ def bekleyen():
     return max(L, key=lambda t: t['tur']) if L else None
 
 
+def acilis_zamani(t):
+    """Turun açılış zamanı (TSİ): '26 Aralık 11:00' -> datetime; okunamazsa None. Yıl, turun kapandığı günden çıkar."""
+    m = re.fullmatch(r'\s*(\d{1,2})\s+(\S+)\s+(\d{1,2})[:.](\d{2})\s*', t.get('acilis') or '')
+    if not m or m[2] not in T.AY:
+        return None
+    try:
+        bit = datetime.datetime.fromisoformat(t['bit']).astimezone(T.G.TZ)
+        ay = T.AY.index(m[2]) + 1
+        yil = bit.year + ((ay, int(m[1])) < (bit.month, bit.day))   # 31 Aralık'ta kapanan tur Ocak'ta açılabilir
+        return datetime.datetime(yil, ay, int(m[1]), int(m[3]), int(m[4]), tzinfo=T.G.TZ)
+    except (KeyError, ValueError):
+        return None
+
+
+def vakti_mi(t, simdi):
+    """Açılışa 65 dk kaladan 40 dk sonrasına kadar. 65: saatlik güncelleme hangi dakikada olursa olsun mutlaka bu aralığa düşer."""
+    a = acilis_zamani(t)
+    if a is None:
+        return simdi.hour == 7
+    return a - datetime.timedelta(minutes=65) <= simdi <= a + datetime.timedelta(minutes=40)
+
+
 def bekle(dakika=90):
-    # saatlik işten tetiklenince yalnız sabah saatinde bekle (gün boyu boşuna çalışmasın)
-    if os.environ.get('GITHUB_EVENT_NAME') == 'workflow_run' and datetime.datetime.now(T.G.TZ).hour != 7:
-        print('tkm acilis: sabah saati değil'); return False
     t = bekleyen()
     if not t:
         print('tkm acilis: açılacak tur yok'); return False
+    # kendiliğinden tetiklenince yalnız açılış yakınken bekle (gün boyu boşuna çalışmasın); elle çalıştırma hep bekler
+    if os.environ.get('GITHUB_EVENT_NAME') in ('workflow_run', 'schedule') and not vakti_mi(t, datetime.datetime.now(T.G.TZ)):
+        print('tkm acilis: açılış saati değil'); return False
     son = time.monotonic() + dakika * 60
     print(f"tkm acilis: {t['tur']}. turun videosu bekleniyor", flush=True)
     while not T.oembed_acik(t['video']):
