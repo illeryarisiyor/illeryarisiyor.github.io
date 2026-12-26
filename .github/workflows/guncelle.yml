@@ -1,23 +1,36 @@
 name: Harita guncelle
-# Bilgisayar kapaliyken de calisir. SAATTE BIR (her saatin 17. dakikasi, cihan 16 Ara):
+# Bilgisayar kapaliyken de calisir. SAATTE BIR (her saat basi, cihan 26 Ara; eskiden :17):
 #   1) Hamiyet Teyze emin oldugu yorumlara cevap verir (YouTube + Instagram)
 #   2) Hemen ardindan harita, gunun sampiyonu ve Efsane 11 sandigi guncellenir.
 # Gece yarisi kapanisi icin ayrica 00:05 TSI. Saatler UTC (TSI = UTC+3).
 # Not: ayri "Yorum cevapla" (yanit.yml) zamanlamasi hic tetiklenmedi; cevap adimi bu ise tasindi (16 Ara 08:25).
 on:
-  # Saatlik tetik: cron-job.org (her saat :17, Europe/Istanbul) -> workflow_dispatch. GitHub'in kendi zamanlayicisi bu depoda guvenilmez.
+  # Saatlik tetik: cron-job.org (her saat :00, Europe/Istanbul) -> workflow_dispatch. GitHub'in kendi zamanlayicisi bu depoda guvenilmez.
   # Yedek olarak sadece gece kapanisi (00:05 TSI) GitHub zamanlamasinda kalir.
   schedule:
     - cron: '5 21 * * *'
   workflow_dispatch:
 permissions:
   contents: write
-concurrency:
-  group: harita
-  cancel-in-progress: false
 jobs:
-  guncelle:
+  # Saat basi tetiklenince kisa sure bekler: tam saatte yayina giren video ve 23:59'da yazilan yorum YouTube/Instagram'da gorunsun.
+  # Gece 00:05'e, diger saatlerde :02:30'a kadar. Ayri istedir, "harita" sirasini tutmaz (TKM sonuc acilisi beklemesin).
+  bekle:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Saat basinda kisa bekleme
+        run: |
+          export TZ=Europe/Istanbul
+          gecen=$(( 10#$(date +%M) * 60 + 10#$(date +%S) ))
+          if [ "$(date +%H)" = "00" ]; then hedef=300; else hedef=150; fi
+          if [ $gecen -lt $hedef ]; then echo "$((hedef - gecen)) sn bekleniyor"; sleep $((hedef - gecen)); else echo "bekleme yok"; fi
+  guncelle:
+    needs: bekle
+    runs-on: ubuntu-latest
+    concurrency:
+      group: harita
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - name: Gizli ham kayitlar (oy-kayitlari)
