@@ -158,6 +158,12 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 .ks:has(.atc).y1 .blk{min-height:232px}.ks:has(.atc).y2 .blk{min-height:212px}
 .atc{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:99px;background:#FF8A2A;color:#1b1027;font-weight:800;font-size:14px;white-space:nowrap}
 @media (max-width:600px){#yl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Yer ayırma: veri gelene kadar boş kutular kapladıkları yeri tutar, sayfa açılırken kaymaz */
+#kural:empty{min-height:29px}#durum:empty{min-height:73px}#gunad:empty{display:block;min-height:29px}#gunnot:empty{display:block;min-height:16px}
+.devk:has(+.gunsec #gunad:empty) .sahne{height:372px}.devk:has(+.gunsec #gunad:empty) #rac[hidden]{display:block!important;visibility:hidden}
+#pu:empty{min-height:501px}#nasil:empty{min-height:795px}#yl:empty{min-height:1079px}
+@media (max-width:640px){#alt{min-height:38px}#kural:empty{min-height:48px}#durum:empty{min-height:94px}}
+@media (max-width:600px){.devk:has(+.gunsec #gunad:empty) .sahne{height:392px}#yl:empty{min-height:1771px}}
 </style>
 </head>
 <body>

@@ -60,6 +60,11 @@ label{display:block;color:var(--mut);font-size:14px;margin-bottom:5px}
 .sayfa button:disabled{opacity:.4;cursor:default}
 @media (max-width:760px){.hk{grid-template-columns:minmax(0,1fr)}#bil{min-height:0}}
 @media (max-width:640px){.alan{grid-template-columns:repeat(2,minmax(0,1fr))}.alan>:first-child{grid-column:1/-1}.rz{grid-template-columns:repeat(2,minmax(0,1fr))}.rz button{padding:7px}.rz img,.rz .bos{width:34px;height:34px}.rz b{font-size:16px}.kisi{padding:10px}.kisi .r{font-size:17px}}
+/* Yer ayırma: veri gelene kadar boş kutular kapladıkları yeri tutar, sayfa açılırken kaymaz */
+#map{aspect-ratio:1012/435.3}#bil{min-height:256px}
+#arama[hidden]{display:block;visibility:hidden}#rzn[hidden]{display:block;visibility:hidden}
+#rz:empty{min-height:258px}
+@media (max-width:900px){#rz:empty{min-height:347px}}@media (max-width:640px){#rz:empty{min-height:590px}}
 </style>
 </head>
 <body>

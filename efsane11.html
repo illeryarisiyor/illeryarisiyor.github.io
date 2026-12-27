@@ -98,6 +98,9 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
 @media (max-width:860px){.grid{grid-template-columns:1fr}.sahacard{max-width:460px;margin:0 auto;width:100%}}
 @media (max-width:420px){.forma{width:38px;height:38px}.slot .et{font-size:10.5px;padding:1px 5px}.slot .et2{font-size:10px;padding:1px 5px}.slot .et2 .bas,.slot .et .on{font-size:9px}.slot{width:30%}}
 @media (prefers-reduced-motion:reduce){.slot.acik .forma:before,.durum .nok{animation:none}}
+/* Yer ayırma: veri gelene kadar boş kutular kapladıkları yeri tutar, sayfa açılırken kaymaz */
+#durum:empty{min-height:75px}#yedek:empty{min-height:52px}#panel:has(>.bos:only-child){min-height:581px}
+@media (max-width:860px){#durum:empty{min-height:120px}}@media (max-width:640px){#durum:empty{min-height:140px}#panel:has(>.bos:only-child){min-height:904px}}
 </style>
 </head>
 <body>
