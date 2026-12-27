@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T12:04:02+03:00",
+ "guncelleme": "2026-12-27T13:05:07+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1722,19 +1722,6 @@
    "not": "27 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "28 Aralık 08:00",
    "iller": {
-    "1": {
-     "c": {
-      "tas": 1,
-      "kagit": 0,
-      "makas": 0
-     },
-     "e": "tas",
-     "k": {
-      "tas": [
-       "yt:@Hiraaaaa24q"
-      ]
-     }
-    },
     "4": {
      "c": {
       "tas": 0,
@@ -1745,6 +1732,19 @@
      "k": {
       "kagit": [
        "yt:@Kkrtay_04"
+      ]
+     }
+    },
+    "12": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "ig:@murat_ozgen06"
       ]
      }
     },
@@ -1800,19 +1800,6 @@
       ]
      }
     },
-    "27": {
-     "c": {
-      "tas": 1,
-      "kagit": 0,
-      "makas": 0
-     },
-     "e": "tas",
-     "k": {
-      "tas": [
-       "ig:@mehmet__gamze__"
-      ]
-     }
-    },
     "29": {
      "c": {
       "tas": 0,
@@ -1839,19 +1826,75 @@
       ]
      }
     },
+    "38": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@AyşeDağaşan-x5f"
+      ]
+     }
+    },
     "42": {
      "c": {
       "tas": 1,
-      "kagit": 0,
+      "kagit": 2,
       "makas": 1
      },
-     "e": "tas",
+     "e": "kagit",
      "k": {
       "tas": [
        "yt:@Ecrin_dayi"
       ],
+      "kagit": [
+       "yt:@EylülelifYaman",
+       "yt:@Elif-Köroğlu-2006"
+      ],
       "makas": [
        "ig:@tograa_124"
+      ]
+     }
+    },
+    "64": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@alpokrhn2013"
+      ]
+     }
+    },
+    "65": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@asmınfrtt"
+      ]
+     }
+    },
+    "81": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "ig:@ela_8181_"
       ]
      }
     }

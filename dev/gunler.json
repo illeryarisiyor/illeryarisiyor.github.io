@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T12:04:10+03:00",
+ "guncelleme": "2026-12-27T13:05:16+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 2387,
+ "kalan": 2379,
  "bitti": null,
  "yemekler": [
   {
@@ -1173,26 +1173,31 @@
    "baslik": "3. GÜN",
    "tarih": "27 Aralık",
    "acik": true,
-   "vurus": 14,
-   "kalan": 2387,
+   "vurus": 22,
+   "kalan": 2379,
    "gizli": {
     "var": true
    },
    "yemek": {
     "tarhana": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 8,
      "k": [
       [
        "ig:@alpokrhn2013",
        "Uşak",
-       2
+       4
+      ],
+      [
+       "yt:@Maniblink-d8h",
+       "Aydın",
+       4
       ]
      ]
     },
     "dis": {
-     "n": 8,
-     "v": 9,
+     "n": 9,
+     "v": 10,
      "k": [
       [
        "ig:@ahmet_12345167",
@@ -1233,6 +1238,11 @@
        "ig:@_ramazannyldrm",
        "Karaman",
        1
+      ],
+      [
+       "ig:@selman__1905_70",
+       "Karaman",
+       1
       ]
      ]
     },
@@ -1247,17 +1257,6 @@
       ]
      ]
     },
-    "pasta": {
-     "n": 1,
-     "v": 1,
-     "k": [
-      [
-       "ig:@selman__1905_70",
-       "Karaman",
-       1
-      ]
-     ]
-    },
     "kofte": {
      "n": 1,
      "v": 1,
@@ -1265,6 +1264,22 @@
       [
        "yt:@Yıldız-y9m4k",
        "Elazığ",
+       1
+      ]
+     ]
+    },
+    "pasta": {
+     "n": 2,
+     "v": 2,
+     "k": [
+      [
+       "yt:@AyşeDağaşan-x5f",
+       "Kayseri",
+       1
+      ],
+      [
+       "ig:@ela_8181_",
+       "Düzce",
        1
       ]
      ]
@@ -1374,6 +1389,10 @@
    "puan": 4
   },
   {
+   "ad": "ig:@alpokrhn2013",
+   "puan": 4
+  },
+  {
    "ad": "ig:@asyaaaozenn",
    "puan": 4
   },
@@ -1403,6 +1422,10 @@
   },
   {
    "ad": "ig:@kayra_diner",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@Maniblink-d8h",
    "puan": 4
   },
   {
@@ -1483,10 +1506,6 @@
   },
   {
    "ad": "ig:@ahmet_12345167",
-   "puan": 2
-  },
-  {
-   "ad": "ig:@alpokrhn2013",
    "puan": 2
   },
   {
@@ -1634,6 +1653,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@AyşeDağaşan-x5f",
+   "puan": 1
+  },
+  {
    "ad": "yt:@babaAli_321",
    "puan": 1
   },
@@ -1683,6 +1706,10 @@
   },
   {
    "ad": "yt:@efe.hacker",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@ela_8181_",
    "puan": 1
   },
   {
