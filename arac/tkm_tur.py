@@ -7,12 +7,13 @@ Saatlik "Harita guncelle" işinde çalışır (guncelle.yml).
   - Ayrı yorumlar birleşir (cihan 22 Ara: "ankara yazıyor, sonra bir tane daha mesaj oluşturup makas yapıyor, onları birleştir"):
     aynı platform + kişi + turda yalnız il yazan yorum ile yalnız el yazan yorum tek oydur (sıra fark etmez), saati sonraki yorumunkidir.
     Birden çok FARKLI il yazıp hangisi olduğu belli olmayan birleştirilmez. BIRLESIK_ILK'ten önceki turlara uygulanmaz.
+  - Turda hiç il yazmayıp yalnız el yazanın ili haritadaki ilk kaydından alınır (cihan 28 Ara; KAYITLI_ILK'ten itibaren). Kaydı yoksa oy sayılmaz.
   - Tur kapanıp okuma tamamlanınca sayım dondurulur (gizli depo: tkm/tur-NN.json); sonradan silinen/yazılan yorum sonucu değiştirmez.
   - Hamiyet'in eli gizli depodaki tkm/kilit.json'dadır; YALNIZ o turun videosu herkese açık olunca turlar.json'a girer.
     Bu depo ve iş günlüğü herkese açık: el, kazanan/kaybeden sayısı ya da kişi adı günlüğe ASLA yazdırılmaz.
 Gizli depo (veri/tkm): ayar.json (turlar + kaynaklar), kilit.json, tur-NN.json (donmuş sayım), oylar.csv (adlı ham oylar).
 Kullanım: python arac/tkm_tur.py [--cikti KLASOR]   (--cikti: deneme, her şey o klasöre yazılır)"""
-import csv, datetime, hashlib, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import csv, datetime, hashlib, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from veri import V  # noqa: E402  gizli depo
 D = V / 'tkm'
 SITE = Path(__file__).resolve().parent.parent / 'tkm'
 ALAN = ['platform', 'kisi_ozet', 'ad', 'il', 'el', 'zaman', 'video', 'tur', 'birlesik']   # birlesik=1: il ve el ayrı yorumlardan; değilse boş
+KAYITLI_ILK = 8   # bu turdan itibaren yalnız el yazanın ili kayıtlarımızdan alınır (cihan 28 Ara: "eğer bizde ili daha önce kayıtlıysa kendisi yazmadıysa bile biz onu kullanalım")
 BIRLESIK_ILK = 2   # 1. tur birleştirme kuralından önce açıklandı
 HS = ['tas', 'kagit', 'makas']
 EL = [('tas', r'tas+|✊|👊|🪨'), ('kagit', r'kag+[iı]?t+|kagi|✋|🖐|📄'), ('makas', r'makas+|makkas|✌|✂')]
@@ -44,13 +46,46 @@ def bitisik_il(metin):
     return [il] if il else []
 
 
+IL_EL_RE = re.compile(r'(?<![a-z0-9@._])([a-z]+?)(tas+|kag+i?t+|makas+)(?![a-z0-9@._])')
+
+
+def ayir(metin):
+    """Karşılaştırma metni: emoji ve simge boşluk olur ('Eskişehir🎉taş'), tam il adının sonuna yapışık el ayrılır ('Elazığtaş') (cihan 28 Ara).
+    Elden önceki parçanın tamamı il adı değilse dokunulmaz: başka kelimenin içi il sayılmaz."""
+    m = ''.join(' ' if ord(c) > 127 and unicodedata.category(c)[0] == 'S' else c for c in unicodedata.normalize('NFKC', metin or ''))
+    return IL_EL_RE.sub(lambda x: f'{x[1]} {x[2]}' if G.tekle(x[1]) in G.ADLAR else x[0], G.kat(m))
+
+
 def coz(metin):
     """(iller, eller): yorumda geçen il ve el listeleri."""
-    k = G.kat(metin or '')
+    k = ayir(metin)
     eller = [e for e, r in EL if any(re.search(p if not p[0].isalpha() else r'(?<![a-z])' + p + r'(?![a-z])', k if p[0].isalpha() else metin or '')
                                      for p in r.split('|'))]
     temiz = re.sub(r'(?<![a-z])(tas+|kag+i?t+|kagi|makas+|makkas|eve+t+)(?![a-z])', ' ', k)
     return G.iller_bul_esnek(temiz)[0] or bitisik_il(metin), eller
+
+
+def kayitli_iller():
+    """{(platform, ad özeti): il}: haritadaki kayıtlarda kişinin ilk yazdığı il. Haritaya oy eklemez."""
+    ilk = {}
+    for f in ('pc.csv', 'yt-api.csv', 'ig-api.csv'):
+        for o in G.oku(G.O / f):
+            k, il = (o['platform'].strip().lower(), o['kisi'].strip()), o['il'].strip()
+            if il in G.ILLER and k[1] and (k not in ilk or o['zaman'] < ilk[k][0]):
+                ilk[k] = (o['zaman'], il)
+    return {k: il for k, (_, il) in ilk.items()}
+
+
+def kayitli_ekle(yorumlar, oylar, kayitli):
+    """Turda il yazmamış, yalnız el yazmış ve oyu olmayan kişi: ilk eli, kayıtlı iliyle oydur. Turda sonradan il yazarsa bu oy hiç oluşmaz, yazdığı il geçerlidir."""
+    kim = lambda o: (o['tur'], o['platform'], o['kisi_ozet'])
+    var, ilk = {kim(o) for o in oylar} | {kim(y) for y in yorumlar if y['iller']}, {}
+    for y in yorumlar:
+        if y['tur'] >= KAYITLI_ILK and len(y['eller']) == 1 and kim(y) not in var:
+            ilk.setdefault(kim(y), y)
+    ek = [dict({a: y[a] for a in ('platform', 'kisi_ozet', 'ad', 'zaman', 'video', 'tur')}, il=il, el=y['eller'][0], birlesik='')
+          for y in ilk.values() if y['ad'] and (il := kayitli.get((y['platform'], G.ozet(y['ad']))))]
+    return sorted(oylar + ek, key=lambda o: o['zaman'])
 
 
 def oylari_cikar(yorumlar):
@@ -273,6 +308,7 @@ def calis(cikti=None):
             continue
         yorumlar.append({'platform': p, 'kisi_ozet': kisi, 'ad': ad.strip().lstrip('@'), 'iller': iller, 'eller': eller, 'zaman': z, 'video': v, 'tur': tur})
     yeni, belirsiz = oylari_cikar(yorumlar)
+    yeni = kayitli_ekle(yorumlar, yeni, kayitli_iller())
     kilit = json.loads((D / 'kilit.json').read_text(encoding='utf-8'))
     gizli = G.gizli()
     oylar, cikan, donan = [], [], {}
