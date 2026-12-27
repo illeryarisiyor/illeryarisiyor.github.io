@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T11:04:26+03:00",
+ "guncelleme": "2026-12-27T12:04:10+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 2391,
+ "kalan": 2387,
  "bitti": null,
  "yemekler": [
   {
@@ -444,7 +444,7 @@
      "k": [
       [
        "yt:@eseskiki-w3q",
-       "Eskişehir",
+       "Çorum",
        1
       ]
      ]
@@ -1173,8 +1173,8 @@
    "baslik": "3. GÜN",
    "tarih": "27 Aralık",
    "acik": true,
-   "vurus": 10,
-   "kalan": 2391,
+   "vurus": 14,
+   "kalan": 2387,
    "gizli": {
     "var": true
    },
@@ -1191,8 +1191,8 @@
      ]
     },
     "dis": {
-     "n": 6,
-     "v": 6,
+     "n": 8,
+     "v": 9,
      "k": [
       [
        "ig:@ahmet_12345167",
@@ -1223,6 +1223,16 @@
        "yt:@BarbarosCilli",
        "Zonguldak",
        1
+      ],
+      [
+       "ig:@enesardakaya20",
+       "Denizli",
+       2
+      ],
+      [
+       "ig:@_ramazannyldrm",
+       "Karaman",
+       1
       ]
      ]
     },
@@ -1244,6 +1254,17 @@
       [
        "ig:@selman__1905_70",
        "Karaman",
+       1
+      ]
+     ]
+    },
+    "kofte": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@Yıldız-y9m4k",
+       "Elazığ",
        1
       ]
      ]
@@ -1362,6 +1383,10 @@
   },
   {
    "ad": "yt:@emirberksavas",
+   "puan": 4
+  },
+  {
+   "ad": "ig:@enesardakaya20",
    "puan": 4
   },
   {
@@ -1494,10 +1519,6 @@
   },
   {
    "ad": "ig:@direk_miracresul",
-   "puan": 2
-  },
-  {
-   "ad": "ig:@enesardakaya20",
    "puan": 2
   },
   {
@@ -1817,11 +1838,19 @@
    "puan": 1
   },
   {
+   "ad": "yt:@Yıldız-y9m4k",
+   "puan": 1
+  },
+  {
    "ad": "yt:@YunusUlucan-w3r",
    "puan": 1
   },
   {
    "ad": "yt:@zurnaldo59",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@_ramazannyldrm",
    "puan": 1
   }
  ]

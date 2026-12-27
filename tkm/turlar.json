@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T11:15:35+03:00",
+ "guncelleme": "2026-12-27T12:04:02+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1722,6 +1722,71 @@
    "not": "27 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "28 Aralık 08:00",
    "iller": {
+    "1": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Hiraaaaa24q"
+      ]
+     }
+    },
+    "4": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Kkrtay_04"
+      ]
+     }
+    },
+    "16": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@efe.hacker"
+      ]
+     }
+    },
+    "18": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@BurakDur-q1b"
+      ]
+     }
+    },
+    "19": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@SongülSolak-q1i"
+      ]
+     }
+    },
     "22": {
      "c": {
       "tas": 1,
@@ -1735,6 +1800,32 @@
       ]
      }
     },
+    "27": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@mehmet__gamze__"
+      ]
+     }
+    },
+    "29": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "ig:@talhabkr29"
+      ]
+     }
+    },
     "34": {
      "c": {
       "tas": 0,
@@ -1745,6 +1836,22 @@
      "k": {
       "makas": [
        "yt:@NazlıYEDİEL"
+      ]
+     }
+    },
+    "42": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Ecrin_dayi"
+      ],
+      "makas": [
+       "ig:@tograa_124"
       ]
      }
     }

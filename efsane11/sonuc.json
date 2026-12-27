@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-27T11:04:20+03:00",
- "guncelleme_metin": "27.12.2026 11:04",
+ "guncelleme": "2026-12-27T12:04:02+03:00",
+ "guncelleme_metin": "27.12.2026 12:04",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 16,
+   "toplam": 18,
    "adaylar": [
     {
      "no": 1,
@@ -1179,7 +1179,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 9,
+     "oy": 10,
      "adlar": [
       {
        "ad": "@AliGogce-x5d1w",
@@ -1225,10 +1225,16 @@
        "ad": "@2121eymen",
        "p": "yt",
        "link": "https://www.youtube.com/@2121eymen"
+      },
+      {
+       "ad": "@Çetin-y6z",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Çetin-y6z"
       }
      ],
      "gunluk": {
-      "2026-12-26": 9
+      "2026-12-26": 9,
+      "2026-12-27": 1
      }
     },
     {
@@ -1262,9 +1268,17 @@
     {
      "no": 6,
      "ad": "Rıdvan Yılmaz",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@Ali123-n8j",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Ali123-n8j"
+      }
+     ],
+     "gunluk": {
+      "2026-12-27": 1
+     }
     },
     {
      "no": 7,
@@ -1397,10 +1411,12 @@
      }
     },
     "2026-12-27": {
-     "toplam": 3,
+     "toplam": 5,
      "oy": {
       "2": 1,
+      "3": 1,
       "4": 1,
+      "6": 1,
       "7": 1
      },
      "adlar": {
@@ -1411,11 +1427,25 @@
         "link": "https://www.youtube.com/@gulhankaradeniz4459"
        }
       ],
+      "3": [
+       {
+        "ad": "@Çetin-y6z",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Çetin-y6z"
+       }
+      ],
       "4": [
        {
         "ad": "@bgx_official-l3c",
         "p": "yt",
         "link": "https://www.youtube.com/@bgx_official-l3c"
+       }
+      ],
+      "6": [
+       {
+        "ad": "@Ali123-n8j",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Ali123-n8j"
        }
       ],
       "7": [
@@ -1432,7 +1462,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 9
+     "oy": 10
     },
     {
      "no": 1,
