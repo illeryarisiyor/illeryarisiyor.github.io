@@ -10,6 +10,7 @@
 <meta property="og:image" content="hamiyet.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="ortak.css">
+<script src="rutbe.js"></script>
 <style>
 @font-face{font-family:Fredoka;src:url(fredoka.ttf) format("truetype");font-weight:700;font-display:swap}
 :root{--bg:#1C1236;--bg2:#2A1B4E;--card:#241544;--ink:#1E122E;--yel:#FFD23F;--gold:#FFC828;--red:#E5251E;--txt:#F4EEFF;--mut:#BFB2DA;--line:#3D2A66}
@@ -253,6 +254,7 @@ body:has(#tum[open]){overflow:hidden}
     <p class="more" style="margin:10px 0 0">Adının listede görünmesini istemiyorsan yorumlarda “listeden çıkar” yazman yeterli, bir sonraki güncellemede kaldırılır.</p>
   </div>
 
+  <div class="card" id="rutbeler" data-rutbeler style="padding:16px 18px;margin-top:18px"></div>
   <div class="card" id="bolumler" data-bolumler="bulusuyor,destekci"></div>
   <script src="videolar.js" defer></script>
 </div>
@@ -353,7 +355,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
       a.removeAttribute('href');a.classList.add('pasif');const h=Math.floor(k/36e5),m=Math.floor(k%36e5/6e4),sn=Math.floor(k%6e4/1e3);
       a.textContent=`⏰ Yeni bölüm bugün ${d.bugun_bolum.zaman.slice(11,16)}'da · ${h?h+' sa ':''}${m} dk ${sn} sn`;setTimeout(tik,1000)};tik();}
   document.getElementById('upd').textContent=d.guncelleme_metin;
-  const DS=d.destekci||{},ds=(id,L)=>{document.getElementById(id).innerHTML=(L||[]).map((k,i)=>`<li class="${i?'':'ilk'}"><span class="s h">${['🥇','🥈','🥉'][i]||i+1}</span><span class="k"><a href="${esc(k.link)}" target="_blank" rel="noopener nofollow">${esc(k.ad)}</a><small>${esc(k.il.join(', '))} · ${k.p==='tt'?'TikTok':k.p==='ig'?'Instagram':k.p==='fb'?'Facebook':'YouTube'}</small></span><span class="g h">${k.gun} gün</span></li>`).join('')||'<li class="bos">Bu hafta henüz yazan yok, ilk sen ol!</li>'};
+  const DS=d.destekci||{},ds=(id,L)=>{document.getElementById(id).innerHTML=(L||[]).map((k,i)=>`<li class="${i?'':'ilk'}"><span class="s h">${['🥇','🥈','🥉'][i]||i+1}</span><span class="k"><span class="rts"><a href="${esc(k.link)}" target="_blank" rel="noopener nofollow">${esc(k.ad)}</a>${RT(k.p,k.ad)}</span><small>${esc(k.il.join(', '))} · ${k.p==='tt'?'TikTok':k.p==='ig'?'Instagram':k.p==='fb'?'Facebook':'YouTube'}</small></span><span class="g h">${k.gun} gün</span></li>`).join('')||'<li class="bos">Bu hafta henüz yazan yok, ilk sen ol!</li>'};
   if(DS.hafta){document.getElementById('ds-hafta').textContent=DS.hafta.metin;ds('ds-h',DS.hafta.liste)}ds('ds-t',DS.tum);
   document.getElementById('yorum').textContent=d.yorum||'';
   const tip=document.getElementById('tip'),info=document.getElementById('info');
@@ -370,7 +372,7 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     if(boom){const l=V[mode].ilk5[0];if(l&&l.plaka==p)konfeti(paths[p])}
     if(ist.adlar.length){let sayfa=0,q='';const box=info.querySelector('.names'),pg=info.querySelector('.pager'),ara=info.querySelector('.ara');
       const ciz=()=>{const L=ist.adlar.filter(a=>a.ad.toLocaleLowerCase('tr-TR').includes(q)),n=Math.max(1,Math.ceil(L.length/SAY));sayfa=Math.min(sayfa,n-1);
-        box.innerHTML=L.slice(sayfa*SAY,sayfa*SAY+SAY).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}${a.oy>1?` <b style="color:var(--yel)">(${a.oy} oy)</b>`:''}<span class="p">${a.p==='tt'?'TikTok':a.p==='ig'?'Instagram':a.p==='fb'?'Facebook':'YouTube'}</span></a>`).join('')||'<span class="more">Bu isimde kimse yok.</span>';
+        box.innerHTML=L.slice(sayfa*SAY,sayfa*SAY+SAY).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}${RT(a.p,a.ad)}${a.oy>1?` <b style="color:var(--yel)">(${a.oy} oy)</b>`:''}<span class="p">${a.p==='tt'?'TikTok':a.p==='ig'?'Instagram':a.p==='fb'?'Facebook':'YouTube'}</span></a>`).join('')||'<span class="more">Bu isimde kimse yok.</span>';
         pg.innerHTML=n>1?`<button class="pb" data-d="-1" ${sayfa?'':'disabled'} aria-label="Önceki sayfa">‹ Önceki</button><span class="more">Sayfa ${sayfa+1} / ${n}</span><button class="pb" data-d="1" ${sayfa<n-1?'':'disabled'} aria-label="Sonraki sayfa">Sonraki ›</button>`:''};
       pg.onclick=e=>{const b=e.target.closest('.pb');if(b&&!b.disabled){sayfa+=+b.dataset.d;ciz()}};
       if(ara)ara.oninput=()=>{q=ara.value.trim().toLocaleLowerCase('tr-TR');sayfa=0;ciz()};ciz();}

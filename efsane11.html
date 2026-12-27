@@ -10,6 +10,7 @@
 <meta property="og:image" content="hamiyet.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="ortak.css">
+<script src="rutbe.js"></script>
 <style>
 header{text-align:center;padding:8px 0 4px}
 header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink);line-height:1.05}
@@ -217,7 +218,7 @@ function adlar(h,no){
   const a=(h._L||h.adaylar).find(x=>x.no===no),k=document.getElementById('adlar');
   document.querySelectorAll('.sandik').forEach(b=>b.classList.toggle('sec',+b.dataset.no===no));
   k.className='on';
-  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${mod==='gun'?'bugün ':''}${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa ${mod==='gun'?'bugün ':''}henüz oy yok. İlk oyu sen ver!</div>`);
+  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${mod==='gun'?'bugün ':''}${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)}${RT(x.p,x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa ${mod==='gun'?'bugün ':''}henüz oy yok. İlk oyu sen ver!</div>`);
 }
 fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;const a=d.aktif?hafta(d.aktif):null;

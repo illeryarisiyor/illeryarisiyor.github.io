@@ -7,6 +7,7 @@
 <link rel="icon" href="favicon.png">
 <title>Devi Uyandır · İller Yarışıyor</title>
 <link rel="stylesheet" href="ortak.css">
+<script src="rutbe.js"></script>
 <style>
 header{text-align:center;padding:8px 0 4px}
 header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
@@ -222,7 +223,7 @@ const IM=id=>`dev/${id}.webp`,YI=id=>EMO[id]?`<span class="yi" style="font-size:
 // 'Ege'nin, Akdeniz'in, İç Anadolu'nun' / 'Ege'den, Anadolu'dan'
 const ek=(ad,t)=>{const k=ad.toLocaleLowerCase('tr'),v=(k.match(/[aıoueiöü]/g)||['e']).pop(),i={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'}[v];return esc(ad)+"'"+(t==='in'?(/[aıoueiöü]$/.test(k)?'n':'')+i+'n':(/[fstkçşhp]$/.test(k)?'t':'d')+('aıou'.includes(v)?'a':'e')+'n')};
 const ESKI=(/^[a-z]+$/.exec(new URLSearchParams(location.search).get('bolge')||'')||[])[0],DOS=ESKI?`gunler-${ESKI}`:'gunler';
-const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+esc(m[2]):esc(x)};
+const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+`<span class="rta">${esc(m[2])}</span>`+RT(m[1],m[2]):esc(x)};
 // dev/gunler.json: saatlik iş yazar (kişi puanı, gün gün yemekler, kalan can)
 (window.DEV_VERI?Promise.resolve(window.DEV_VERI):fetch(`dev/${DOS}.json?`+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()})).then(V=>{
   const KAC=V.bitti&&V.gunler.some(g=>g.gun===V.bitti&&((g.gizli||{}).atis||(g.gizli||{}).hamiyet)),GN=V.gunler,SON=GN.length-1,can=V.bolge.can,az=V.kalan<V.final;let G=SON,SEC=null,ACIK=false;

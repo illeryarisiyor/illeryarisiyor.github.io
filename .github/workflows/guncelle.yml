@@ -92,6 +92,11 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/ek_oyun.py 2>&1 | tee /tmp/ek-oyun.log
+      - name: Rutbeler (rutbe.json)
+        # cihan 27 Ara: sitede yazan her adin sagindaki rutbe; videodakiyle ayni hesap. Yalniz sitede gorunen adlar yazilir.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python arac/rutbe_site.py 2>&1 | tee /tmp/rutbe.log
       - name: Oy denetimi (gun kapaninca bagimsiz ikinci okuma)
         # cihan 26 Ara: video uretilmeden once kontrol. Okur, veri/denetim/son.json yazar; eksik il oylarini kendi tarihleriyle ekler (--tamamla, cihan onayi 26 Ara 21:15).
         if: ${{ !cancelled() }}
@@ -141,6 +146,7 @@ jobs:
           git add hikaye/ 2>/dev/null || true
           git add dev/ 2>/dev/null || true   # ek oyun acilinca sayfasi ve menudeki sekmesi
           git add videolar.json 2>/dev/null || true
+          git add rutbe.json 2>/dev/null || true
           git add -- '*.html'
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"
