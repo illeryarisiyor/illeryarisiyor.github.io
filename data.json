@@ -1,8 +1,8 @@
 {
- "toplam_oy": 2158,
+ "toplam_oy": 2164,
  "youtube_oy": 1219,
  "tiktok_oy": 4,
- "instagram_oy": 935,
+ "instagram_oy": 941,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -11,7 +11,7 @@
    "sira": 1,
    "plaka": 42,
    "il": "Konya",
-   "oy": 120
+   "oy": 122
   },
   {
    "sira": 2,
@@ -217,7 +217,7 @@
    "tiktok": 0,
    "instagram": 16,
    "facebook": 0,
-   "sira": 49
+   "sira": 50
   },
   {
    "plaka": 19,
@@ -242,10 +242,10 @@
   {
    "plaka": 21,
    "il": "Diyarbakır",
-   "oy": 44,
+   "oy": 45,
    "youtube": 33,
    "tiktok": 0,
-   "instagram": 11,
+   "instagram": 12,
    "facebook": 0,
    "sira": 14
   },
@@ -357,7 +357,7 @@
    "tiktok": 0,
    "instagram": 9,
    "facebook": 0,
-   "sira": 56
+   "sira": 57
   },
   {
    "plaka": 33,
@@ -412,10 +412,10 @@
   {
    "plaka": 38,
    "il": "Kayseri",
-   "oy": 46,
+   "oy": 47,
    "youtube": 32,
    "tiktok": 0,
-   "instagram": 14,
+   "instagram": 15,
    "facebook": 0,
    "sira": 11
   },
@@ -452,10 +452,10 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 120,
+   "oy": 122,
    "youtube": 74,
    "tiktok": 0,
-   "instagram": 46,
+   "instagram": 48,
    "facebook": 0,
    "sira": 1
   },
@@ -592,12 +592,12 @@
   {
    "plaka": 56,
    "il": "Siirt",
-   "oy": 17,
+   "oy": 18,
    "youtube": 1,
    "tiktok": 0,
-   "instagram": 16,
+   "instagram": 17,
    "facebook": 0,
-   "sira": 50
+   "sira": 48
   },
   {
    "plaka": 57,
@@ -717,7 +717,7 @@
    "tiktok": 0,
    "instagram": 7,
    "facebook": 0,
-   "sira": 48
+   "sira": 49
   },
   {
    "plaka": 69,
@@ -832,12 +832,12 @@
   {
    "plaka": 80,
    "il": "Osmaniye",
-   "oy": 15,
+   "oy": 16,
    "youtube": 5,
    "tiktok": 0,
-   "instagram": 10,
+   "instagram": 11,
    "facebook": 0,
-   "sira": 57
+   "sira": 56
   },
   {
    "plaka": 81,
@@ -853,7 +853,7 @@
  "gunluk": {
   "gun": "2026-12-26",
   "gun_metin": "26.12.2026",
-  "toplam_oy": 530,
+  "toplam_oy": 534,
   "oy_alan_il": 79,
   "sampiyon": "Konya",
   "ilk5": [
@@ -861,7 +861,7 @@
     "sira": 1,
     "plaka": 42,
     "il": "Konya",
-    "oy": 34
+    "oy": 35
    },
    {
     "sira": 2,
@@ -1037,7 +1037,7 @@
     5,
     2,
     0,
-    42,
+    43,
     3,
     0
    ],
@@ -1093,7 +1093,7 @@
     12,
     6,
     0,
-    9,
+    10,
     6,
     0
    ],
@@ -1157,7 +1157,7 @@
     5,
     2,
     0,
-    41,
+    42,
     3,
     0
    ],
@@ -1178,11 +1178,11 @@
     0
    ],
    "38": [
-    11,
+    12,
     6,
     0,
-    11,
-    5,
+    9,
+    6,
     0
    ],
    "39": [
@@ -1210,11 +1210,11 @@
     0
    ],
    "42": [
-    34,
+    35,
     21,
     0,
     1,
-    13,
+    14,
     0
    ],
    "43": [
@@ -1293,7 +1293,7 @@
     5,
     1,
     0,
-    43,
+    44,
     4,
     0
    ],
@@ -1309,7 +1309,7 @@
     6,
     2,
     0,
-    39,
+    40,
     4,
     0
    ],
@@ -1322,11 +1322,11 @@
     0
    ],
    "56": [
-    6,
+    7,
     0,
     0,
-    40,
-    6,
+    38,
+    7,
     0
    ],
    "57": [
@@ -1365,7 +1365,7 @@
     11,
     6,
     0,
-    10,
+    11,
     5,
     0
    ],
@@ -1413,7 +1413,7 @@
     7,
     2,
     0,
-    38,
+    39,
     5,
     0
    ],
@@ -1506,11 +1506,11 @@
     0
    ],
    "80": [
-    5,
+    6,
     2,
     0,
-    44,
-    3,
+    41,
+    4,
     0
    ],
    "81": [
@@ -1522,20 +1522,20 @@
     0
    ]
   },
-  "yorum": "26.12.2026 günün yıldızı Konya oldu, 34 oy aldı! En yakın rakibinden 16 oy farkla öne geçti. Ödülü bir düello! Rakibini kutuyu açınca söyleyeceğim, sabah 08:00'i kaçırma! Abone olmayı da unutma evladım! 🔔"
+  "yorum": "26.12.2026 günün yıldızı Konya oldu, 35 oy aldı! En yakın rakibinden 17 oy farkla öne geçti. Ödülü bir düello! Rakibini kutuyu açınca söyleyeceğim, sabah 08:00'i kaçırma! Abone olmayı da unutma evladım! 🔔"
  },
  "bugun": {
   "gun": "2026-12-27",
   "gun_metin": "27.12.2026",
-  "toplam_oy": 13,
-  "oy_alan_il": 13,
+  "toplam_oy": 15,
+  "oy_alan_il": 14,
   "sampiyon": "Konya",
   "ilk5": [
    {
     "sira": 1,
     "plaka": 42,
     "il": "Konya",
-    "oy": 1
+    "oy": 2
    },
    {
     "sira": 2,
@@ -1551,14 +1551,14 @@
    },
    {
     "sira": 4,
-    "plaka": 35,
-    "il": "İzmir",
+    "plaka": 21,
+    "il": "Diyarbakır",
     "oy": 1
    },
    {
     "sira": 5,
-    "plaka": 74,
-    "il": "Bartın",
+    "plaka": 35,
+    "il": "İzmir",
     "oy": 1
    }
   ],
@@ -1567,7 +1567,7 @@
     1,
     0,
     0,
-    9,
+    10,
     1,
     0
    ],
@@ -1575,7 +1575,15 @@
     1,
     0,
     0,
-    8,
+    9,
+    1,
+    0
+   ],
+   "21": [
+    1,
+    0,
+    0,
+    4,
     1,
     0
    ],
@@ -1583,7 +1591,7 @@
     1,
     0,
     0,
-    6,
+    7,
     1,
     0
    ],
@@ -1599,16 +1607,16 @@
     1,
     0,
     0,
-    4,
+    5,
     1,
     0
    ],
    "42": [
-    1,
+    2,
     0,
     0,
     1,
-    1,
+    2,
     0
    ],
    "47": [
@@ -1623,7 +1631,7 @@
     1,
     0,
     0,
-    12,
+    13,
     1,
     0
    ],
@@ -1631,7 +1639,7 @@
     1,
     0,
     0,
-    7,
+    8,
     1,
     0
    ],
@@ -1639,7 +1647,7 @@
     1,
     0,
     0,
-    11,
+    12,
     1,
     0
    ],
@@ -1647,7 +1655,7 @@
     1,
     0,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1655,7 +1663,7 @@
     1,
     0,
     0,
-    13,
+    14,
     1,
     0
    ],
@@ -1663,12 +1671,12 @@
     1,
     0,
     0,
-    10,
+    11,
     1,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Konya 1 oyla önde! Ama 13 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Konya 2 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Konya": {
     "adlar": [
@@ -1676,6 +1684,21 @@
       "ad": "@_ali_eren_42_",
       "p": "ig",
       "link": "https://www.instagram.com/_ali_eren_42_"
+     },
+     {
+      "ad": "@nesseli_petibor",
+      "p": "ig",
+      "link": "https://www.instagram.com/nesseli_petibor"
+     }
+    ],
+    "fazla": 0
+   },
+   "Diyarbakır": {
+    "adlar": [
+     {
+      "ad": "@21.amed.sk_",
+      "p": "ig",
+      "link": "https://www.instagram.com/21.amed.sk_"
      }
     ],
     "fazla": 0
@@ -1804,9 +1827,9 @@
  },
  "yukselen": null,
  "gun": "2026-12-27",
- "guncelleme": "2026-12-27T02:04:41+03:00",
- "guncelleme_metin": "27.12.2026 02:04",
- "yorum": "Konya 120 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-27T03:04:20+03:00",
+ "guncelleme_metin": "27.12.2026 03:04",
+ "yorum": "Konya 122 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -2140,7 +2163,8 @@
     {
      "ad": "@aybarsprogs14",
      "p": "ig",
-     "link": "https://www.instagram.com/aybarsprogs14"
+     "link": "https://www.instagram.com/aybarsprogs14",
+     "oy": 2
     },
     {
      "ad": "@siktiret_hayat_yaaaw",
@@ -2311,6 +2335,11 @@
      "ad": "@_ali_eren_42_",
      "p": "ig",
      "link": "https://www.instagram.com/_ali_eren_42_"
+    },
+    {
+     "ad": "@nesseli_petibor",
+     "p": "ig",
+     "link": "https://www.instagram.com/nesseli_petibor"
     }
    ],
    "fazla": 0
@@ -2599,6 +2628,11 @@
      "ad": "@ahmetozdrm2752775",
      "p": "ig",
      "link": "https://www.instagram.com/ahmetozdrm2752775"
+    },
+    {
+     "ad": "@21.amed.sk_",
+     "p": "ig",
+     "link": "https://www.instagram.com/21.amed.sk_"
     }
    ],
    "fazla": 0
@@ -5707,6 +5741,11 @@
      "ad": "@MehmetGülfişan-r9k",
      "p": "yt",
      "link": "https://www.youtube.com/@MehmetGülfişan-r9k"
+    },
+    {
+     "ad": "@ahmet_ks538",
+     "p": "ig",
+     "link": "https://www.instagram.com/ahmet_ks538"
     }
    ],
    "fazla": 0
@@ -9498,6 +9537,11 @@
      "ad": "@wustafa_j",
      "p": "ig",
      "link": "https://www.instagram.com/wustafa_j"
+    },
+    {
+     "ad": "@memo.ulugg",
+     "p": "ig",
+     "link": "https://www.instagram.com/memo.ulugg"
     }
    ],
    "fazla": 0
@@ -10119,6 +10163,11 @@
      "ad": "@okkesemrecelikkiran80",
      "p": "ig",
      "link": "https://www.instagram.com/okkesemrecelikkiran80"
+    },
+    {
+     "ad": "@bardagin_bos_tarafi_2030",
+     "p": "ig",
+     "link": "https://www.instagram.com/bardagin_bos_tarafi_2030"
     }
    ],
    "fazla": 0

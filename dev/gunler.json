@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T23:03:59+03:00",
+ "guncelleme": "2026-12-27T03:04:24+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 2443,
+ "kalan": 2441,
  "bitti": null,
  "yemekler": [
   {
@@ -536,7 +536,7 @@
    "gun": "2026-12-26",
    "baslik": "2. GÜN",
    "tarih": "26 Aralık",
-   "acik": true,
+   "acik": false,
    "vurus": 257,
    "kalan": 2443,
    "gizli": {
@@ -1132,6 +1132,30 @@
      ]
     }
    }
+  },
+  {
+   "gun": "2026-12-27",
+   "baslik": "3. GÜN",
+   "tarih": "27 Aralık",
+   "acik": true,
+   "vurus": 2,
+   "kalan": 2441,
+   "gizli": {
+    "var": true
+   },
+   "yemek": {
+    "tarhana": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "ig:@alpokrhn2013",
+       "Uşak",
+       2
+      ]
+     ]
+    }
+   }
   }
  ],
  "kisiler": [
@@ -1309,6 +1333,10 @@
   },
   {
    "ad": "ig:@abdhilal61",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@alpokrhn2013",
    "puan": 2
   },
   {
