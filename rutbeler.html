@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hangi ilde kaç kişi hangi rütbede? İller Yarışıyor'un rütbe haritası: ilinin üstüne gel, rütbeleri gör.">
+<link rel="icon" href="favicon.png">
+<title>Rütbeler · İller Yarışıyor</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.wrap{max-width:1000px}
+header{text-align:center;padding:8px 0 4px}
+header h1{margin:0;font-size:clamp(34px,7vw,58px);line-height:1.1;color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
+.sub{color:var(--mut);font-size:17px;margin-top:8px}
+h2{margin:0 0 10px;color:var(--yel);font-size:24px}
+.kutu{padding:16px;margin-top:18px}
+.hk{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:center}
+#map{width:100%;height:auto;display:block}
+#map path{stroke:#1E122E;stroke-width:.9;cursor:pointer}#map path.sel{stroke:#fff;stroke-width:3}#map path:focus{outline:none}
+#bil{background:#3C2660;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;min-height:250px}
+#bil h2{margin:0;font-size:25px}#bil .t{margin:2px 0 8px;font-size:16px}#bil .t b{font-size:22px;color:var(--yel)}
+#bil ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}#bil li{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700}
+#bil li img,#bil li .bos{width:28px;height:28px;flex:none}#bil li span:last-child{margin-left:auto;color:var(--txt)}
+#bil .tem{width:100%;margin-top:10px;background:var(--yel);color:var(--ink);font-weight:700}
+label{display:block;color:var(--mut);font-size:14px;margin-bottom:5px}
+.alan{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.alan input,.alan select{width:100%;min-width:0;height:52px;font:600 17px system-ui,sans-serif;color:var(--ink);background:#FBF6E6;border:4px solid var(--ink);border-radius:16px;padding:0 12px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.not{color:var(--mut);font-size:14px;line-height:1.5;margin:12px 0 0}
+.bas{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bas h2{flex:1;margin:0;min-width:200px}
+.tem{font:inherit;font-size:15px;color:var(--txt);background:#3C2660;border:3px solid var(--ink);border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}
+.kisi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:#3C2660;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin-top:10px}
+.kisi img,.kisi .bos{width:52px;height:52px;display:block}
+.kisi .ad{font-size:19px;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
+.kisi small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.kisi .r{font-size:20px;text-align:right}
+.yol{grid-column:1/-1;display:grid;gap:6px;margin-top:4px}
+.yol p{margin:0;font-size:15px}
+.cub{height:12px;border-radius:99px;background:var(--ink);overflow:hidden}.cub i{display:block;height:100%;background:var(--yel);border-radius:99px}
+.bosluk{color:var(--mut);text-align:center;margin:16px 0 6px;font-size:16px;line-height:1.5}
+.rz{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:12px}
+.rz button{display:flex;align-items:center;gap:10px;min-height:64px;text-align:left;font:inherit;color:#1E122E;background:#FBF6E6;border:3px solid var(--ink);border-radius:14px;padding:7px 10px;cursor:pointer}
+.rz button[aria-pressed=true]{background:var(--yel)}
+.rz button:disabled{opacity:.6;cursor:default}
+.rz img,.rz .bos{width:42px;height:42px;flex:none}
+.rz b{display:block;font-size:18px;line-height:1.15}.rz small{font-size:13px;color:#5b4d6e}
+.sayfa{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;color:var(--mut)}
+.sayfa button:disabled{opacity:.4;cursor:default}
+@media (max-width:760px){.hk{grid-template-columns:minmax(0,1fr)}#bil{min-height:0}}
+@media (max-width:640px){.alan{grid-template-columns:repeat(2,minmax(0,1fr))}.alan>:first-child{grid-column:1/-1}.rz{grid-template-columns:repeat(2,minmax(0,1fr))}.rz button{padding:7px}.rz img,.rz .bos{width:34px;height:34px}.rz b{font-size:16px}.kisi{padding:10px}.kisi .r{font-size:17px}}
+</style>
+</head>
+<body>
+<nav class="ust">
+  <div class="ust-ic">
+    <a class="logo h" href="./">İller Yarışıyor</a>
+    <div class="menu">
+      <a href="./">Harita</a>
+      <a href="tkm.html">✊ Taş-Kağıt-Makas</a>
+      <a href="dev.html">👹 Devi Uyandır</a>
+      <a href="efsane11.html">⚽ Efsane 11</a>
+      <a href="gurur.html">🏆 Gurur Tablosu</a>
+      <a href="rutbeler.html" aria-current="page">🏠 Rütbeler</a>
+      <a href="hakkinda.html">Hakkında</a>
+      <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header>
+    <h1 class="h">TÜRKİYE'NİN RÜTBELERİ</h1>
+    <div class="sub">İlinin üstüne gel ya da dokun: kaç kişisiniz, kim hangi rütbede?</div>
+  </header>
+  <div class="card kutu hk">
+    <svg id="map" role="group" aria-label="Türkiye haritası, illere göre rütbeler"></svg>
+    <div id="bil" aria-live="polite"></div>
+  </div>
+  <div class="card kutu" id="arama" hidden>
+    <h2 class="h">Rütbeni bul</h2>
+    <div class="alan">
+      <div><label for="ad">Kullanıcı adı</label><input id="ad" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="En az 3 harf yaz"></div>
+      <div><label for="il">İl</label><select id="il"><option value="">Hepsi</option></select></div>
+      <div><label for="rt">Rütbe</label><select id="rt"><option value="">Hepsi</option></select></div>
+    </div>
+  </div>
+  <div class="card kutu" id="sonuc" hidden>
+    <div class="bas"><h2 class="h" id="sb" aria-live="polite"></h2><button class="tem" id="tem" type="button">Aramayı temizle</button></div>
+    <div id="liste"></div>
+    <div class="sayfa" id="sayfa"></div>
+  </div>
+  <div class="card kutu">
+    <h2 class="h">Hangi rütbede kaç kişi var?</h2>
+    <p class="not" id="rzn" style="margin:0" hidden>Rütbeye dokun, o rütbedekiler açılır.</p>
+    <div class="rz" id="rz"></div>
+    <p class="not">Hangi oyunumuza yazarsan yaz, o gün sana yazılır (günde en fazla 1 gün). Rütben hiç düşmez. YouTube ve Instagram hesapların ayrı sayılır. Bugün yazdığın gün yarın eklenir.</p>
+    <p class="not">Adının burada görünmesini istemiyor musun? Videolarımızdan birine "adımı kaldır" yaz, <a href="gizlilik.html">en geç 7 günde kaldıralım</a>.</p>
+  </div>
+</div>
+<footer class="alt">
+  <div class="alt-ic">
+    <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
+    <div><a href="./">Harita</a> · <a href="tkm.html">Taş-Kağıt-Makas</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a></div>
+  </div>
+</footer>
+<script>
+{
+// rutbe-ara.json: {k:[[platform, ad, rütbe sırası, sıradaki rütbeye kalan gün, [il adları]]]}
+// Konuklar (ilk gün) listelerde tek tek yazılmaz, yalnız adı aranınca çıkar. Hepsini listelemek için KONUK_LISTEDE = true.
+const KONUK_LISTEDE=false, SAY=10;
+const R=[['Konuk',1],['Komşu',2],['Çaydaş',5],['Hemşehri',8],['Gönüldaş',12],['Sırdaş',18],['Yiğit',25],['Usta',40],['Bilge',60],['Kahraman',90],['Çınar',180],['Baş Tacı',365]];
+const RENK=i=>i?i<4?'#7FE09A':i<7?'#8EC2FF':i<10?'#D3A6FF':i<11?'#FF9A8F':'#FFD23F':'#BFB2DA';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sade=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/^@+/,'').trim();
+const bin=n=>n.toLocaleString('tr-TR'),PL={yt:'YouTube',ig:'Instagram',tt:'TikTok',fb:'Facebook'};
+const rozet=i=>i?`<img src="rutbe/${i}.png?v=2" alt="">`:'<span class="bos"></span>';
+let K=[],sayfa=0,ARA=false,SEC=null,IL={},TOP=[];
+const top_=c=>c.reduce((a,b)=>a+b,0);
+const satir=([p,ad,i,kalan,iller],yol)=>{const s=R[i+1],top=s?s[1]-R[i][1]:0;
+  return `<div class="kisi">${rozet(i)}<div><span class="ad">${esc(ad)}</span><small>${iller.length?esc(iller.join(', ')):'İli belli değil'} · ${PL[p]}</small></div><b class="r h" style="color:${RENK(i)}">${R[i][0]}</b>${
+    !yol?'':s?`<div class="yol"><div class="cub"><i style="width:${Math.max(4,Math.round(100*(top-kalan)/top))}%"></i></div><p><b>${s[0]}</b> rütbesine <b>${kalan} gün</b> kaldı.</p></div>`:'<div class="yol"><p>En yüksek rütbe. Baş tacımızsın!</p></div>'}</div>`};
+function bilgi(p){
+  const [ad,c]=p?IL[p]:['Türkiye',TOP],n=top_(c);
+  $('bil').innerHTML=`<h2 class="h">${esc(ad)}</h2><p class="t"><b class="h">${bin(n)}</b> kişi</p>`+(n?'<ul>'+c.map((x,i)=>x?`<li style="color:${RENK(i)}">${rozet(i)}<span>${R[i][0]}</span><span>${bin(x)}</span></li>`:'').reverse().join('')+'</ul>':`<p class="not">Henüz kimse yazmadı. Yorumlara “${esc(ad)}” yaz, ilk sen ol!</p>`)
+    +(p&&p===SEC&&ARA&&n?`<button class="tem" type="button" data-il="${esc(ad)}">${esc(ad)} için ara</button>`:'')}
+function rutbeler(){$('rz').innerHTML=R.map(([a,g],i)=>`<button type="button" data-r="${i}" aria-pressed="false" ${ARA&&TOP[i]?'':'disabled'} ${TOP[i]?'style="opacity:1"':''}>${rozet(i)}<span><b class="h">${a}</b><small>${TOP[i]?bin(TOP[i])+' kişi':'Henüz kimse yok'}<br>${g}. gün</small></span></button>`).join('')}
+$('bil').addEventListener('click',e=>{const b=e.target.closest('[data-il]');if(b){$('ad').value=$('rt').value='';$('il').value=b.dataset.il;yeni();$('arama').scrollIntoView({block:'start'})}});
+function harita(g){
+  const svg=$('map'),NS='http://www.w3.org/2000/svg',mx=Math.max(1,...Object.values(IL).map(x=>top_(x[1])));
+  svg.setAttribute('viewBox',`-6 -6 ${g.w+12} ${g.h+12}`);
+  const sec=p=>{SEC=SEC===p?null:p;svg.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(SEC){const e=svg.querySelector(`[data-p="${p}"]`);e.classList.add('sel')}bilgi(SEC)};
+  Object.entries(g.iller).forEach(([p,v])=>{if(!IL[p])return;const el=document.createElementNS(NS,'path'),n=top_(IL[p][1]),o=Math.sqrt(n/mx);
+    el.setAttribute('d',v.r.map(r=>'M'+r.map(q=>q.join(',')).join('L')+'Z').join(''));el.dataset.p=p;
+    el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',`${IL[p][0]}: ${n} kişi`);
+    el.setAttribute('fill',n?`rgb(${[122,84,8].map((v,i)=>Math.round(v+([255,208,0][i]-v)*o)).join(',')})`:'#544278');
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')bilgi(p)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')bilgi(SEC)});
+    el.addEventListener('focus',()=>{if(el.matches(':focus-visible')){el.classList.add('sel');bilgi(p)}});el.addEventListener('blur',()=>{if(p!==SEC)el.classList.remove('sel')});
+    el.addEventListener('click',()=>sec(p));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sec(p)}});
+    svg.appendChild(el)})}
+function dilim(L){
+  const n=Math.max(1,Math.ceil(L.length/SAY));sayfa=Math.max(0,Math.min(sayfa,n-1));
+  if(n>1)$('sayfa').innerHTML=`<button class="tem" type="button" data-d="-1" ${sayfa?'':'disabled'}>‹ Önceki</button><span>Sayfa ${sayfa+1} / ${n}</span><button class="tem" type="button" data-d="1" ${sayfa<n-1?'':'disabled'}>Sonraki ›</button>`;
+  return L.slice(sayfa*SAY,sayfa*SAY+SAY)}
+function ciz(){
+  const q=sade($('ad').value),il=$('il').value,rt=$('rt').value,ara=q.length>=3;
+  document.querySelectorAll('#rz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rt));
+  $('sonuc').hidden=!q&&!il&&rt==='';$('sayfa').innerHTML='';
+  if($('sonuc').hidden)return;
+  if(q&&!ara){$('sb').textContent='Biraz daha yaz';$('liste').innerHTML='<p class="bosluk">Aramak için en az 3 harf gerekiyor.</p>';return}
+  const L=K.filter(k=>(!ara||k[5].includes(q))&&(!il||k[4].includes(il))&&(rt===''||k[2]===+rt));
+  if(ara){
+    L.sort((a,b)=>(b[5]===q)-(a[5]===q)||b[5].startsWith(q)-a[5].startsWith(q)||b[2]-a[2]||a[5].localeCompare(b[5],'tr'));
+    $('sb').textContent=L.length?`${bin(L.length)} kişi bulundu`:'Bu adı bulamadık';
+    $('liste').innerHTML=dilim(L).map(k=>satir(k,true)).join('')
+      ||`<p class="bosluk">Adını yorumda göründüğü gibi yaz.${il||rt!==''?' İl ve rütbe seçimini de kaldırıp dene.':''}<br>İlk kez bugün yazdıysan yarın burada olursun.</p>`;
+    return}
+  const G=KONUK_LISTEDE?L:L.filter(k=>k[2]),kon=L.length-G.length;
+  G.sort((a,b)=>b[2]-a[2]||a[5].localeCompare(b[5],'tr'));
+  $('sb').textContent=[il,rt===''?'':R[rt][0]].filter(Boolean).join(' · ')+`: ${bin(L.length)} kişi`;
+  $('liste').innerHTML=dilim(G).map(k=>satir(k)).join('')
+    +(kon?`<p class="bosluk">${G.length?'Ayrıca ':''}${bin(kon)} Konuk var. Konuklar listede yazılmaz, adını arayan kendini bulur.<br><b>İkinci gün de yaz, Komşu ol, adın listeye girsin!</b></p>`:'')
+    ||'<p class="bosluk">Burada henüz kimse yok. İlk sen ol!</p>';}
+const yeni=()=>{sayfa=0;ciz()};
+$('ad').addEventListener('input',yeni);$('il').addEventListener('change',yeni);$('rt').addEventListener('change',yeni);
+$('tem').addEventListener('click',()=>{$('ad').value=$('il').value=$('rt').value='';yeni();$('ad').focus()});
+$('sayfa').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sayfa+=+b.dataset.d;ciz();$('sonuc').scrollIntoView({block:'start'})}});
+$('rz').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){$('ad').value='';$('rt').value=b.dataset.r;yeni();$('sonuc').scrollIntoView({block:'start'})}});
+const al=f=>fetch(f+'?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()});
+Promise.all([al('turkiye.json'),al('rutbe-il.json')]).then(([g,d])=>{IL=d.iller;TOP=d.toplam;harita(g);bilgi(null);rutbeler();
+  // Adla arama ayrı dosyada: rutbe-ara.json yoksa arama kutusu hiç açılmaz, sayfa yalnız haritayla çalışır.
+  return al('rutbe-ara.json').then(d=>{
+    K=d.k.map(k=>[...k,sade(k[1])]);ARA=true;$('arama').hidden=$('rzn').hidden=false;
+    $('il').insertAdjacentHTML('beforeend',[...new Set(K.flatMap(k=>k[4]))].sort((a,b)=>a.localeCompare(b,'tr')).map(x=>`<option>${esc(x)}</option>`).join(''));
+    $('rt').insertAdjacentHTML('beforeend',R.map(([a],i)=>`<option value="${i}">${a}</option>`).join(''));
+    rutbeler();bilgi(SEC);ciz()}).catch(()=>{});
+}).catch(()=>{$('bil').innerHTML='<p class="not">Rütbeler yüklenemedi, biraz sonra yeniden dene.</p>'});
+}
+</script>
+<script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

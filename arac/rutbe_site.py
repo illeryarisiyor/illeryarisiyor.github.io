@@ -53,19 +53,44 @@ def sitedeki_adlar():
     return s
 
 
+ADLA_ARAMA = True   # False: rutbeler.html yalnız haritayı ve sayıları gösterir, adlı dosya hiç yazılmaz
+
+
+def yaz(ad, veri):
+    y = K / ad
+    eski = json.loads(y.read_text(encoding='utf-8')) if y.exists() else {}
+    if {k: v for k, v in eski.items() if k != 'guncelleme'} == veri: return
+    y.write_text(json.dumps({'guncelleme': datetime.now(timezone(timedelta(hours=3))).isoformat(timespec='seconds'), **veri}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
+def ara_yaz(kisiler):
+    """rutbe-ara.json: rutbeler.html'in arama verisi. Yalnız sitede zaten yazan adlar; her tur baştan yazılır, siteden çıkan ad buradan da çıkar.
+    Satır: [platform, ad, rütbe sırası, sıradaki rütbeye kalan gün, [haritada yazdığı iller]]"""
+    il = defaultdict(list)
+    D = json.loads((K / 'data.json').read_text(encoding='utf-8'))
+    for i, v in D.get('isteyenler', {}).items():
+        for x in v['adlar']: il[x['p'], yalin(x['ad'])].append(i)
+    L = [[p, a, sira(n), (GUNLER[sira(n) + 1] - max(1, n)) if sira(n) + 1 < len(GUNLER) else 0, il.get((p, a), [])] for p, a, n in kisiler]
+    if ADLA_ARAMA: yaz('rutbe-ara.json', {'k': L})
+    # rutbe-il.json: haritadaki sayılar, ad içermez. {iller: {plaka: [il adı, [rütbe başına kişi]]}, toplam: [...]}; iki ile yazan ikisinde de sayılır.
+    say = lambda k: [sum(x[2] == i for x in k) for i in range(len(GUNLER))]
+    yaz('rutbe-il.json', {'iller': {str(x['plaka']): [x['il'], say([k for k in L if x['il'] in k[4]])] for x in D['iller']}, 'toplam': say(L)})
+
+
 def main():
     g = gunler(); bugun = datetime.now(timezone(timedelta(hours=3))).date().isoformat(); ek = defaultdict(set)
     for l in json.loads((V / 'oylar/adlar.json').read_text(encoding='utf-8')).values():
         for x in l:
             if x.get('k'): ek[x.get('p') or 'yt', yalin(x['ad'])].add(x['k'])
     c, out, yok = Counter(), {'yt': {}, 'ig': {}, 'fb': {}, 'tt': {}}, 0
-    adlar = sitedeki_adlar()
+    adlar = sitedeki_adlar(); kisiler = []
     for p, a in sorted(adlar):
         L = [g.get((p, h), ()) for h in {ozet(a)} | ek[p, a]]
-        yok += not any(L); i = sira(max(sum(z < bugun for z in x) for x in L)); c[i] += 1
+        yok += not any(L); n = max(sum(z < bugun for z in x) for x in L); i = sira(n); c[i] += 1; kisiler.append((p, a, n))
         if i: out[p][a] = i
     if not adlar or yok > len(adlar) * .1:
         raise SystemExit(f'{len(adlar)} addan {yok} tanesi kayıtta yok: rutbe.json değişmedi')
+    ara_yaz(kisiler)
     y = K / 'rutbe.json'; yeni = {p: v for p, v in out.items() if v}
     eski = json.loads(y.read_text(encoding='utf-8')) if y.exists() else {}
     print('sitedeki ad', len(adlar), '| kayıtta bulunmayan', yok, '|', {AD[i]: c[i] for i in sorted(c)})

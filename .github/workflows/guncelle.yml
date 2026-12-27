@@ -158,6 +158,8 @@ jobs:
           git add dev/ 2>/dev/null || true   # ek oyun acilinca sayfasi ve menudeki sekmesi
           git add videolar.json 2>/dev/null || true
           git add rutbe.json 2>/dev/null || true
+          git add rutbe-il.json 2>/dev/null || true    # rutbeler.html haritasi (yalniz sayi)
+          git add rutbe-ara.json 2>/dev/null || true   # rutbeler.html aramasi (sitede zaten yazan adlar)
           git add -- '*.html'
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"

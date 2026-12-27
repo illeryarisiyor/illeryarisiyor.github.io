@@ -26,6 +26,7 @@ const KOYU=['#5C6846','#146E34','#1654BE','#702AB4','#BE181E','#966000'],kk=i=>K
 addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-rutbeler]').forEach(k=>{k.innerHTML=`<h2 class="h">🏠 Konuk gel, baş tacı ol!</h2>
 <p>Hangi oyunumuza yazarsan yaz, o gün sana yazılır (günde en fazla 1 gün). Rütben <b>hiç düşmez</b>, geçmişte yazdığın günler de sayılır. Adının sağında görürsün.</p>
 <div class="rtb">${R.map(([a,g],i)=>`<div>${i?`<img src="rutbe/${i}.png?v=2" alt="" loading="lazy">`:'<span class="bos"></span>'}<span><b style="color:${kk(i)}">${a}</b><small>${g}. gün</small></span></div>`).join('')}</div>
+<p><a class="btn y" href="rutbeler.html">🔎 Rütbeni bul</a></p>
 <p style="font-size:13px;color:var(--mut);margin:0">YouTube ve Instagram hesapların ayrı ayrı sayılır. Rütbeler dün gece yarısına kadarki yorumlarla hesaplanır; bugün yazdığın gün yarın eklenir.</p>`})
   if(/^#rutbeler$/.test(location.hash)){const e=document.getElementById('rutbeler');if(e)e.scrollIntoView()}
   new MutationObserver(L=>{if(V&&L.some(m=>m.addedNodes.length))doldur(document.body)}).observe(document.body,{childList:true,subtree:true});doldur(document.body)});
