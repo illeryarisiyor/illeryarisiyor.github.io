@@ -1,7 +1,7 @@
 """Sitede görünen adların rütbesi: rutbe.json (cihan 27 Ara 2026: "rütbeyi o zaman sitemizede yayalım").
 Hesap videodakiyle aynı: kişi (platform + hesap) herhangi bir oyuna kaç FARKLI gün yazdıysa; günde en fazla 1, düşmez.
 Ham kayıtlar gizli depodan okunur (VERI_DIR ya da veri/). Açık depoya YALNIZ sitede zaten yazan adların rütbe sırası gider
-(1 = Onbaşı ... 11 = Mareşal; Er yazılmaz, dosyada olmayan ad Er'dir). Gün sayısı ve gizlenen adlar yazılmaz.
+(1 = Komşu ... 11 = Baş Tacı; Konuk yazılmaz, dosyada olmayan ad Konuk'tur). Gün sayısı ve gizlenen adlar yazılmaz.
 Saatlik işte harita, TKM ve ek oyun adımlarından SONRA çalışır. Kayıt eksikse dosyaya dokunmaz, eski rütbeler kalır."""
 import csv, hashlib, json, os
 from collections import Counter, defaultdict
@@ -11,7 +11,7 @@ from pathlib import Path
 K = Path(__file__).resolve().parent.parent
 V = Path(os.environ.get('VERI_DIR') or (K / 'veri')).resolve()
 GUNLER = [1, 2, 5, 8, 12, 18, 25, 40, 60, 90, 180, 365]
-AD = ['Er', 'Onbaşı', 'Çavuş', 'Başçavuş', 'Teğmen', 'Üsteğmen', 'Yüzbaşı', 'Binbaşı', 'Yarbay', 'Albay', 'General', 'Mareşal']
+AD = ['Konuk', 'Komşu', 'Çaydaş', 'Hemşehri', 'Gönüldaş', 'Sırdaş', 'Yiğit', 'Usta', 'Bilge', 'Kahraman', 'Çınar', 'Baş Tacı']
 KAYIT = ['oylar/pc.csv', 'oylar/yt-api.csv', 'oylar/ig-api.csv', 'oylar/fb-api.csv', 'tkm/oylar.csv', 'dev/oylar.csv', 'oylar/efsane11-yt.csv']
 KOD = {'youtube': 'yt', 'instagram': 'ig', 'facebook': 'fb', 'tiktok': 'tt', '': 'yt'}
 
@@ -54,15 +54,15 @@ def sitedeki_adlar():
 
 
 def main():
-    g = gunler(); ek = defaultdict(set)
+    g = gunler(); bugun = datetime.now(timezone(timedelta(hours=3))).date().isoformat(); ek = defaultdict(set)
     for l in json.loads((V / 'oylar/adlar.json').read_text(encoding='utf-8')).values():
         for x in l:
             if x.get('k'): ek[x.get('p') or 'yt', yalin(x['ad'])].add(x['k'])
     c, out, yok = Counter(), {'yt': {}, 'ig': {}, 'fb': {}, 'tt': {}}, 0
     adlar = sitedeki_adlar()
     for p, a in sorted(adlar):
-        n = max(len(g.get((p, h), ())) for h in {ozet(a)} | ek[p, a])
-        yok += not n; i = sira(n); c[i] += 1
+        L = [g.get((p, h), ()) for h in {ozet(a)} | ek[p, a]]
+        yok += not any(L); i = sira(max(sum(z < bugun for z in x) for x in L)); c[i] += 1
         if i: out[p][a] = i
     if not adlar or yok > len(adlar) * .1:
         raise SystemExit(f'{len(adlar)} addan {yok} tanesi kayıtta yok: rutbe.json değişmedi')

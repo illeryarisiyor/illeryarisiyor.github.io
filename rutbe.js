@@ -3,9 +3,9 @@
 (()=>{
 // Tanıtım videosu 27 Ara 10:00'da çıkıyor: ondan önce hiçbir şey görünmez.
 if(Date.now()<Date.parse('2026-12-27T10:00:00+03:00')){window.RT=()=>'';addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-rutbeler]').forEach(k=>k.hidden=true));return}
-const R=[['Er',1],['Onbaşı',2],['Çavuş',5],['Başçavuş',8],['Teğmen',12],['Üsteğmen',18],['Yüzbaşı',25],['Binbaşı',40],['Yarbay',60],['Albay',90],['General',180],['Mareşal',365]];
+const R=[['Konuk',1],['Komşu',2],['Çaydaş',5],['Hemşehri',8],['Gönüldaş',12],['Sırdaş',18],['Yiğit',25],['Usta',40],['Bilge',60],['Kahraman',90],['Çınar',180],['Baş Tacı',365]];
 const RENK=i=>i?i<4?'#7FE09A':i<7?'#8EC2FF':i<10?'#D3A6FF':i<11?'#FF9A8F':'#FFD23F':'#BFB2DA';
-const im=i=>i?`<img src="rutbe/${i}.png" alt="" width="18" height="18">`:'';
+const im=i=>i?`<img src="rutbe/${i}.png?v=2" alt="" width="18" height="18">`:'';
 const kac=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let V=null;
 window.RT=(p,ad)=>`<i class="rt" data-rt="${kac(p+'|'+String(ad).trim().replace(/^@+/,''))}"></i>`;
@@ -23,10 +23,10 @@ const st=document.createElement('style');st.textContent=`
 .rtb b{font-family:Fredoka,sans-serif;font-size:17px;display:block;line-height:1.15}.rtb small{font-size:13px;color:#5b4d6e}`;
 document.head.appendChild(st);
 const KOYU=['#5C6846','#146E34','#1654BE','#702AB4','#BE181E','#966000'],kk=i=>KOYU[i?i<4?1:i<7?2:i<10?3:i<11?4:5:0];
-addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-rutbeler]').forEach(k=>{k.innerHTML=`<h2 class="h">🎖️ Rütbeni yükselt!</h2>
-<p>Hangi oyunumuza yazarsan yaz, o gün hizmetine sayılır (günde en fazla 1 gün). Rütben <b>hiç düşmez</b>, geçmişte yazdığın günler de sayılır. Adının sağında görürsün.</p>
-<div class="rtb">${R.map(([a,g],i)=>`<div>${i?`<img src="rutbe/${i}.png" alt="" loading="lazy">`:'<span class="bos"></span>'}<span><b style="color:${kk(i)}">${a}</b><small>${g}. gün</small></span></div>`).join('')}</div>
-<p style="font-size:13px;color:var(--mut);margin:0">YouTube ve Instagram hesapların ayrı ayrı sayılır. Rütbeler her saat güncellenir.</p>`})
+addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-rutbeler]').forEach(k=>{k.innerHTML=`<h2 class="h">🏠 Konuk gel, baş tacı ol!</h2>
+<p>Hangi oyunumuza yazarsan yaz, o gün sana yazılır (günde en fazla 1 gün). Rütben <b>hiç düşmez</b>, geçmişte yazdığın günler de sayılır. Adının sağında görürsün.</p>
+<div class="rtb">${R.map(([a,g],i)=>`<div>${i?`<img src="rutbe/${i}.png?v=2" alt="" loading="lazy">`:'<span class="bos"></span>'}<span><b style="color:${kk(i)}">${a}</b><small>${g}. gün</small></span></div>`).join('')}</div>
+<p style="font-size:13px;color:var(--mut);margin:0">YouTube ve Instagram hesapların ayrı ayrı sayılır. Rütbeler dün gece yarısına kadarki yorumlarla hesaplanır; bugün yazdığın gün yarın eklenir.</p>`})
   if(/^#rutbeler$/.test(location.hash)){const e=document.getElementById('rutbeler');if(e)e.scrollIntoView()}
   new MutationObserver(L=>{if(V&&L.some(m=>m.addedNodes.length))doldur(document.body)}).observe(document.body,{childList:true,subtree:true});doldur(document.body)});
 fetch('rutbe.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{V=d;if(document.body)doldur(document.body)}).catch(()=>{});
