@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T21:04:25+03:00",
+ "guncelleme": "2026-12-27T22:04:18+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -1261,7 +1261,7 @@
    "baslik": "3. GÜN",
    "tarih": "27 Aralık",
    "acik": true,
-   "vurus": 157,
+   "vurus": 159,
    "kalan": 0,
    "gizli": {
     "var": true
@@ -1289,8 +1289,8 @@
      ]
     },
     "dis": {
-     "n": 21,
-     "v": 24,
+     "n": 22,
+     "v": 25,
      "k": [
       [
        "ig:@ahmet_12345167",
@@ -1396,6 +1396,11 @@
        "yt:@efe.hacker",
        "Bursa",
        1
+      ],
+      [
+       "yt:@youtuberick953",
+       "",
+       1
       ]
      ]
     },
@@ -1467,8 +1472,8 @@
      ]
     },
     "pasta": {
-     "n": 3,
-     "v": 4,
+     "n": 4,
+     "v": 5,
      "k": [
       [
        "yt:@AyşeDağaşan-x5f",
@@ -1483,6 +1488,11 @@
       [
        "yt:@RONALDOCU_CR71",
        "Bursa",
+       1
+      ],
+      [
+       "yt:@Zeynep-r9u3x",
+       "Bingöl",
        1
       ]
      ]
@@ -2204,7 +2214,15 @@
    "puan": 1
   },
   {
+   "ad": "yt:@youtuberick953",
+   "puan": 1
+  },
+  {
    "ad": "yt:@YunusUlucan-w3r",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Zeynep-r9u3x",
    "puan": 1
   },
   {
