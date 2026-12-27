@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-27T10:04:48+03:00",
- "guncelleme_metin": "27.12.2026 10:04",
+ "guncelleme": "2026-12-27T11:04:20+03:00",
+ "guncelleme_metin": "27.12.2026 11:04",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 13,
+   "toplam": 16,
    "adaylar": [
     {
      "no": 1,
@@ -1164,9 +1164,17 @@
     {
      "no": 2,
      "ad": "Hakan Ünsal",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@gulhankaradeniz4459",
+       "p": "yt",
+       "link": "https://www.youtube.com/@gulhankaradeniz4459"
+      }
+     ],
+     "gunluk": {
+      "2026-12-27": 1
+     }
     },
     {
      "no": 3,
@@ -1226,16 +1234,22 @@
     {
      "no": 4,
      "ad": "Ergün Penbe",
-     "oy": 1,
+     "oy": 2,
      "adlar": [
       {
        "ad": "@fynox-bse",
        "p": "yt",
        "link": "https://www.youtube.com/@fynox-bse"
+      },
+      {
+       "ad": "@bgx_official-l3c",
+       "p": "yt",
+       "link": "https://www.youtube.com/@bgx_official-l3c"
       }
      ],
      "gunluk": {
-      "2026-12-26": 1
+      "2026-12-26": 1,
+      "2026-12-27": 1
      }
     },
     {
@@ -1255,9 +1269,17 @@
     {
      "no": 7,
      "ad": "Abdullah Ercan",
-     "oy": 0,
-     "adlar": [],
-     "gunluk": {}
+     "oy": 1,
+     "adlar": [
+      {
+       "ad": "@SuperBear50601",
+       "p": "yt",
+       "link": "https://www.youtube.com/@SuperBear50601"
+      }
+     ],
+     "gunluk": {
+      "2026-12-27": 1
+     }
     },
     {
      "no": 8,
@@ -1373,6 +1395,37 @@
        }
       ]
      }
+    },
+    "2026-12-27": {
+     "toplam": 3,
+     "oy": {
+      "2": 1,
+      "4": 1,
+      "7": 1
+     },
+     "adlar": {
+      "2": [
+       {
+        "ad": "@gulhankaradeniz4459",
+        "p": "yt",
+        "link": "https://www.youtube.com/@gulhankaradeniz4459"
+       }
+      ],
+      "4": [
+       {
+        "ad": "@bgx_official-l3c",
+        "p": "yt",
+        "link": "https://www.youtube.com/@bgx_official-l3c"
+       }
+      ],
+      "7": [
+       {
+        "ad": "@SuperBear50601",
+        "p": "yt",
+        "link": "https://www.youtube.com/@SuperBear50601"
+       }
+      ]
+     }
     }
    },
    "onde": [
@@ -1389,7 +1442,7 @@
     {
      "no": 4,
      "ad": "Ergün Penbe",
-     "oy": 1
+     "oy": 2
     }
    ],
    "kapanis_metin": "1 Ocak Cuma gece 24:00"
