@@ -57,6 +57,7 @@ TKM_KELIME = {'tas', 'kagit', 'kagt', 'makas', 'evet'}   # tahmin edilmez (cihan
 
 def kat(s):
     """Türkçe küçük harf + aksan kaldırma ('İzmir' -> 'izmir', 'Bingöl' -> 'bingol')."""
+    s = unicodedata.normalize('NFKC', s)   # süslü harfler (kalın, el yazısı, geniş): düz harfe
     s = s.replace('İ', 'i').replace('I', 'ı').lower().translate(KIRIL)
     s = s.translate(str.maketrans('çğıöşüâîû', 'cgiosuaiu'))
     return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
