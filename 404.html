@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sayfa bulunamadı · İller Yarışıyor</title>
+<script>
+// Yakın yazılmış adresler (/Efsane-11, /tkm/, /taş-kağıt-makas) doğru sayfaya gider
+(()=>{let p;try{p=decodeURIComponent(location.pathname)}catch(e){return}
+const k=p.replace(/\.html$/i,'').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const Y={harita:'',index:'',efsane11:'efsane11',efsane:'efsane11',efsaneonbir:'efsane11',tkm:'tkm',taskagitmakas:'tkm',dev:'dev',deviuyandir:'dev',canavar:'dev',gurur:'gurur',gururtablosu:'gurur',rutbe:'rutbeler',rutbeler:'rutbeler',kupalar:'gurur',yildizlar:'yildizlar',yildiz:'yildizlar',gununyildizi:'yildizlar',seriler:'seriler',yayinakisi:'yayin-akisi',oneri:'oneri',hakkinda:'hakkinda',gizlilik:'gizlilik',kosullar:'kosullar'};
+if(Object.hasOwn(Y,k))location.replace('/'+Y[k]+location.search+location.hash)})();
+</script>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/ortak.css">
+</head>
+<body>
+<div class="wrap" style="max-width:560px;padding-top:12vh">
+  <div class="card" style="padding:26px 22px;text-align:center">
+    <img src="/hamiyet.jpg" alt="Hamiyet Teyze" width="120" height="120" style="border-radius:50%;border:4px solid var(--yel)">
+    <h1 class="h" style="color:var(--yel);margin:12px 0 6px">Yolunu mu şaşırdın evladım?</h1>
+    <p style="margin:0 0 16px;line-height:1.5">Aradığın sayfa burada yok. Haritaya dönelim, ilin seni bekliyor.</p>
+    <a class="btn y" href="/">🗺️ Haritaya dön</a>
+  </div>
+</div>
+</body>
+</html>

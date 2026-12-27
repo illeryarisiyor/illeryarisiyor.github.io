@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hangi il kaç kupa kazandı? İller Buluşuyor, Günün Yıldızı ve Taş-Kağıt-Makas kupaları tarihleriyle bu tabloda.">
+<link rel="canonical" href="https://illeryarisiyor.com/gurur">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="İller Yarışıyor">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://illeryarisiyor.com/gurur">
+<meta property="og:title" content="İllerin Gurur Tablosu · İller Yarışıyor">
+<meta property="og:description" content="Hangi il kaç kupa kazandı? İller Buluşuyor, Günün Yıldızı ve Taş-Kağıt-Makas kupaları tarihleriyle bu tabloda.">
+<meta property="og:image" content="https://illeryarisiyor.com/paylas-gurur.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <title>İllerin Gurur Tablosu · İller Yarışıyor</title>
 <link rel="stylesheet" href="ortak.css">
+<script src="adres.js" defer></script>
+<script src="sayfala.js"></script>
 <style>
 header{text-align:center;padding:8px 0 4px}
 header h1{margin:0;font-size:clamp(30px,5.4vw,58px);line-height:1.1;color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
@@ -81,14 +94,14 @@ button:focus-visible,#map path:focus-visible{outline:3px solid #fff;outline-offs
     <a class="logo h" href="./">İller Yarışıyor</a>
     <div class="menu">
       <a href="./">Harita</a>
-      <a href="tkm.html">✊ Taş-Kağıt-Makas</a>
-      <a href="dev.html">👹 Devi Uyandır</a>
-      <a href="efsane11.html">⚽ Efsane 11</a>
-      <a href="hakkinda.html#seriler">Seriler</a>
-      <a href="./#kazananlar">Yıldızlar</a>
-      <a href="gurur.html" aria-current="page">🏆 Gurur Tablosu</a>
-      <a href="rutbeler.html">🏠 Rütbeler</a>
-      <a href="hakkinda.html">Hakkında</a>
+      <a href="tkm">✊ Taş-Kağıt-Makas</a>
+      <a href="dev">👹 Devi Uyandır</a>
+      <a href="efsane11">⚽ Efsane 11</a>
+      <a href="seriler">Seriler</a>
+      <a href="yildizlar">Yıldızlar</a>
+      <a href="gurur" aria-current="page">🏆 Gurur Tablosu</a>
+      <a href="rutbeler">🏠 Rütbeler</a>
+      <a href="hakkinda">Hakkında</a>
       <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
     </div>
   </div>
@@ -121,7 +134,7 @@ button:focus-visible,#map path:focus-visible{outline:3px solid #fff;outline-offs
 <footer class="alt">
   <div class="alt-ic">
     <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
-    <div><a href="./">Harita</a> · <a href="tkm.html">Taş-Kağıt-Makas</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a> · <a href="kosullar.html">Kullanım Şartları</a></div>
+    <div><a href="./">Harita</a> · <a href="tkm">Taş-Kağıt-Makas</a> · <a href="dev">Devi Uyandır</a> · <a href="efsane11">Efsane 11</a> · <a href="gurur">Gurur Tablosu</a> · <a href="rutbeler">Rütbeler</a> · <a href="seriler">Seriler</a> · <a href="yayin-akisi">Yayın akışı</a> · <a href="oneri">Öneri</a> · <a href="hakkinda">Hakkında</a> · <a href="gizlilik">Gizlilik</a> · <a href="kosullar">Kullanım Şartları</a></div>
     <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="telif">© 2026 İller Yarışıyor · Harita sınırları: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> / © OpenStreetMap katkıcıları (CC BY-SA)</div>
@@ -175,16 +188,17 @@ Promise.all([al('turkiye.json'),al('data.json'),al('gurur.json')]).then(([g,D,V]
       return `<g transform="translate(${cx-w/2},${cy-15})"><rect width="${w}" height="29" rx="14" fill="#fff" stroke="#1E122E" stroke-width="2"/>${ks.map((k,i)=>`<use href="#k-${k}" x="${5+i*21}" y="3" width="21" height="22"/>`).join('')}<text x="${w-10}" y="21" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="18" fill="#1E122E">${x.t}</text></g>`}).join('');
     $('lh').textContent=F==='hepsi'?'KUPA SIRALAMASI':up(K[F].ad)+' KUPASI';
     let s=0,o=null;
-    $('liste').innerHTML=L.map((x,i)=>{if(x.t!==o){s=i+1;o=x.t}
-      return `<button type="button" class="st${s===1?' ilk':''}" data-p="${x.p}"><span class="s h">${s}</span><span class="o"><span class="n h">${esc(up(AD[x.p]))}</span><span class="k">${KS.filter(k=>x[k]).map(k=>x[k]>10?`<span class="h">${kupa(k)}×${x[k]}</span>`:kupa(k).repeat(x[k])).join('')}</span></span><span class="t h" aria-label="${x.t} kupa">${x.t}</span></button>`}).join('')
-      ||'<p class="bos">Bu kupayı henüz kazanan il yok. İlk şampiyon burada görünecek.</p>';
+    const sat=L.map((x,i)=>{if(x.t!==o){s=i+1;o=x.t}
+      return `<button type="button" class="st${s===1?' ilk':''}" data-p="${x.p}"><span class="s h">${s}</span><span class="o"><span class="n h">${esc(up(AD[x.p]))}</span><span class="k">${KS.filter(k=>x[k]).map(k=>x[k]>10?`<span class="h">${kupa(k)}×${x[k]}</span>`:kupa(k).repeat(x[k])).join('')}</span></span><span class="t h" aria-label="${x.t} kupa">${x.t}</span></button>`});
+    sayfala($('liste'),sat.length?sat:['<p class="bos">Bu kupayı henüz kazanan il yok. İlk şampiyon burada görünecek.</p>'],{anahtar:F});
     takvim();if(SEC)bilgi()}
   function bilgi(){const p=SEC,b=R.filter(r=>r.plaka==p);
     Object.values(yol).forEach(e=>e.classList.remove('sel'));yol[p].classList.add('sel');svg.insertBefore(yol[p],ust);
     $('info').innerHTML=`<h3 class="h">${esc(up(AD[p]))} · ${b.length} kupa</h3>`+(b.length?'<ul>'+KS.map(k=>[k,b.filter(r=>r.kupa===k)]).filter(x=>x[1].length).map(([k,L])=>
-      `<li>${kupa(k)}<div><b>${K[k].ad}: ${L.length} kupa</b><div class="trh">${L.map(r=>{const t=tarih(r.gun)+(r.sezon?` · ${r.sezon}. sezon`:'');
-        return /^https:\/\//.test(r.video||'')?`<a href="${esc(r.video)}" target="_blank" rel="noopener" title="Videoyu izle">▶ ${t}</a>`:`<span>${t}</span>`}).join('')}</div></div></li>`).join('')+'</ul>'
-      :`Henüz kupası yok. Yorumlara ${esc(AD[p])} yaz, ilk kupayı sen getir!`)}
+      `<li>${kupa(k)}<div><b>${K[k].ad}: ${L.length} kupa</b><div class="trh" data-k="${k}"></div></div></li>`).join('')+'</ul>'
+      :`Henüz kupası yok. Yorumlara ${esc(AD[p])} yaz, ilk kupayı sen getir!`);
+    $('info').querySelectorAll('.trh').forEach(e=>sayfala(e,b.filter(r=>r.kupa===e.dataset.k).map(r=>{const t=tarih(r.gun)+(r.sezon?` · ${r.sezon}. sezon`:'');
+        return /^https:\/\//.test(r.video||'')?`<a href="${esc(r.video)}" target="_blank" rel="noopener" title="Videoyu izle">▶ ${t}</a>`:`<span>${t}</span>`})))}
   function sec(p){SEC=p;bilgi();const m=$('info').getBoundingClientRect();if(m.top<0||m.top>innerHeight-120)$('info').scrollIntoView({behavior:'smooth',block:'center'})}
   const aylar=[...new Set([...R.map(r=>r.gun.slice(0,7)),V.guncelleme.slice(0,7)])].sort();let A=aylar.length-1;
   function takvim(){const a=aylar[A],[y,m]=a.split('-').map(Number),n=new Date(y,m,0).getDate(),bos=(new Date(y,m-1,1).getDay()+6)%7;

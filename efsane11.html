@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Türkiye'nin Efsane 11'i · İller Yarışıyor</title>
 <meta name="description" content="Türkiye'nin Efsane 11'ini sen kuruyorsun! Her hafta bir mevki, 10 aday sandıkta. Numaranı yorumlara yaz, sandıktaki oyları burada canlı izle.">
+<link rel="canonical" href="https://illeryarisiyor.com/efsane11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="İller Yarışıyor">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://illeryarisiyor.com/efsane11">
 <meta property="og:title" content="Türkiye'nin Efsane 11'i · İller Yarışıyor">
 <meta property="og:description" content="Her hafta bir mevki, 10 aday. Numaranı yaz, adın sandıkta!">
-<meta property="og:image" content="hamiyet.jpg">
+<meta property="og:image" content="https://illeryarisiyor.com/paylas-efsane11.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="ortak.css">
+<script src="adres.js" defer></script>
+<script src="sayfala.js"></script>
 <script src="rutbe.js"></script>
 <style>
 header{text-align:center;padding:8px 0 4px}
@@ -96,15 +106,16 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
     <a class="logo h" href="./">İller Yarışıyor</a>
     <div class="menu">
       <a href="./">Harita</a>
-      <a href="tkm.html">✊ Taş-Kağıt-Makas</a>
-      <a href="dev.html">👹 Devi Uyandır</a>
-      <a href="efsane11.html" aria-current="page">Efsane 11</a>
-      <a href="hakkinda.html#seriler">Seriler</a>
-      <a href="./#kazananlar">Yıldızlar</a>
-      <a href="gurur.html">🏆 Gurur Tablosu</a>
-      <a href="hakkinda.html#yayin-akisi">Yayın akışı</a>
-      <a href="rutbeler.html">🏠 Rütbeler</a>
-      <a href="hakkinda.html">Hakkında</a>
+      <a href="tkm">✊ Taş-Kağıt-Makas</a>
+      <a href="dev">👹 Devi Uyandır</a>
+      <a href="efsane11" aria-current="page">⚽ Efsane 11</a>
+      <a href="seriler">Seriler</a>
+      <a href="yildizlar">Yıldızlar</a>
+      <a href="gurur">🏆 Gurur Tablosu</a>
+      <a href="yayin-akisi">Yayın akışı</a>
+      <a href="rutbeler">🏠 Rütbeler</a>
+      <a href="oneri">Öneri</a>
+      <a href="hakkinda">Hakkında</a>
       <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
     </div>
   </div>
@@ -158,8 +169,8 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
 <footer class="alt">
   <div class="alt-ic">
     <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
-    <div><a href="./">Harita</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html#seriler">Seriler</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a> · <a href="kosullar.html">Kullanım Şartları</a></div>
-    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a></div>
+    <div><a href="./">Harita</a> · <a href="tkm">Taş-Kağıt-Makas</a> · <a href="dev">Devi Uyandır</a> · <a href="efsane11">Efsane 11</a> · <a href="gurur">Gurur Tablosu</a> · <a href="rutbeler">Rütbeler</a> · <a href="seriler">Seriler</a> · <a href="yayin-akisi">Yayın akışı</a> · <a href="oneri">Öneri</a> · <a href="hakkinda">Hakkında</a> · <a href="gizlilik">Gizlilik</a> · <a href="kosullar">Kullanım Şartları</a></div>
+    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="telif">© 2026 İller Yarışıyor · Adaylar yalnızca adlarıyla anılır; kulüp adı, arma ve görsel kullanılmaz.</div>
 </footer>
@@ -219,7 +230,8 @@ function adlar(h,no){
   const a=(h._L||h.adaylar).find(x=>x.no===no),k=document.getElementById('adlar');
   document.querySelectorAll('.sandik').forEach(b=>b.classList.toggle('sec',+b.dataset.no===no));
   k.className='on';
-  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${mod==='gun'?'bugün ':''}${a.oy} oy</h3>`+(a.adlar.length?`<div class="names">${a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)}${RT(x.p,x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`).join('')}</div>`:`<div class="bos">Bu sandığa ${mod==='gun'?'bugün ':''}henüz oy yok. İlk oyu sen ver!</div>`);
+  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${mod==='gun'?'bugün ':''}${a.oy} oy</h3>`+(a.adlar.length?`<div class="names"></div>`:`<div class="bos">Bu sandığa ${mod==='gun'?'bugün ':''}henüz oy yok. İlk oyu sen ver!</div>`);
+  if(a.adlar.length)sayfala(k.querySelector('.names'),a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)}${RT(x.p,x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`),{adet:20});
 }
 fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;const a=d.aktif?hafta(d.aktif):null;
@@ -227,5 +239,6 @@ fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
   const ilk=d.aktif||([...d.haftalar].reverse().find(h=>h.durum==='kapandi')||d.haftalar[0]).hafta;sec(ilk);
 }).catch(()=>{document.getElementById('panel').innerHTML='<div class="bos">Sandık bilgisi yüklenemedi, biraz sonra tekrar dene.</div>'});
 </script>
+<script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -37,8 +37,7 @@
 .bl-tar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:15px}
 .bl-tar input{background:#fff;color:#2a1640;border:3px solid var(--ink);border-radius:12px;padding:7px 10px;font:inherit;font-size:16px}
 .bl-tar span{color:var(--mut);font-size:13px}
-.bl-ls{list-style:none;margin:0;padding:3px;max-height:560px;overflow-y:auto;overscroll-behavior:auto}
-.yatay .bl-ls{max-height:420px}
+.bl-ls{list-style:none;margin:0;padding:3px}
 .bl-ls button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#3C2660;color:var(--txt);border:3px solid var(--ink);border-radius:16px;padding:7px 10px;margin-bottom:8px;cursor:pointer;font:inherit}
 .bl-ls button:hover{filter:brightness(1.12)}
 .bl-ls button[aria-current=true]{background:#7A5408;border-color:var(--gold)}
@@ -47,13 +46,13 @@
 .bl-ls .a{flex:1;min-width:0;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .bl-ls .y{flex:none;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:9px;font-size:11px;padding:1px 7px}
 .blm button:focus-visible,.blm input:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media (max-width:760px){.bl-seri{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-bottom:4px}.bl-seri button{flex:none}.bl-ic,.bl-ic.yatay{grid-template-columns:minmax(0,1fr)}.bl-ls,.yatay .bl-ls{max-height:330px}.bl-ek.dik{max-width:270px}.blm h2{font-size:22px}}`;
+@media (max-width:760px){.bl-seri{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-bottom:4px}.bl-seri button{flex:none}.bl-ic,.bl-ic.yatay{grid-template-columns:minmax(0,1fr)}.bl-ek.dik{max-width:270px}.blm h2{font-size:22px}}`;
   document.head.appendChild(st);
 
   fetch('videolar.json?' + Date.now()).then(r => r.json()).then(d => {
     const ist = kutu.dataset.bolumler, S = ist === 'hepsi' ? d.seriler : ist.split(',').map(k => d.seriler.find(s => s.k === k)).filter(Boolean);
     if (!S.length) return;
-    let s, v;
+    let s, v, syf;
     kutu.classList.add('blm');
     kutu.innerHTML = `<h2 class="h"></h2><p class="bl-alt">Bir tarihe dokun, o gün yayınlanan videoyu burada izle.</p>
       <div class="bl-seri" role="group" aria-label="Seri seç"${S.length < 2 ? ' hidden style="display:none"' : ''}>${S.map((x, i) => `<button type="button" class="h" data-i="${i}">${esc(x.ad)}</button>`).join('')}</div>
@@ -62,6 +61,7 @@
         <div><label class="bl-tar">📅 Tarih seç <input type="date"><span aria-live="polite"></span></label><ol class="bl-ls"></ol></div></div>`;
     const q = x => kutu.querySelector(x), ek = q('.bl-ek'), ls = q('.bl-ls'), giris = q('input'), not = q('.bl-tar span');
 
+    const isaret = () => ls.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === (v && v.id)));
     function goster(yeni, oynat) {
       v = yeni;
       ek.classList.toggle('dik', !!v.d);
@@ -75,7 +75,7 @@
       q('.bl-bas').innerHTML = `<b class="h">${uzun(v.t)}</b>${esc(v.ad)}`;
       q('.bl-cta a').href = adres(v);
       giris.value = gun(v.t);
-      ls.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === v.id));
+      isaret();
     }
     function sec(id) {
       not.textContent = '';
@@ -88,9 +88,8 @@
       q('h2').textContent = `${s.ad} bölümleri`;
       kutu.querySelectorAll('.bl-seri button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
       const yeni = Date.now() - 864e5;
-      ls.innerHTML = s.v.map((x, n) => { const t = tarih(x.t);
-        return `<li><button type="button" data-id="${x.id}"><span class="t h"><b>${t.g}</b>${t.ay}</span><span class="a">${esc(x.ad)}</span>${!n && new Date(x.t + '+03:00') > yeni ? '<span class="y h">YENİ</span>' : ''}</button></li>`; }).join('');
-      ls.scrollTop = 0;
+      syf = sayfala(ls, s.v.map((x, n) => { const t = tarih(x.t);
+        return `<li><button type="button" data-id="${x.id}"><span class="t h"><b>${t.g}</b>${t.ay}</span><span class="a">${esc(x.ad)}</span>${!n && new Date(x.t + '+03:00') > yeni ? '<span class="y h">YENİ</span>' : ''}</button></li>`; }), {anahtar: s.k, don: isaret});
       giris.max = gun(s.v[0].t); giris.min = gun(s.v[s.v.length - 1].t);
       not.textContent = '';
       goster(s.v[0], false);
@@ -102,7 +101,7 @@
       const g = giris.value, uz = x => Math.abs(new Date(gun(x.t)) - new Date(g)), y = s.v.reduce((a, b) => uz(b) < uz(a) ? b : a);
       goster(y, false);                                    // tarih yazılırken video kendiliğinden başlamasın
       not.textContent = gun(y.t) === g ? '' : `O gün bölüm yok, en yakını: ${uzun(y.t)}`;
-      const b = ls.querySelector('[aria-current=true]'); ls.scrollTop = b.offsetTop - ls.offsetTop - 8;
+      syf.goster(s.v.indexOf(y));
     };
     seri(0);
     kutu.hidden = false;

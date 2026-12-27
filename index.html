@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>İl Yarışı Haritası · İller Yarışıyor</title>
 <meta name="description" content="81 ilin yarışı: izleyici oylarıyla renklenen Türkiye haritası. Her saat güncellenir. İlini yorumlara yaz, haritaya çıkar!">
+<link rel="canonical" href="https://illeryarisiyor.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="İller Yarışıyor">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://illeryarisiyor.com/">
 <meta property="og:title" content="İl Yarışı Haritası · İller Yarışıyor">
 <meta property="og:description" content="Hangi il önde? Hamiyet Teyze'nin haritası her saat güncellenir.">
-<meta property="og:image" content="hamiyet.jpg">
+<meta property="og:image" content="https://illeryarisiyor.com/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="ortak.css">
+<script src="adres.js" defer></script>
+<script src="sayfala.js"></script>
 <script src="rutbe.js"></script>
 <style>
 @font-face{font-family:Fredoka;src:url(fredoka.ttf) format("truetype");font-weight:700;font-display:swap}
@@ -89,11 +99,8 @@ footer a{color:var(--mut)}
 .champ{display:none;background:rgba(122,84,8,.92);border:4px solid var(--gold);border-radius:18px;padding:8px 14px;margin-bottom:10px;font-size:16px}
 .champ b{color:var(--yel)}
 .champ .dun{display:block;font-size:13px;color:var(--mut);margin-top:3px}
-.pager{display:flex;align-items:center;gap:10px;margin:6px 0 4px}
-.pb{background:#3C2660;color:var(--txt);border:3px solid var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px}
-.pb:disabled{opacity:.35;cursor:default}
 .ara{width:100%;max-width:320px;margin:8px 0 2px;padding:8px 12px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:#2a1640;font-size:15px}
-.btn.pasif{opacity:.7;cursor:default;box-shadow:0 5px 0 var(--ink)}
+#bolum{border-radius:24px;text-align:center;line-height:1.25}#bolum small{display:block;font:600 13px/1.3 system-ui,sans-serif;margin-top:3px}
 .seriserit{margin-top:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seriserit .ss-b{color:var(--yel);font-size:20px;margin-right:6px}
 .seriserit a{background:#3C2660;border:3px solid var(--ink);border-radius:999px;padding:5px 12px;color:var(--txt);text-decoration:none;font-size:15px}
@@ -167,16 +174,16 @@ body:has(#tum[open]){overflow:hidden}
     <a class="logo h" href="./">İller Yarışıyor</a>
     <div class="menu">
       <a href="./" aria-current="page">Harita</a>
-      <a href="tkm.html">✊ Taş-Kağıt-Makas</a>
-      <a href="dev.html">👹 Devi Uyandır</a>
-      <a href="efsane11.html">⚽ Efsane 11</a>
-      <a href="hakkinda.html#seriler">Seriler</a>
-      <a href="./#kazananlar">Yıldızlar</a>
-      <a href="gurur.html">🏆 Gurur Tablosu</a>
-      <a href="hakkinda.html#yayin-akisi">Yayın akışı</a>
-      <a href="hakkinda.html#oneri">Öneri</a>
-      <a href="rutbeler.html">🏠 Rütbeler</a>
-      <a href="hakkinda.html">Hakkında</a>
+      <a href="tkm">✊ Taş-Kağıt-Makas</a>
+      <a href="dev">👹 Devi Uyandır</a>
+      <a href="efsane11">⚽ Efsane 11</a>
+      <a href="seriler">Seriler</a>
+      <a href="yildizlar">Yıldızlar</a>
+      <a href="gurur">🏆 Gurur Tablosu</a>
+      <a href="yayin-akisi">Yayın akışı</a>
+      <a href="oneri">Öneri</a>
+      <a href="rutbeler">🏠 Rütbeler</a>
+      <a href="hakkinda">Hakkında</a>
       <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
     </div>
   </div>
@@ -212,7 +219,6 @@ body:has(#tum[open]){overflow:hidden}
         <div id="top5"></div>
         <button id="tumu" class="btn tumu" type="button">📋 Tümünü gör (81 il)</button>
         <a id="bolum" class="btn yt" style="display:none;width:100%;margin-top:10px" target="_blank" rel="noopener"></a>
-        <a id="rakip" class="btn y" style="display:none;width:100%;margin-top:10px" target="_blank" rel="noopener">🎁 Günün kutusu</a>
         <div class="total" id="t5n">Toplam oy = YouTube + Instagram yorumları</div>
       </div>
     </div>
@@ -228,7 +234,7 @@ body:has(#tum[open]){overflow:hidden}
     <h2 class="h">🏅 Haftanın en sadık destekçileri</h2>
     <p class="more" style="margin:0 0 10px">İli için en çok gün yazanlar (<span id="ds-hafta">bu hafta</span>). Her gün bir kez sayılır: her gün yaz, yukarı çık! Haftanın yıldızlarını Hamiyet Teyze her cumartesi açıklar.</p>
     <ol id="ds-h" class="ds"></ol>
-    <p style="margin:10px 0 0;text-align:center"><a class="btn yt" href="https://youtube.com/shorts/vV2Qcodw9lo" target="_blank" rel="noopener">▶ Hamiyet Teyze'nin açıklama videosu</a></p>
+    <p style="margin:10px 0 0;text-align:center"><a class="btn yt" href="https://youtube.com/shorts/vV2Qcodw9lo" target="_blank" rel="noopener">▶ 19 Aralık haftasının yıldızları</a></p>
   </div>
 
   <div class="card kazananlar" id="destekciler-tum">
@@ -239,20 +245,21 @@ body:has(#tum[open]){overflow:hidden}
 
   <div class="card seriserit">
     <div class="h ss-b">Seriler</div>
-    <a href="hakkinda.html#seriler" data-seri="İller Yarışıyor" data-yayinda="1">🍲 İller Yarışıyor</a><a href="hakkinda.html#seriler" data-seri="İller Kapışıyor" data-yayinda="1">🥊 İller Kapışıyor</a><a href="hakkinda.html#seriler" data-seri="Önde Kim?" data-yayinda="1">🏆 Önde Kim?</a>
-    <a href="hakkinda.html#seriler" data-seri="İl Sesi" data-yayinda="0">🎤 İl Sesi <small>15 Aralık</small></a><a href="hakkinda.html#seriler" data-seri="Şive Düellosu" data-yayinda="0">🗣️ Şive Düellosu <small>14 Aralık</small></a>
-    <a href="hakkinda.html#seriler" data-seri="İller Divanı" data-yayinda="0">⚖️ İller Divanı <small>19 Aralık</small></a><a href="hakkinda.html#seriler" data-seri="Altın Kutu" data-yayinda="0">✨ Altın Kutu <small>Şubat</small></a>
+    <a href="seriler" data-seri="bulusuyor">🗺️ İller Buluşuyor</a><a href="tkm">✊ Taş-Kağıt-Makas</a><a href="dev">👹 Devi Uyandır</a><a href="efsane11">⚽ Efsane 11</a>
+    <a href="seriler" data-seri="yarisiyor">🍲 İller Yarışıyor</a><a href="seriler" data-seri="kapisiyor">🥊 İller Kapışıyor</a><a href="seriler" data-seri="divan">⚖️ İller Divanı</a><a href="seriler" data-seri="dertlesiyor">💬 İller Dertleşiyor</a>
+    <a href="seriler" data-seri="destan">📜 İller Destanı</a><a href="seriler" data-seri="ilsesi">🎤 İl Sesi</a><a href="seriler" data-seri="sive">🗣️ Şive Düellosu</a><a href="seriler" data-seri="pazar">🎄 Yılbaşı Pazarı</a>
+    <a href="seriler" data-seri="ondekim">🏆 Önde Kim?</a><a href="seriler">✨ Altın Kutu <small>Şubat</small></a>
   </div>
 
   <div class="card how">
     <h2 class="h">İlini nasıl öne çıkarırsın?</h2>
     <ol>
-      <li><b>İller Yarışıyor</b> videolarından birinin altına (YouTube ya da Instagram) <b>ilinin adını</b> yorum olarak yaz.</li>
+      <li><b>İller Yarışıyor</b> videolarından birinin altına (YouTube ya da Instagram) <b>ilinin adını</b> yorum olarak yaz. Efsane 11 videoları ayrı oyundur, oradaki yorumlar haritaya sayılmaz.</li>
       <li><b>Her gün yaz, her gün katkı ver:</b> her kişi her il için platform başına <b>günde 1 oy</b> ekler. Yarın yine yaz, ilin bir oy daha kazansın! Listede adının yanında toplam oyun yazar.</li>
-      <li>Harita <b>her saat</b> güncellenir. Günün yıldızı her gece <b>00:00</b>'da belli olur; eşitlikte toplam oyu fazla olan il kazanır. En çok oy alan iller yeni bölümlerde yarışır.</li>
+      <li>Harita <b>her saat</b> güncellenir. Günün yıldızı her gece <b>00:00</b>'da belli olur; eşitlikte toplam oyu fazla olan il kazanır.</li>
     </ol>
-    <p style="margin:10px 0 0">💡 Yeni seri ya da senaryo fikrin mi var? <a href="hakkinda.html#oneri">Öneri kutusuna yaz</a>.</p>
-    <p class="more" style="margin:10px 0 0">Adının listede görünmesini istemiyorsan yorumlarda “listeden çıkar” yazman yeterli, bir sonraki güncellemede kaldırılır.</p>
+    <p style="margin:10px 0 0">💡 Yeni seri ya da senaryo fikrin mi var? <a href="oneri">Öneri kutusuna yaz</a>.</p>
+    <p class="more" style="margin:10px 0 0">Adının listede görünmesini istemiyorsan yorumlarda “listeden çıkar” yazman yeterli, en geç 7 gün içinde kaldırılır.</p>
   </div>
 
   <div class="card" id="rutbeler" data-rutbeler style="padding:16px 18px;margin-top:18px"></div>
@@ -262,8 +269,8 @@ body:has(#tum[open]){overflow:hidden}
 <footer class="alt">
   <div class="alt-ic">
     <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
-    <div><a href="./">Harita</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html#seriler">Seriler</a> · <a href="hakkinda.html#yayin-akisi">Yayın akışı</a> · <a href="hakkinda.html#oneri">Öneri</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a> · <a href="kosullar.html">Kullanım Şartları</a></div>
-    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/1509286022266889" target="_blank" rel="noopener">Facebook</a></div>
+    <div><a href="./">Harita</a> · <a href="tkm">Taş-Kağıt-Makas</a> · <a href="dev">Devi Uyandır</a> · <a href="efsane11">Efsane 11</a> · <a href="gurur">Gurur Tablosu</a> · <a href="rutbeler">Rütbeler</a> · <a href="seriler">Seriler</a> · <a href="yayin-akisi">Yayın akışı</a> · <a href="oneri">Öneri</a> · <a href="hakkinda">Hakkında</a> · <a href="gizlilik">Gizlilik</a> · <a href="kosullar">Kullanım Şartları</a></div>
+    <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="telif">© 2026 İller Yarışıyor · Harita sınırları: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> / © OpenStreetMap katkıcıları (CC BY-SA)</div>
 </footer>
@@ -350,11 +357,9 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
   if(gl){tabs.innerHTML=`<button class="tab h" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h" data-m="gun">⭐ Günün yıldızı · Bugün</button>`;
     tabs.onclick=e=>{const b=e.target.closest('.tab');if(b){mode=b.dataset.m;paint();const l=V[mode].ilk5[0];if(l)konfeti(paths[l.plaka])}};
 }
-  if(d.lider_video){const a=document.getElementById('rakip');a.href=d.lider_video.url;a.style.display='flex';a.title='Hamiyet Teyze kutuyu açıyor';}
-  if(d.bugun_bolum){const a=document.getElementById('bolum'),T=new Date(d.bugun_bolum.zaman).getTime();a.style.display='flex';
-    const tik=()=>{const k=T-Date.now();if(k<=0){a.href=d.bugun_bolum.url||'https://www.youtube.com/@illeryarisiyor/'+(d.bugun_bolum.zaman.slice(11,13)==='17'?'videos':'shorts');a.textContent='▶ Bugünün yeni bölümü yayında, izle!';a.classList.remove('pasif');return}
-      a.removeAttribute('href');a.classList.add('pasif');const h=Math.floor(k/36e5),m=Math.floor(k%36e5/6e4),sn=Math.floor(k%6e4/1e3);
-      a.textContent=`⏰ Yeni bölüm bugün ${d.bugun_bolum.zaman.slice(11,16)}'da · ${h?h+' sa ':''}${m} dk ${sn} sn`;setTimeout(tik,1000)};tik();}
+  // En yeni bölüm: yalnız yayına girmiş videolar (videolar.json); ileri saat yazılmaz, yayın planı değişince yanlış kalmaz.
+  fetch('videolar.json?'+Date.now()).then(r=>r.json()).then(q=>{const v=q.seriler.flatMap(x=>x.v).sort((a,b)=>b.t.localeCompare(a.t))[0];if(!v)return;
+    const a=document.getElementById('bolum');a.href='https://www.youtube.com/'+(v.d?'shorts/':'watch?v=')+v.id;a.innerHTML=`<span>▶ En yeni bölümü izle<small>${esc(v.ad)}</small></span>`;a.style.display='flex'}).catch(()=>{});
   document.getElementById('upd').textContent=d.guncelleme_metin;
   const DS=d.destekci||{},ds=(id,L)=>{document.getElementById(id).innerHTML=(L||[]).map((k,i)=>`<li class="${i?'':'ilk'}"><span class="s h">${['🥇','🥈','🥉'][i]||i+1}</span><span class="k"><span class="rts"><a href="${esc(k.link)}" target="_blank" rel="noopener nofollow">${esc(k.ad)}</a>${RT(k.p,k.ad)}</span><small>${esc(k.il.join(', '))} · ${k.p==='tt'?'TikTok':k.p==='ig'?'Instagram':k.p==='fb'?'Facebook':'YouTube'}</small></span><span class="g h">${k.gun} gün</span></li>`).join('')||'<li class="bos">Bu hafta henüz yazan yok, ilk sen ol!</li>'};
   if(DS.hafta){document.getElementById('ds-hafta').textContent=DS.hafta.metin;ds('ds-h',DS.hafta.liste)}ds('ds-t',DS.tum);
@@ -362,21 +367,18 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
   const tip=document.getElementById('tip'),info=document.getElementById('info');
   function show(p,boom){const x=base[p],o=V[mode].oy(p),all=V.tum.oy(p);if(sel&&paths[sel])paths[sel].classList.remove('sel');sel=p;paths[p].classList.add('sel');
     const bug=mode==='gun',ist=((bug?gl.isteyenler:d.isteyenler)||{})[x.il]||{adlar:[],fazla:0};
-    const SAY=20;
     const rank=o.sira?`${o.sira}. sırada`:'henüz sıralamada değil';
     const ek=mode==='gun'?`<div class="more">Tüm zamanlar: ${all.oy} oy${all.sira?`, ${all.sira}. sırada`:''}</div>`:'';
     info.innerHTML=`<button class="close" aria-label="Kapat">×</button><h3 class="h">${String(x.plaka).padStart(2,'0')} ${esc(up(x.il))}</h3>
       <div class="meta">${mode==='gun'?esc(V.gun.not)+' · ':''}${rank}</div>
       <div class="big h">${o.oy} oy <span class="more" style="font-family:system-ui">(YouTube ${o.yt} · Instagram ${o.ig}${o.fb?` · Facebook ${o.fb}`:''}${o.tt?` · TikTok ${o.tt}`:''})</span></div>${ek}
-      ${ist.adlar.length?`<div class="h" style="margin-top:12px;color:var(--yel)">★ ${esc(x.il)} için ${bug?'bugün ':''}yazanlar <span class="more" style="font-family:system-ui">(${ist.adlar.length} kişi)</span></div><div class="more oynot">Her gün 1 oy hakkı var; &quot;(3 oy)&quot; o kişinin 3 farklı günde oy verdiğini gösterir.</div>${ist.adlar.length>SAY?'<input class="ara" type="search" placeholder="İsim ara…" aria-label="İsim ara">':''}<div class="names"></div><div class="pager"></div>`:`<p class="more">${esc(x.il)} için ${bug?'bugün ':''}henüz kimse yazmadı. İlk sen ol!</p>`}
+      ${ist.adlar.length?`<div class="h" style="margin-top:12px;color:var(--yel)">★ ${esc(x.il)} için ${bug?'bugün ':''}yazanlar <span class="more" style="font-family:system-ui">(${ist.adlar.length} kişi)</span></div><div class="more oynot">Her gün 1 oy hakkı var; &quot;(3 oy)&quot; o kişinin 3 farklı günde oy verdiğini gösterir.</div>${ist.adlar.length>20?'<input class="ara" type="search" placeholder="İsim ara…" aria-label="İsim ara">':''}<div class="names"></div>`:`<p class="more">${esc(x.il)} için ${bug?'bugün ':''}henüz kimse yazmadı. İlk sen ol!</p>`}
       <div class="cta" style="justify-content:flex-start"><a class="btn y" href="https://www.youtube.com/@illeryarisiyor/shorts" target="_blank" rel="noopener">${all.oy?'İlini öne çıkar!':'İlini haritaya çıkar!'} Yorumlara “${esc(x.il)}” yaz</a></div>`;
     if(boom){const l=V[mode].ilk5[0];if(l&&l.plaka==p)konfeti(paths[p])}
-    if(ist.adlar.length){let sayfa=0,q='';const box=info.querySelector('.names'),pg=info.querySelector('.pager'),ara=info.querySelector('.ara');
-      const ciz=()=>{const L=ist.adlar.filter(a=>a.ad.toLocaleLowerCase('tr-TR').includes(q)),n=Math.max(1,Math.ceil(L.length/SAY));sayfa=Math.min(sayfa,n-1);
-        box.innerHTML=L.slice(sayfa*SAY,sayfa*SAY+SAY).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}${RT(a.p,a.ad)}${a.oy>1?` <b style="color:var(--yel)">(${a.oy} oy)</b>`:''}<span class="p">${a.p==='tt'?'TikTok':a.p==='ig'?'Instagram':a.p==='fb'?'Facebook':'YouTube'}</span></a>`).join('')||'<span class="more">Bu isimde kimse yok.</span>';
-        pg.innerHTML=n>1?`<button class="pb" data-d="-1" ${sayfa?'':'disabled'} aria-label="Önceki sayfa">‹ Önceki</button><span class="more">Sayfa ${sayfa+1} / ${n}</span><button class="pb" data-d="1" ${sayfa<n-1?'':'disabled'} aria-label="Sonraki sayfa">Sonraki ›</button>`:''};
-      pg.onclick=e=>{const b=e.target.closest('.pb');if(b&&!b.disabled){sayfa+=+b.dataset.d;ciz()}};
-      if(ara)ara.oninput=()=>{q=ara.value.trim().toLocaleLowerCase('tr-TR');sayfa=0;ciz()};ciz();}
+    if(ist.adlar.length){let q='';const box=info.querySelector('.names'),ara=info.querySelector('.ara');
+      const ciz=()=>{const L=ist.adlar.filter(a=>a.ad.toLocaleLowerCase('tr-TR').includes(q));
+        sayfala(box,L.length?L.map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener nofollow">${esc(a.ad)}${RT(a.p,a.ad)}${a.oy>1?` <b style="color:var(--yel)">(${a.oy} oy)</b>`:''}<span class="p">${a.p==='tt'?'TikTok':a.p==='ig'?'Instagram':a.p==='fb'?'Facebook':'YouTube'}</span></a>`):['<span class="more">Bu isimde kimse yok.</span>'],{adet:20,anahtar:q})};
+      if(ara)ara.oninput=()=>{q=ara.value.trim().toLocaleLowerCase('tr-TR');ciz()};ciz();}
     info.classList.add('on');info.querySelector('.close').onclick=()=>{info.classList.remove('on');paths[sel].classList.remove('sel');sel=null};}
   svg.addEventListener('click',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p){show(p,true);if(window.innerWidth<=860)info.scrollIntoView({behavior:'smooth',block:'nearest'})}});
   svg.addEventListener('keydown',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(p)}});
@@ -395,9 +397,11 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
     document.getElementById('tu-h').textContent=tmod==='gun'?'BUGÜNÜN YARIŞI · TÜM İLLER':'TÜM İLLER';
     document.getElementById('tu-not').textContent=`${M.not}: ${M.toplam} oy · ${R.length} il oy aldı`;
     document.querySelectorAll('#tu-tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.m===tmod));
-    TL.innerHTML=(r.length?r.map(x=>`<div class="row ${x.sira===1?'l1':''}" data-p="${x.plaka}" role="button" tabindex="0"><span class="s h">${x.sira===1?(tmod==='gun'?'⭐':'👑'):x.sira}</span><span class="n h">${esc(up(x.il))}</span><span class="v h">${x.oy} oy</span></div>`).join(''):(q?'':`<div class="row">${tmod==='gun'?'Bugün henüz yazan yok, ilk sen ol!':'Henüz oy yok.'}</div>`))
-      +(z.length?`<div class="tu-sifir"><div class="h">${tmod==='gun'?'Bugün henüz oy gelmeyenler':'Henüz oy almayanlar'} (${z.length} il)</div><div class="ch">${z.map(x=>`<button type="button" data-p="${x.plaka}">${esc(x.il)}</button>`).join('')}</div></div>`:'')
-      +(!r.length&&!z.length?'<div class="more">Bu adla il bulunamadı.</div>':'')}
+    TL.innerHTML='<div id="tu-sira"></div>'
+      +(z.length?`<div class="tu-sifir"><div class="h">${tmod==='gun'?'Bugün henüz oy gelmeyenler':'Henüz oy almayanlar'} (${z.length} il)</div><div class="ch" id="tu-bos"></div></div>`:'')
+      +(!r.length&&!z.length?'<div class="more">Bu adla il bulunamadı.</div>':'');
+    sayfala(document.getElementById('tu-sira'),r.length?r.map(x=>`<div class="row ${x.sira===1?'l1':''}" data-p="${x.plaka}" role="button" tabindex="0"><span class="s h">${x.sira===1?(tmod==='gun'?'⭐':'👑'):x.sira}</span><span class="n h">${esc(up(x.il))}</span><span class="v h">${x.oy} oy</span></div>`):q?[]:[`<div class="row">${tmod==='gun'?'Bugün henüz yazan yok, ilk sen ol!':'Henüz oy yok.'}</div>`],{anahtar:tmod+q});
+    if(z.length)sayfala(document.getElementById('tu-bos'),z.map(x=>`<button type="button" data-p="${x.plaka}">${esc(x.il)}</button>`),{adet:20,anahtar:tmod+q})}
   function tumAc(){tmod=mode;TA.value='';tumCiz();TL.scrollTop=0;if(TD.showModal)TD.showModal();else TD.setAttribute('open','')}
   function tumKapa(){if(TD.close)TD.close();else TD.removeAttribute('open')}
   document.getElementById('tu-tabs').innerHTML=gl?`<button class="tab h" type="button" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h" type="button" data-m="gun">⭐ Bugün</button>`:'';
@@ -414,11 +418,13 @@ Promise.all([fetch('turkiye.json').then(r=>r.json()),fetch('data.json?'+Date.now
 }).catch(()=>{document.getElementById('yorum').textContent='Harita şu an yüklenemedi evladım, birazdan tekrar dene.'});
 </script>
 <script>
-// Seri baglantilari: kanalin herkese acik oynatma listesi varsa oraya; yoksa yayindaki seri kanal Shorts'una, gelecek seri tiklanmaz.
-fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{const L=d.listeler||{};
-  document.querySelectorAll('[data-seri]').forEach(el=>{const ad=el.dataset.seri,yayinda=el.dataset.yayinda==='1',u=L[ad]||(yayinda?'https://www.youtube.com/@illeryarisiyor/shorts':null);
-    if(!u){el.removeAttribute('href');el.classList.add('kapali');return}
-    if(el.tagName==='A'){el.href=u;el.target='_blank';el.rel='noopener'}else{el.classList.add('tik');el.onclick=()=>window.open(u,'_blank','noopener');el.setAttribute('role','link');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')el.onclick()};el.title=L[ad]?'Oynatma listesini aç':'Kanalda izle'}})}).catch(()=>{});
+// Seri kutuları: data-seri = videolar.json anahtarı. Bölümü çıkmış seri kendi oynatma listesine (ya da oyun sayfasına) gider, son bölümün tarihi yazılır.
+fetch('videolar.json?'+Date.now()).then(r=>r.json()).then(d=>{const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  document.querySelectorAll('[data-seri]').forEach(el=>{const s=d.seriler.find(x=>x.k===el.dataset.seri),u=el.dataset.sayfa||(s&&s.liste&&'https://www.youtube.com/playlist?list='+s.liste);
+    if(!u)return;const ac=el.dataset.sayfa?()=>{location.href=u}:()=>window.open(u,'_blank','noopener');
+    if(el.tagName==='A'){el.href=u;if(!el.dataset.sayfa){el.target='_blank';el.rel='noopener'}}
+    else{el.classList.add('tik');el.onclick=ac;el.setAttribute('role','link');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')ac()};
+      const r=el.querySelector('.dur'),t=s&&s.v[0]&&s.v[0].t;if(r&&t)r.textContent=`Son bölüm: ${+t.slice(8,10)} ${AY[+t.slice(5,7)-1]}`}})}).catch(()=>{});
 </script>
 <script>
 // Günün yıldızı tablosu: o günün İller Buluşuyor videosu yayın saati gelince tıklanır; link henüz gelmediyse serinin oynatma listesi açılır.
@@ -429,8 +435,8 @@ fetch('kazananlar.json?'+Date.now()).then(r=>r.json()).then(L=>{const e=document
     if(Date.now()>=T.getTime())return `<a class="ac" href="${es(v.url||BUL)}" target="_blank" rel="noopener">▶ ${ad}</a>`;
     return `<span class="pas" title="Video yayına girince açılır">🔒 ${saat}</span>`};
   if(!L.length){e.innerHTML='<span class="more">Henüz yıldız yok.</span>';return}
-  e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün yıldızı</th><th>Açıklandığı video</th></tr></thead><tbody>${
-    L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Yıldız" class="h kz-il">⭐ ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Video">${hucre(k.bulusuyor,'İller Buluşuyor')}</td></tr>`).join('')}</tbody></table>`;
+  e.innerHTML=`<table class="kzt"><thead><tr><th>Tarih</th><th>Günün yıldızı</th><th>Açıklandığı video</th></tr></thead><tbody></tbody></table>`;
+  sayfala(e.querySelector('tbody'),L.map((k,i)=>`<tr class="${i?'':'ilk'}"><td data-b="Tarih">${es(k.gun_metin)}</td><td data-b="Yıldız" class="h kz-il">⭐ ${es(k.il)} <small>${k.oy} oy</small></td><td data-b="Video">${hucre(k.bulusuyor,'İller Buluşuyor')}</td></tr>`));
   }).catch(()=>{});
 </script>
 <script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

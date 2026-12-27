@@ -4,9 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Bir bölgenin üstünde dev uyuyor! Yorumlara o bölgenin bir yemeğini yaz, devi birlikte kaçıralım. Canlı can, vuruşlar ve puan sıralaması burada.">
+<link rel="canonical" href="https://illeryarisiyor.com/dev">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="İller Yarışıyor">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://illeryarisiyor.com/dev">
+<meta property="og:title" content="Devi Uyandır · İller Yarışıyor">
+<meta property="og:description" content="Bir bölgenin üstünde dev uyuyor! Yorumlara o bölgenin bir yemeğini yaz, devi birlikte kaçıralım. Canlı can, vuruşlar ve puan sıralaması burada.">
+<meta property="og:image" content="https://illeryarisiyor.com/paylas-dev.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <title>Devi Uyandır · İller Yarışıyor</title>
 <link rel="stylesheet" href="ortak.css">
+<script src="adres.js" defer></script>
 <script src="sayfala.js"></script>
 <script src="rutbe.js"></script>
 <style>
@@ -154,13 +166,14 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
     <a class="logo h" href="./">İller Yarışıyor</a>
     <div class="menu">
       <a href="./">Harita</a>
-      <a href="tkm.html">✊ Taş-Kağıt-Makas</a>
-      <a href="dev.html" aria-current="page">👹 Devi Uyandır</a>
-      <a href="efsane11.html">⚽ Efsane 11</a>
-      <a href="hakkinda.html#seriler">Seriler</a>
-      <a href="./#kazananlar">Yıldızlar</a>
-      <a href="gurur.html">🏆 Gurur Tablosu</a>
-      <a href="hakkinda.html">Hakkında</a>
+      <a href="tkm">✊ Taş-Kağıt-Makas</a>
+      <a href="dev" aria-current="page">👹 Devi Uyandır</a>
+      <a href="efsane11">⚽ Efsane 11</a>
+      <a href="seriler">Seriler</a>
+      <a href="yildizlar">Yıldızlar</a>
+      <a href="gurur">🏆 Gurur Tablosu</a>
+      <a href="rutbeler">🏠 Rütbeler</a>
+      <a href="hakkinda">Hakkında</a>
       <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
     </div>
   </div>
@@ -178,7 +191,7 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
         <div class="ust2"><h2 class="h">DEVİN CANI</h2><div class="can"><span id="kalan">…</span> <small id="tam"></small></div></div>
         <div class="bar" id="bar"><i id="dolu"></i></div>
         <div class="sahne" id="sahne"><div class="ay"></div><div class="devg" id="devg"><img id="dimg" src="dev/uyuyan.webp" alt="Uyuyan dev" width="760" height="753"></div><div class="hsv" id="hsv" hidden></div><div class="akis" id="akis" aria-hidden="true"></div></div>
-        <p class="rac" id="rac" hidden>🚀 <b>Bir ilin roketi, o gün yazanların rütbe puanlarının toplamı kadar vurur.</b> Konuk 1, Komşu 2, Çaydaş 3 puan, böyle birer artar, Baş Tacı 12. Örnek: ilinden 1 Konuk ve 1 Çaydaş yazdıysa 1 + 3 = <b>4 hasar</b>. <a href="hakkinda.html#rutbeler">Rütbe listesi →</a></p>
+        <p class="rac" id="rac" hidden>🚀 <b>Bir ilin roketi, o gün yazanların rütbe puanlarının toplamı kadar vurur.</b> Konuk 1, Komşu 2, Çaydaş 3 puan, böyle birer artar, Baş Tacı 12. Örnek: ilinden 1 Konuk ve 1 Çaydaş yazdıysa 1 + 3 = <b>4 hasar</b>. <a href="hakkinda#rutbeler">Rütbe listesi →</a></p>
         <p id="durum"></p>
       </div>
       <div class="gunsec"><button class="tab" id="geri" disabled>◀ Önceki gün</button><button class="tab" id="ileri" disabled>Sonraki gün ▶</button><div class="gunorta"><b class="h" id="gunad"></b><small id="gunnot"></small></div></div>
@@ -228,7 +241,7 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
 <footer class="alt">
   <div class="alt-ic">
     <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
-    <div><a href="./">Harita</a> · <a href="tkm.html">Taş-Kağıt-Makas</a> · <a href="dev.html">Devi Uyandır</a> · <a href="efsane11.html">Efsane 11</a> · <a href="hakkinda.html">Hakkında</a> · <a href="gizlilik.html">Gizlilik</a> · <a href="kosullar.html">Kullanım Şartları</a></div>
+    <div><a href="./">Harita</a> · <a href="tkm">Taş-Kağıt-Makas</a> · <a href="dev">Devi Uyandır</a> · <a href="efsane11">Efsane 11</a> · <a href="hakkinda">Hakkında</a> · <a href="gizlilik">Gizlilik</a> · <a href="kosullar">Kullanım Şartları</a></div>
     <div><a href="https://www.youtube.com/@illeryarisiyor" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/illeryarisiyor.ai/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="telif">© 2026 İller Yarışıyor</div>
@@ -251,7 +264,7 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+`<span class="
   const zam=V.guncelleme.slice(11,16);
   $('alt').innerHTML=ESKI?`Dev ${ek(V.bolge.ad,'den')} kaçtı, burası o günlerin kaydı`:`Dev <b>${ek(V.bolge.ad,'in')}</b> üstünde · her saat güncellenir · son güncelleme <b>${zam}</b>`;
   $('kural').innerHTML=KAC?`💥 Dev ${ek(V.bolge.ad,'den')} kaçtı!`:V.bitti?'💥 Son atış yeni videoda!':`✍️ Yorumlara <b>İLİN + ${esc(V.bolge.ad.toLocaleUpperCase('tr'))} YEMEĞİ</b> yaz ya da yemeğin <b>numarasını</b>, deve fırlatalım!`;
-  const BS=ESKI?[`<a class="tab" href="dev.html">◀ Devin şimdiki bölgesi</a>`]:(V.onceki||[]).map(b=>`<a class="tab" href="dev.html?bolge=${esc(b.id)}">💥 ${ek(b.ad,'den')} kaçtı: sonuçlar</a>`);$('bsec').hidden=!BS.length;$('bsec').innerHTML=BS.join('');
+  const BS=ESKI?[`<a class="tab" href="dev">◀ Devin şimdiki bölgesi</a>`]:(V.onceki||[]).map(b=>`<a class="tab" href="dev?bolge=${esc(b.id)}">💥 ${ek(b.ad,'den')} kaçtı: sonuçlar</a>`);$('bsec').hidden=!BS.length;$('bsec').innerHTML=BS.join('');
   const DUR=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(DUR)$('kalan').textContent=bin(V.kalan);else{const t0=performance.now(),say=t=>{const u=Math.min(1,(t-t0)/1400),e=1-(1-u)**3;$('kalan').textContent=bin(Math.round(can+(V.kalan-can)*e));if(u<1)requestAnimationFrame(say)};requestAnimationFrame(say)}
   $('tam').textContent='/ '+bin(can);

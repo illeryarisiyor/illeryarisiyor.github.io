@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://illeryarisiyor.com/sitemap.xml
