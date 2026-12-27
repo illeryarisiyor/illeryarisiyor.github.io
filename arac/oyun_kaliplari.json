@@ -1,0 +1,451 @@
+{
+ "bulusuyor": {
+  "BASLANGIC": [
+   "Kapı çaldı, açtım; {den} {lezzet} bir oy gelmiş!",
+   "{il} yazmışsın ya, günüm aydınlandı evladım!",
+   "{den} esen rüzgâr buraya kadar geldi, hoş geldi!",
+   "Bir oy da {den}, üstelik {lezzet}!",
+   "{il} dendi mi benim yüzüm güler evladım!",
+   "Gözlüğümü taktım, bir daha okudum: {il}! Ne güzel!",
+   "{il_in} sesi taze ekmek kokusu gibi geldi evladım!",
+   "Çayımdan bir yudum aldım, {den} haberin düştü!",
+   "Hah, ben de {il} nerede kaldı diyordum evladım!",
+   "{den} gelene kapım da gönlüm de açık!",
+   "Pencereyi açtım, {il} selam verdi sanki!",
+   "{il_in} hakkını arayan bir evlat daha, aferin!",
+   "Defterimin en güzel sayfasına {il} yazdım evladım!",
+   "{den} {lezzet} bir selam almak varmış nasipte!",
+   "Memleketini seven belli oluyor evladım, {il} ışıl ışıl!",
+   "{il} için uzanan elin dert görmesin evladım!",
+   "Komşuya seslendim, bak dedim, {den} oy geldi!",
+   "{il} mi dedin? Dur, gözlüğümü silip bir daha bakayım. Evet, {il}!",
+   "Kısacık yazmışsın ama {il_in} sevgisi içine sığmamış evladım!",
+   "Gönül postasından {den} bir mektup çıktı bugün!",
+   "Bir {il} selamı bin derde deva evladım!",
+   "{il_in} evladı sözünü söylemiş, bana da dinlemek düşer!",
+   "Yün yumağım elimden kaçtı sevinçten, {den} oy var!",
+   "{den} gelen {lezzet} bir oy, başımın üstünde yeri var!",
+   "Radyonun sesini kıstım, {il} konuşuyor çünkü!",
+   "{il} dedin, içimde bir türkü başladı evladım!",
+   "Şöyle bir doğruldum yerimden, {il} gelmiş!",
+   "{il_in} yolu bizim sokaktan da geçiyormuş meğer, hoş geldin!"
+  ],
+  "TEKRAR": [
+   "Ayak sesinden tanıdım evladım, {il} yine geldi!",
+   "{il_in} nöbetçisi yerini boş bırakmamış, aferin!",
+   "Senin sandalyen hazır evladım, {den} geleceğini biliyordum!",
+   "Yine sen, yine {il}! Böyle vefaya can kurban!",
+   "{il} seninle bir başka güzel evladım, yine hoş geldin!",
+   "Çayını nasıl içtiğini öğreneceğim artık, {den} yine geldin!",
+   "{il_in} hatırını hiç kırmıyorsun evladım, var ol!",
+   "Kapımı yine {il} çaldı! Sözünün eri evladım!",
+   "Ben kapıyı açık bırakmıştım zaten, {il} gelir diye!",
+   "Bıkmadan usanmadan {il}, maşallah sana evladım!",
+   "{den} yine bir selam, gönlümün takvimine işledim!",
+   "Sen yazınca {il} bir omuz daha buluyor evladım!",
+   "Tanıdık bir ses, tanıdık bir sevda: {il}!",
+   "{il_in} vefalısı geldi, terlikler kapının yanında!",
+   "Gelmeseydin merak edecektim evladım, {il} sensiz olmaz!",
+   "{il} diye diye gönlümde taht kurdun evladım!",
+   "Adını okuyunca aklıma hemen {il} geliyor evladım!",
+   "Eksik olma evladım, {il_in} yüzünü yine güldürdün!",
+   "Bu defterin yarısı senin yazın evladım, yine {il}!",
+   "{den} yola çıkmışsın yine, yolun hep buraya düşsün!"
+  ],
+  "UZATMA": [
+   "O kadar uzattın ki {il} buradan görünüyor evladım 😊",
+   "{il} derken nefesin kesilmedi mi evladım, maşallah!",
+   "Bu uzun {il} sesini komşular da duydu 😄",
+   "{il} diye bir seslenmişsin, dağlar karşılık verdi evladım!",
+   "Harfler bitti, {il} sevgin bitmedi evladım 😊",
+   "{il_in} adını halay gibi uzatmışsın, çok yaşa!",
+   "Tren düdüğü gibi uzun bir {il}, istasyona hoş geldin 😄",
+   "{il} sevdanı satıra sığdıramamışsın evladım!"
+  ],
+  "BAGIRMA": [
+   "{IL} diye bir seslendin, camlar titredi evladım 😄",
+   "{IL}! Kulaklarımın pası silindi evladım!",
+   "Koca harflerle {IL}, gönlün de o kadar koca demek!",
+   "{IL} dedin, çaydanlığın kapağı oynadı evladım 😄",
+   "Megafona gerek yok evladım, {IL} dediğini duydum!",
+   "{IL}! Böyle coşkuya ben de ayağa kalkarım evladım!"
+  ],
+  "KAPANIS": [
+   "Oyunu yazdım, adın {il_in} listesinde{yine} yer bulacak.",
+   "Deftere geçirdim, {il_in} altında{yine} sen de varsın.",
+   "Oyun bende, adını{yine} {il_in} altında ararsın.",
+   "Aldım, yazdım, altını da çizdim; {il_in} hanesinde{yine} adın var.",
+   "Oyun yerine ulaştı, {il_in} evlatları arasında{yine} adın geçecek.",
+   "Kalemim tazeydi, adını {il_in} yanına{yine} özenle yazdım.",
+   "{il_in} hanesine bir çentik{yine} senden, eline sağlık.",
+   "Oyunu cebime koydum, {il_in} altında adını{yine} göreceksin.",
+   "Kaydın tamam, {il_in} satırında{yine} yerin var.",
+   "Oyun kayboldu sanma, {il_in} altında{yine} adınla duracak.",
+   "İçin rahat olsun, adın {il_in} listesine{yine} girecek.",
+   "Bir oy bir oydur, {il_in} altına adını{yine} ekledim.",
+   "Oyun {il_in} sandığında, adın da{yine} yanında.",
+   "Gözüm gibi baktım oyuna, {il_in} altında{yine} adın çıkacak.",
+   "Mürekkebi kurudu bile, {il_in} hanesinde{yine} yazılısın.",
+   "Seni {il_in} evlatları arasına{yine} yazdım.",
+   "{il_in} defterinde adın{yine} parlayacak.",
+   "Not ettim, {il_in} altında{yine} adını okuyacağız.",
+   "Oyun emin ellerde, {il_in} listesinde{yine} buluşuruz.",
+   "Hiç unutur muyum, adın{yine} {il_in} altında.",
+   "Sayfayı açtım, {il_in} altına seni{yine} kondurdum.",
+   "{il_in} omzuna bir el{yine} senden; adın listede olacak.",
+   "Oyunu aldım, adın{yine} {il_in} kervanında.",
+   "{il_in} hesabına yazıldı, adını{yine} orada bulacaksın.",
+   "Tamamdır, {il_in} altında{yine} bir adın var artık.",
+   "Yazdım gitti, {il_in} listesine{yine} bir selam çakarsın.",
+   "Bu oy {il_in} hakkı, adın da{yine} yanına yakışır.",
+   "Kulağıma küpe ettim, {il_in} altında{yine} adın geçecek.",
+   "Oyunu el üstünde tuttum, {il_in} listesinde{yine} göreceksin adını.",
+   "{il_in} çorbasında{yine} senin de tuzun var artık, adın yazıldı."
+  ],
+  "ABONE": [
+   " Bu evin anahtarı abone düğmesinde, almadan gitme evladım! 🔔",
+   " Adın geçerken kaçırırsan üzülürüm, abone olup zili açıver 🔔",
+   " Kapıdan çıkarken abone düğmesine de bir dokun evladım 🔔",
+   " Abone olursan bir dahaki sefere seni ben çağırırım evladım! 🔔",
+   " Çayın yanında bir de abone alırım evladım 😄🔔",
+   " Zil açık olsun ki seslendiğimde duyasın evladım 🔔",
+   " Aileye katıl evladım, abone olmak bir dokunuş 🧡",
+   " Abone olmak bedava, gönlümü almak paha biçilmez evladım 😊🔔",
+   " Bizden haber almak istersen abone ol, zili unutma! 🔔",
+   " Adını aratma bana evladım, abone ol, hep yanımda ol 🧡",
+   " Bir abone de sen ol, soframız kalabalıklaşsın 🧡",
+   " Zili açtın mı evladım? Açmadıysan ayıp ettin 😄🔔",
+   " Seni hep görmek isterim, abone ol da izimizi kaybetmeyelim 🔔",
+   " Abone olursan ilinin haberini ilk sen alırsın evladım 🔔",
+   " Komşuluk karşılıklı olur evladım, ben yazdım, sen de abone ol 😄",
+   " Oyunu verdin, bir de abone olursan tamamdır evladım! 🔔",
+   " Giderken ışığı kapatma, abone düğmesini aç evladım 😄🔔",
+   " Abone ol evladım, bir sandalye de sana ayırayım 🧡",
+   " Yeni bölüm çıkınca haberin olsun, abone ol evladım 🔔",
+   " Bizim kapının zili ekranda, basmayı unutma evladım! 🔔",
+   " Uğrayıp geçme evladım, abone ol da kal bizimle 🧡",
+   " Abone sayımız artınca ben de şalımı düzeltiyorum evladım 😄🔔",
+   " Gözüm hem oylarda hem abonelerde evladım, beni yalnız bırakma 🔔",
+   " Adını videoda gör, arkadaşına göster; önce abone ol ama! 🔔",
+   " İlin bir, kanalın bir evladım; abone ol, tam olsun 🧡",
+   " Şu zile bir dokunsan sesi bana kadar gelir evladım 🔔",
+   " Emeğime bir teşekkür istersen abone olman yeter evladım 🧡",
+   " Abone listemde senin de adın olsun evladım 🔔",
+   " Bir parmak dokunuşu evladım: abone ol, zili aç, tamam! 🔔",
+   " Yolun hep buraya düşsün, abone ol evladım 🧡",
+   " Kaçan bölüm geri gelmez evladım, abone olup zili kur 🔔",
+   " Seni aileden sayıyorum, abone olup resmileştirelim mi evladım? 😄",
+   " Zili açan evladım, bölümü kaçırmaz! 🔔",
+   " Memleket sevgine bir de abone ekledin mi değme keyfime 🔔",
+   " Abone olursan akşam örgümü huzurla örerim evladım 😄🧡",
+   " Bizi takipte kal evladım, abone düğmesi hemen orada 🔔",
+   " Yanımda bir yer daha var evladım, abone ol da dolsun 🧡",
+   " Abone ol, ilinin sırasını birlikte takip edelim evladım 🔔"
+  ],
+  "TAHMIN_SORU": [
+   "Gözlüğüm mü buğulandı evladım, {il_bel} demek istedin? {il} olarak kabul ettim, oyun sayıldı 😊",
+   "Klavye şaka yapmış sana evladım, {il_bel} yazacaktın? {il} diye saydım oyunu 😄",
+   "Ben seni harfinden tanırım evladım, {il_bel} demek istedin? {il} hanesine yazdım 😊",
+   "Bir harf kaçmış, ben tuttum evladım! {il_bel} diyecektin? {il} olarak sayıldı 😄"
+  ],
+  "IKI_IL": [
+   "Bir gönülde iki memleket evladım, ne güzel! {a_da} {b_da} yazıldı, adın ikisinde de olacak.",
+   "{a} bir yanağından, {b} öbür yanağından öpsün evladım! 😊 İki oyunu da yazdım.",
+   "Biri baba ocağı, biri ana kucağı mı evladım? {a} ve {b} için oyunu kaydettim.",
+   "{a} ile {b} aynı satırda buluşmuş, ben de ikisini aynı sayfaya yazdım evladım!"
+  ],
+  "RUTBE": [
+   " Rütbeni gördün mü evladım? Her gün yazan basamak basamak yükseliyor 🏠",
+   " Bu evde her günün hatırı var, yazdıkça rütben yükselir 💛",
+   " Bak bakalım rütben neymiş, Baş Tacı'na giden yol her gün bir selamdan geçiyor 👑",
+   " Sen yaz, ben günlerini sayıyorum evladım, rütben boş kalmaz ☺️",
+   " Kapımı her çaldığın gün rütbene bir taş daha koyuyor evladım 🏠",
+   " Bu evin merdiveni günlerle çıkılıyor evladım, adım adım 😊",
+   " Rütbe dediğin bir günde olmaz evladım, ama her gün biraz olur 💛",
+   " Adının yanındaki rütbeye baktın mı evladım? Emeğin orada duruyor 🏠",
+   " Günleri ben sayarım evladım, sen yeter ki uğra ☕",
+   " Ne kadar çok gün, o kadar büyük rütbe evladım; hesabı basit 😄",
+   " Takvimden bir yaprak daha senin evladım, rütbene eklenecek 💛",
+   " Merak ettin mi rütbeni evladım? Yazdığın günler onu büyütüyor 🏠",
+   " Her gün bir selam, her selam bir basamak evladım 😊",
+   " Bizim evde unvan emekle gelir evladım, sen de yoldasın 👑"
+  ],
+  "RUTBE_YARIN": [
+   " Yarın bir bak bakalım, {r} unvanın seni bekliyor evladım 🏠",
+   " Yarın {r} unvanını gör evladım, hak ettin 💛",
+   " Müjdemi isterim evladım, yarın adının yanında {r} yazacak! 🏠",
+   " Bir gece uyu, yarın {r} olarak uyan evladım 😄",
+   " {r} rozetini parlattım evladım, yarın takıyoruz! ✨",
+   " Yarın bu evde sana {r} diyecekler evladım 💛",
+   " Bugünle birlikte günlerin doldu evladım, yarın {r} oluyorsun! 👏",
+   " Hazırlan evladım, yarın {r} unvanıyla karşılıyorum seni ☕",
+   " Son basamağı da çıktın evladım, yarın {r}! 🏠",
+   " Emeğin karşılığını buldu evladım: yarın {r} unvanın geliyor 💛"
+  ],
+  "RUTBE_BUGUN": [
+   " Yarın da uğra, günlerin birikiyor, rütben de peşinden geliyor 😊",
+   " Bugünün günü cebinde, yarın da gel üstüne koyalım 🏠"
+  ]
+ },
+ "efsane11": {
+  "EFSANE": [
+   "{ad} dedin, tribün ayağa kalktı evladım! ⚽ {no} numaraya oyunu yazdım.",
+   "Düdüğü çaldım, oyun geçerli: {no} numara, {ad}! ⚽",
+   "Atkımı taktım, {ad} için bir oy daha yazdım evladım 🧣",
+   "{no} numara ha! {ad} duysa bir selam çakardı evladım ⚽",
+   "Top sende evladım, sen de {ad} dedin! Sandığa girdi ⚽",
+   "{ad} oyunu bir kişi daha artırdı evladım. {kapanis} kadar arkadaşların da yazsın! 🗳️",
+   "Formayı kim giyer bilmem ama {ad} için bir oy senden evladım ⚽",
+   "Ben sahaya çıkamam ama oyunu taşırım evladım: {no} numara, {ad}! 😄",
+   "Kalemimle bir ara pası attım, {ad} oyunu sandıkta buldu ⚽",
+   "{mevki} için aklın {ad} diyor demek, not ettim evladım! 📝",
+   "Tribünde yerini ayırdım evladım, {ad} taraftarı! ⚽🧡",
+   "{no} numarayı gördüm, {ad} hanesine yazdım. Cumartesi heyecanı büyük evladım!",
+   "Hoca defterimi açtım: {ad}, bir oy daha! 📋",
+   "Sen {ad} dedin, bakalım arkadaşların ne diyecek? {kapanis} kadar sor onlara evladım ⚽",
+   "Gol sesi gibi bir oy geldi, {ad} hanesine! 🥅",
+   "{ad} için ses verdin evladım, sandığın kapağı {kapanis} kadar açık ⚽"
+  ],
+  "EFSANE_TEKRAR": [
+   "Bugünkü oyun {ad} için çoktan yazıldı evladım ⚽ Yarın yine beklerim!",
+   "Hakem bugün bir oyu geçerli sayıyor evladım, o da {ad} oldu 😄 Yarın yeni maç!",
+   "{ad} için bugünkü oyun cebimde evladım, yarın bir daha yazabilirsin ⚽",
+   "Taraftarlığına diyecek yok evladım! {ad} bugün senden oyunu aldı, yarın yine gel 😊"
+  ],
+  "ABONE": [
+   " Kadro kurulurken eksik kalma, abone ol evladım! 🔔",
+   " Tribünün zili burada evladım, aç da golü kaçırma 🔔",
+   " Cumartesiyi kaçırmamak için abone olup zili aç evladım ⚽🔔",
+   " Takımımıza bir taraftar daha lazım, abone ol evladım! 🧡",
+   " On birimiz tamam, on ikinci adam sen ol: abone ol! 🔔",
+   " Sonucu ilk sen öğren evladım, zili açıver 🔔",
+   " Abone olmayan ofsayta düşer evladım 😄🔔",
+   " Maç günü seni arayacağım, abone ol da yerin belli olsun 🧡",
+   " Forma asılmadan abone ol evladım, askıyı birlikte görelim 🔔",
+   " Zil açık, atkı boynunda, hazırsın evladım! 🔔"
+  ],
+  "RUTBE": [
+   " Rütbeni gördün mü evladım? Tribünde her gün bir basamak sayılıyor ⚽",
+   " Her yazdığın gün rütbene de yazılıyor, bizim ligin puanı bu evladım 😄",
+   " Düzenli taraftarın rütbesi de büyür evladım 🧡"
+  ],
+  "RUTBE_YARIN": [
+   " Yarın bir bak bakalım, {r} unvanın seni bekliyor evladım 🏠",
+   " Yarın {r} unvanını gör evladım, hak ettin 💛",
+   " Müjdemi isterim evladım, yarın adının yanında {r} yazacak! 🏠",
+   " Bir gece uyu, yarın {r} olarak uyan evladım 😄",
+   " {r} rozetini parlattım evladım, yarın takıyoruz! ✨",
+   " Yarın bu evde sana {r} diyecekler evladım 💛",
+   " Bugünle birlikte günlerin doldu evladım, yarın {r} oluyorsun! 👏",
+   " Hazırlan evladım, yarın {r} unvanıyla karşılıyorum seni ☕",
+   " Son basamağı da çıktın evladım, yarın {r}! 🏠",
+   " Emeğin karşılığını buldu evladım: yarın {r} unvanın geliyor 💛"
+  ],
+  "RUTBE_BUGUN": [
+   " Yarın da oyna evladım, günlerin birikiyor, rütben de ısınma turunda ⚽"
+  ]
+ },
+ "tkm": {
+  "TKM_IL_EL": [
+   "{il} dedi ki {el}! Yazdım evladım, sıra hemşehrilerinde ✊✋✌",
+   "Hamleni gördüm evladım, {il} için {el}. Bir arkadaşını da masaya çağır 😄",
+   "Kolları sıvamışsın evladım! {il} adına {el_i} kaydettim, mahalleye de haber ver ✊✋✌",
+   "{el} ha! {il_in} eline bir oy daha evladım. Kuzenleri de topla gel 😊",
+   "Gözlerimin içine baka baka {el} yazdın evladım 😄 {il} için saydım, bir kişi daha getir!",
+   "{il_in} masasında yerini ayırdım, elin {el}. Yanına bir hemşehri daha lazım evladım!",
+   "Ben elimi arkama sakladım evladım, sen {el} dedin! {il} kalabalıklaşsın 😄",
+   "{den} bir {el} geldi, sandığa koydum evladım. Komşunun eli neymiş, sor bakalım ✊✋✌",
+   "Oyun başladı mı {il} geri durmaz! {el} oyunu yazdım, bir kişi de sen çağır evladım 💪",
+   "Parmaklarım titremedi değil evladım, {il} {el} dedi! Hemşehrilerine de söyle 😄",
+   "{il} için {el}, tertemiz bir hamle evladım! Kardeşin de yazsın ✊✋✌",
+   "Hanene {el} yazıldı evladım. {il_in} çoğunluğu ne derse o olacak, çağır gelsinler 😊",
+   "Çayımı bıraktım, elini yazdım: {il}, {el}! Bir oyuncu daha bul evladım ☕",
+   "{el_i} seçtin, {il} adına sandıkta evladım! Sınıf arkadaşların da oynasın ✊✋✌",
+   "Bana meydan okumak kolay mı evladım 😄 {il} için {el} yazıldı, takımını topla!",
+   "{il} sessiz kalmamış, {el} demiş! Akrabaları da dürt evladım 😄",
+   "Aklından geçeni yazdım evladım: {il}, {el}. Bir de arkadaşına sor bakalım ✊✋✌",
+   "{il_in} eli için senden {el} geldi, ablan kayda aldı. Bir hemşehri daha gelsin 🧡",
+   "Tamamdır evladım, {il} {el} ile masada! Kalabalık gelen eğlenir 😊",
+   "Üçe kadar saydım, sen {el} dedin evladım! {il} için kaydettim, dostunu da getir ✊✋✌",
+   "Kararlı bir {el} bu evladım! {il} seninle bir oy daha aldı, hemşehrin de katılsın 💪",
+   "Bakışından anlamadım ama yazından anladım: {il}, {el}! 😄 Arkadaşın da yazsın evladım"
+  ],
+  "TKM_IL_ELSIZ": [
+   "{il} masaya oturdu, eli cebinde kaldı evladım 😄 Taş mı, kağıt mı, makas mı?",
+   "{il_in} selamını aldım, elini de göster evladım: taş, kağıt ya da makas ✊✋✌",
+   "Hoş geldin {il}! Hamleni de yaz ki sayayım evladım: taş, kağıt, makas?",
+   "{il} hazır, ben hazırım, bir senin elin eksik evladım! Taş, kağıt, makas? 😊",
+   "İlin tamam evladım, {il}! Bir kelime daha: taş mı kağıt mı makas mı? ✊✋✌",
+   "{den} geldin, elin boş gelme evladım 😄 Taş, kağıt, makas; hangisi?"
+  ],
+  "TKM_EL_ILSIZ": [
+   "{el} güzel de evladım, hangi il adına? İlini de yaz, sayayım 😊",
+   "Elini gördüm, memleketini göremedim evladım 😄 İlini de ekle: örneğin Sivas {el}",
+   "{el_i} havada tuttum evladım, ilini yaz ki yerine koyayım ✊✋✌",
+   "Hamle tamam, il eksik evladım! İkisini birlikte yazarsan oyun sayılır 😊"
+  ],
+  "TKM_TEKRAR": [
+   "Sabırsızlığını sevdim evladım 😄 Bu turda {il} {el} oyun zaten yazılı!",
+   "Defterime baktım evladım, {il} {el} orada duruyor. Yeni tura yeni oy ✊✋✌",
+   "Bir turda bir hamle evladım, seninki {il} {el}! Şimdi sıra arkadaşlarında 😊",
+   "İkinci eli cebine koy evladım 😄 Bu turda {il} {el} sayıldı, bir dostunu çağır!"
+  ],
+  "TKM_BIRLESTI": [
+   "Bir yorumda {il}, birinde {el}! İkisini yan yana koydum evladım, oyun sayıldı 😊",
+   "Yapbozu tamamladım evladım: {il} {el}! Oyun geçti ✊✋✌",
+   "İki parçayı iğne iplikle diktim evladım 😄 {il} adına {el} sayıldı!",
+   "Anlaşıldı evladım, {il} ve {el}! Oyun tamam, hemşehrini de getir ✊✋✌"
+  ],
+  "RUTBE": [
+   " Bu arada rütbeni gördün mü evladım? Oynadığın günler de sayılıyor ✊",
+   " Her gün bir hamle, her gün bir gün daha rütbene evladım 🏠",
+   " Rütbe hanene de bir gün düştü bu hamleyle evladım 🧡"
+  ],
+  "RUTBE_YARIN": [
+   " Yarın bir bak bakalım, {r} unvanın seni bekliyor evladım 🏠",
+   " Yarın {r} unvanını gör evladım, hak ettin 💛",
+   " Müjdemi isterim evladım, yarın adının yanında {r} yazacak! 🏠",
+   " Bir gece uyu, yarın {r} olarak uyan evladım 😄",
+   " {r} rozetini parlattım evladım, yarın takıyoruz! ✨",
+   " Yarın bu evde sana {r} diyecekler evladım 💛",
+   " Bugünle birlikte günlerin doldu evladım, yarın {r} oluyorsun! 👏",
+   " Hazırlan evladım, yarın {r} unvanıyla karşılıyorum seni ☕",
+   " Son basamağı da çıktın evladım, yarın {r}! 🏠",
+   " Emeğin karşılığını buldu evladım: yarın {r} unvanın geliyor 💛"
+  ],
+  "RUTBE_BUGUN": [
+   " Yarın da gel oynayalım, günlerin birikiyor evladım 😄"
+  ]
+ },
+ "canavar": {
+  "DEV_DESTEK": [
+   "{YE} giden yola su serptim evladım, desteğin tez ulaşsın! 💪",
+   "Komşusu dertteyken gözüne uyku girmeyen bir milletiz evladım ❤",
+   "{NIN} kapısında bekleyen dev, arkasından gelen sesi duydu: bizdik evladım 😄",
+   "İl ayrı, yürek bir evladım. Dev bu hesabı hiç yapmamış 😄🇹🇷",
+   "Sınır yok bizde evladım, gönül nereye isterse oraya koşar ❤",
+   "Sen oradan omuz verdin, {NIN} beli doğruldu evladım 💪",
+   "Dev bir bölgeye oturdu, karşısında bütün memleketi buldu evladım 🇹🇷",
+   "Terliğimi giydim, sen de geldin; dev düşünsün artık evladım 🩴😄"
+  ],
+  "DEV_EV": [
+   "Sen perdeyi çek, dev kendini misafir sanmasın evladım 😄",
+   "Başını dik tut evladım, sırtın Türkiye'ye dayalı! 🇹🇷",
+   "Komşular tencere tavayla yola düştü evladım, az kaldı 😄❤",
+   "Kendi bahçeni sen iyi bilirsin evladım, göster devin kapısını! 💪",
+   "Bugün senin sokağın, yarın hepimizin evladım. Beraberiz ❤",
+   "Dev ayaklarını uzatmış ama rahat edemeyecek evladım, sen varsın 😄"
+  ],
+  "DEV_YEMEK": [
+   "Kepçeyi kaptım, attığın yemeği alkışladım evladım! 👏😄",
+   "Bu tabak devin midesine değil, gururuna dokundu evladım 😄",
+   "Mutfak bizim, sofra bizim, yurt bizim evladım! 🇹🇷❤",
+   "Dev tabağı görünce peçetesini değil, bavulunu aradı evladım 😄",
+   "Her yöre bir tat, hepsi bir aile evladım. Eline sağlık ❤",
+   "Buharı üstünde bir destek bu evladım, dev gözlüğü buğulandı sandı 😄",
+   "Ocak başında birlik var evladım, bu ateş kolay sönmez! 💪",
+   "Tarifini sorarlarsa \"içinde birlik var\" de evladım 😄❤",
+   "Fırlattığın tabağın sesi buraya geldi evladım, tam yerine! 🎯",
+   "Annelerin tencereleri birleşirse dev ne yapsın evladım 😄",
+   "Afiyetle değil, acelesiyle kaçacak bu dev evladım! 💪",
+   "Bir lokma birlik, bin lokma cesaret evladım ❤🇹🇷"
+  ],
+  "DEV_HERKES": [
+   "Tek tek ses, hep birlikte türkü olduk evladım! 🎶🇹🇷",
+   "Dev parmak hesabı yapmış, sayımıza yetmemiş evladım 😄",
+   "Birlikten kuvvet, bizden de kahkaha doğar evladım 😄💪",
+   "Kardeşlik bizim en eski silahımız evladım ❤",
+   "Bu kadar evlat bir arada olunca dev yorganı başına çekti 😄",
+   "Biz bir dalın yapraklarıyız evladım, rüzgâr ayıramaz 🍃❤",
+   "Dev güçlü olabilir evladım, ama bizim gibi ailesi yok! ❤",
+   "Senin sesin de bu koca yüreğe eklendi evladım 🇹🇷",
+   "El ele verdik, dev elini nereye koyacağını şaşırdı evladım 😄",
+   "Bugün de omuz omuzayız evladım, ablan nöbette! 💪"
+  ],
+  "DEV_HATIRLAT": [
+   "Elin boş gelme evladım, bir de yemek yaz 🍲",
+   "Tepsi hazır, üstüne ne koyayım? Bir yemek seç 🍲",
+   "Bir yemek adı da yazarsan mancınığı kuruyorum 😄",
+   "Hangi yemeği fırlatalım evladım, onu da söyle 🎯"
+  ],
+  "RUTBE": [
+   " Rütbeni gördün mü evladım? Omuz omuza geçen her gün sayılıyor ❤",
+   " Omuz verdiğin her gün rütbene de yazılıyor evladım 💪",
+   " Her destek günü rütbene bir basamak daha ekliyor evladım 🏠"
+  ],
+  "RUTBE_YARIN": [
+   " Yarın bir bak bakalım, {r} unvanın seni bekliyor evladım 🏠",
+   " Yarın {r} unvanını gör evladım, hak ettin 💛",
+   " Müjdemi isterim evladım, yarın adının yanında {r} yazacak! 🏠",
+   " Bir gece uyu, yarın {r} olarak uyan evladım 😄",
+   " {r} rozetini parlattım evladım, yarın takıyoruz! ✨",
+   " Yarın bu evde sana {r} diyecekler evladım 💛",
+   " Bugünle birlikte günlerin doldu evladım, yarın {r} oluyorsun! 👏",
+   " Hazırlan evladım, yarın {r} unvanıyla karşılıyorum seni ☕",
+   " Son basamağı da çıktın evladım, yarın {r}! 🏠",
+   " Emeğin karşılığını buldu evladım: yarın {r} unvanın geliyor 💛"
+  ],
+  "RUTBE_BUGUN": [
+   " Yarın da yanımızda ol evladım, günlerin birikiyor ❤"
+  ]
+ },
+ "rutbe": {
+  "BASLANGIC": [
+   "{den} kapımı çaldın, buyur içeri evladım! 🏠",
+   "Bu evde {il_in} odası hep hazır evladım!",
+   "{il} geldi, evin ışıkları yandı! 🏠",
+   "Ayakkabını kenara koy evladım, {den} gelene yer çok!",
+   "{il_in} evladı gelmiş, çayın altını yaktım! ☕",
+   "Bu evin duvarına {il_in} resmini de astım evladım!",
+   "Kapı aralıktı, {il} yazınca ardına kadar açtım evladım!",
+   "{den} gelen bu selam evin en güzel misafiri! 🏠"
+  ],
+  "TEKRAR": [
+   "{il_in} evladı evin yolunu ezberlemiş, maşallah! 🏠",
+   "Sen artık anahtarla girersin evladım, {den} yine hoş geldin!",
+   "Terliğin yerinde duruyor evladım, {il} yine burada!",
+   "{il} yine geldi, bu evin bereketi arttı evladım!",
+   "Sesini kapıdan tanıdım evladım, {il}!"
+  ],
+  "KAPANIS": [
+   "Oyunu aldım, {il_in} altında{yine} adın var.",
+   "Adını {il_in} odasının kapısına{yine} yazdım.",
+   "Oyun bende, {il_in} listesinde{yine} yerin hazır.",
+   "Misafir defterine geçtin, {il_in} altında{yine} adın olacak.",
+   "Bir oy {il_in} hanesine, bir gün de{yine} senin hanene.",
+   "Kaydın tamam, {il_in} altında{yine} buluşuruz."
+  ],
+  "RUTBE": [
+   " Rütbeni gördün mü evladım? Her gün yazan basamak basamak yükseliyor 🏠",
+   " Bu evde her günün hatırı var, yazdıkça rütben yükselir 💛",
+   " Bak bakalım rütben neymiş, Baş Tacı'na giden yol her gün bir selamdan geçiyor 👑",
+   " Sen yaz, ben günlerini sayıyorum evladım, rütben boş kalmaz ☺️",
+   " Kapımı her çaldığın gün rütbene bir taş daha koyuyor evladım 🏠",
+   " Bu evin merdiveni günlerle çıkılıyor evladım, adım adım 😊",
+   " Rütbe dediğin bir günde olmaz evladım, ama her gün biraz olur 💛",
+   " Adının yanındaki rütbeye baktın mı evladım? Emeğin orada duruyor 🏠",
+   " Günleri ben sayarım evladım, sen yeter ki uğra ☕",
+   " Ne kadar çok gün, o kadar büyük rütbe evladım; hesabı basit 😄",
+   " Takvimden bir yaprak daha senin evladım, rütbene eklenecek 💛",
+   " Merak ettin mi rütbeni evladım? Yazdığın günler onu büyütüyor 🏠",
+   " Her gün bir selam, her selam bir basamak evladım 😊",
+   " Bizim evde unvan emekle gelir evladım, sen de yoldasın 👑"
+  ],
+  "RUTBE_YARIN": [
+   " Yarın bir bak bakalım, {r} unvanın seni bekliyor evladım 🏠",
+   " Yarın {r} unvanını gör evladım, hak ettin 💛",
+   " Müjdemi isterim evladım, yarın adının yanında {r} yazacak! 🏠",
+   " Bir gece uyu, yarın {r} olarak uyan evladım 😄",
+   " {r} rozetini parlattım evladım, yarın takıyoruz! ✨",
+   " Yarın bu evde sana {r} diyecekler evladım 💛",
+   " Bugünle birlikte günlerin doldu evladım, yarın {r} oluyorsun! 👏",
+   " Hazırlan evladım, yarın {r} unvanıyla karşılıyorum seni ☕",
+   " Son basamağı da çıktın evladım, yarın {r}! 🏠",
+   " Emeğin karşılığını buldu evladım: yarın {r} unvanın geliyor 💛"
+  ],
+  "RUTBE_BUGUN": [
+   " Yarın da uğra, günlerin birikiyor, rütben de peşinden geliyor 😊",
+   " Bugünün günü cebinde, yarın da gel üstüne koyalım 🏠"
+  ]
+ }
+}

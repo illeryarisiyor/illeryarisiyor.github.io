@@ -23,7 +23,7 @@ KANAL = G.KANAL
 TZ = G.TZ
 AZAMI = 10000   # cihan 21 Ara: saatlik sinir kaldirildi; emniyet KOTA_ESIK
 YT_SAATLIK = 10   # cihan 27 Ara: API ile YouTube'a saat basina toplam en cok 10 cevap (TKM dahil); Instagram ve elle Studio cevaplari sinirsiz
-KOTA_ESIK = 8000   # gunluk tahmini YouTube kotasi bu degere ulasinca cevap durur (10.000'in 2.000'i sayima kalir)
+KOTA_ESIK = 7000   # 27 Ara: gunluk toplam bu degere ulasinca YouTube cevabi durur; 7.000-8.000 arasi kapak, etiket ve listeye kalir (kota.LIMIT_YAZMA)
 SURE_SAAT = 48
 PAYLASIM_SAAT = 24   # cihan 18 Ara 21:48: yalnız son 24 saatte yayınlanan paylaşımların yorumlarına cevap (sayım etkilenmez)
 # cihan 21 Ara: bu videolar 24 saat sinirindan muaf, EVET 100/100 olana kadar (tkm/EVET-100.txt yazilinca) otomatik cevap alir
@@ -44,7 +44,18 @@ YASAK_RE = re.compile(r'(?<![a-z])(?:' + '|'.join(map(re.escape, KOK)) + r')|(?<
 import hamiyet_dil as H  # noqa: E402  (kanalın 261 gerçek cevabından çıkarılan üslup)
 
 
+import kalip as KS  # noqa: E402
+
+SEC = None   # KS.Secici: tur başında kurulur; yokken (ya da kayıt okunamazsa) seçim yorum kimliğine göre sabittir
+
+
 def sec(liste, cid, tuz=''):
+    """liste: hamiyet_dil'deki listenin adı ('EFSANE') ya da cümle listesi."""
+    ad = liste if isinstance(liste, str) else None
+    if SEC and SEC.acik and SEC.oyun:
+        return SEC.sec(SEC.liste(ad) if ad else list(liste), cid + tuz)
+    if ad:
+        liste = [H.KAPANIS] if ad == 'KAPANIS' else getattr(H, ad)
     return liste[int(hashlib.sha256((cid + tuz).encode()).hexdigest(), 16) % len(liste)]
 
 
@@ -94,8 +105,13 @@ def _il_havuz_cevabi(il, cid):
     if not v or int(hashlib.sha256((cid + 'h').encode()).hexdigest(), 16) % 3 == 0:
         return None
     ek = dict(v['ekler'], ad=il)
-    ortak = [re.sub(r'\{(ad|den|e|de|in|li)\}', lambda m: ek[m.group(1)], k) for k in _HAVUZ['ortak_kaliplar']]
+    doldur = lambda k: re.sub(r'\{(ad|den|e|de|in|li)\}', lambda m: ek[m.group(1)], k)
+    ortak = [doldur(k) for k in _HAVUZ['ortak_kaliplar']]
     liste = v['cevaplar'] if (int(hashlib.sha256((cid + 'o').encode()).hexdigest(), 16) % 4 and v['cevaplar']) else ortak
+    if SEC and SEC.acik and SEC.oyun:
+        # kalıbın kendisi seçilir, il adı sonra yazılır: aynı kalıp başka ille de tekrar sayılsın
+        liste = [c for c in (_HAVUZ['ortak_kaliplar'] if liste is ortak else liste) if H.cevap_temiz_mi(doldur(c)) and temiz_mi(doldur(c))]
+        return doldur(sec(liste, cid, 'c')) if liste else None
     for i in range(len(liste)):
         c = sec(liste, cid, 'c%d' % i)
         if H.cevap_temiz_mi(c) and temiz_mi(c):
@@ -109,16 +125,16 @@ def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     iller, tahmin = G.iller_bul_esnek(metin)
     if tahmin:
         il = iller[0]
-        return sec(H.TAHMIN_SORU, cid).format(il=il, il_bel=H.belirtme(il)) + sec(H.ABONE, cid, 'a')
+        return sec('TAHMIN_SORU', cid).format(il=il, il_bel=H.belirtme(il)) + sec('ABONE', cid, 'a')
     if len(iller) == 2:
         a, b = iller
         ta, tb = H.tamlayan(a), H.tamlayan(b)
-        c = sec(H.IKI_IL, cid).format(a=a, b=b, a_da=f'{ta} {_da(ta)}', b_da=f'{tb} {_da(tb)}')
-        return c + sec(H.ABONE, cid, 'a')
+        c = sec('IKI_IL', cid).format(a=a, b=b, a_da=f'{ta} {_da(ta)}', b_da=f'{tb} {_da(tb)}')
+        return c + sec('ABONE', cid, 'a')
     if not iller:
         ad = G.il_adaylar(metin)   # cihan 21 Ara: iki ile eşit yakınsa sayma, sor
         if ad:
-            return sec(H.IKI_ADAY, cid).format(a_bel=H.belirtme(ad[0]), b_bel=H.belirtme(ad[1]))
+            return sec('IKI_ADAY', cid).format(a_bel=H.belirtme(ad[0]), b_bel=H.belirtme(ad[1]))
     if len(iller) != 1:
         return None
     il = iller[0]
@@ -127,20 +143,20 @@ def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     harfler = [ch for ch in metin if ch.isalpha()]
     yine = il in onceki_iller
     if yine:
-        bas = sec(H.TEKRAR, cid)
+        bas = sec('TEKRAR', cid)
     elif re.search(r'([^\W\d_])\1\1', metin):
-        bas = sec(H.UZATMA, cid)
+        bas = sec('UZATMA', cid)
     elif len(harfler) >= 4 and all(ch.isupper() for ch in harfler):
-        bas = sec(H.BAGIRMA, cid)
+        bas = sec('BAGIRMA', cid)
     else:
         ozel = _il_havuz_cevabi(il, cid)
         if ozel:
             # Hazır cümle oyu zaten anıyorsa "Kaydettim..." kapanışı eklenmez (tekrar olmasın).
-            kap = '' if re.search(r'\boy|defter|yazdım|sayıldı|emanet', ozel, re.I) else ' ' + H.KAPANIS.format(il_in=H.tamlayan(il), yine='')
-            return ozel + kap + sec(H.ABONE, cid, 'a')
-        bas = sec(H.BASLANGIC, cid)
-    return (bas.format(**v) + ' ' + H.KAPANIS.format(il_in=H.tamlayan(il), yine=' yine' if yine else '')
-            + sec(H.ABONE, cid, 'a'))
+            kap = '' if re.search(r'\boy|defter|yazdım|sayıldı|emanet', ozel, re.I) else ' ' + sec('KAPANIS', cid, 'k').format(il_in=H.tamlayan(il), yine='')
+            return ozel + kap + sec('ABONE', cid, 'a')
+        bas = sec('BASLANGIC', cid)
+    return (bas.format(**v) + ' ' + sec('KAPANIS', cid, 'k').format(il_in=H.tamlayan(il), yine=' yine' if yine else '')
+            + sec('ABONE', cid, 'a'))
 
 
 def efsane_cevabi(metin, cid, kisi, t, ham):
@@ -156,17 +172,17 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
         es = sorted(E.isim_eslesen(metin, h.get('adaylar', [])))
         if len(es) > 1:
             secenek = ' mi, '.join(f"{h['adaylar'][i - 1]} ({i})" for i in es[:3]) + ' mi'
-            return sec(H.EFSANE_BELIRSIZ, cid).format(secenek=secenek)
+            return sec('EFSANE_BELIRSIZ', cid).format(secenek=secenek)
         return None
     gun_ = t.strftime('%Y-%m-%d')   # günde 1 oy (16 Ara): aynı gün önceki oyu varsa tekrar
     onceki = sorted((r for r in ham if r['kisi'] == kisi and str(r['hafta']) == str(h['hafta']) and r['zaman'][:10] == gun_),
                     key=lambda r: r['zaman'])
     if onceki and onceki[0]['cid'] != cid:
         ilk = int(onceki[0]['no'])
-        return sec(H.EFSANE_TEKRAR, cid).format(ad=h['adaylar'][ilk - 1])
+        return sec('EFSANE_TEKRAR', cid).format(ad=h['adaylar'][ilk - 1])
     kp = datetime.datetime.fromisoformat(h['kapanis'])
     gun = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'][kp.weekday()]
-    return sec(H.EFSANE, cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e') + sec(H.ABONE, cid, 'a')
+    return sec('EFSANE', cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e') + sec('ABONE', cid, 'a')
 
 
 ABONE_DOSYA = V / 'izleme' / 'aboneler.json'
@@ -206,22 +222,97 @@ def aboneler(tok):
 ABONE_DEDI_RE = re.compile(r'(?<![a-z])abone(y[iı]m|y[iı]z|n[iı]z[iı]m|\s*oldu[mk]|\s*olmustum|\s*oldum)')
 
 
+def _abone_sonlari():
+    return H.ABONE + (SEC.liste('ABONE') if SEC and SEC.oyun else [])
+
+
 def abone_uyarla(cevap, cid, tur, gizli=False):
     """Abone olan kişinin cevabındaki 'abone ol' kancasını teşekkür + arkadaş çağrısıyla değiştirir.
     gizli: listede görünmeyen ama 'aboneyim' diyen kişi (gizli aboneleri göremediği için özür)."""
-    son = H.ABONE_GIZLI if gizli else H.ABONE_TESEKKUR
+    son = 'ABONE_GIZLI' if gizli else 'ABONE_TESEKKUR'
     if tur == 'tkm':
-        return ('Evetini saydım evladım!' + sec(son, cid, 't')) if gizli else sec(H.TKM_ABONE, cid, 't')
-    for a in H.ABONE:
+        return ('Evetini saydım evladım!' + sec(son, cid, 't')) if gizli else sec('TKM_ABONE', cid, 't')
+    for a in _abone_sonlari():
         if cevap.endswith(a):
             return cevap[:-len(a)] + sec(son, cid, 't')
     return cevap + sec(son, cid, 't') if gizli else cevap
 
 
+RUTBE_ORAN = 4      # düz tek-il cevaplarının 4'te 1'i
+RUTBE_AZAMI = 240   # harf; cevap uzun duvara dönmesin
+_rutbe_tur = set()  # bu turda giden rütbe cümleleri (YouTube + Instagram birlikte): aynı cümle iki kez gitmez
+
+
+_rutbe_gun = None   # rutbe_site.gunler(); okunamazsa {} (kişiye özel cümle yazılmaz)
+
+
+def yarin_rutbe(p, ad, bugun):
+    """Bugünü kayıtta olan kişi yarın bir üst rütbede mi görünecek? Rütbe adı ya da None. Hesap sitedekiyle aynı (dünün sonuna kadar)."""
+    global _rutbe_gun
+    try:
+        import rutbe_site as R
+        if _rutbe_gun is None:
+            _rutbe_gun = {}
+            _rutbe_gun = R.gunler()
+        f = V / 'oylar' / 'gizli-ad.txt'
+        if f.exists() and R.yalin(ad).lower() in {R.yalin(s.split(':', 1)[-1]).lower() for s in f.read_text(encoding='utf-8-sig').splitlines()}:
+            return None
+        z = _rutbe_gun.get((p, R.ozet(ad)), ())
+        n = sum(x < bugun for x in z)
+        return R.AD[R.sira(n + 1)] if n and bugun in z and R.sira(n + 1) > R.sira(n) else None
+    except (Exception, SystemExit) as e:
+        print('rütbe hesabı yok, genel cümlede kalındı:', type(e).__name__)
+        return None
+
+
+RUTBE_ACIK = ('bulusuyor', 'rutbe')   # öbür oyunlarda yalnız kendi RUTBE cümleleri yazılmışsa
+
+
+def _rutbe_L(ad):
+    if not (SEC and SEC.acik and SEC.oyun):
+        return getattr(H, ad)
+    return SEC.liste(ad) if SEC.oyun in RUTBE_ACIK else SEC.liste(ad, [])
+
+
+def rutbe_hatirlat(cevap, metin, cid, ayni_gun, yarin=None, tek_il=True):
+    """Kısa, düz cevabın sonuna arada bir rütbe hatırlatması; abone hatırlatmasının YERİNE geçer, ikisi birden olmaz.
+    yarin: kişinin yarın görünecek yeni rütbesi (yarin_rutbe); varsa orana bakılmaz, kişiye özel cümle yazılır.
+    tek_il: yorum yalnız bir il adıysa (harita). Göndermeden hemen önce çağrılır; uymayan her durumda cevap olduğu gibi döner."""
+    if '?' in metin or len(metin.split()) > 4 or ABONE_DEDI_RE.search(G.kat(metin)):
+        return cevap
+    if tek_il:
+        iller, tahmin = G.iller_bul_esnek(metin)
+        if tahmin or len(iller) != 1:
+            return cevap
+    ozel = list(_rutbe_L('RUTBE_YARIN')) if yarin and ayni_gun else []
+    if not ozel and int(hashlib.sha256((cid + 'rk').encode()).hexdigest(), 16) % RUTBE_ORAN:
+        return cevap
+    son = next((a for a in _abone_sonlari() if cevap.endswith(a)), None)
+    if son is None and tek_il:
+        return cevap
+    govde = cevap[:-len(son)] if son else cevap
+    if '?' in govde or re.search(r'abone|rütbe|\bzil', govde, re.I):
+        return cevap
+    bos = lambda L: [r for r in L if r not in _rutbe_tur]
+    liste = bos(ozel) or bos(_rutbe_L('RUTBE') + (_rutbe_L('RUTBE_BUGUN') if ayni_gun else []))
+    if not liste:
+        return cevap
+    r = sec(liste, cid, 'r')
+    if govde[-1:].isalpha():   # noktasız biten cümleye yapışmasın
+        govde += '.'
+    yeni = govde + (r.format(r=yarin) if yarin else r)
+    if len(yeni) > RUTBE_AZAMI or not H.cevap_temiz_mi(yeni) or not temiz_mi(yeni):
+        return cevap
+    _rutbe_tur.add(r)
+    if son and SEC:
+        SEC.vazgec(son)
+    return yeni
+
+
 KISI_DOSYA = V / 'izleme' / 'cevaplanan-kisiler.json'
 PENCERE_SAAT = (16, 17, 18)   # cihan 21 Ara: 16:00-19:00 TSI yogun saatler
 PENCERE_AZAMI = 20            # pencerede saatte en fazla cevap
-PENCERE_PAY = 3000            # 11:00-16:00 arasi bu kadar birim pencereye ayrilir
+PENCERE_PAY = 2000            # 11:00-16:00 arasi bu kadar birim pencereye ayrilir (gunduz siniri 5.000)
 SADECE_ILK_CEVAP = True   # cihan 21 Ara: daha once cevap almis kisiye yeni otomatik cevap yok
 
 
@@ -317,6 +408,19 @@ def yilbasi_mu(baslik, vid=''):
     return vid in YILBASI_VIDEO or 'yilbasi' in G.kat(baslik or '')
 
 
+def oyun_adi(baslik, vid=''):
+    """Videonun kalıp havuzu (kalip.OYUNLAR)."""
+    if E.efsane_mi(baslik):
+        return 'efsane11'
+    if tkm_mu(baslik, vid):
+        return 'tkm'
+    if X.bu_mu(baslik):
+        return 'canavar'
+    if yilbasi_mu(baslik, vid):
+        return 'yilbasi'
+    return 'rutbe' if 'rutbe' in G.kat(baslik or '') else 'bulusuyor'
+
+
 def yilbasi_cevabi(metin, cid, abone=False):
     """Tek il yazan yoruma yılbaşına özel cevap; diğerleri (soru, iki il, tahmin) normal yoldan gider."""
     if len(metin) > 90 or '?' in metin:
@@ -325,7 +429,7 @@ def yilbasi_cevabi(metin, cid, abone=False):
     if tahmin or len(iller) != 1:
         return None
     il = iller[0]
-    return sec(H.YILBASI_ABONE if abone else H.YILBASI, cid, 'yb').format(il=il, den=H.cikma(il), il_in=H.tamlayan(il), da=_da(il))
+    return sec('YILBASI_ABONE' if abone else 'YILBASI', cid, 'yb').format(il=il, den=H.cikma(il), il_in=H.tamlayan(il), da=_da(il))
 
 
 DEV_SON = 8   # aynı videoda son kaç cevabın cümlesi yeniden seçilmesin
@@ -340,6 +444,10 @@ def dev_bolge():
         return None, ()
 
 
+def _dl(ad):
+    return SEC.liste(ad) if SEC and SEC.acik and SEC.oyun else getattr(H, ad)
+
+
 def dev_cevabi(metin, cid, son, abone=False, hatirlat=True, bolge=None):
     """Oyun videosu cevabının metni. Yemek yazdıysa YEMEK, devin bölgesindense EV, başka bölgedense DESTEK; hepsine HERKES eklenir.
     son: bu videodaki cevaplarımız (eskiden yeniye); seçilen cümle sonuna eklenir. abone: 'abone ol' geçen cümle seçilmez.
@@ -348,19 +456,19 @@ def dev_cevabi(metin, cid, son, abone=False, hatirlat=True, bolge=None):
     iller = G.iller_bul_esnek(X.haritaya(metin))[0]
     yemek = X.EK.coz(metin)
     if yemek:
-        ozel = H.DEV_YEMEK
+        ozel = _dl('DEV_YEMEK')
     elif iller and ev:
-        ozel = H.DEV_EV if any(i in ev for i in iller) else H.DEV_DESTEK
+        ozel = _dl('DEV_EV') if any(i in ev for i in iller) else _dl('DEV_DESTEK')
     else:
         ozel = []
-    L = [c for c in ozel + H.DEV_HERKES if (ek or '{' not in c) and not (abone and 'abone ol' in c.lower())
+    L = [c for c in ozel + _dl('DEV_HERKES') if (ek or '{' not in c) and not (abone and 'abone ol' in c.lower())
          and (yemek or not re.search('abone ol|çağır,', c.lower()))]
     L = [c.format(NIN=ek[0], YE=ek[1]) if ek else c for c in L]
     sira = {c: max((i for i, s in enumerate(son) if s.startswith(c)), default=-1) for c in L}   # en son ne zaman kullanıldı
     yeni = [c for c in L if sira[c] < len(son) - DEV_SON]
     c = sec(yeni, cid, 'dv') if yeni else min(L, key=sira.get)
     if hatirlat and not yemek:   # en uzun süredir kullanılmayan hatırlatma
-        en = {x: max((i for i, s in enumerate(son) if x in s), default=-1) for x in H.DEV_HATIRLAT}
+        en = {x: max((i for i, s in enumerate(son) if x in s), default=-1) for x in _dl('DEV_HATIRLAT')}
         c += ' ' + sec([x for x in en if en[x] == min(en.values())], cid, 'dh')
     son.append(c)
     return c
@@ -430,9 +538,9 @@ def tkm_cevabi(metin, cid, karar):
         return None   # EVET yorumu: tkm_evet.py'nin EVET cevabı kalsın
     tip, il, el = karar
     el = TKM_EL_AD.get(el, el)
-    v = dict(il=il or '', il_in=H.tamlayan(il) if il else '', el=el or '', el_i=(el or '') + "'ı")
-    L = {'tam': H.TKM_IL_EL, 'birlesti': H.TKM_BIRLESTI, 'tekrar': H.TKM_TEKRAR, 'il': H.TKM_IL_ELSIZ,
-         'el': H.TKM_EL_ILSIZ, 'genel': H.TKM_GENEL}[tip]
+    v = dict(il=il or '', il_in=H.tamlayan(il) if il else '', den=H.cikma(il) if il else '', el=el or '', el_i=(el or '') + "'ı")
+    L = {'tam': 'TKM_IL_EL', 'birlesti': 'TKM_BIRLESTI', 'tekrar': 'TKM_TEKRAR', 'il': 'TKM_IL_ELSIZ',
+         'el': 'TKM_EL_ILSIZ', 'genel': 'TKM_GENEL'}[tip]
     return sec(L, cid).format(**v)
 
 
@@ -453,7 +561,7 @@ def calis(deneme=False):
     if not tok:
         print('YT kimliği yok (YT_REFRESH_TOKEN gizli anahtarı eklenmemiş): cevap verilmedi')
         return
-    print('kota kontrolü: bugün', K.toplam(), '(None: kayıt okunamadı, cevap yazılmaz)')
+    print('kota kontrolü: kota kaydı okunamadı, YouTube cevabı yazılmaz' if K.toplam() is None else f'kota kontrolü: bugün {K.toplam()}')
     simdi = datetime.datetime.now(TZ)
     esik = simdi - datetime.timedelta(hours=SURE_SAAT)
     threads, pt = [], None
@@ -494,6 +602,8 @@ def calis(deneme=False):
         s0 = th['snippet']['topLevelComment']['snippet']
         if X.bu_mu(baslik.get(th['snippet'].get('videoId'), '')) and X.EK.coz(s0.get('textOriginal') or ''):
             dev_yedi.add((_ozet_kim(s0), zaman(s0['publishedAt']).date()))
+    global SEC
+    SEC = KS.Secici(simdi)
     yapilan, atlanan = [], 0
     kisi_set = cevaplanan_kisiler(tok) if SADECE_ILK_CEVAP else set()
     if kisi_set is None:
@@ -571,6 +681,7 @@ def calis(deneme=False):
             continue
         vid = th['snippet'].get('videoId', '')
         kisi = G.ozet((sn.get('authorDisplayName') or '').strip())
+        SEC.basla(oyun_adi(baslik.get(vid, ''), vid), 'yt', vid)
         if E.efsane_mi(baslik.get(vid, '')):
             cevap, tur = efsane_cevabi(metin, ust['id'], kisi, t, ham), 'efsane11'
         elif tkm:
@@ -617,7 +728,7 @@ def calis(deneme=False):
         elif cevap and dedi:
             cevap = abone_uyarla(cevap, ust['id'], tur, gizli=True)
         elif not cevap and dedi and len(metin) <= 120 and '?' not in metin:
-            cevap, tur = sec(H.ABONE_TEK if abone_mi else H.ABONE_GIZLI_TEK, ust['id'], 't'), 'abone'
+            cevap, tur = sec('ABONE_TEK' if abone_mi else 'ABONE_GIZLI_TEK', ust['id'], 't'), 'abone'
         if not cevap or not H.cevap_temiz_mi(cevap):
             atlanan += 1
             if deneme:
@@ -630,10 +741,16 @@ def calis(deneme=False):
         if any(canli_bizim_mi(tok, i) for i in bak):
             canli_atlanan += 1
             continue
+        if tur in ('il', 'efsane11', 'tkm-oyun', 'ek-oyun', 'yilbasi') and not abone_mi and not dedi:
+            cevap = rutbe_hatirlat(cevap, metin, ust['id'], t.date() == simdi.date(),
+                                   yarin_rutbe('yt', sn.get('authorDisplayName') or '', simdi.date().isoformat()), tur == 'il')
         if deneme:
             print(f'[DENEME] {tur} | {vid} | yorum: {metin[:60]!r}\n          -> {cevap}')
         else:
             yt(tok, 'comments', govde={'snippet': {'parentId': th['id'], 'textOriginal': cevap}}, part='snippet')
+        SEC.gitti()
+        if not deneme:
+            SEC.yaz()   # her cevaptan sonra: tur yarıda kesilirse de kayıt durur
         yapilan.append({'zaman': simdi.strftime('%Y-%m-%dT%H:%M:%S'), 'cid': ust['id'], 'video': vid, 'tur': tur})
         if not deneme:   # hemen yazılır: tur yarıda kesilse de saatlik sayım ve 'cevap verildi' kaydı eksik kalmaz
             yeni = not LOG.exists()
@@ -683,12 +800,15 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
     hepsi = []   # (yorum, efsane_mi) — tüm Reels'lerden
     dev_son = {}   # yorum -> gönderisindeki oyun cevaplarımız
     gonderi = {}   # yorum -> gönderi
+    rutbe_g = set()   # rütbe tanıtımı gönderileri
     pay_esik = simdi - datetime.timedelta(hours=PAYLASIM_SAAT)
     for m in g(f'{igid}/media', fields='id,caption,timestamp', limit=30).get('data', []):
         tkm_m = tkm_mu(m.get('caption') or '')
         ig_karar = None
         if ig_zaman(m) < (simdi - datetime.timedelta(days=TKM_GUN) if tkm_m else pay_esik):
             continue   # 24 saatten eski paylaşım (TKM oyunu 7 gün): cevap yok
+        if 'rutbe' in G.kat((m.get('caption') or '').split('\n')[0]):
+            rutbe_g.add(m['id'])
         ef = 'tkm' if tkm_m else E.efsane_mi((m.get('caption') or '').split('\n')[0])
         if not ef and X.bu_mu(m.get('caption')):
             ef = 'ek-oyun'
@@ -706,6 +826,11 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
         gonderi.update({c['id']: m['id'] for c in yorumlar})
     dev_yedi = {((c.get('username') or '').lower(), ig_zaman(c).date()) for c, ef in hepsi
                 if ef == 'ek-oyun' and X.EK.coz(c.get('text') or '')}   # oyunda o gün yemek yazmış olanlar
+    global SEC
+    SEC = KS.Secici(simdi)
+    adi = {}   # yorum -> oyun adı
+    for c, ef in hepsi:
+        adi[c['id']] = {'tkm': 'tkm', 'ek-oyun': 'canavar', 'yilbasi': 'yilbasi'}.get(ef) or ('efsane11' if ef else 'rutbe' if gonderi[c['id']] in rutbe_g else 'bulusuyor')
     # Daha önce cevapladıklarımız: aynı kişiye aynı gün aynı il için tekrar cevap verilmez
     verilen, yapilan, atlanan = set(), 0, 0
     cevapli = set()   # (kişi, gönderi): il yorumunda bir gönderide kişiye tek cevap (iki ayrı il yazsa da)
@@ -730,6 +855,7 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
             if not temiz_mi(metin):
                 atlanan += 1; print(f'[ELLE] hassas | {metin[:60]!r}') if deneme else None; continue
             kisi = G.ozet(ad)
+            SEC.basla(adi[c['id']], 'ig', gonderi[c['id']])
             if ef == 'tkm':
                 if ig_karar is None:
                     grup = defaultdict(list)
@@ -764,10 +890,15 @@ def ig_calis(deneme=False, azami=10000, sure_saat=None):
                     verilen.add((kisi, tuple(iller), gg)); cevapli.add((kisi, gonderi[c['id']]))
             if not cevap or not H.cevap_temiz_mi(cevap):
                 atlanan += 1; print(f'[ELLE] cevap yok | {metin[:60]!r}') if deneme else None; continue
+            cevap = rutbe_hatirlat(cevap, metin, 'ig' + c['id'], t.date() == simdi.date(),
+                                   yarin_rutbe('ig', ad, simdi.date().isoformat()), not ef)
             if deneme:
                 print(f'[DENEME-IG] {metin[:60]!r}\n          -> {cevap}')
             else:
                 g(f"{c['id']}/replies", {'message': cevap})
+            SEC.gitti()
+            if not deneme:
+                SEC.yaz()
             yapilan += 1
     print(f'instagram yanıt: {yapilan} cevap {"(deneme)" if deneme else "gönderildi"}, {atlanan} elle bakılacak')
 

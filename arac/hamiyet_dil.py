@@ -167,6 +167,28 @@ ABONE = [
 ]
 
 
+# RÜTBE HATIRLATMASI (27 Ara): düz tek-il cevaplarının ~4'te 1'inde, abone hatırlatmasının YERİNE. Seçim: yanit.rutbe_hatirlat.
+# Kişinin rütbesi bilinmez: hangi rütbede olduğu ya da ne zaman atlayacağı söylenmez.
+RUTBE = [
+    " Rütbeni gördün mü evladım? Her gün yazan basamak basamak yükseliyor 🏠",
+    " Bu evde her günün hatırı var, yazdıkça rütben yükselir 💛",
+    " Bak bakalım rütben neymiş, Baş Tacı'na giden yol her gün bir selamdan geçiyor 👑",
+    " Sen yaz, ben günlerini sayıyorum evladım, rütben boş kalmaz ☺",
+]
+# 'yarın' ve 'bugün' yalnız aynı gün yazılmış yoruma doğrudur: gece yarısından önceki yoruma 'bugünün günü cebinde' denirse kişi gününü kaçırır.
+RUTBE_BUGUN = [
+    " Yarın da uğra, günlerin birikiyor, rütben de peşinden geliyor 😊",
+    " Bugünün günü cebinde, yarın da gel üstüne koyalım 🏠",
+]
+# Yalnız bugünü KAYITTA olup yarın bir üst rütbede görünecek kişiye. {r} = rütbe adı.
+RUTBE_YARIN = [
+    " Yarın bir bak bakalım, {r} unvanın seni bekliyor evladım 🏠",
+    " Müjdem var evladım, yarın adının yanında {r} yazacak 😊",
+    " Yarın {r} unvanını gör evladım, hak ettin 💛",
+    " Günlerini saydım evladım, yarın {r} oluyorsun 👑",
+]
+
+
 # ABONE TEŞEKKÜRÜ (cihan 21 Ara): abone listesinde görünen kişiye 'abone ol' denmez; teşekkür + arkadaşlarını çağırması.
 ABONE_TESEKKUR = [
     " Abone olduğun için çok teşekkür ederim evladım! Arkadaşlarını da çağır, ilimize birlikte destek olalım 🧡",
