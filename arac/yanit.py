@@ -453,6 +453,7 @@ def calis(deneme=False):
     if not tok:
         print('YT kimliği yok (YT_REFRESH_TOKEN gizli anahtarı eklenmemiş): cevap verilmedi')
         return
+    print('kota kontrolü: bugün', K.toplam(), '(None: kayıt okunamadı, cevap yazılmaz)')
     simdi = datetime.datetime.now(TZ)
     esik = simdi - datetime.timedelta(hours=SURE_SAAT)
     threads, pt = [], None
