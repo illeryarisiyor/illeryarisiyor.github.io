@@ -178,7 +178,7 @@ def tkm_bak(ys):
         if EL_GENIS.search(G.tekle(G.kat(y['yorum']))) or EL_GENIS.search(y['yorum']):
             genis.append(y)
     oy = [{'birim': (o['platform'], o['kisi_ozet'], o['tur']), 'platform': o['platform'], 'ad': o['ad'], 'zaman': o['zaman'], 'gonderi': o['video'],
-           'yorum': f"{o['il']} {o['el']}"} for o in T.oylari_cikar(L)[0]]
+           'yorum': f"{o['il']} {o['el']}"} for o in T.kayitli_ekle(L, T.oylari_cikar(L)[0], T.kayitli_iller())]
     return oy, genis
 
 
