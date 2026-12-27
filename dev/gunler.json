@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T09:04:14+03:00",
+ "guncelleme": "2026-12-27T10:04:54+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 2440,
+ "kalan": 2438,
  "bitti": null,
  "yemekler": [
   {
@@ -1104,7 +1104,7 @@
      "k": [
       [
        "ig:@ayazunez",
-       "",
+       "Balıkesir",
        1
       ]
      ]
@@ -1138,8 +1138,8 @@
    "baslik": "3. GÜN",
    "tarih": "27 Aralık",
    "acik": true,
-   "vurus": 3,
-   "kalan": 2440,
+   "vurus": 5,
+   "kalan": 2438,
    "gizli": {
     "var": true
    },
@@ -1156,12 +1156,22 @@
      ]
     },
     "dis": {
-     "n": 1,
-     "v": 1,
+     "n": 3,
+     "v": 3,
      "k": [
       [
        "ig:@ahmet_12345167",
        "Rize",
+       1
+      ],
+      [
+       "ig:@musab_eymen_turk_19",
+       "Çorum",
+       1
+      ],
+      [
+       "ig:@ayazunez",
+       "Balıkesir",
        1
       ]
      ]
@@ -1355,6 +1365,10 @@
    "puan": 2
   },
   {
+   "ad": "ig:@ayazunez",
+   "puan": 2
+  },
+  {
    "ad": "yt:@babaprodevran02",
    "puan": 2
   },
@@ -1492,10 +1506,6 @@
   },
   {
    "ad": "yt:@ardenbrawlstars",
-   "puan": 1
-  },
-  {
-   "ad": "ig:@ayazunez",
    "puan": 1
   },
   {
@@ -1648,6 +1658,10 @@
   },
   {
    "ad": "ig:@muhsin_emrullah.dmrl06",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@musab_eymen_turk_19",
    "puan": 1
   },
   {
