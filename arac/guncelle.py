@@ -41,7 +41,7 @@ ILLER = ['Adana', 'Adıyaman', 'Afyonkarahisar', 'Ağrı', 'Amasya', 'Ankara', '
          'Trabzon', 'Tunceli', 'Şanlıurfa', 'Uşak', 'Van', 'Yozgat', 'Zonguldak', 'Aksaray', 'Bayburt', 'Karaman',
          'Kırıkkale', 'Batman', 'Şırnak', 'Bartın', 'Ardahan', 'Iğdır', 'Yalova', 'Karabük', 'Kilis', 'Osmaniye', 'Düzce']
 TAKMA = {'afyon': 'Afyonkarahisar', 'antep': 'Gaziantep', 'urfa': 'Şanlıurfa', 'maras': 'Kahramanmaraş',
-         'icel': 'Mersin', 'dersim': 'Tunceli', 'izmit': 'Kocaeli', 'adapazari': 'Sakarya', 'hakkari': 'Hakkari'}
+         'gonya': 'Konya', 'icel': 'Mersin', 'dersim': 'Tunceli', 'izmit': 'Kocaeli', 'adapazari': 'Sakarya', 'hakkari': 'Hakkari'}
 EKLER = r"(?:'?(?:li|lı|lu|lü|liyim|lıyım|luyum|lüyüm|liyiz|lıyız|luyuz|lüyüz|lilar|lılar|lular|lüler|liler|dan|den|tan|ten|"\
         r"da|de|ta|te|a|e|ya|ye|ı|i|u|ü|yı|yi|yu|yü|ın|in|un|ün|nın|nin|nun|nün|im|ım|um|üm|imiz|ımız|umuz|ümüz|cim|cım|cığım|ciğim))?"
 ALAN = ['platform', 'il', 'kisi', 'zaman']  # kisi = ozet(ad)
@@ -73,6 +73,10 @@ EKLER_K = kat(EKLER)
 IL_RE = re.compile(r"(?<![a-z0-9])(" + '|'.join(sorted(map(re.escape, ADLAR), key=len, reverse=True)) + r")" + EKLER_K + r"(?![a-z0-9])")
 
 
+# 'Siirt56', '42konya': ada bitişik yazılan plaka/sayı ayrılır (27 Ara); 3+ haneli sayı kullanıcı adı olabilir, ayrılmaz
+_AD = '|'.join(sorted(map(re.escape, ADLAR), key=len, reverse=True))
+PLAKA_BITISIK = re.compile(rf"(?<![a-z0-9@._])({_AD}|\d\d)(\d\d|{_AD})(?![a-z0-9._])")
+
 ETIKET_RE = re.compile(r'^([\s\u200b-\u200f\u2060\ufeff]*@[iıİI]llerYar[iıİI]s[iıİI]yor(?:\.ai)?)([^\W\d_]+)(?!\w)', re.I)
 
 def etiket_ayir(metin):
@@ -82,7 +86,7 @@ def etiket_ayir(metin):
     return m[1] + ' ' + metin[m.start(2):] if m and tekle(kat(m[2])) in ADLAR else metin
 
 def iller_bul(metin):
-    return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(tekle(kat(metin)))})
+    return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(PLAKA_BITISIK.sub(r'\1 \2', tekle(kat(metin))))})
 
 
 def _mesafe(a, b):

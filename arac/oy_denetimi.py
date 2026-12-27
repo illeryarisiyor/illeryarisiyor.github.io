@@ -272,6 +272,20 @@ def tamamla(kayitsiz):
     subprocess.run([sys.executable, str(Path(__file__).with_name('guncelle.py'))], check=True)
 
 
+def eksilen(out):
+    """Instagram bazen yorumların bir kısmını HATASIZ kesip verir (27 Ara 01:04: 835 yerine 147). Bir önceki okumaya göre belirgin azalan
+    paylaşım 'tam' sayılmaz. Silinen birkaç yorum için pay bırakılır; 'en_cok' alanı en iyi okumayı sonraki turlara taşır."""
+    try:
+        once = {g['id']: max(g['okunan'], g.get('en_cok', 0)) for g in json.loads(SON.read_text(encoding='utf-8'))['gonderiler']}
+    except (OSError, ValueError, KeyError):
+        once = {}
+    for g in out:
+        eski = once.get(g['id'], 0)
+        if g['tam'] and eski - g['okunan'] > max(5, eski // 20) and g['fark'] > PAY:
+            g.update(tam=False, neden=f"yorumlar eksik geldi: önce {eski}, şimdi {g['okunan']}")
+        g['en_cok'] = max(eski, g['okunan'])
+
+
 def oku(gunler, tamam):
     basla = datetime.datetime.now(G.TZ).strftime('%Y-%m-%dT%H:%M:%S')
     hepsi, hata = [], []
@@ -288,6 +302,7 @@ def oku(gunler, tamam):
                 else:
                     time.sleep(10)
     out, kayitsiz, diger, elle, degisen = karsilastir(hepsi)
+    eksilen(out)
     bulunan = len(kayitsiz)
     if tamam:      # yalnız sonuna kadar okunan paylaşımların oyları eklenir; yarım kalanlar sonraki denemede okunur
         saglam = {g['id'] for g in out if g['tam']}
