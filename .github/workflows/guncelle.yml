@@ -61,6 +61,14 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/tkm_evet.py 2>&1 | tee /tmp/tkm.log
+      - name: Silinen yorumlar - silme (KAPALI)
+        # cihan 27 Ara: YouTube'da silinen yorumun kaydi bizden de silinir. Haritadan ONCE ki site ayni turda guncellensin; internet kullanmaz.
+        # cihan sayilari gorup onaylayinca echo yerine su iki satir gelir:
+        #   python arac/silinen.py sil --onay
+        #   python arac/liste_sure.py sil --onay
+        continue-on-error: true
+        timeout-minutes: 3
+        run: echo "silme kapali"
       - name: Yorumlari oku ve haritayi guncelle
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
@@ -151,4 +159,22 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Otomatik guncelleme"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 10; done
+          exit 1
+      - name: Silinen yorumlar - okuma (hicbir kayit silmez)
+        # Gunde bir, 11:00'den sonra butun yorumlari yeniden okur, kayip olanlari veri/izleme/kimlik.json'a isaretler. Site KAYDEDILDIKTEN SONRA calisir: hata ya da sinir sayimi ve siteyi etkilemez.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: |
+          python arac/silinen.py oku --gerekirse
+          python arac/liste_sure.py rapor
+          cd veri
+          git add -A izleme/
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Silinen yorum okumasi"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin HEAD && git push -q && exit 0; sleep 5; done
           exit 1
