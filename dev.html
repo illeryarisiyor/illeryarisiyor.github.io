@@ -91,8 +91,10 @@ header h1{margin:0;font-size:clamp(30px,5.4vw,58px);color:var(--yel);-webkit-tex
 .hmc{background:#FF8A2A;color:#1b1027;font-weight:800;font-size:22px;padding:6px 14px;border-radius:99px;border:3px solid var(--ink);white-space:nowrap}
 .hms{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}.hms div{background:#3C2660;border:3px solid var(--ink);border-radius:16px;padding:10px 6px;text-align:center}
 .hms i{display:block;font-style:normal;font-size:24px;line-height:1.2}.hms b{display:block;font-size:24px;line-height:1.2}.hms span{display:block;font-size:14px}.hms em{display:block;margin-top:4px;font-style:normal;font-weight:800;font-size:14px;color:#FFB066}.hms .yk b{font-size:17px;line-height:29px}.hms .yk{opacity:.75}
+.hms.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rki{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:#3C2660;font-size:34px;line-height:1}.rkl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rkl span{background:#3C2660;border:2px solid var(--ink);border-radius:99px;padding:3px 10px;font-size:14px}.rkl b{color:#FFB066;margin-left:4px}
 .hmn{grid-column:1/-1;margin:4px 0 0;font-size:13px;opacity:.8}
-@media (max-width:600px){.hmk{grid-template-columns:58px 1fr;padding:14px 10px}.hmk img{width:58px;height:58px}.hmc{grid-column:1/-1;justify-self:center;font-size:20px}.hms{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media (max-width:600px){.hmk{grid-template-columns:58px 1fr;padding:14px 10px}.hmk img{width:58px;height:58px}.hmc{grid-column:1/-1;justify-self:center;font-size:20px}.hms{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hms.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ku span{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;border:3px solid var(--ink);background:linear-gradient(160deg,#FFF082,#FFB810 55%,#C97A08);color:var(--ink);font:700 27px/1 Fredoka,sans-serif;animation:sal 2.4s ease-in-out infinite}
 .ku span:nth-child(2){animation-delay:.2s}.ku span:nth-child(3){animation-delay:.4s}.ku img{width:36px;height:36px;object-fit:contain}
 .kombo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px;text-align:center}
@@ -174,6 +176,12 @@ svg.pl{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
         <div class="hms" id="hms"></div>
         <p class="hmn" id="hmn" hidden></p>
       </div>
+      <div class="card hmk rkk" id="rkk" hidden>
+        <span class="rki" aria-hidden="true">🚀</span>
+        <div class="hmu"><h2 class="h">RÜTBE ROKETLERİ</h2><p id="rky"></p></div>
+        <div class="hmc" id="rkc"></div>
+        <div class="rkl" id="rkl"></div>
+      </div>
       <div class="card kursuk" id="kursuk" hidden>
         <h2 class="h">İLK 3 ATEŞLER!</h2>
         <p class="not">Günün 3 gizli yemeğinin her birini <b>ilk yazan</b> kişi kürsüye çıkar ve canavara <b>250, 150, 100</b> hasar verir. Bu atışlar puana eklenmez.</p>
@@ -250,7 +258,7 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+`<span class="
     $('gunad').textContent=g.baslik+(g.acik?' (bugün)':'');$('gunnot').textContent=g.tarih+(g.acik?" · gece 00:00'a kadar yazabilirsin":` · kapandı, devin canı ${bin(g.kalan)} kaldı`);
     $('geri').disabled=G===0;$('ileri').disabled=G===SON;
     const L=V.yemekler.map((x,i)=>({...x,i,n:(y[x.id]||{n:0}).n})).sort((a,b)=>b.n-a.n||a.i-b.i),kisiN=Object.values(y).reduce((a,x)=>a+x.n,0);
-    hamiyet((g.gizli||{}).hamiyet);sahneh();
+    hamiyet((g.gizli||{}).hamiyet);roketler((g.gizli||{}).roket);sahneh();
     $('yh').textContent=kisiN?`${bin(g.vurus)} VURUŞ${(g.gizli||{}).atis?` + ${bin(g.gizli.atis)} ÖZEL ATIŞ`:''}`:'İLK VURUŞ SENDEN OLSUN';
     $('yn').textContent=kisiN?`${kisiN} kişi yazdı. Yemeğe dokun, yazanların adları açılsın.`:`Listedeki ${V.yemekler.length} yemekten birinin adını ya da numarasını yorumlara yaz.`;
     const z=g.gizli||{},zi=z.yemekler||[],zy=zi.map(i=>V.yemekler.find(x=>x.id===i)).filter(Boolean);
@@ -265,8 +273,13 @@ const kisi=x=>{const m=/^(yt|ig):(.*)$/.exec(x);return m?PL[m[1]]+`<span class="
   const HM=[['yorum','💬','yorum',1],['begeni','❤️','beğeni',2],['paylasim','📣','paylaşım',5],['takip','🔔','kanala katılan',10]];
   function hamiyet(h){$('hmk').hidden=!h||!h.can;if(!h||!h.can)return;
     $('hmy').textContent='İlk vuruşu Hamiyet yaptı, herkes yardımına koştu! Bu vuruş kimsenin puanına eklenmez.';$('hmc').textContent=`-${bin(h.can)} can`;
-    $('hms').innerHTML=HM.map(([a,i,ad,c])=>h[a]==null?`<div class="yk"><i>${i}</i><b>yakında</b><span>${ad}</span></div>`:`<div><i>${i}</i><b>${bin(h[a])}</b><span>${ad}</span><em>-${bin(h[a]*c)} can</em></div>`).join('');
+    const HL=HM.filter(([a])=>a in h);$('hms').className='hms n'+HL.length;
+    $('hms').innerHTML=HL.map(([a,i,ad,c])=>h[a]==null?`<div class="yk"><i>${i}</i><b>yakında</b><span>${ad}</span></div>`:`<div><i>${i}</i><b>${bin(h[a])}</b><span>${ad}</span><em>-${bin(h[a]*c)} can</em></div>`).join('');
     const T=h.toplam||{},tt=[T.youtube&&`YouTube'da ${bin(T.youtube)}`,T.instagram&&`Instagram'da ${bin(T.instagram)}`].filter(Boolean).join(', '),nt=[tt&&`Toplam ${tt} kişi olduk.`,h.not].filter(Boolean).join(' ');$('hmn').hidden=!nt;$('hmn').textContent=nt}
+  // rütbe roketleri: o gün yazanların rütbe basamakları il il toplanır, kişi puanına yazılmaz
+  function roketler(r){$('rkk').hidden=!r||!r.can;if(!r||!r.can)return;const L=Object.entries(r.iller),n=L.filter(([il])=>il).length;
+    $('rky').innerHTML=`O gün yazan herkesin rütbesi deve roket oldu: Konuk 1, Komşu 2, Çaydaş 3… Baş Tacı 12 hasar. <b>${n} ilden</b> roket kalktı! Bu vuruş kimsenin puanına eklenmez.`;$('rkc').textContent=`-${bin(r.can)} can`;
+    $('rkl').innerHTML=L.sort((a,b)=>!a[0]-!b[0]||b[1]-a[1]).map(([il,c])=>`<span>${esc(il||'İli bilinmeyenler')}<b>+${c}</b></span>`).join('')}
   // sahnedeki kutu: seçili günün vuruşu; o gün henüz açıklanmadıysa açıklanan son gününki, tarihiyle
   function sahneh(){let i=G;const hh=i=>{const h=(GN[i].gizli||{}).hamiyet;return h&&h.can?h:null};while(i>0&&!hh(i))i--;const h=hh(i);$('hsv').hidden=!h;$('sahne').classList.toggle('hv',!!h);if(!h)return;
     $('hsv').innerHTML=`<div class="hb"><img src="hamiyet.jpg" alt=""><span><strong>Hamiyet'in vuruşu</strong>${esc(GN[i].tarih)}</span><b>-${bin(h.can)} can</b></div><div class="hg">${HM.filter(([a])=>h[a]!=null).map(([a,e,ad,c])=>`<div>${e}<span>${bin(h[a])} ${ad}</span><b>-${bin(h[a]*c)}</b></div>`).join('')}</div>`}
