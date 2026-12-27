@@ -404,7 +404,7 @@ def ig_cek():
         return json.loads(urllib.request.urlopen(G_ + yol + '?' + urllib.parse.urlencode(p), timeout=60).read())
     yeni, adlar, efs = [], [], []
     kendi = (g(igid, fields='username').get('username') or '').lower()
-    medya = g(f'{igid}/media', fields='id,caption,timestamp', limit=50).get('data', [])
+    medya = ig_tumu(g, f'{igid}/media', fields='id,caption,timestamp', limit=50)   # bütün gönderiler: yalnız son 50'si okunursa eski ama hâlâ yazılan video sayılmaz
     for m in medya:
         ef = efsane11.efsane_mi((m.get('caption') or '').split('\n')[0])
         eko = ek_oyun.bu_mu(m.get('caption'))
