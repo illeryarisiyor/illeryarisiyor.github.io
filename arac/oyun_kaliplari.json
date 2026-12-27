@@ -198,7 +198,7 @@
    "Formayı kim giyer bilmem ama {ad} için bir oy senden evladım ⚽",
    "Ben sahaya çıkamam ama oyunu taşırım evladım: {no} numara, {ad}! 😄",
    "Kalemimle bir ara pası attım, {ad} oyunu sandıkta buldu ⚽",
-   "{mevki} için aklın {ad} diyor demek, not ettim evladım! 📝",
+   "Demek {mevki} için aklın {ad} diyor, not ettim evladım! 📝",
    "Tribünde yerini ayırdım evladım, {ad} taraftarı! ⚽🧡",
    "{no} numarayı gördüm, {ad} hanesine yazdım. Cumartesi heyecanı büyük evladım!",
    "Hoca defterimi açtım: {ad}, bir oy daha! 📋",
@@ -268,7 +268,25 @@
    "Tamamdır evladım, {il} {el} ile masada! Kalabalık gelen eğlenir 😊",
    "Üçe kadar saydım, sen {el} dedin evladım! {il} için kaydettim, dostunu da getir ✊✋✌",
    "Kararlı bir {el} bu evladım! {il} seninle bir oy daha aldı, hemşehrin de katılsın 💪",
-   "Bakışından anlamadım ama yazından anladım: {il}, {el}! 😄 Arkadaşın da yazsın evladım"
+   "Bakışından anlamadım ama yazından anladım: {il}, {el}! 😄 Arkadaşın da yazsın evladım",
+   "{il} ayağa kalktı, {el} dedi evladım! Yan komşuna da sor, o ne diyor? 😄",
+   "Yumağımı kenara koydum, {el_i} deftere geçirdim evladım. {il} için bir ses daha lazım 🧶",
+   "{il_in} takımında formanı giydin, elin {el}! Kaptanlık için arkadaş topla evladım 😊",
+   "Hop, {den} hızlı bir {el}! Refleksine diyecek yok evladım, dostların da denesin ✊✋✌",
+   "{el} dediğin gibi yazıldı evladım. {il} masada, sandalyeler boş kalmasın 😄",
+   "Ne düşündüğünü sormam evladım, {el} dediysen vardır bir bildiğin! {il} için aldım 😊",
+   "{il} deyince sesin değişti evladım! {el} oyun tamam, amca oğluna da haber sal 😄",
+   "Yelpazemi salladım, {den} {el} esti evladım! Bir hemşehrini de rüzgâra kat 😊",
+   "Oyun hanesi: {il}. Eli: {el}. Şahidi: benim evladım! Sıradaki arkadaşın gelsin ✊✋✌",
+   "Sıkı tuttum elini evladım, {il} için {el} yazıyor! Halay gibi, yanına biri daha 😄",
+   "{il_in} sofrasında oyun var, sen {el} ile oturdun evladım. Kardeşine de yer aç 🧡",
+   "Cesur çıktın evladım, bana karşı {el} dedin! {il} seninle gururlansın, arkadaşların da gelsin 💪",
+   "Bir bakışta okudum: {il}, {el}! Yazın inci gibi evladım, bir de arkadaşına yazdır 😊",
+   "{el} mi? Kaşımı kaldırdım, hiç renk vermem evladım 😄 {il} için saydım, takviye çağır!",
+   "Tık tık, kapıda {il} var, elinde {el}! Buyur evladım, yanında kim geliyor? 😊",
+   "{il} bir sesle başlar, bin sesle büyür evladım. Senin {el} oyun içeride ✊✋✌",
+   "Saatime baktım, tam vaktinde geldin evladım! {il}, {el}; arkadaşların da yetişsin ⏰",
+   "Yüreğin {il}, elin {el}! Güzel ikili oldu evladım, bir üçüncü de sen bul 😄"
   ],
   "TKM_IL_ELSIZ": [
    "{il} masaya oturdu, eli cebinde kaldı evladım 😄 Taş mı, kağıt mı, makas mı?",
@@ -326,7 +344,17 @@
    "Sınır yok bizde evladım, gönül nereye isterse oraya koşar ❤",
    "Sen oradan omuz verdin, {NIN} beli doğruldu evladım 💪",
    "Dev bir bölgeye oturdu, karşısında bütün memleketi buldu evladım 🇹🇷",
-   "Terliğimi giydim, sen de geldin; dev düşünsün artık evladım 🩴😄"
+   "Terliğimi giydim, sen de geldin; dev düşünsün artık evladım 🩴😄",
+   "Mesafe dediğin haritada olur evladım, gönülde herkes yan komşu ❤",
+   "{NIN} çayı demlendi, sana da bir bardak ayırdılar evladım ☕",
+   "Dev arkasına baktı, {YE} koşan koşana evladım 😄💪",
+   "Bir ilin derdine ortak olmak ne güzel huy evladım, hep böyle kal 🇹🇷",
+   "Kendi derdin değilken koşup geldin ya evladım, komşuluk işte tam bu ❤",
+   "{NIN} kapısını çaldın, dev pencereden baktı, sayıyı görünce perdeyi çekti evladım 😄",
+   "Yol uzunmuş, kısaymış bakmadın evladım, {YE} yüreğini gönderdin 🧡",
+   "Bugün sen onlara, yarın onlar sana evladım; bu yurt böyle ayakta durur 🇹🇷",
+   "Dev dedi ki \"bunlar akraba mı?\" Hepimiz akrabayız evladım! 😄❤",
+   "El uzatanın eli hiç üşümez evladım, atkını da ben örerim 🧣"
   ],
   "DEV_EV": [
    "Sen perdeyi çek, dev kendini misafir sanmasın evladım 😄",
@@ -348,7 +376,15 @@
    "Fırlattığın tabağın sesi buraya geldi evladım, tam yerine! 🎯",
    "Annelerin tencereleri birleşirse dev ne yapsın evladım 😄",
    "Afiyetle değil, acelesiyle kaçacak bu dev evladım! 💪",
-   "Bir lokma birlik, bin lokma cesaret evladım ❤🇹🇷"
+   "Bir lokma birlik, bin lokma cesaret evladım ❤🇹🇷",
+   "Kokusu dağları aştı evladım, dev burnunu çekip iç geçirdi 😄",
+   "Tabağını yolladım evladım, üstünde sevgi, altında birlik var ❤",
+   "Dev menüyü görünce tansiyonu çıktı evladım 😄",
+   "Senin tenceren kaynıyorsa bu yurdun ocağı tüter evladım 🇹🇷❤",
+   "Mancınığa koydum, bir gözümü kıstım, gitti evladım! 🎯",
+   "Bu lezzetin arkasında koca bir memleket duruyor evladım 💪",
+   "Dev \"bir porsiyon daha mı\" diye ağladı evladım 😄",
+   "Komşu tuzunu, sen aşını kattın evladım, birlikte pişirdik ❤"
   ],
   "DEV_HERKES": [
    "Tek tek ses, hep birlikte türkü olduk evladım! 🎶🇹🇷",
@@ -360,7 +396,15 @@
    "Dev güçlü olabilir evladım, ama bizim gibi ailesi yok! ❤",
    "Senin sesin de bu koca yüreğe eklendi evladım 🇹🇷",
    "El ele verdik, dev elini nereye koyacağını şaşırdı evladım 😄",
-   "Bugün de omuz omuzayız evladım, ablan nöbette! 💪"
+   "Bugün de omuz omuzayız evladım, ablan nöbette! 💪",
+   "Dev uykusunda bizi saymış, yarısında yorulmuş evladım 😄",
+   "Bir mum yetmezse seksen bir mum yakarız evladım 🕯️❤",
+   "Omzun omzuma değdi evladım, dev bir adım geri gitti 😄💪",
+   "Bizim evin duvarı kalındır evladım, harcında kardeşlik var ❤",
+   "Dev kapıyı çaldı, içeriden hep bir ağızdan \"buradayız\" dedik evladım! 🇹🇷",
+   "Sen, ben, komşu derken koca bir ordu değil, koca bir aile olduk evladım ❤",
+   "Dev bavulunu hazırlasın evladım, biz el ele geliyoruz 🧳😄",
+   "Yurdumun dört köşesinden ses geldi, en gür çıkanlardan biri senin evladım 🇹🇷"
   ],
   "DEV_HATIRLAT": [
    "Elin boş gelme evladım, bir de yemek yaz 🍲",

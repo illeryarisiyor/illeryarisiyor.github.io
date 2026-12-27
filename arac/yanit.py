@@ -49,6 +49,14 @@ import kalip as KS  # noqa: E402
 SEC = None   # KS.Secici: tur başında kurulur; yokken (ya da kayıt okunamazsa) seçim yorum kimliğine göre sabittir
 
 
+def kalip_doldur(kalip, **v):
+    """Yer tutucuları doldurur. Cümle başındaki değer büyük harfle başlar: "{mevki} için" -> "Sol bek için"."""
+    def bas(m):
+        d = str(v[m[2]]); return m[1] + (('İ' if d[0] == 'i' else d[0].upper()) + d[1:] if d else '')
+    # başı: metnin başı ya da harf, rakam, virgül, tırnak, kesme, parantez, üç nokta dışında bir işaretin (. ! ? emoji) ardı
+    return re.sub(r'(^\s*|(?<!\.)[^\w\s,;:"\'’“”({}…/–-]\s+)\{(\w+)\}', bas, kalip).format(**v)
+
+
 def sec(liste, cid, tuz=''):
     """liste: hamiyet_dil'deki listenin adı ('EFSANE') ya da cümle listesi."""
     ad = liste if isinstance(liste, str) else None
@@ -125,16 +133,16 @@ def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
     iller, tahmin = G.iller_bul_esnek(metin)
     if tahmin:
         il = iller[0]
-        return sec('TAHMIN_SORU', cid).format(il=il, il_bel=H.belirtme(il)) + sec('ABONE', cid, 'a')
+        return kalip_doldur(sec('TAHMIN_SORU', cid), il=il, il_bel=H.belirtme(il)) + sec('ABONE', cid, 'a')
     if len(iller) == 2:
         a, b = iller
         ta, tb = H.tamlayan(a), H.tamlayan(b)
-        c = sec('IKI_IL', cid).format(a=a, b=b, a_da=f'{ta} {_da(ta)}', b_da=f'{tb} {_da(tb)}')
+        c = kalip_doldur(sec('IKI_IL', cid), a=a, b=b, a_da=f'{ta} {_da(ta)}', b_da=f'{tb} {_da(tb)}')
         return c + sec('ABONE', cid, 'a')
     if not iller:
         ad = G.il_adaylar(metin)   # cihan 21 Ara: iki ile eşit yakınsa sayma, sor
         if ad:
-            return sec('IKI_ADAY', cid).format(a_bel=H.belirtme(ad[0]), b_bel=H.belirtme(ad[1]))
+            return kalip_doldur(sec('IKI_ADAY', cid), a_bel=H.belirtme(ad[0]), b_bel=H.belirtme(ad[1]))
     if len(iller) != 1:
         return None
     il = iller[0]
@@ -152,10 +160,10 @@ def il_cevabi(metin, cid, kisi='', onceki_iller=frozenset()):
         ozel = _il_havuz_cevabi(il, cid)
         if ozel:
             # Hazır cümle oyu zaten anıyorsa "Kaydettim..." kapanışı eklenmez (tekrar olmasın).
-            kap = '' if re.search(r'\boy|defter|yazdım|sayıldı|emanet', ozel, re.I) else ' ' + sec('KAPANIS', cid, 'k').format(il_in=H.tamlayan(il), yine='')
+            kap = '' if re.search(r'\boy|defter|yazdım|sayıldı|emanet', ozel, re.I) else ' ' + kalip_doldur(sec('KAPANIS', cid, 'k'), il_in=H.tamlayan(il), yine='')
             return ozel + kap + sec('ABONE', cid, 'a')
         bas = sec('BASLANGIC', cid)
-    return (bas.format(**v) + ' ' + sec('KAPANIS', cid, 'k').format(il_in=H.tamlayan(il), yine=' yine' if yine else '')
+    return (kalip_doldur(bas, **v) + ' ' + kalip_doldur(sec('KAPANIS', cid, 'k'), il_in=H.tamlayan(il), yine=' yine' if yine else '')
             + sec('ABONE', cid, 'a'))
 
 
@@ -172,17 +180,17 @@ def efsane_cevabi(metin, cid, kisi, t, ham):
         es = sorted(E.isim_eslesen(metin, h.get('adaylar', [])))
         if len(es) > 1:
             secenek = ' mi, '.join(f"{h['adaylar'][i - 1]} ({i})" for i in es[:3]) + ' mi'
-            return sec('EFSANE_BELIRSIZ', cid).format(secenek=secenek)
+            return kalip_doldur(sec('EFSANE_BELIRSIZ', cid), secenek=secenek)
         return None
     gun_ = t.strftime('%Y-%m-%d')   # günde 1 oy (16 Ara): aynı gün önceki oyu varsa tekrar
     onceki = sorted((r for r in ham if r['kisi'] == kisi and str(r['hafta']) == str(h['hafta']) and r['zaman'][:10] == gun_),
                     key=lambda r: r['zaman'])
     if onceki and onceki[0]['cid'] != cid:
         ilk = int(onceki[0]['no'])
-        return sec('EFSANE_TEKRAR', cid).format(ad=h['adaylar'][ilk - 1])
+        return kalip_doldur(sec('EFSANE_TEKRAR', cid), ad=h['adaylar'][ilk - 1])
     kp = datetime.datetime.fromisoformat(h['kapanis'])
     gun = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'][kp.weekday()]
-    return sec('EFSANE', cid).format(no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e') + sec('ABONE', cid, 'a')
+    return kalip_doldur(sec('EFSANE', cid), no=no, ad=h['adaylar'][no - 1], mevki=h['mevki'].lower(), kapanis=f'{gun} gece 24:00\'e') + sec('ABONE', cid, 'a')
 
 
 ABONE_DOSYA = V / 'izleme' / 'aboneler.json'
@@ -300,7 +308,7 @@ def rutbe_hatirlat(cevap, metin, cid, ayni_gun, yarin=None, tek_il=True):
     r = sec(liste, cid, 'r')
     if govde[-1:].isalpha():   # noktasız biten cümleye yapışmasın
         govde += '.'
-    yeni = govde + (r.format(r=yarin) if yarin else r)
+    yeni = govde + (kalip_doldur(r, r=yarin) if yarin else r)
     if len(yeni) > RUTBE_AZAMI or not H.cevap_temiz_mi(yeni) or not temiz_mi(yeni):
         return cevap
     _rutbe_tur.add(r)
@@ -429,7 +437,7 @@ def yilbasi_cevabi(metin, cid, abone=False):
     if tahmin or len(iller) != 1:
         return None
     il = iller[0]
-    return sec('YILBASI_ABONE' if abone else 'YILBASI', cid, 'yb').format(il=il, den=H.cikma(il), il_in=H.tamlayan(il), da=_da(il))
+    return kalip_doldur(sec('YILBASI_ABONE' if abone else 'YILBASI', cid, 'yb'), il=il, den=H.cikma(il), il_in=H.tamlayan(il), da=_da(il))
 
 
 DEV_SON = 8   # aynı videoda son kaç cevabın cümlesi yeniden seçilmesin
@@ -463,9 +471,9 @@ def dev_cevabi(metin, cid, son, abone=False, hatirlat=True, bolge=None):
         ozel = []
     L = [c for c in ozel + _dl('DEV_HERKES') if (ek or '{' not in c) and not (abone and 'abone ol' in c.lower())
          and (yemek or not re.search('abone ol|çağır,', c.lower()))]
-    L = [c.format(NIN=ek[0], YE=ek[1]) if ek else c for c in L]
+    L = [kalip_doldur(c, NIN=ek[0], YE=ek[1]) if ek else c for c in L]
     sira = {c: max((i for i, s in enumerate(son) if s.startswith(c)), default=-1) for c in L}   # en son ne zaman kullanıldı
-    yeni = [c for c in L if sira[c] < len(son) - DEV_SON]
+    yeni = [c for c in L if sira[c] < max(0, len(son) - DEV_SON)]   # hiç kullanılmamış (-1) her zaman aday
     c = sec(yeni, cid, 'dv') if yeni else min(L, key=sira.get)
     if hatirlat and not yemek:   # en uzun süredir kullanılmayan hatırlatma
         en = {x: max((i for i, s in enumerate(son) if x in s), default=-1) for x in _dl('DEV_HATIRLAT')}
@@ -541,7 +549,7 @@ def tkm_cevabi(metin, cid, karar):
     v = dict(il=il or '', il_in=H.tamlayan(il) if il else '', den=H.cikma(il) if il else '', el=el or '', el_i=(el or '') + "'ı")
     L = {'tam': 'TKM_IL_EL', 'birlesti': 'TKM_BIRLESTI', 'tekrar': 'TKM_TEKRAR', 'il': 'TKM_IL_ELSIZ',
          'el': 'TKM_EL_ILSIZ', 'genel': 'TKM_GENEL'}[tip]
-    return sec(L, cid).format(**v)
+    return kalip_doldur(sec(L, cid), **v)
 
 
 def kendi_mi(sn):
