@@ -242,9 +242,28 @@ def oyun_karsilastir(oyunlar, birim):
     return eksik, elle
 
 
+KAYITLI_IL = '2026-12-27'      # bu oy gününden itibaren; önceki günlerin sayısı yayınlanmış videolarda
+
+
+def kayitli_il(ilsiz, yorumlar, harita, bugun):
+    """İlini yazmadan yorum yapanın ili daha önceki bir günden kayıtlıysa yorumu o ile oydur (cihan 28 Ara: "hepsi için geçerli").
+    Yalnız kapanmış günler: kişi o gün il yazdıysa ek oy doğmaz, bu da ancak gün bitince bilinir. Birden çok ili olanda ilk kayıtlı il."""
+    ilk, yazdi = {}, {(r['platform'], r['kisi'], r['zaman'][:10]) for r in yorumlar}
+    for r in sorted(harita, key=lambda r: r['zaman']):
+        p = r['platform'].strip().lower()
+        ilk.setdefault((p, r['kisi']), r); yazdi.add((p, r['kisi'], r['zaman'][:10]))
+    out = {}
+    for y in sorted(ilsiz, key=lambda y: y['zaman']):
+        gun, r = y['zaman'][:10], ilk.get((y['platform'], y['kisi']))
+        if r and KAYITLI_IL <= gun < bugun and r['zaman'][:10] < gun and (y['platform'], y['kisi'], gun) not in yazdi:
+            out.setdefault((y['platform'], y['kisi'], gun), dict(y, il=r['il'].strip(), kayitli_il=True))
+    return list(out.values())
+
+
 def karsilastir(gonderiler):
     harita, birim = kayitlar()
     var, out, yorumlar, oyunlar, tkm_mi = {G.anahtar(r) for r in harita}, [], [], {}, tkm_kaynagi()
+    ilsiz = []
     for g, ys in gonderiler:
         if g['oyun'] == 'harita' and tkm_mi(g):
             g = dict(g, oyun='tkm')
@@ -253,13 +272,18 @@ def karsilastir(gonderiler):
             if g['oyun'] in birim:
                 oyunlar.setdefault(g['oyun'], []).append({'platform': g['p'], 'ad': kisi.lstrip('@'), 'zaman': t, 'cid': cid, 'gonderi': g['id'], 'yorum': metin})
             if g['oyun'] != 'efsane':
-                for il in G.iller_bul_esnek(G.ek_oyun.haritaya(metin) if g['oyun'] == 'canavar' else metin)[0]:
-                    yorumlar.append({'platform': g['p'], 'il': il, 'kisi': G.ozet(kisi), 'zaman': t, 'ad': kisi.lstrip('@'), 'gonderi': g['id']})
+                y = {'platform': g['p'], 'kisi': G.ozet(kisi), 'zaman': t, 'ad': kisi.lstrip('@'), 'gonderi': g['id']}
+                iller = G.iller_bul_esnek(G.ek_oyun.haritaya(metin) if g['oyun'] == 'canavar' else metin)[0]
+                yorumlar += [dict(y, il=il) for il in iller]
+                if not iller:
+                    ilsiz.append(y)
     degisen, kayitsiz = ad_degisen.bul(yorumlar, harita, G.anahtar), {}
     for r in sorted(yorumlar, key=lambda r: r['zaman']):
         k = G.anahtar(r)
         if k not in var and k not in degisen:
             kayitsiz.setdefault(k, r)
+    for r in kayitli_il(ilsiz, yorumlar, harita, datetime.datetime.now(G.TZ).strftime('%Y-%m-%d')):
+        kayitsiz.setdefault(G.anahtar(r), r)
     return out, list(kayitsiz.values()), *oyun_karsilastir(oyunlar, birim), len(degisen)
 
 
