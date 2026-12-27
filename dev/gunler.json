@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T19:05:01+03:00",
+ "guncelleme": "2026-12-27T20:04:24+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -16,7 +16,7 @@
   ]
  },
  "final": 500,
- "kalan": 51,
+ "kalan": 50,
  "bitti": null,
  "yemekler": [
   {
@@ -1261,8 +1261,8 @@
    "baslik": "3. GÜN",
    "tarih": "27 Aralık",
    "acik": true,
-   "vurus": 103,
-   "kalan": 51,
+   "vurus": 104,
+   "kalan": 50,
    "gizli": {
     "var": true
    },
@@ -1289,8 +1289,8 @@
      ]
     },
     "dis": {
-     "n": 19,
-     "v": 21,
+     "n": 20,
+     "v": 23,
      "k": [
       [
        "ig:@ahmet_12345167",
@@ -1373,11 +1373,6 @@
        1
       ],
       [
-       "yt:@ZahirSoylu-30",
-       "Hakkari",
-       1
-      ],
-      [
        "yt:@SevdaMustafa-v2h",
        "Şanlıurfa",
        1
@@ -1385,6 +1380,16 @@
       [
        "ig:@cinaralbyrak",
        "Muğla",
+       2
+      ],
+      [
+       "yt:@Elif-Köroğlu-2006",
+       "Konya",
+       1
+      ],
+      [
+       "yt:@yasinceylan5459",
+       "İzmir",
        2
       ]
      ]
@@ -1442,17 +1447,12 @@
      ]
     },
     "pasta": {
-     "n": 3,
-     "v": 4,
+     "n": 2,
+     "v": 3,
      "k": [
       [
        "yt:@AyşeDağaşan-x5f",
        "Kayseri",
-       1
-      ],
-      [
-       "yt:@Elif-Köroğlu-2006",
-       "Konya",
        1
       ],
       [
@@ -1887,6 +1887,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@yasinceylan5459",
+   "puan": 2
+  },
+  {
    "ad": "ig:@aaslaneymenn",
    "puan": 1
   },
@@ -2176,10 +2180,6 @@
   },
   {
    "ad": "yt:@YunusUlucan-w3r",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@ZahirSoylu-30",
    "puan": 1
   },
   {
