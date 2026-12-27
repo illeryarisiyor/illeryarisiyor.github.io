@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T13:05:07+03:00",
+ "guncelleme": "2026-12-27T14:04:13+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1722,6 +1722,19 @@
    "not": "27 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "28 Aralık 08:00",
    "iller": {
+    "1": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@sempatik_43"
+      ]
+     }
+    },
     "4": {
      "c": {
       "tas": 0,
@@ -1841,14 +1854,16 @@
     },
     "42": {
      "c": {
-      "tas": 1,
+      "tas": 3,
       "kagit": 2,
       "makas": 1
      },
-     "e": "kagit",
+     "e": "tas",
      "k": {
       "tas": [
-       "yt:@Ecrin_dayi"
+       "yt:@Ecrin_dayi",
+       "yt:@BAKÜ_BALL",
+       "yt:@aras_premium"
       ],
       "kagit": [
        "yt:@EylülelifYaman",
@@ -1882,6 +1897,19 @@
      "k": {
       "makas": [
        "yt:@asmınfrtt"
+      ]
+     }
+    },
+    "67": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@BarbarosCilli"
       ]
      }
     },
