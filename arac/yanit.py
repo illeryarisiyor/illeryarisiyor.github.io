@@ -22,6 +22,7 @@ import ek_oyun as X  # noqa: E402  gizli depodaki ek oyun (yoksa etkisiz)
 KANAL = G.KANAL
 TZ = G.TZ
 AZAMI = 10000   # cihan 21 Ara: saatlik sinir kaldirildi; emniyet KOTA_ESIK
+YT_SAATLIK = 10   # cihan 27 Ara: API ile YouTube'a saat basina toplam en cok 10 cevap (TKM dahil); Instagram ve elle Studio cevaplari sinirsiz
 KOTA_ESIK = 8000   # gunluk tahmini YouTube kotasi bu degere ulasinca cevap durur (10.000'in 2.000'i sayima kalir)
 SURE_SAAT = 48
 PAYLASIM_SAAT = 24   # cihan 18 Ara 21:48: yalnız son 24 saatte yayınlanan paylaşımların yorumlarına cevap (sayım etkilenmez)
@@ -511,12 +512,12 @@ def calis(deneme=False):
     kalan_saat = ((11 - simdi.hour) % 24) or 1
     donen_tavan = max(0, int((KOTA_ESIK - (KOTA_ESIK if K.toplam() is None else K.toplam())) / 50 / kalan_saat)) if gece else 0
     donen = 0
-    ilk_mi = lambda x: _ozet_kim(x['snippet']['topLevelComment']['snippet']) not in kisi_set
     # cihan 21 Ara: daha once cevap yazilan yorum kimlikleri (otomatik + elle push edilenler); YouTube listesi gec gosterebilir
-    log_cid = {r.get('cid') for r in G.oku(LOG)} if LOG.exists() else set()
+    kayit = G.oku(LOG) if LOG.exists() else []
+    log_cid = {r.get('cid') for r in kayit}
+    saatte = sum((r.get('zaman') or '').startswith(simdi.strftime('%Y-%m-%dT%H:')) for r in kayit)   # bu saat içinde önceki turda gidenler
     abone_set = aboneler(tok) if ABONE_TESEKKUR else set()
-    # cihan 18 Ara: EN YENİ yorum önce; 6'ya sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
-    # pencerede: once ilk kez yazanlar (en yeni once), sonra daha once cevap almislar (en yeni once)
+    # cihan 18 ve 27 Ara: EN YENİ yorum önce (TKM dahil); sınıra sığmayanlar sonraki saat (paylaşım 24 saatten yeniyse) cevaplanır
     _tkm = lambda x: tkm_mu(baslik.get(x['snippet'].get('videoId', ''), ''), x['snippet'].get('videoId', ''))
     tkm_sayi = 0
     tkm_grup = defaultdict(list)   # (yazar, tur) -> yorumlar: TÜM TKM videoları birlikte (sayımla aynı ölçü)
@@ -528,7 +529,9 @@ def calis(deneme=False):
     tkm_karar = {}
     for L in tkm_grup.values():
         tkm_karar.update(tkm_kararlar(L))
-    for th in sorted(threads, key=lambda x: (_tkm(x), ilk_mi(x) if (pencere or gece) else True, x['snippet']['topLevelComment']['snippet']['publishedAt']), reverse=True):
+    for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
+        if saatte + len(yapilan) >= YT_SAATLIK:
+            print(f'YouTube cevapları durdu: bu saat {saatte + len(yapilan)} / {YT_SAATLIK}'); break
         if not K.yazabilir(50, kota_esik):   # GitHub + bilgisayar toplamı
             print('YouTube cevapları durdu: günlük toplam', K.toplam(), '/', kota_esik); break
         _vid = th['snippet'].get('videoId', '')
@@ -631,19 +634,19 @@ def calis(deneme=False):
         else:
             yt(tok, 'comments', govde={'snippet': {'parentId': th['id'], 'textOriginal': cevap}}, part='snippet')
         yapilan.append({'zaman': simdi.strftime('%Y-%m-%dT%H:%M:%S'), 'cid': ust['id'], 'video': vid, 'tur': tur})
+        if not deneme:   # hemen yazılır: tur yarıda kesilse de saatlik sayım ve 'cevap verildi' kaydı eksik kalmaz
+            yeni = not LOG.exists()
+            with open(LOG, 'a', encoding='utf-8', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=['zaman', 'cid', 'video', 'tur'])
+                if yeni:
+                    w.writeheader()
+                w.writerow(yapilan[-1])
         tkm_sayi += tur == 'tkm-oyun'
         if _ozet_kim(sn):
             kisi_set.add(_ozet_kim(sn))
     if SADECE_ILK_CEVAP and not deneme:
         kisileri_yaz(kisi_set)
     print(f'yanıt: daha önce cevap almış {ilk_atlanan} kişinin yorumu atlandı (sadece ilk cevap kuralı); son anda kanal cevabı görülen: {canli_atlanan}')
-    if yapilan and not deneme:
-        yeni = not LOG.exists()
-        with open(LOG, 'a', encoding='utf-8', newline='') as f:
-            w = csv.DictWriter(f, fieldnames=['zaman', 'cid', 'video', 'tur'])
-            if yeni:
-                w.writeheader()
-            w.writerows(yapilan)
     print(f'yanıt: {len(threads)} yorum dizisi okundu, {len(yapilan)} cevap {"(deneme, gönderilmedi)" if deneme else "gönderildi"}, '
           f'{atlanan} yorum elle bakılmak üzere atlandı')
 
