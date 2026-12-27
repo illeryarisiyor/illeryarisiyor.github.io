@@ -129,7 +129,7 @@ def calis(deneme=False):
                 fr = (c.get('from') or {}).get('id')
                 if not fr or fr == sayfa or not evet_mi(c.get('message')):
                     continue
-                kisiler.setdefault('fb:' + h(fr) + ':' + gun(c.get('created_time') or simdi + '+03:00'), {'p': 'facebook', 'z': simdi})
+                kisiler.setdefault('fb:' + h(fr) + ':' + gun(c.get('created_time') or simdi + '+03:00'), {'p': 'facebook', 'z': simdi})['g'] = simdi[:10]   # g: yorum en son bu gun goruldu
                 if not any((x.get('from') or {}).get('id') == sayfa for x in (c.get('comments') or {}).get('data', [])) and c['id'] not in cevaplanan:
                     adaylar.append(('fb', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/comments', {'message': sec(cid)}), fbz))
         except Exception as e:
@@ -144,7 +144,7 @@ def calis(deneme=False):
                         ad = (c.get('username') or '').lower()
                         if not ad or ad == kendi or not evet_mi(c.get('text')):
                             continue
-                        kisiler.setdefault('ig:' + h(ad) + ':' + gun(c.get('timestamp') or simdi + '+03:00'), {'p': 'instagram', 'z': simdi})
+                        kisiler.setdefault('ig:' + h(ad) + ':' + gun(c.get('timestamp') or simdi + '+03:00'), {'p': 'instagram', 'z': simdi})['g'] = simdi[:10]
                         if not any((r.get('username') or '').lower() == kendi for r in (c.get('replies') or {}).get('data', [])) and c['id'] not in cevaplanan:
                             adaylar.append(('ig', c['id'], lambda cid=c['id']: graph(ftok, f'{cid}/replies', {'message': sec(cid)}),
                                             datetime.datetime.strptime(m['timestamp'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc).isoformat()))

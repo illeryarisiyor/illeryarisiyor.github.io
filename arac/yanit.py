@@ -250,10 +250,21 @@ def canli_bizim_mi(tok, tid):
     return True
 
 
+KISI_OKUNDU = ''
+
+
 def cevaplanan_kisiler(tok):
     """Kanalin daha once cevap verdigi yorum yazarlari (ozet kimlik). Dosya yoksa tum yorumlardan bir kez kurulur."""
+    # cihan 27 Ara (30 gun kurali): liste haftada bir yorumlardan yeniden kurulur; yorumu silinen kisi listeden duser
+    global KISI_OKUNDU
+    bugun = datetime.datetime.now(TZ).strftime('%Y-%m-%d')
+    gun = lambda n: (datetime.datetime.now(TZ) - datetime.timedelta(days=n)).strftime('%Y-%m-%d')
+    eski, tamam = None, False
     try:
-        return set(json.loads(KISI_DOSYA.read_text(encoding='utf-8')).get('ozet', []))
+        d = json.loads(KISI_DOSYA.read_text(encoding='utf-8'))
+        eski, KISI_OKUNDU = set(d.get('ozet', [])), d.get('okundu') or '2026-12-26'
+        if KISI_OKUNDU > gun(7):
+            return eski
     except Exception:
         pass
     ozet, pt = set(), None
@@ -268,16 +279,24 @@ def cevaplanan_kisiler(tok):
                         ozet.add(o)
             pt = r.get('nextPageToken')
             if not pt:
+                tamam = True
                 break
-        print('daha önce cevaplanan kişi (ilk kurulum):', len(ozet))
+        print('daha önce cevaplanan kişi (yeniden okundu):', len(ozet), '| önceki:', len(eski or ()))
     except Exception as e:
         print('cevaplanan kişiler kurulamadı:', str(e)[:150])
-    return ozet
+    if tamam and eski and len(ozet) < len(eski) * .8 and KISI_OKUNDU > gun(21):
+        print('::warning::cevaplanan kişiler: yeniden okumada çok eksik çıktı, eski liste kullanılıyor'); return eski
+    if tamam:
+        KISI_OKUNDU = bugun
+        return ozet
+    if eski is not None and KISI_OKUNDU > gun(21):
+        return eski          # okunamadı: eldeki liste en çok 21 gün kullanılır
+    return None              # kime cevap verildiği bilinmiyor
 
 
 def kisileri_yaz(ozet):
     KISI_DOSYA.parent.mkdir(exist_ok=True)
-    KISI_DOSYA.write_text(json.dumps({'sayi': len(ozet), 'ozet': sorted(ozet)}, indent=0), encoding='utf-8')
+    KISI_DOSYA.write_text(json.dumps({'okundu': KISI_OKUNDU, 'sayi': len(ozet), 'ozet': sorted(ozet)}, indent=0), encoding='utf-8')
 
 
 TKM_OYUN = {'IgEgyJfMHNs'}   # cihan 22 Ara: TKM oyun videoları (başlıkta 'taş kağıt makas' geçenler de)
@@ -475,6 +494,10 @@ def calis(deneme=False):
             dev_yedi.add((_ozet_kim(s0), zaman(s0['publishedAt']).date()))
     yapilan, atlanan = [], 0
     kisi_set = cevaplanan_kisiler(tok) if SADECE_ILK_CEVAP else set()
+    if kisi_set is None:
+        if KISI_DOSYA.exists():
+            KISI_DOSYA.unlink()
+        print('yanıt: kime cevap verildiği okunamadı, bu tur YouTube cevabı yok'); return
     for th in threads:   # bu turda gorulen, kanalin cevap verdigi diziler de kayda girer
         if _bizim_cevap_var(th):
             o = _ozet_kim(th['snippet']['topLevelComment']['snippet'])

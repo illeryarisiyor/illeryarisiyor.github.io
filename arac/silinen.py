@@ -4,7 +4,9 @@ YouTube geliştirici kuralı III.E.4.d: okunan veri 30 günde bir ya yeniden oku
   python arac/silinen.py oku [--gerekirse]   bütün paylaşımları okur, her kaydın yorumunu arar, veri/izleme/kimlik.json yazar. HİÇBİR KAYIT SİLMEZ.
                                         --gerekirse: 11:00'den sonra günde bir (kota o saatte yenilenir); yarım kalırsa o gün en çok 3 deneme
   python arac/silinen.py rapor          (internetsiz) silinirse ne değişir: kişi, oy, il toplamı, taç. HİÇBİR ŞEY YAZMAZ.
+  python arac/silinen.py geri-al        (internetsiz) son 7 günde silinenleri geri koyar
   python arac/silinen.py sil --onay     (internetsiz) silinmesi kesinleşen kayıtlardan kişiyi çıkarır; ardından sayım yeniden çalışmalı
+      --saat N       yalnız saat N'den sonra ve günde bir kez
       --kimliksiz    yorumu hiç görülmemiş kayıtlar da (aşağıya bak)      --oyu-da-sil   ildeki isimsiz oy da kalmasın
 
 Okunamayan yorum silinmiş SAYILMAZ. Bir kayıt ancak şöyle düşer:
@@ -26,6 +28,8 @@ import oy_denetimi as D  # noqa: E402
 
 V = G.V
 DURUM = V / 'izleme' / 'kimlik.json'
+GERI = V / 'izleme' / 'silinen-geri.json'      # silinenlerin aslı: yanlış silme geri alınabilsin diye GERI_GUN gün durur
+GERI_GUN = 7
 GUN_SART = 2         # yokluk en az bu kadar ayrı günde görülmeli
 SURE = 21            # gün; yedek 7 gün durur, 21 + 7 = 28 < 30
 TAVAN = (20, .03)    # bir seferde en çok: 20 kayıt ya da kayıtların %3'ü (büyük olanı)
@@ -281,6 +285,8 @@ def rapor_yaz(kay, sil, oyu_da):
 
 def rapor(bugun):
     kay, durum = kayitlar(), json_oku(DURUM, {}); s = sinif(kay, durum, bugun)
+    if os.environ.get('GITHUB_ACTIONS'):                 # çalışmanın özet sayfasında görünür; yalnız sayı
+        print(f"::notice title=Silinen yorum okumasi::{len(kay)} kayit; " + ', '.join(f"{a} {len(x)} kayit/{len({(kay[k]['p'], kay[k]['kisi']) for k in x})} kisi" for a, x in s.items()))
     print(f"silinen: {len(kay)} kayıt, en eskisi {min((r['zaman'][:10] for r in kay.values()), default='-')} | yorumu duruyor {len(kay) - sum(map(len, s.values()))} | "
           + ' | '.join(f"{a} {len(x)} ({len({(kay[k]['p'], kay[k]['kisi']) for k in x})} kişi)" for a, x in s.items()))
     for ad, k in (('kesin + süresi dolan', s['kesin'] | s['suresi']), ('hepsi: kimliksiz ve bekleyen de', set().union(s['kesin'], s['suresi'], s['kimliksiz'], s['bekleyen']))):
@@ -320,7 +326,68 @@ def gerekirse(simdi):
     rapor(bugun)
 
 
+def fark(yaz):
+    """Değişen dosyaların geri alma kaydı: tabloda [eski satır, yeni satır ya da None], diğerlerinde eski içerik ve değişen anahtarlar."""
+    out = {}
+    for yol, x in yaz.items():
+        if isinstance(x, tuple):
+            eski, yeni = tablo(yol)[1], x[1]
+            if len(eski) == len(yeni):
+                out[yol] = [[a, b] for a, b in zip(eski, yeni) if a != b]
+            else:
+                kal = Counter(json.dumps(r, sort_keys=True) for r in yeni); out[yol] = []
+                for r in eski:
+                    k = json.dumps(r, sort_keys=True)
+                    if kal[k]:
+                        kal[k] -= 1
+                    else:
+                        out[yol].append([r, None])
+        else:
+            eski = json_oku(V / yol, {})
+            if yol == 'oylar/adlar.json':
+                out[yol] = {il: [a for a in L if a not in x.get(il, [])] for il, L in eski.items() if L != x.get(il, [])}
+            elif yol == 'tkm/evet.json':
+                out[yol] = [[a, eski['kisiler'][a], b] for a, b in zip(eski['kisiler'], x['kisiler']) if a != b]
+            else:
+                out[yol] = eski                          # donmuş hafta/tur dosyası: bir daha değişmez
+    return out
+
+
+def geri_al():
+    n = 0
+    for d in reversed(json_oku(GERI, [])):
+        for yol, x in d['fark'].items():
+            if yol.endswith('.csv'):
+                alan, L = tablo(yol)
+                for eski, yeni in x:
+                    if yeni in L:
+                        L[L.index(yeni)] = eski; n += 1
+                    elif yeni is None and eski not in L:
+                        L.append(eski); n += 1
+                tablo_yaz(yol, alan, L); continue
+            su = json_oku(V / yol, {})
+            if yol == 'oylar/adlar.json':
+                for il, L in x.items():
+                    su.setdefault(il, []).extend(a for a in L if a not in su.get(il, []))
+            elif yol == 'tkm/evet.json':
+                for a, v, b in x:
+                    if su['kisiler'].pop(b, None):
+                        su['kisiler'][a] = v
+            else:
+                su = x
+            (V / yol).write_text(json.dumps(su, ensure_ascii=False, indent=0 if yol.endswith('adlar.json') else 1), encoding='utf-8')
+    GERI.unlink(missing_ok=True); print(f'silinen: {n} satır geri kondu')
+
+
+def geri_ayikla(bugun, yeni=None):
+    L = json_oku(GERI, []); esik = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=GERI_GUN)).isoformat()
+    K = [d for d in L if d['gun'] > esik] + ([{'gun': bugun, 'fark': yeni}] if yeni else [])
+    if K != L:
+        GERI.write_text(json.dumps(K, ensure_ascii=False, indent=0), encoding='utf-8') if K else GERI.unlink(missing_ok=True)
+
+
 def sil(bugun, kimliksiz=False, oyu_da=False):
+    geri_ayikla(bugun)
     kay, durum = kayitlar(), json_oku(DURUM, {}); s = sinif(kay, durum, bugun)
     k = s['kesin'] | s['suresi'] | (s['kimliksiz'] if kimliksiz else set())
     tavan = max(TAVAN[0], int(len(kay) * TAVAN[1]))
@@ -329,6 +396,7 @@ def sil(bugun, kimliksiz=False, oyu_da=False):
     if not k:
         print('silinen: düşecek kayıt yok'); return 0
     yaz, say = temizle(kay, k, oyu_da)
+    geri_ayikla(bugun, fark(yaz))
     if not oyu_da:                                       # boş adlı oy hiçbir listede ya da kürsüde görünmesin
         f = V / 'oylar' / 'gizli-ad.txt'; bos = G.ozet(''); eski = f.read_text(encoding='utf-8') if f.exists() else ''
         if bos not in eski:
@@ -349,7 +417,14 @@ if __name__ == '__main__':
         gerekirse(datetime.datetime.now(G.TZ)) if '--gerekirse' in a else oku(bugun)
     elif a[:1] == ['rapor']:
         rapor(bugun)
+    elif a[:1] == ['geri-al']:
+        geri_al()
     elif a[:1] == ['sil'] and '--onay' in a:
+        if '--saat' in a:                                # okuma 11:00'de; arada sayılara bakılabilsin
+            f = V / 'izleme' / 'silme-son.txt'; saat = datetime.datetime.now(G.TZ).hour
+            if saat < int(a[a.index('--saat') + 1]) or (f.exists() and f.read_text().strip() == bugun):
+                sys.exit(0)
+            f.parent.mkdir(exist_ok=True); f.write_text(bugun)
         sys.exit(sil(bugun, '--kimliksiz' in a, '--oyu-da-sil' in a))
     else:
         sys.exit(__doc__)

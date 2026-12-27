@@ -61,14 +61,17 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
         run: python arac/tkm_evet.py 2>&1 | tee /tmp/tkm.log
-      - name: Silinen yorumlar - silme (KAPALI)
-        # cihan 27 Ara: YouTube'da silinen yorumun kaydi bizden de silinir. Haritadan ONCE ki site ayni turda guncellensin; internet kullanmaz.
-        # cihan sayilari gorup onaylayinca echo yerine su iki satir gelir:
-        #   python arac/silinen.py sil --onay
-        #   python arac/liste_sure.py sil --onay
+      - name: Silinen yorumlar - silme
+        # cihan 27 Ara 04:46 "gercekten ac": YouTube'da silindigi 2 ayri gunde dogrulanan yorumun kaydi bizden de silinir; oy isimsiz kalir.
+        # Haritadan ONCE ki site ayni turda guncellensin; internet kullanmaz. Gunde bir, 14:00'ten sonra: 11:00 okumasinin sayilarina bakilabilsin.
+        # Beklenenden cok kayip varsa hicbir sey silmez, uyari yazar. Yanlis silme 7 gun icinde "silinen.py geri-al" ile geri konur.
+        # DURDURMAK icin: gizli depoya izleme/silme-dur.txt koy.
         continue-on-error: true
         timeout-minutes: 3
-        run: echo "silme kapali"
+        run: |
+          [ -f veri/izleme/silme-dur.txt ] && { echo "silme durduruldu"; exit 0; }
+          python arac/silinen.py sil --onay --saat 14
+          python arac/liste_sure.py sil --onay
       - name: Yorumlari oku ve haritayi guncelle
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
@@ -160,7 +163,7 @@ jobs:
           git commit -m "Otomatik guncelleme"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 10; done
           exit 1
-      - name: Silinen yorumlar - okuma (hicbir kayit silmez)
+      - name: Silinen yorumlar - okuma
         # Gunde bir, 11:00'den sonra butun yorumlari yeniden okur, kayip olanlari veri/izleme/kimlik.json'a isaretler. Site KAYDEDILDIKTEN SONRA calisir: hata ya da sinir sayimi ve siteyi etkilemez.
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -171,10 +174,10 @@ jobs:
           IG_ID: ${{ secrets.IG_ID }}
         run: |
           python arac/silinen.py oku --gerekirse
-          python arac/liste_sure.py rapor
           cd veri
           git add -A izleme/
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Silinen yorum okumasi"
-          for i in 1 2 3; do git pull -q --rebase -X theirs origin HEAD && git push -q && exit 0; sleep 5; done
-          exit 1
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Silinen yorum okumasi"
+            ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin HEAD && git push -q && ok=1 && break; sleep 5; done
+            [ $ok = 1 ] || exit 1
+          fi
