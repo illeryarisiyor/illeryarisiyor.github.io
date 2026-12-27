@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T22:04:18+03:00",
+ "guncelleme": "2026-12-27T23:04:20+03:00",
  "bolge": {
   "id": "ege",
   "ad": "Ege",
@@ -1261,7 +1261,7 @@
    "baslik": "3. GÜN",
    "tarih": "27 Aralık",
    "acik": true,
-   "vurus": 159,
+   "vurus": 160,
    "kalan": 0,
    "gizli": {
     "var": true
@@ -1289,8 +1289,8 @@
      ]
     },
     "dis": {
-     "n": 22,
-     "v": 25,
+     "n": 23,
+     "v": 26,
      "k": [
       [
        "ig:@ahmet_12345167",
@@ -1400,6 +1400,11 @@
       [
        "yt:@youtuberick953",
        "",
+       1
+      ],
+      [
+       "ig:@belinayerkan5151",
+       "Niğde",
        1
       ]
      ]
@@ -1979,6 +1984,10 @@
   },
   {
    "ad": "yt:@babaAli_321",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@belinayerkan5151",
    "puan": 1
   },
   {
