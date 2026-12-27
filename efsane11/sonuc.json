@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-27T23:04:13+03:00",
- "guncelleme_metin": "27.12.2026 23:04",
+ "guncelleme": "2026-12-28T00:06:58+03:00",
+ "guncelleme_metin": "28.12.2026 00:06",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 29,
+   "toplam": 30,
    "adaylar": [
     {
      "no": 1,
@@ -1324,7 +1324,7 @@
     {
      "no": 7,
      "ad": "Abdullah Ercan",
-     "oy": 2,
+     "oy": 3,
      "adlar": [
       {
        "ad": "@SuperBear50601",
@@ -1335,10 +1335,16 @@
        "ad": "@kaganaydogdu32",
        "p": "ig",
        "link": "https://www.instagram.com/kaganaydogdu32"
+      },
+      {
+       "ad": "@coiffeur_efe",
+       "p": "ig",
+       "link": "https://www.instagram.com/coiffeur_efe"
       }
      ],
      "gunluk": {
-      "2026-12-27": 2
+      "2026-12-27": 2,
+      "2026-12-28": 1
      }
     },
     {
@@ -1566,6 +1572,21 @@
         "ad": "@muhammed_koray37",
         "p": "ig",
         "link": "https://www.instagram.com/muhammed_koray37"
+       }
+      ]
+     }
+    },
+    "2026-12-28": {
+     "toplam": 1,
+     "oy": {
+      "7": 1
+     },
+     "adlar": {
+      "7": [
+       {
+        "ad": "@coiffeur_efe",
+        "p": "ig",
+        "link": "https://www.instagram.com/coiffeur_efe"
        }
       ]
      }
