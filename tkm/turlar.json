@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T23:04:27+03:00",
+ "guncelleme": "2026-12-29T00:07:16+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2001,7 +2001,7 @@
   {
    "tur": 8,
    "baslik": "8. TUR",
-   "not": "28 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "not": "Oylar sayıldı · sonuç 29 Aralık 08:00 videosunda",
    "acilis": "29 Aralık 08:00",
    "iller": {
     "1": {
@@ -2218,6 +2218,19 @@
       ]
      }
     },
+    "60": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "ig:@gby_6060"
+      ]
+     }
+    },
     "61": {
      "c": {
       "tas": 0,
@@ -2284,6 +2297,13 @@
      }
     }
    }
+  },
+  {
+   "tur": 9,
+   "baslik": "9. TUR",
+   "not": "29 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "acilis": "30 Aralık 08:00",
+   "iller": {}
   }
  ]
 }
