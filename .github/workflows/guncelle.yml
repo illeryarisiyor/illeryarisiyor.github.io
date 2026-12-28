@@ -183,3 +183,10 @@ jobs:
             ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin HEAD && git push -q && ok=1 && break; sleep 5; done
             [ $ok = 1 ] || exit 1
           fi
+      - name: Gizli deponun eski surumlerini sil (20 gunde bir)
+        # cihan 27 Ara karar karti "Evet, duzenli silinsin". 04:00 turunda, her sey gonderildikten sonra. Dosyalar ayni kalir; onceki gecmis "gecmis-yedek" dalinda 6 gun durur.
+        # DURDURMAK icin: gizli depoya izleme/gecmis-dur.txt koy.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: bash arac/gecmis_kisalt.sh veri
