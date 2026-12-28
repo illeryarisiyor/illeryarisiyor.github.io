@@ -1,8 +1,8 @@
 {
- "toplam_oy": 2695,
- "youtube_oy": 1399,
+ "toplam_oy": 2710,
+ "youtube_oy": 1403,
  "tiktok_oy": 4,
- "instagram_oy": 1292,
+ "instagram_oy": 1303,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -11,7 +11,7 @@
    "sira": 1,
    "plaka": 42,
    "il": "Konya",
-   "oy": 149
+   "oy": 152
   },
   {
    "sira": 2,
@@ -92,22 +92,22 @@
   {
    "plaka": 6,
    "il": "Ankara",
-   "oy": 48,
+   "oy": 49,
    "youtube": 28,
    "tiktok": 0,
-   "instagram": 20,
+   "instagram": 21,
    "facebook": 0,
    "sira": 21
   },
   {
    "plaka": 7,
    "il": "Antalya",
-   "oy": 33,
+   "oy": 34,
    "youtube": 15,
    "tiktok": 0,
-   "instagram": 18,
+   "instagram": 19,
    "facebook": 0,
-   "sira": 33
+   "sira": 32
   },
   {
    "plaka": 8,
@@ -122,12 +122,12 @@
   {
    "plaka": 9,
    "il": "Aydın",
-   "oy": 33,
+   "oy": 34,
    "youtube": 21,
    "tiktok": 0,
-   "instagram": 12,
+   "instagram": 13,
    "facebook": 0,
-   "sira": 32
+   "sira": 31
   },
   {
    "plaka": 10,
@@ -137,7 +137,7 @@
    "tiktok": 0,
    "instagram": 17,
    "facebook": 0,
-   "sira": 31
+   "sira": 33
   },
   {
    "plaka": 11,
@@ -292,20 +292,20 @@
   {
    "plaka": 26,
    "il": "Eskişehir",
-   "oy": 28,
+   "oy": 29,
    "youtube": 16,
    "tiktok": 0,
-   "instagram": 12,
+   "instagram": 13,
    "facebook": 0,
-   "sira": 42
+   "sira": 40
   },
   {
    "plaka": 27,
    "il": "Gaziantep",
-   "oy": 55,
+   "oy": 56,
    "youtube": 27,
    "tiktok": 0,
-   "instagram": 28,
+   "instagram": 29,
    "facebook": 0,
    "sira": 13
   },
@@ -372,10 +372,10 @@
   {
    "plaka": 34,
    "il": "İstanbul",
-   "oy": 53,
+   "oy": 54,
    "youtube": 36,
    "tiktok": 0,
-   "instagram": 17,
+   "instagram": 18,
    "facebook": 0,
    "sira": 14
   },
@@ -392,10 +392,10 @@
   {
    "plaka": 36,
    "il": "Kars",
-   "oy": 61,
+   "oy": 62,
    "youtube": 41,
    "tiktok": 0,
-   "instagram": 20,
+   "instagram": 21,
    "facebook": 0,
    "sira": 10
   },
@@ -412,10 +412,10 @@
   {
    "plaka": 38,
    "il": "Kayseri",
-   "oy": 57,
+   "oy": 58,
    "youtube": 37,
    "tiktok": 0,
-   "instagram": 20,
+   "instagram": 21,
    "facebook": 0,
    "sira": 11
   },
@@ -452,8 +452,8 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 149,
-   "youtube": 88,
+   "oy": 152,
+   "youtube": 91,
    "tiktok": 0,
    "instagram": 61,
    "facebook": 0,
@@ -467,7 +467,7 @@
    "tiktok": 0,
    "instagram": 14,
    "facebook": 0,
-   "sira": 40
+   "sira": 41
   },
   {
    "plaka": 44,
@@ -572,10 +572,10 @@
   {
    "plaka": 54,
    "il": "Sakarya",
-   "oy": 29,
+   "oy": 30,
    "youtube": 12,
    "tiktok": 0,
-   "instagram": 17,
+   "instagram": 18,
    "facebook": 0,
    "sira": 39
   },
@@ -622,20 +622,20 @@
   {
    "plaka": 59,
    "il": "Tekirdağ",
-   "oy": 22,
-   "youtube": 14,
+   "oy": 23,
+   "youtube": 15,
    "tiktok": 0,
    "instagram": 8,
    "facebook": 0,
-   "sira": 51
+   "sira": 49
   },
   {
    "plaka": 60,
    "il": "Tokat",
-   "oy": 47,
+   "oy": 48,
    "youtube": 25,
    "tiktok": 0,
-   "instagram": 22,
+   "instagram": 23,
    "facebook": 0,
    "sira": 22
   },
@@ -692,10 +692,10 @@
   {
    "plaka": 66,
    "il": "Yozgat",
-   "oy": 39,
+   "oy": 40,
    "youtube": 14,
    "tiktok": 0,
-   "instagram": 25,
+   "instagram": 26,
    "facebook": 0,
    "sira": 27
   },
@@ -707,7 +707,7 @@
    "tiktok": 0,
    "instagram": 8,
    "facebook": 0,
-   "sira": 50
+   "sira": 51
   },
   {
    "plaka": 68,
@@ -757,7 +757,7 @@
    "tiktok": 0,
    "instagram": 10,
    "facebook": 0,
-   "sira": 49
+   "sira": 50
   },
   {
    "plaka": 73,
@@ -777,7 +777,7 @@
    "tiktok": 0,
    "instagram": 20,
    "facebook": 0,
-   "sira": 41
+   "sira": 42
   },
   {
    "plaka": 75,
@@ -1349,7 +1349,7 @@
     6,
     3,
     0,
-    39,
+    37,
     3,
     0
    ],
@@ -1405,7 +1405,7 @@
     6,
     1,
     0,
-    38,
+    39,
     5,
     0
    ],
@@ -1445,7 +1445,7 @@
     6,
     1,
     0,
-    37,
+    38,
     5,
     0
    ],
@@ -1527,8 +1527,8 @@
  "bugun": {
   "gun": "2026-12-28",
   "gun_metin": "28.12.2026",
-  "toplam_oy": 55,
-  "oy_alan_il": 35,
+  "toplam_oy": 70,
+  "oy_alan_il": 40,
   "sampiyon": "İzmir",
   "ilk5": [
    {
@@ -1539,26 +1539,26 @@
    },
    {
     "sira": 2,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 4
+   },
+   {
+    "sira": 3,
+    "plaka": 27,
+    "il": "Gaziantep",
+    "oy": 4
+   },
+   {
+    "sira": 4,
     "plaka": 16,
     "il": "Bursa",
     "oy": 3
    },
    {
-    "sira": 3,
+    "sira": 5,
     "plaka": 55,
     "il": "Samsun",
-    "oy": 3
-   },
-   {
-    "sira": 4,
-    "plaka": 27,
-    "il": "Gaziantep",
-    "oy": 3
-   },
-   {
-    "sira": 5,
-    "plaka": 51,
-    "il": "Niğde",
     "oy": 3
    }
   ],
@@ -1567,7 +1567,7 @@
     1,
     0,
     0,
-    19,
+    25,
     1,
     0
    ],
@@ -1575,31 +1575,39 @@
     1,
     0,
     0,
-    29,
+    33,
+    1,
+    0
+   ],
+   "6": [
+    1,
+    0,
+    0,
+    27,
     1,
     0
    ],
    "7": [
-    2,
+    3,
     0,
     0,
-    11,
-    2,
+    7,
+    3,
     0
    ],
    "9": [
-    1,
+    2,
     1,
     0,
-    24,
-    0,
+    15,
+    1,
     0
    ],
    "11": [
     1,
     0,
     0,
-    35,
+    40,
     1,
     0
    ],
@@ -1607,7 +1615,7 @@
     2,
     1,
     0,
-    9,
+    12,
     1,
     0
    ],
@@ -1615,7 +1623,7 @@
     3,
     1,
     0,
-    2,
+    4,
     2,
     0
    ],
@@ -1623,7 +1631,7 @@
     1,
     0,
     0,
-    34,
+    39,
     1,
     0
    ],
@@ -1631,31 +1639,31 @@
     1,
     0,
     0,
-    20,
+    26,
     1,
     0
    ],
    "26": [
-    1,
+    2,
     1,
     0,
-    28,
-    0,
+    17,
+    1,
     0
    ],
    "27": [
-    3,
-    0,
-    0,
     4,
+    0,
+    0,
     3,
+    4,
     0
    ],
    "28": [
     1,
     1,
     0,
-    32,
+    37,
     0,
     0
    ],
@@ -1663,7 +1671,7 @@
     2,
     0,
     0,
-    13,
+    19,
     2,
     0
    ],
@@ -1671,8 +1679,16 @@
     2,
     0,
     0,
-    10,
+    13,
     2,
+    0
+   ],
+   "34": [
+    1,
+    0,
+    0,
+    24,
+    1,
     0
    ],
    "35": [
@@ -1683,47 +1699,7 @@
     5,
     0
    ],
-   "38": [
-    1,
-    0,
-    0,
-    18,
-    1,
-    0
-   ],
-   "39": [
-    1,
-    0,
-    0,
-    33,
-    1,
-    0
-   ],
-   "41": [
-    1,
-    0,
-    0,
-    25,
-    1,
-    0
-   ],
-   "42": [
-    1,
-    1,
-    0,
-    14,
-    0,
-    0
-   ],
-   "44": [
-    1,
-    1,
-    0,
-    21,
-    0,
-    0
-   ],
-   "45": [
+   "36": [
     1,
     0,
     0,
@@ -1731,15 +1707,23 @@
     1,
     0
    ],
-   "47": [
+   "38": [
+    2,
+    0,
+    0,
+    9,
+    2,
+    0
+   ],
+   "39": [
     1,
     0,
     0,
-    17,
+    38,
     1,
     0
    ],
-   "48": [
+   "41": [
     1,
     0,
     0,
@@ -1747,31 +1731,23 @@
     1,
     0
    ],
-   "49": [
-    2,
-    2,
+   "42": [
+    4,
+    4,
     0,
-    8,
+    2,
     0,
     0
    ],
-   "51": [
-    3,
-    2,
-    0,
-    5,
+   "44": [
     1,
+    1,
+    0,
+    29,
+    0,
     0
    ],
-   "52": [
-    1,
-    0,
-    0,
-    26,
-    1,
-    0
-   ],
-   "53": [
+   "45": [
     1,
     0,
     0,
@@ -1779,55 +1755,7 @@
     1,
     0
    ],
-   "54": [
-    1,
-    0,
-    0,
-    27,
-    1,
-    0
-   ],
-   "55": [
-    3,
-    1,
-    0,
-    3,
-    2,
-    0
-   ],
-   "58": [
-    2,
-    0,
-    0,
-    7,
-    2,
-    0
-   ],
-   "61": [
-    2,
-    0,
-    0,
-    6,
-    2,
-    0
-   ],
-   "63": [
-    1,
-    1,
-    0,
-    16,
-    0,
-    0
-   ],
-   "65": [
-    1,
-    0,
-    0,
-    15,
-    1,
-    0
-   ],
-   "66": [
+   "47": [
     1,
     0,
     0,
@@ -1835,11 +1763,123 @@
     1,
     0
    ],
+   "48": [
+    1,
+    0,
+    0,
+    35,
+    1,
+    0
+   ],
+   "49": [
+    2,
+    2,
+    0,
+    11,
+    0,
+    0
+   ],
+   "51": [
+    3,
+    2,
+    0,
+    6,
+    1,
+    0
+   ],
+   "52": [
+    1,
+    0,
+    0,
+    32,
+    1,
+    0
+   ],
+   "53": [
+    1,
+    0,
+    0,
+    34,
+    1,
+    0
+   ],
+   "54": [
+    2,
+    0,
+    0,
+    16,
+    2,
+    0
+   ],
+   "55": [
+    3,
+    1,
+    0,
+    5,
+    2,
+    0
+   ],
+   "58": [
+    2,
+    0,
+    0,
+    10,
+    2,
+    0
+   ],
+   "59": [
+    1,
+    1,
+    0,
+    36,
+    0,
+    0
+   ],
+   "60": [
+    1,
+    0,
+    0,
+    28,
+    1,
+    0
+   ],
+   "61": [
+    2,
+    0,
+    0,
+    8,
+    2,
+    0
+   ],
+   "63": [
+    1,
+    1,
+    0,
+    21,
+    0,
+    0
+   ],
+   "65": [
+    1,
+    0,
+    0,
+    20,
+    1,
+    0
+   ],
+   "66": [
+    2,
+    0,
+    0,
+    14,
+    2,
+    0
+   ],
    "80": [
     2,
     1,
     0,
-    12,
+    18,
     1,
     0
    ]
@@ -1864,9 +1904,24 @@
    "Konya": {
     "adlar": [
      {
+      "ad": "@EylülelifYaman",
+      "p": "yt",
+      "link": "https://www.youtube.com/@EylülelifYaman"
+     },
+     {
       "ad": "@Ecrin_dayi",
       "p": "yt",
       "link": "https://www.youtube.com/@Ecrin_dayi"
+     },
+     {
+      "ad": "@elifnimetersoy",
+      "p": "yt",
+      "link": "https://www.youtube.com/@elifnimetersoy"
+     },
+     {
+      "ad": "@OktayYaman-p3e",
+      "p": "yt",
+      "link": "https://www.youtube.com/@OktayYaman-p3e"
      }
     ],
     "fazla": 0
@@ -1981,6 +2036,16 @@
     ],
     "fazla": 0
    },
+   "İstanbul": {
+    "adlar": [
+     {
+      "ad": "@aminecik838",
+      "p": "ig",
+      "link": "https://www.instagram.com/aminecik838"
+     }
+    ],
+    "fazla": 0
+   },
    "Muş": {
     "adlar": [
      {
@@ -2004,6 +2069,11 @@
       "link": "https://www.instagram.com/gokcayayaz"
      },
      {
+      "ad": "@muratkama34",
+      "p": "ig",
+      "link": "https://www.instagram.com/muratkama34"
+     },
+     {
       "ad": "@karipcinemine",
       "p": "ig",
       "link": "https://www.instagram.com/karipcinemine"
@@ -2016,12 +2086,27 @@
     ],
     "fazla": 0
    },
+   "Tokat": {
+    "adlar": [
+     {
+      "ad": "@ibrahim_iste31",
+      "p": "ig",
+      "link": "https://www.instagram.com/ibrahim_iste31"
+     }
+    ],
+    "fazla": 0
+   },
    "Kayseri": {
     "adlar": [
      {
       "ad": "@ummu_zehratani",
       "p": "ig",
       "link": "https://www.instagram.com/ummu_zehratani"
+     },
+     {
+      "ad": "@eloliisqwsa",
+      "p": "ig",
+      "link": "https://www.instagram.com/eloliisqwsa"
      }
     ],
     "fazla": 0
@@ -2067,6 +2152,11 @@
       "ad": "@hazal21561",
       "p": "ig",
       "link": "https://www.instagram.com/hazal21561"
+     },
+     {
+      "ad": "@karakochamiyet12",
+      "p": "ig",
+      "link": "https://www.instagram.com/karakochamiyet12"
      }
     ],
     "fazla": 0
@@ -2077,6 +2167,21 @@
       "ad": "@eseskiki-w3q",
       "p": "yt",
       "link": "https://www.youtube.com/@eseskiki-w3q"
+     },
+     {
+      "ad": "@stroy.ns",
+      "p": "ig",
+      "link": "https://www.instagram.com/stroy.ns"
+     }
+    ],
+    "fazla": 0
+   },
+   "Ankara": {
+    "adlar": [
+     {
+      "ad": "@ysefa",
+      "p": "ig",
+      "link": "https://www.instagram.com/ysefa"
      }
     ],
     "fazla": 0
@@ -2092,6 +2197,11 @@
       "ad": "@elifebrarturan",
       "p": "ig",
       "link": "https://www.instagram.com/elifebrarturan"
+     },
+     {
+      "ad": "@hazalmemi",
+      "p": "ig",
+      "link": "https://www.instagram.com/hazalmemi"
      }
     ],
     "fazla": 0
@@ -2122,6 +2232,16 @@
       "ad": "@melekelif697",
       "p": "ig",
       "link": "https://www.instagram.com/melekelif697"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kars": {
+    "adlar": [
+     {
+      "ad": "@poncik15055",
+      "p": "ig",
+      "link": "https://www.instagram.com/poncik15055"
      }
     ],
     "fazla": 0
@@ -2187,6 +2307,11 @@
       "ad": "@elmalihome2514",
       "p": "yt",
       "link": "https://www.youtube.com/@elmalihome2514"
+     },
+     {
+      "ad": "@omerfaruk1746",
+      "p": "ig",
+      "link": "https://www.instagram.com/omerfaruk1746"
      }
     ],
     "fazla": 0
@@ -2197,6 +2322,11 @@
       "ad": "@musabtech678",
       "p": "ig",
       "link": "https://www.instagram.com/musabtech678"
+     },
+     {
+      "ad": "@ertugralesila",
+      "p": "ig",
+      "link": "https://www.instagram.com/ertugralesila"
      }
     ],
     "fazla": 0
@@ -2207,6 +2337,16 @@
       "ad": "@balcicekhbdaa",
       "p": "ig",
       "link": "https://www.instagram.com/balcicekhbdaa"
+     }
+    ],
+    "fazla": 0
+   },
+   "Tekirdağ": {
+    "adlar": [
+     {
+      "ad": "@sevgidinc6411",
+      "p": "yt",
+      "link": "https://www.youtube.com/@sevgidinc6411"
      }
     ],
     "fazla": 0
@@ -2300,9 +2440,9 @@
  },
  "yukselen": null,
  "gun": "2026-12-28",
- "guncelleme": "2026-12-28T11:04:20+03:00",
- "guncelleme_metin": "28.12.2026 11:04",
- "yorum": "Konya 149 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2026-12-28T12:04:40+03:00",
+ "guncelleme_metin": "28.12.2026 12:04",
+ "yorum": "Konya 152 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -2425,7 +2565,7 @@
      "ad": "@EylülelifYaman",
      "p": "yt",
      "link": "https://www.youtube.com/@EylülelifYaman",
-     "oy": 10
+     "oy": 11
     },
     {
      "ad": "@Xyloryxbs",
@@ -2912,6 +3052,16 @@
      "ad": "@VoleyboltopuOfficalTV-r8m",
      "p": "yt",
      "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m"
+    },
+    {
+     "ad": "@elifnimetersoy",
+     "p": "yt",
+     "link": "https://www.youtube.com/@elifnimetersoy"
+    },
+    {
+     "ad": "@OktayYaman-p3e",
+     "p": "yt",
+     "link": "https://www.youtube.com/@OktayYaman-p3e"
     }
    ],
    "fazla": 0
@@ -5784,6 +5934,11 @@
      "ad": "@ladymilacan",
      "p": "ig",
      "link": "https://www.instagram.com/ladymilacan"
+    },
+    {
+     "ad": "@aminecik838",
+     "p": "ig",
+     "link": "https://www.instagram.com/aminecik838"
     }
    ],
    "fazla": 0
@@ -6421,7 +6576,8 @@
     {
      "ad": "@muratkama34",
      "p": "ig",
-     "link": "https://www.instagram.com/muratkama34"
+     "link": "https://www.instagram.com/muratkama34",
+     "oy": 2
     },
     {
      "ad": "@baybarsverstappen",
@@ -6660,7 +6816,8 @@
     {
      "ad": "@ibrahim_iste31",
      "p": "ig",
-     "link": "https://www.instagram.com/ibrahim_iste31"
+     "link": "https://www.instagram.com/ibrahim_iste31",
+     "oy": 2
     },
     {
      "ad": "@yasinceylan5459",
@@ -7034,6 +7191,11 @@
      "ad": "@ummu_zehratani",
      "p": "ig",
      "link": "https://www.instagram.com/ummu_zehratani"
+    },
+    {
+     "ad": "@eloliisqwsa",
+     "p": "ig",
+     "link": "https://www.instagram.com/eloliisqwsa"
     }
    ],
    "fazla": 0
@@ -7565,6 +7727,11 @@
      "ad": "@hazal21561",
      "p": "ig",
      "link": "https://www.instagram.com/hazal21561"
+    },
+    {
+     "ad": "@karakochamiyet12",
+     "p": "ig",
+     "link": "https://www.instagram.com/karakochamiyet12"
     }
    ],
    "fazla": 0
@@ -8055,6 +8222,11 @@
      "ad": "@jamal26_esesli",
      "p": "ig",
      "link": "https://www.instagram.com/jamal26_esesli"
+    },
+    {
+     "ad": "@stroy.ns",
+     "p": "ig",
+     "link": "https://www.instagram.com/stroy.ns"
     }
    ],
    "fazla": 0
@@ -8460,6 +8632,11 @@
      "ad": "@yigiterol.altuntas",
      "p": "ig",
      "link": "https://www.instagram.com/yigiterol.altuntas"
+    },
+    {
+     "ad": "@ysefa",
+     "p": "ig",
+     "link": "https://www.instagram.com/ysefa"
     }
    ],
    "fazla": 0
@@ -8723,6 +8900,11 @@
      "ad": "@elifebrarturan",
      "p": "ig",
      "link": "https://www.instagram.com/elifebrarturan"
+    },
+    {
+     "ad": "@hazalmemi",
+     "p": "ig",
+     "link": "https://www.instagram.com/hazalmemi"
     }
    ],
    "fazla": 0
@@ -9388,6 +9570,11 @@
      "ad": "@Hiranurasya",
      "p": "yt",
      "link": "https://www.youtube.com/@Hiranurasya"
+    },
+    {
+     "ad": "@poncik15055",
+     "p": "ig",
+     "link": "https://www.instagram.com/poncik15055"
     }
    ],
    "fazla": 0
@@ -11062,6 +11249,11 @@
      "ad": "@elmalihome2514",
      "p": "yt",
      "link": "https://www.youtube.com/@elmalihome2514"
+    },
+    {
+     "ad": "@omerfaruk1746",
+     "p": "ig",
+     "link": "https://www.instagram.com/omerfaruk1746"
     }
    ],
    "fazla": 0
@@ -11341,6 +11533,11 @@
      "ad": "@musabtech678",
      "p": "ig",
      "link": "https://www.instagram.com/musabtech678"
+    },
+    {
+     "ad": "@ertugralesila",
+     "p": "ig",
+     "link": "https://www.instagram.com/ertugralesila"
     }
    ],
    "fazla": 0
@@ -11553,6 +11750,11 @@
      "ad": "@yalnizsinem",
      "p": "ig",
      "link": "https://www.instagram.com/yalnizsinem"
+    },
+    {
+     "ad": "@sevgidinc6411",
+     "p": "yt",
+     "link": "https://www.youtube.com/@sevgidinc6411"
     }
    ],
    "fazla": 0
@@ -13073,6 +13275,16 @@
     "link": "https://www.youtube.com/@Çiğdem-h6w8v"
    },
    {
+    "ad": "@EylülelifYaman",
+    "p": "yt",
+    "gun": 11,
+    "oy": 11,
+    "il": [
+     "Konya"
+    ],
+    "link": "https://www.youtube.com/@EylülelifYaman"
+   },
+   {
     "ad": "@CD-H.Demirci",
     "p": "yt",
     "gun": 10,
@@ -13126,16 +13338,6 @@
      "Hatay"
     ],
     "link": "https://www.youtube.com/@YarenGüzel-f8m"
-   },
-   {
-    "ad": "@EylülelifYaman",
-    "p": "yt",
-    "gun": 10,
-    "oy": 10,
-    "il": [
-     "Konya"
-    ],
-    "link": "https://www.youtube.com/@EylülelifYaman"
    }
   ]
  },
