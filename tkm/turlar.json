@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T07:04:51+03:00",
+ "guncelleme": "2026-12-28T07:45:54+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -1719,8 +1719,9 @@
   {
    "tur": 7,
    "baslik": "7. TUR",
-   "not": "Oylar sayıldı · sonuç 28 Aralık 07:45 videosunda",
+   "not": "Kesin sonuç · Hamiyet 28 Aralık 07:45 videosunda açtı",
    "acilis": "28 Aralık 07:45",
+   "hamiyet": "kagit",
    "iller": {
     "1": {
      "c": {
