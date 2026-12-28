@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-28T19:04:25+03:00",
- "guncelleme_metin": "28.12.2026 19:04",
+ "guncelleme": "2026-12-28T20:04:13+03:00",
+ "guncelleme_metin": "28.12.2026 20:04",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 37,
+   "toplam": 38,
    "adaylar": [
     {
      "no": 1,
@@ -1185,7 +1185,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 22,
+     "oy": 23,
      "adlar": [
       {
        "ad": "@AliGogce-x5d1w",
@@ -1276,12 +1276,17 @@
        "ad": "@GDGFToprak",
        "p": "yt",
        "link": "https://www.youtube.com/@GDGFToprak"
+      },
+      {
+       "ad": "@Aras-n9q9h",
+       "p": "yt",
+       "link": "https://www.youtube.com/@Aras-n9q9h"
       }
      ],
      "gunluk": {
       "2026-12-26": 9,
       "2026-12-27": 9,
-      "2026-12-28": 4
+      "2026-12-28": 5
      }
     },
     {
@@ -1604,9 +1609,9 @@
      }
     },
     "2026-12-28": {
-     "toplam": 7,
+     "toplam": 8,
      "oy": {
-      "3": 4,
+      "3": 5,
       "7": 1,
       "10": 2
      },
@@ -1631,6 +1636,11 @@
         "ad": "@2121eymen",
         "p": "yt",
         "link": "https://www.youtube.com/@2121eymen"
+       },
+       {
+        "ad": "@Aras-n9q9h",
+        "p": "yt",
+        "link": "https://www.youtube.com/@Aras-n9q9h"
        }
       ],
       "7": [
@@ -1659,7 +1669,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 22
+     "oy": 23
     },
     {
      "no": 10,
