@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T07:45:54+03:00",
+ "guncelleme": "2026-12-28T08:03:49+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2003,7 +2003,21 @@
    "baslik": "8. TUR",
    "not": "28 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "29 Aralık 08:00",
-   "iller": {}
+   "iller": {
+    "51": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Eylülss_s"
+      ]
+     }
+    }
+   }
   }
  ]
 }
