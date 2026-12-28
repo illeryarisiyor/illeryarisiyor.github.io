@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T15:04:48+03:00",
+ "guncelleme": "2026-12-28T16:04:04+03:00",
  "bekleyen": null,
  "kayitlar": [
   {
@@ -8,7 +8,8 @@
    "kupa": "bulusuyor",
    "il": "Konya",
    "plaka": 42,
-   "oy": 148
+   "oy": 148,
+   "video": "https://youtube.com/shorts/3Mi3l3mR5GM"
   },
   {
    "gun": "2026-12-27",
@@ -16,7 +17,8 @@
    "kupa": "yildiz",
    "il": "Konya",
    "plaka": 42,
-   "oy": 27
+   "oy": 27,
+   "video": "https://youtube.com/shorts/3Mi3l3mR5GM"
   },
   {
    "gun": "2026-12-26",
