@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T20:04:21+03:00",
+ "guncelleme": "2026-12-28T21:04:21+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 4190,
+ "kalan": 4178,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -157,8 +157,8 @@
    "baslik": "1. GÜN",
    "tarih": "28 Aralık",
    "acik": true,
-   "vurus": 99,
-   "kalan": 4190,
+   "vurus": 111,
+   "kalan": 4178,
    "gizli": {
     "var": true
    },
@@ -232,8 +232,8 @@
      ]
     },
     "dis": {
-     "n": 13,
-     "v": 14,
+     "n": 17,
+     "v": 19,
      "k": [
       [
        "yt:@Eray-c5w",
@@ -299,6 +299,26 @@
        "yt:@Maniblink-d8h",
        "Aydın",
        1
+      ],
+      [
+       "yt:@Suedafanıolanbiri",
+       "Kırşehir",
+       1
+      ],
+      [
+       "yt:@YiğitSerenli-u9x",
+       "Bartın",
+       1
+      ],
+      [
+       "yt:@meralaydn3680",
+       "İstanbul",
+       2
+      ],
+      [
+       "yt:@Tugara2643",
+       "Niğde",
+       1
       ]
      ]
     },
@@ -330,23 +350,28 @@
      ]
     },
     "kumpir": {
-     "n": 3,
-     "v": 9,
+     "n": 4,
+     "v": 16,
      "k": [
       [
        "yt:@EylülelifYaman",
        "Konya",
-       3
+       4
       ],
       [
        "yt:@OktayYaman-p3e",
        "Konya",
-       3
+       4
       ],
       [
        "yt:@elifnimetersoy",
        "Konya",
-       3
+       4
+      ],
+      [
+       "ig:@yigiterol.altuntas",
+       "Ankara",
+       4
       ]
      ]
     },
@@ -445,6 +470,22 @@
    "puan": 5
   },
   {
+   "ad": "yt:@elifnimetersoy",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@EylülelifYaman",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@OktayYaman-p3e",
+   "puan": 4
+  },
+  {
+   "ad": "ig:@yigiterol.altuntas",
+   "puan": 4
+  },
+  {
    "ad": "yt:@Aras-n9q9h",
    "puan": 3
   },
@@ -457,19 +498,7 @@
    "puan": 3
   },
   {
-   "ad": "yt:@elifnimetersoy",
-   "puan": 3
-  },
-  {
-   "ad": "yt:@EylülelifYaman",
-   "puan": 3
-  },
-  {
    "ad": "yt:@GDGFToprak",
-   "puan": 3
-  },
-  {
-   "ad": "yt:@OktayYaman-p3e",
    "puan": 3
   },
   {
@@ -490,6 +519,10 @@
   },
   {
    "ad": "ig:@kaganaydogdu32",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@meralaydn3680",
    "puan": 2
   },
   {
@@ -561,7 +594,19 @@
    "puan": 1
   },
   {
+   "ad": "yt:@Suedafanıolanbiri",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Tugara2643",
+   "puan": 1
+  },
+  {
    "ad": "yt:@yeterinan6799",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@YiğitSerenli-u9x",
    "puan": 1
   },
   {
