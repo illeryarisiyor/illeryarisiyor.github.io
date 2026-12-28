@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-28T17:04:25+03:00",
- "guncelleme_metin": "28.12.2026 17:04",
+ "guncelleme": "2026-12-28T18:04:16+03:00",
+ "guncelleme_metin": "28.12.2026 18:04",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 34,
+   "toplam": 36,
    "adaylar": [
     {
      "no": 1,
@@ -1185,7 +1185,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 20,
+     "oy": 21,
      "adlar": [
       {
        "ad": "@AliGogce-x5d1w",
@@ -1281,7 +1281,7 @@
      "gunluk": {
       "2026-12-26": 9,
       "2026-12-27": 9,
-      "2026-12-28": 2
+      "2026-12-28": 3
      }
     },
     {
@@ -1375,7 +1375,7 @@
     {
      "no": 10,
      "ad": "Eren Elmalı",
-     "oy": 3,
+     "oy": 4,
      "adlar": [
       {
        "ad": "@akkayaeren2013",
@@ -1391,12 +1391,17 @@
        "ad": "@Koray4x4",
        "p": "yt",
        "link": "https://www.youtube.com/@Koray4x4"
+      },
+      {
+       "ad": "@GülhatunPerçin-z3f",
+       "p": "yt",
+       "link": "https://www.youtube.com/@GülhatunPerçin-z3f"
       }
      ],
      "gunluk": {
       "2026-12-26": 1,
       "2026-12-27": 1,
-      "2026-12-28": 1
+      "2026-12-28": 2
      }
     }
    ],
@@ -1599,11 +1604,11 @@
      }
     },
     "2026-12-28": {
-     "toplam": 4,
+     "toplam": 6,
      "oy": {
-      "3": 2,
+      "3": 3,
       "7": 1,
-      "10": 1
+      "10": 2
      },
      "adlar": {
       "3": [
@@ -1616,6 +1621,11 @@
         "ad": "@GDGFToprak",
         "p": "yt",
         "link": "https://www.youtube.com/@GDGFToprak"
+       },
+       {
+        "ad": "@efe.hacker",
+        "p": "yt",
+        "link": "https://www.youtube.com/@efe.hacker"
        }
       ],
       "7": [
@@ -1630,6 +1640,11 @@
         "ad": "@Koray4x4",
         "p": "yt",
         "link": "https://www.youtube.com/@Koray4x4"
+       },
+       {
+        "ad": "@GülhatunPerçin-z3f",
+        "p": "yt",
+        "link": "https://www.youtube.com/@GülhatunPerçin-z3f"
        }
       ]
      }
@@ -1639,16 +1654,16 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 20
+     "oy": 21
+    },
+    {
+     "no": 10,
+     "ad": "Eren Elmalı",
+     "oy": 4
     },
     {
      "no": 1,
      "ad": "Caner Erkin",
-     "oy": 3
-    },
-    {
-     "no": 4,
-     "ad": "Ergün Penbe",
      "oy": 3
     }
    ],

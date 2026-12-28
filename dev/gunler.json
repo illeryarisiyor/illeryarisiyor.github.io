@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T17:04:35+03:00",
+ "guncelleme": "2026-12-28T18:04:27+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 4244,
+ "kalan": 4227,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -157,8 +157,8 @@
    "baslik": "1. GÜN",
    "tarih": "28 Aralık",
    "acik": true,
-   "vurus": 45,
-   "kalan": 4244,
+   "vurus": 62,
+   "kalan": 4227,
    "gizli": {
     "var": true
    },
@@ -180,23 +180,28 @@
      ]
     },
     "iskender": {
-     "n": 3,
-     "v": 12,
+     "n": 4,
+     "v": 20,
      "k": [
       [
        "ig:@bir_kucuksazan",
        "Amasya",
-       3
+       4
       ],
       [
        "yt:@Ecrin_dayi",
        "Konya",
-       3
+       4
       ],
       [
        "yt:@Snoopy-cheryy",
        "Bursa",
-       6
+       8
+      ],
+      [
+       "yt:@4hmetedits-4445",
+       "Malatya",
+       4
       ]
      ]
     },
@@ -217,8 +222,8 @@
      ]
     },
     "dis": {
-     "n": 7,
-     "v": 8,
+     "n": 12,
+     "v": 13,
      "k": [
       [
        "yt:@Eray-c5w",
@@ -253,6 +258,31 @@
       [
        "ig:@elifnazderelier",
        "İzmir",
+       1
+      ],
+      [
+       "yt:@youtuberick953",
+       "",
+       1
+      ],
+      [
+       "ig:@nuh32032",
+       "Isparta",
+       1
+      ],
+      [
+       "yt:@ceylandeveci8642",
+       "",
+       1
+      ],
+      [
+       "yt:@yeterinan6799",
+       "Malatya",
+       1
+      ],
+      [
+       "ig:@bisanfrw",
+       "Afyonkarahisar",
        1
       ]
      ]
@@ -315,6 +345,27 @@
        2
       ]
      ]
+    },
+    "pasta": {
+     "n": 3,
+     "v": 4,
+     "k": [
+      [
+       "yt:@efe.hacker",
+       "Bursa",
+       2
+      ],
+      [
+       "ig:@erd_dicle",
+       "Mersin",
+       1
+      ],
+      [
+       "ig:@emiraliydz",
+       "Sivas",
+       1
+      ]
+     ]
     }
    }
   }
@@ -322,19 +373,23 @@
  "kisiler": [
   {
    "ad": "yt:@Snoopy-cheryy",
-   "puan": 6
+   "puan": 8
+  },
+  {
+   "ad": "ig:@bir_kucuksazan",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@Ecrin_dayi",
+   "puan": 4
   },
   {
    "ad": "ig:@elif_ecrin010",
    "puan": 4
   },
   {
-   "ad": "ig:@bir_kucuksazan",
-   "puan": 3
-  },
-  {
-   "ad": "yt:@Ecrin_dayi",
-   "puan": 3
+   "ad": "yt:@4hmetedits-4445",
+   "puan": 4
   },
   {
    "ad": "yt:@elifnimetersoy",
@@ -361,6 +416,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@efe.hacker",
+   "puan": 2
+  },
+  {
    "ad": "yt:@eymenkoc5324",
    "puan": 2
   },
@@ -377,7 +436,19 @@
    "puan": 1
   },
   {
+   "ad": "ig:@bisanfrw",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@ceylandeveci8642",
+   "puan": 1
+  },
+  {
    "ad": "ig:@elifnazderelier",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@emiraliydz",
    "puan": 1
   },
   {
@@ -386,6 +457,10 @@
   },
   {
    "ad": "yt:@Eray-p9j",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@erd_dicle",
    "puan": 1
   },
   {
@@ -401,7 +476,19 @@
    "puan": 1
   },
   {
+   "ad": "ig:@nuh32032",
+   "puan": 1
+  },
+  {
    "ad": "yt:@SevdaMustafa-v2h",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@yeterinan6799",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@youtuberick953",
    "puan": 1
   }
  ]
