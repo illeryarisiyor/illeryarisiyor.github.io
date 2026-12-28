@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-28T18:04:16+03:00",
- "guncelleme_metin": "28.12.2026 18:04",
+ "guncelleme": "2026-12-28T19:04:25+03:00",
+ "guncelleme_metin": "28.12.2026 19:04",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 36,
+   "toplam": 37,
    "adaylar": [
     {
      "no": 1,
@@ -1185,7 +1185,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 21,
+     "oy": 22,
      "adlar": [
       {
        "ad": "@AliGogce-x5d1w",
@@ -1281,7 +1281,7 @@
      "gunluk": {
       "2026-12-26": 9,
       "2026-12-27": 9,
-      "2026-12-28": 3
+      "2026-12-28": 4
      }
     },
     {
@@ -1604,9 +1604,9 @@
      }
     },
     "2026-12-28": {
-     "toplam": 6,
+     "toplam": 7,
      "oy": {
-      "3": 3,
+      "3": 4,
       "7": 1,
       "10": 2
      },
@@ -1626,6 +1626,11 @@
         "ad": "@efe.hacker",
         "p": "yt",
         "link": "https://www.youtube.com/@efe.hacker"
+       },
+       {
+        "ad": "@2121eymen",
+        "p": "yt",
+        "link": "https://www.youtube.com/@2121eymen"
        }
       ],
       "7": [
@@ -1654,7 +1659,7 @@
     {
      "no": 3,
      "ad": "Ferdi Kadıoğlu",
-     "oy": 21
+     "oy": 22
     },
     {
      "no": 10,
