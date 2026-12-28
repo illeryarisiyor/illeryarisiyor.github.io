@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T12:04:40+03:00",
+ "guncelleme": "2026-12-28T13:04:55+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2004,6 +2004,19 @@
    "not": "28 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "29 Aralık 08:00",
    "iller": {
+    "1": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@arifordu291"
+      ]
+     }
+    },
     "26": {
      "c": {
       "tas": 1,
