@@ -1,8 +1,8 @@
 {
- "toplam_oy": 2651,
+ "toplam_oy": 2654,
  "youtube_oy": 1387,
  "tiktok_oy": 4,
- "instagram_oy": 1260,
+ "instagram_oy": 1263,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -282,10 +282,10 @@
   {
    "plaka": 25,
    "il": "Erzurum",
-   "oy": 48,
+   "oy": 49,
    "youtube": 24,
    "tiktok": 0,
-   "instagram": 24,
+   "instagram": 25,
    "facebook": 0,
    "sira": 19
   },
@@ -442,12 +442,12 @@
   {
    "plaka": 41,
    "il": "Kocaeli",
-   "oy": 30,
+   "oy": 31,
    "youtube": 14,
    "tiktok": 0,
-   "instagram": 16,
+   "instagram": 17,
    "facebook": 0,
-   "sira": 37
+   "sira": 36
   },
   {
    "plaka": 42,
@@ -557,7 +557,7 @@
    "tiktok": 0,
    "instagram": 16,
    "facebook": 0,
-   "sira": 36
+   "sira": 37
   },
   {
    "plaka": 53,
@@ -572,10 +572,10 @@
   {
    "plaka": 54,
    "il": "Sakarya",
-   "oy": 28,
+   "oy": 29,
    "youtube": 12,
    "tiktok": 0,
-   "instagram": 16,
+   "instagram": 17,
    "facebook": 0,
    "sira": 39
   },
@@ -1527,8 +1527,8 @@
  "bugun": {
   "gun": "2026-12-28",
   "gun_metin": "28.12.2026",
-  "toplam_oy": 11,
-  "oy_alan_il": 8,
+  "toplam_oy": 14,
+  "oy_alan_il": 11,
   "sampiyon": "Bursa",
   "ilk5": [
    {
@@ -1567,7 +1567,7 @@
     1,
     0,
     0,
-    7,
+    10,
     1,
     0
    ],
@@ -1584,6 +1584,14 @@
     1,
     0,
     1,
+    1,
+    0
+   ],
+   "25": [
+    1,
+    0,
+    0,
+    7,
     1,
     0
    ],
@@ -1607,6 +1615,14 @@
     1,
     0,
     0,
+    11,
+    1,
+    0
+   ],
+   "41": [
+    1,
+    0,
+    0,
     8,
     1,
     0
@@ -1616,6 +1632,14 @@
     0,
     0,
     4,
+    1,
+    0
+   ],
+   "54": [
+    1,
+    0,
+    0,
+    9,
     1,
     0
    ],
@@ -1670,6 +1694,16 @@
     ],
     "fazla": 0
    },
+   "Erzurum": {
+    "adlar": [
+     {
+      "ad": "@erzurumkari_25",
+      "p": "ig",
+      "link": "https://www.instagram.com/erzurumkari_25"
+     }
+    ],
+    "fazla": 0
+   },
    "Gaziantep": {
     "adlar": [
      {
@@ -1715,6 +1749,26 @@
     ],
     "fazla": 0
    },
+   "Kocaeli": {
+    "adlar": [
+     {
+      "ad": "@dogac.otum",
+      "p": "ig",
+      "link": "https://www.instagram.com/dogac.otum"
+     }
+    ],
+    "fazla": 0
+   },
+   "Sakarya": {
+    "adlar": [
+     {
+      "ad": "@musabtech678",
+      "p": "ig",
+      "link": "https://www.instagram.com/musabtech678"
+     }
+    ],
+    "fazla": 0
+   },
    "Kırklareli": {
     "adlar": [
      {
@@ -1729,8 +1783,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-28",
- "guncelleme": "2026-12-28T06:03:57+03:00",
- "guncelleme_metin": "28.12.2026 06:03",
+ "guncelleme": "2026-12-28T07:04:51+03:00",
+ "guncelleme_metin": "28.12.2026 07:04",
  "yorum": "Konya 148 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -4826,6 +4880,11 @@
      "ad": "@eymnpro_kcby",
      "p": "ig",
      "link": "https://www.instagram.com/eymnpro_kcby"
+    },
+    {
+     "ad": "@erzurumkari_25",
+     "p": "ig",
+     "link": "https://www.instagram.com/erzurumkari_25"
     }
    ],
    "fazla": 0
@@ -9320,6 +9379,11 @@
      "ad": "@Yağız-z1i9x",
      "p": "yt",
      "link": "https://www.youtube.com/@Yağız-z1i9x"
+    },
+    {
+     "ad": "@dogac.otum",
+     "p": "ig",
+     "link": "https://www.instagram.com/dogac.otum"
     }
    ],
    "fazla": 0
@@ -10643,6 +10707,11 @@
      "ad": "@elifkunak54",
      "p": "ig",
      "link": "https://www.instagram.com/elifkunak54"
+    },
+    {
+     "ad": "@musabtech678",
+     "p": "ig",
+     "link": "https://www.instagram.com/musabtech678"
     }
    ],
    "fazla": 0
