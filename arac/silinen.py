@@ -200,22 +200,30 @@ def temizle(kay, sil, oyu_da):
     yaz, say = {}, Counter()
     ad_yok = lambda r: G.ozet(r['ad'])
 
+    # Sayım, aynı kişinin aynı il ve gündeki iki satırını tek oy sayar. İsimsiz kalınca da öyle kalsın, yoksa toplam artar.
+    harita = [r for f in HARITA for r in tablo('oylar/' + f)[1]]
+    silinen = lambda r: (r['platform'].strip().lower(), r['kisi'], r['zaman'][:19]) in uc
+    duran = {G.anahtar(r) for r in harita if not silinen(r)}
+    isaret = {}
+
     def isle(yol, sec, bosalt, tut=lambda r: True):
         alan, L = tablo(yol); out = []
         for r in L:
             if tut(r) and sec(r):
                 say[yol] += 1
-                if oyu_da:
+                oy = G.anahtar(r) if yol[6:] in HARITA else None
+                if oyu_da or oy in duran:
                     continue
+                jeton = isaret.setdefault(oy, secrets.token_hex(8)) if oy else secrets.token_hex(8)
                 r = dict(r, zaman=r['zaman'][:10] + 'T23:59:59' + r['zaman'][19:], **{a: '' for a in bosalt})
-                r['kisi' if 'kisi' in r else 'kisi_ozet'] = 'silindi-' + secrets.token_hex(8)
+                r['kisi' if 'kisi' in r else 'kisi_ozet'] = 'silindi-' + jeton
                 if 'cid' in r:
                     r['cid'] = 'silindi-' + secrets.token_hex(8)
             out.append(r)
         if say[yol]:
             yaz[yol] = (alan, out)
         return out
-    kalan = [r for f in HARITA for r in isle('oylar/' + f, lambda r: (r['platform'].strip().lower(), r['kisi'], r['zaman'][:19]) in uc, ())]
+    kalan = [r for f in HARITA for r in isle('oylar/' + f, silinen, ())]
     # TKM/canavar: yalnız kapanmış tur ve günler; açık olan zaten her saat canlı yorumdan yeniden yazılır
     donan = json_oku(V / 'dev' / 'donan.json', {})
     for yol, kapali in (('tkm/oylar.csv', lambda r: (V / 'tkm' / f"tur-{int(r['tur']):02d}.json").exists()), ('dev/oylar.csv', lambda r: r['gun'] in donan)):
@@ -342,6 +350,7 @@ def fark(yaz):
                         kal[k] -= 1
                     else:
                         out[yol].append([r, None])
+                out[yol] += [[None, json.loads(k)] for k, n in kal.items() for _ in range(n)]      # silinenin yerine konan isimsiz satır
         else:
             eski = json_oku(V / yol, {})
             if yol == 'oylar/adlar.json':
@@ -360,7 +369,10 @@ def geri_al():
             if yol.endswith('.csv'):
                 alan, L = tablo(yol)
                 for eski, yeni in x:
-                    if yeni in L:
+                    if eski is None:
+                        if yeni in L:
+                            L.remove(yeni)
+                    elif yeni in L:
                         L[L.index(yeni)] = eski; n += 1
                     elif yeni is None and eski not in L:
                         L.append(eski); n += 1
