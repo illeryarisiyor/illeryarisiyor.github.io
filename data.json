@@ -1,8 +1,8 @@
 {
- "toplam_oy": 2647,
+ "toplam_oy": 2650,
  "youtube_oy": 1387,
  "tiktok_oy": 4,
- "instagram_oy": 1256,
+ "instagram_oy": 1259,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -67,7 +67,7 @@
    "tiktok": 0,
    "instagram": 28,
    "facebook": 0,
-   "sira": 13
+   "sira": 14
   },
   {
    "plaka": 4,
@@ -117,7 +117,7 @@
    "tiktok": 0,
    "instagram": 5,
    "facebook": 0,
-   "sira": 70
+   "sira": 71
   },
   {
    "plaka": 9,
@@ -207,7 +207,7 @@
    "tiktok": 0,
    "instagram": 4,
    "facebook": 0,
-   "sira": 69
+   "sira": 70
   },
   {
    "plaka": 18,
@@ -302,12 +302,12 @@
   {
    "plaka": 27,
    "il": "Gaziantep",
-   "oy": 52,
+   "oy": 53,
    "youtube": 27,
    "tiktok": 0,
-   "instagram": 25,
+   "instagram": 26,
    "facebook": 0,
-   "sira": 14
+   "sira": 13
   },
   {
    "plaka": 28,
@@ -327,7 +327,7 @@
    "tiktok": 0,
    "instagram": 9,
    "facebook": 0,
-   "sira": 71
+   "sira": 72
   },
   {
    "plaka": 30,
@@ -382,10 +382,10 @@
   {
    "plaka": 35,
    "il": "İzmir",
-   "oy": 51,
+   "oy": 52,
    "youtube": 24,
    "tiktok": 0,
-   "instagram": 27,
+   "instagram": 28,
    "facebook": 0,
    "sira": 17
   },
@@ -422,12 +422,12 @@
   {
    "plaka": 39,
    "il": "Kırklareli",
-   "oy": 9,
+   "oy": 10,
    "youtube": 2,
    "tiktok": 0,
-   "instagram": 7,
+   "instagram": 8,
    "facebook": 0,
-   "sira": 72
+   "sira": 69
   },
   {
    "plaka": 40,
@@ -909,7 +909,7 @@
     7,
     1,
     0,
-    25,
+    26,
     6,
     0
    ],
@@ -1021,7 +1021,7 @@
     1,
     0,
     0,
-    73,
+    74,
     1,
     0
    ],
@@ -1093,7 +1093,7 @@
     7,
     2,
     0,
-    26,
+    25,
     5,
     0
    ],
@@ -1189,7 +1189,7 @@
     1,
     0,
     0,
-    74,
+    73,
     1,
     0
    ],
@@ -1527,8 +1527,8 @@
  "bugun": {
   "gun": "2026-12-28",
   "gun_metin": "28.12.2026",
-  "toplam_oy": 7,
-  "oy_alan_il": 5,
+  "toplam_oy": 10,
+  "oy_alan_il": 8,
   "sampiyon": "Bursa",
   "ilk5": [
    {
@@ -1551,14 +1551,14 @@
    },
    {
     "sira": 4,
-    "plaka": 58,
-    "il": "Sivas",
+    "plaka": 27,
+    "il": "Gaziantep",
     "oy": 1
    },
    {
     "sira": 5,
-    "plaka": 5,
-    "il": "Amasya",
+    "plaka": 58,
+    "il": "Sivas",
     "oy": 1
    }
   ],
@@ -1567,7 +1567,7 @@
     1,
     0,
     0,
-    5,
+    7,
     1,
     0
    ],
@@ -1587,6 +1587,30 @@
     1,
     0
    ],
+   "27": [
+    1,
+    0,
+    0,
+    4,
+    1,
+    0
+   ],
+   "35": [
+    1,
+    0,
+    0,
+    6,
+    1,
+    0
+   ],
+   "39": [
+    1,
+    0,
+    0,
+    8,
+    1,
+    0
+   ],
    "47": [
     1,
     0,
@@ -1599,7 +1623,7 @@
     1,
     0,
     0,
-    4,
+    5,
     1,
     0
    ]
@@ -1646,12 +1670,32 @@
     ],
     "fazla": 0
    },
+   "Gaziantep": {
+    "adlar": [
+     {
+      "ad": "@gokcayayaz",
+      "p": "ig",
+      "link": "https://www.instagram.com/gokcayayaz"
+     }
+    ],
+    "fazla": 0
+   },
    "Amasya": {
     "adlar": [
      {
       "ad": "@bir_kucuksazan",
       "p": "ig",
       "link": "https://www.instagram.com/bir_kucuksazan"
+     }
+    ],
+    "fazla": 0
+   },
+   "İzmir": {
+    "adlar": [
+     {
+      "ad": "@bektas_korkmaz1",
+      "p": "ig",
+      "link": "https://www.instagram.com/bektas_korkmaz1"
      }
     ],
     "fazla": 0
@@ -1665,13 +1709,23 @@
      }
     ],
     "fazla": 0
+   },
+   "Kırklareli": {
+    "adlar": [
+     {
+      "ad": "@oykuuukesici",
+      "p": "ig",
+      "link": "https://www.instagram.com/oykuuukesici"
+     }
+    ],
+    "fazla": 0
    }
   }
  },
  "yukselen": null,
  "gun": "2026-12-28",
- "guncelleme": "2026-12-28T02:03:41+03:00",
- "guncelleme_metin": "28.12.2026 02:03",
+ "guncelleme": "2026-12-28T03:03:36+03:00",
+ "guncelleme_metin": "28.12.2026 03:03",
  "yorum": "Konya 148 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5698,7 +5752,8 @@
     {
      "ad": "@gokcayayaz",
      "p": "ig",
-     "link": "https://www.instagram.com/gokcayayaz"
+     "link": "https://www.instagram.com/gokcayayaz",
+     "oy": 2
     },
     {
      "ad": "@mustafadmrevhrn",
@@ -8390,6 +8445,11 @@
      "ad": "@zeynepmisin__35",
      "p": "ig",
      "link": "https://www.instagram.com/zeynepmisin__35"
+    },
+    {
+     "ad": "@bektas_korkmaz1",
+     "p": "ig",
+     "link": "https://www.instagram.com/bektas_korkmaz1"
     }
    ],
    "fazla": 0
@@ -11328,6 +11388,11 @@
      "ad": "@kisaca_hamza",
      "p": "ig",
      "link": "https://www.instagram.com/kisaca_hamza"
+    },
+    {
+     "ad": "@oykuuukesici",
+     "p": "ig",
+     "link": "https://www.instagram.com/oykuuukesici"
     }
    ],
    "fazla": 0
