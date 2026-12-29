@@ -1,6 +1,6 @@
 {
- "toplam_oy": 2941,
- "youtube_oy": 1487,
+ "toplam_oy": 2942,
+ "youtube_oy": 1488,
  "tiktok_oy": 4,
  "instagram_oy": 1450,
  "facebook_oy": 0,
@@ -662,8 +662,8 @@
   {
    "plaka": 63,
    "il": "Şanlıurfa",
-   "oy": 76,
-   "youtube": 47,
+   "oy": 77,
+   "youtube": 48,
    "tiktok": 0,
    "instagram": 29,
    "facebook": 0,
@@ -1455,8 +1455,8 @@
  "bugun": {
   "gun": "2026-12-29",
   "gun_metin": "29.12.2026",
-  "toplam_oy": 13,
-  "oy_alan_il": 11,
+  "toplam_oy": 14,
+  "oy_alan_il": 12,
   "sampiyon": "Mersin",
   "ilk5": [
    {
@@ -1485,8 +1485,8 @@
    },
    {
     "sira": 5,
-    "plaka": 34,
-    "il": "İstanbul",
+    "plaka": 63,
+    "il": "Şanlıurfa",
     "oy": 1
    }
   ],
@@ -1527,7 +1527,7 @@
     1,
     0,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1535,7 +1535,7 @@
     1,
     1,
     0,
-    6,
+    7,
     0,
     0
    ],
@@ -1543,7 +1543,7 @@
     1,
     1,
     0,
-    8,
+    9,
     0,
     0
    ],
@@ -1551,7 +1551,15 @@
     1,
     1,
     0,
-    9,
+    10,
+    0,
+    0
+   ],
+   "63": [
+    1,
+    1,
+    0,
+    5,
     0,
     0
    ],
@@ -1559,7 +1567,7 @@
     1,
     0,
     0,
-    7,
+    8,
     1,
     0
    ],
@@ -1567,7 +1575,7 @@
     1,
     1,
     0,
-    11,
+    12,
     0,
     0
    ],
@@ -1575,7 +1583,7 @@
     1,
     1,
     0,
-    10,
+    11,
     0,
     0
    ]
@@ -1657,6 +1665,16 @@
     ],
     "fazla": 0
    },
+   "Şanlıurfa": {
+    "adlar": [
+     {
+      "ad": "@SevdaMustafa-v2h",
+      "p": "yt",
+      "link": "https://www.youtube.com/@SevdaMustafa-v2h"
+     }
+    ],
+    "fazla": 0
+   },
    "Aydın": {
     "adlar": [
      {
@@ -1706,8 +1724,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-29",
- "guncelleme": "2026-12-29T06:32:51+03:00",
- "guncelleme_metin": "29.12.2026 06:32",
+ "guncelleme": "2026-12-29T07:03:54+03:00",
+ "guncelleme_metin": "29.12.2026 07:03",
  "yorum": "Konya 162 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -10666,7 +10684,7 @@
      "ad": "@SevdaMustafa-v2h",
      "p": "yt",
      "link": "https://www.youtube.com/@SevdaMustafa-v2h",
-     "oy": 10
+     "oy": 11
     },
     {
      "ad": "@VoleyboltopuOfficalTV-r8m",
@@ -13134,6 +13152,16 @@
      "link": "https://www.youtube.com/@Capy61"
     },
     {
+     "ad": "@SevdaMustafa-v2h",
+     "p": "yt",
+     "gun": 3,
+     "oy": 3,
+     "il": [
+      "Şanlıurfa"
+     ],
+     "link": "https://www.youtube.com/@SevdaMustafa-v2h"
+    },
+    {
      "ad": "@BarbarosCilli",
      "p": "yt",
      "gun": 2,
@@ -13210,17 +13238,6 @@
       "Batman"
      ],
      "link": "https://www.youtube.com/@Aras-n9q9h"
-    },
-    {
-     "ad": "@eskicibesime",
-     "p": "ig",
-     "gun": 2,
-     "oy": 3,
-     "il": [
-      "Adıyaman",
-      "Şanlıurfa"
-     ],
-     "link": "https://www.instagram.com/eskicibesime"
     }
    ]
   },
@@ -13290,6 +13307,17 @@
     "link": "https://www.youtube.com/@macsevmez"
    },
    {
+    "ad": "@SevdaMustafa-v2h",
+    "p": "yt",
+    "gun": 11,
+    "oy": 12,
+    "il": [
+     "Şanlıurfa",
+     "Konya"
+    ],
+    "link": "https://www.youtube.com/@SevdaMustafa-v2h"
+   },
+   {
     "ad": "@Miholii1903",
     "p": "yt",
     "gun": 11,
@@ -13318,18 +13346,6 @@
      "Hatay"
     ],
     "link": "https://www.youtube.com/@YarenGüzel-f8m"
-   },
-   {
-    "ad": "@ZehraYücedağ-h1q",
-    "p": "yt",
-    "gun": 10,
-    "oy": 14,
-    "il": [
-     "Kars",
-     "Bolu",
-     "Erzurum"
-    ],
-    "link": "https://www.youtube.com/@ZehraYücedağ-h1q"
    }
   ]
  },
