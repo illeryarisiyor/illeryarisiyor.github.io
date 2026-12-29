@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3128,
- "youtube_oy": 1609,
+ "toplam_oy": 3131,
+ "youtube_oy": 1611,
  "tiktok_oy": 4,
- "instagram_oy": 1515,
+ "instagram_oy": 1516,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -42,22 +42,22 @@
   {
    "plaka": 1,
    "il": "Adana",
-   "oy": 59,
-   "youtube": 41,
+   "oy": 60,
+   "youtube": 42,
    "tiktok": 0,
    "instagram": 18,
    "facebook": 0,
-   "sira": 18
+   "sira": 17
   },
   {
    "plaka": 2,
    "il": "Adıyaman",
-   "oy": 22,
-   "youtube": 5,
+   "oy": 23,
+   "youtube": 6,
    "tiktok": 0,
    "instagram": 17,
    "facebook": 0,
-   "sira": 59
+   "sira": 58
   },
   {
    "plaka": 3,
@@ -637,7 +637,7 @@
    "tiktok": 0,
    "instagram": 30,
    "facebook": 0,
-   "sira": 17
+   "sira": 18
   },
   {
    "plaka": 61,
@@ -742,10 +742,10 @@
   {
    "plaka": 71,
    "il": "Kırıkkale",
-   "oy": 13,
+   "oy": 14,
    "youtube": 9,
    "tiktok": 0,
-   "instagram": 4,
+   "instagram": 5,
    "facebook": 0,
    "sira": 67
   },
@@ -837,7 +837,7 @@
    "tiktok": 0,
    "instagram": 14,
    "facebook": 0,
-   "sira": 58
+   "sira": 59
   },
   {
    "plaka": 81,
@@ -901,7 +901,7 @@
     2,
     0,
     0,
-    54,
+    53,
     2,
     0
    ],
@@ -1437,7 +1437,7 @@
     2,
     1,
     0,
-    53,
+    54,
     1,
     0
    ],
@@ -1455,8 +1455,8 @@
  "bugun": {
   "gun": "2026-12-29",
   "gun_metin": "29.12.2026",
-  "toplam_oy": 200,
-  "oy_alan_il": 65,
+  "toplam_oy": 203,
+  "oy_alan_il": 66,
   "sampiyon": "Konya",
   "ilk5": [
    {
@@ -1492,18 +1492,18 @@
   ],
   "oylar": {
    "1": [
+    5,
     4,
-    3,
     0,
-    15,
+    11,
     1,
     0
    ],
    "2": [
+    2,
     1,
     0,
-    0,
-    56,
+    40,
     1,
     0
    ],
@@ -1511,7 +1511,7 @@
     1,
     1,
     0,
-    44,
+    45,
     0,
     0
    ],
@@ -1535,7 +1535,7 @@
     1,
     1,
     0,
-    47,
+    48,
     0,
     0
    ],
@@ -1543,7 +1543,7 @@
     1,
     1,
     0,
-    60,
+    61,
     0,
     0
    ],
@@ -1583,7 +1583,7 @@
     1,
     0,
     0,
-    51,
+    52,
     1,
     0
    ],
@@ -1591,7 +1591,7 @@
     1,
     1,
     0,
-    65,
+    66,
     0,
     0
    ],
@@ -1607,7 +1607,7 @@
     1,
     0,
     0,
-    62,
+    63,
     1,
     0
    ],
@@ -1647,7 +1647,7 @@
     2,
     2,
     0,
-    43,
+    44,
     0,
     0
    ],
@@ -1671,7 +1671,7 @@
     4,
     3,
     0,
-    14,
+    15,
     1,
     0
    ],
@@ -1695,7 +1695,7 @@
     1,
     0,
     0,
-    54,
+    55,
     1,
     0
    ],
@@ -1711,7 +1711,7 @@
     4,
     2,
     0,
-    13,
+    14,
     2,
     0
    ],
@@ -1735,7 +1735,7 @@
     1,
     0,
     0,
-    48,
+    49,
     1,
     0
    ],
@@ -1775,7 +1775,7 @@
     1,
     1,
     0,
-    45,
+    46,
     0,
     0
    ],
@@ -1783,7 +1783,7 @@
     1,
     1,
     0,
-    49,
+    50,
     0,
     0
    ],
@@ -1799,7 +1799,7 @@
     4,
     2,
     0,
-    12,
+    13,
     2,
     0
    ],
@@ -1807,7 +1807,7 @@
     1,
     1,
     0,
-    52,
+    53,
     0,
     0
    ],
@@ -1831,7 +1831,7 @@
     1,
     1,
     0,
-    50,
+    51,
     0,
     0
    ],
@@ -1839,7 +1839,7 @@
     1,
     0,
     0,
-    53,
+    54,
     1,
     0
    ],
@@ -1903,7 +1903,7 @@
     2,
     2,
     0,
-    42,
+    43,
     0,
     0
    ],
@@ -1919,7 +1919,7 @@
     1,
     0,
     0,
-    46,
+    47,
     1,
     0
    ],
@@ -1943,15 +1943,23 @@
     2,
     2,
     0,
-    41,
+    42,
     0,
+    0
+   ],
+   "71": [
+    1,
+    0,
+    0,
+    60,
+    1,
     0
    ],
    "72": [
     5,
     1,
     0,
-    11,
+    12,
     4,
     0
    ],
@@ -1967,7 +1975,7 @@
     1,
     1,
     0,
-    63,
+    64,
     0,
     0
    ],
@@ -1983,7 +1991,7 @@
     1,
     1,
     0,
-    61,
+    62,
     0,
     0
    ],
@@ -1991,7 +1999,7 @@
     1,
     1,
     0,
-    64,
+    65,
     0,
     0
    ],
@@ -1999,7 +2007,7 @@
     2,
     2,
     0,
-    40,
+    41,
     0,
     0
    ],
@@ -2007,7 +2015,7 @@
     1,
     0,
     0,
-    55,
+    56,
     1,
     0
    ]
@@ -2255,6 +2263,11 @@
       "ad": "@EgeÖzşahin-m8z",
       "p": "yt",
       "link": "https://www.youtube.com/@EgeÖzşahin-m8z"
+     },
+     {
+      "ad": "@tufanbahar1373",
+      "p": "yt",
+      "link": "https://www.youtube.com/@tufanbahar1373"
      }
     ],
     "fazla": 0
@@ -2869,6 +2882,16 @@
     ],
     "fazla": 0
    },
+   "Kırıkkale": {
+    "adlar": [
+     {
+      "ad": "@yigit_alp_ustuner",
+      "p": "ig",
+      "link": "https://www.instagram.com/yigit_alp_ustuner"
+     }
+    ],
+    "fazla": 0
+   },
    "Karabük": {
     "adlar": [
      {
@@ -2940,6 +2963,11 @@
       "ad": "@eskicibesime",
       "p": "ig",
       "link": "https://www.instagram.com/eskicibesime"
+     },
+     {
+      "ad": "@ROJOHTV",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ROJOHTV"
      }
     ],
     "fazla": 0
@@ -3343,8 +3371,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-29",
- "guncelleme": "2026-12-29T21:04:01+03:00",
- "guncelleme_metin": "29.12.2026 21:04",
+ "guncelleme": "2026-12-29T22:04:04+03:00",
+ "guncelleme_metin": "29.12.2026 22:04",
  "yorum": "Konya 177 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5212,6 +5240,11 @@
      "ad": "@EgeÖzşahin-m8z",
      "p": "yt",
      "link": "https://www.youtube.com/@EgeÖzşahin-m8z"
+    },
+    {
+     "ad": "@tufanbahar1373",
+     "p": "yt",
+     "link": "https://www.youtube.com/@tufanbahar1373"
     }
    ],
    "fazla": 0
@@ -11112,6 +11145,11 @@
      "p": "ig",
      "link": "https://www.instagram.com/haydar_erogluu71",
      "oy": 2
+    },
+    {
+     "ad": "@yigit_alp_ustuner",
+     "p": "ig",
+     "link": "https://www.instagram.com/yigit_alp_ustuner"
     }
    ],
    "fazla": 0
@@ -12107,6 +12145,11 @@
      "ad": "@a_02_ozdmr",
      "p": "ig",
      "link": "https://www.instagram.com/a_02_ozdmr"
+    },
+    {
+     "ad": "@ROJOHTV",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ROJOHTV"
     }
    ],
    "fazla": 0
