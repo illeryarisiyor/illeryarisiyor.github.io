@@ -275,7 +275,7 @@ def karsilastir(gonderiler):
                 y = {'platform': g['p'], 'kisi': G.ozet(kisi), 'zaman': t, 'ad': kisi.lstrip('@'), 'gonderi': g['id']}
                 iller = G.iller_bul_esnek(G.ek_oyun.haritaya(metin) if g['oyun'] == 'canavar' else metin)[0]
                 yorumlar += [dict(y, il=il) for il in iller]
-                if not iller:
+                if not iller and not G.reddedilen(metin):   # ilini reddeden yorum kayıtlı ile de yazılmaz (29 Ara)
                     ilsiz.append(y)
     degisen, kayitsiz = ad_degisen.bul(yorumlar, harita, G.anahtar), {}
     for r in sorted(yorumlar, key=lambda r: r['zaman']):

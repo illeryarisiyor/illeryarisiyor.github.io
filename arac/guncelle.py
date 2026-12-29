@@ -86,8 +86,23 @@ def etiket_ayir(metin):
     m = ETIKET_RE.match(metin or '')
     return m[1] + ' ' + metin[m.start(2):] if m and tekle(kat(m[2])) in ADLAR else metin
 
+# 29 Ara (cihan): ilini reddeden söz oy değildir: 'Konya değil', 'Konya oyum sayılmaz', 'Konya'dan bıktım', 'Van umurumda değil'.
+# Yalnız ilin hemen ardından gelen açık söz rettir; reddedilen il yorumun başka yerinde geçse de sayılmaz. Soru ('Konya değil mi') ve 'oyum yok/sayılmadı' ret değildir.
+RET = r"(?:degil|biktim|umurum(?:da)?|istemiyorum|istemem|sevmiyorum|sevmem|nefret ediyorum|oy (?:vermem|vermiyorum)|oyum (?:asla )?(?:sayilmaz|olamaz|degil))"
+RET_RE = re.compile(r"(?<!sadece )(?<!yalniz )" + IL_RE.pattern + r"[ ,.:;!-]*" + RET + r"(?![a-z])(?! *m[iu](?![a-z]))")
+
+
+def _il_metni(metin):
+    return PLAKA_BITISIK.sub(r'\1 \2', tekle(kat(metin or '')))
+
+
+def reddedilen(metin):
+    """Yorumda açıkça reddedilen iller (küme)."""
+    return {ADLAR[m.group(1)] for m in RET_RE.finditer(_il_metni(metin))}
+
+
 def iller_bul(metin):
-    return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(PLAKA_BITISIK.sub(r'\1 \2', tekle(kat(metin))))})
+    return sorted({ADLAR[m.group(1)] for m in IL_RE.finditer(_il_metni(metin))} - reddedilen(metin))
 
 
 def _mesafe(a, b):
@@ -137,7 +152,7 @@ def iller_bul_esnek(metin):
     b = iller_bul(metin)
     if b:
         return b, bool(KIRIL_RE.search(metin or '')) and len(b) == 1   # Kiril yazım: 'şunu mu demek istedin' cevabı
-    t = il_tahmin(metin)
+    t = None if reddedilen(metin) else il_tahmin(metin)
     return ([t], True) if t else ([], False)
 
 
