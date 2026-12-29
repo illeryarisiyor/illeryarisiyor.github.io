@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T02:03:59+03:00",
+ "guncelleme": "2026-12-29T03:03:58+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 3890,
+ "kalan": 3884,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -766,15 +766,15 @@
    "baslik": "2. GÜN",
    "tarih": "29 Aralık",
    "acik": true,
-   "vurus": 8,
-   "kalan": 3890,
+   "vurus": 14,
+   "kalan": 3884,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 3,
-     "v": 3,
+     "n": 4,
+     "v": 5,
      "k": [
       [
        "yt:@PikselKafa-e1n",
@@ -790,16 +790,26 @@
        "yt:@YarenGüzel-f8m",
        "Hatay",
        1
+      ],
+      [
+       "yt:@DuhanUçar-o6u",
+       "Yalova",
+       2
       ]
      ]
     },
     "iskender": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 6,
      "k": [
       [
        "yt:@bulentersoy3135",
        "Bursa",
+       4
+      ],
+      [
+       "yt:@Maniblink-d8h",
+       "Aydın",
        2
       ]
      ]
@@ -959,6 +969,10 @@
    "puan": 5
   },
   {
+   "ad": "yt:@bulentersoy3135",
+   "puan": 4
+  },
+  {
    "ad": "yt:@aggahahzj",
    "puan": 3
   },
@@ -971,11 +985,15 @@
    "puan": 3
   },
   {
+   "ad": "yt:@Maniblink-d8h",
+   "puan": 3
+  },
+  {
    "ad": "yt:@aysimamehmed",
    "puan": 2
   },
   {
-   "ad": "yt:@bulentersoy3135",
+   "ad": "yt:@DuhanUçar-o6u",
    "puan": 2
   },
   {
@@ -1140,10 +1158,6 @@
   },
   {
    "ad": "ig:@kadir32988",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@Maniblink-d8h",
    "puan": 1
   },
   {
