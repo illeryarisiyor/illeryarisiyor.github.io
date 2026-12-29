@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T01:04:01+03:00",
+ "guncelleme": "2026-12-30T02:04:18+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2001,8 +2001,9 @@
   {
    "tur": 8,
    "baslik": "8. TUR",
-   "not": "Oylar sayıldı · sonuç 29 Aralık 08:00 videosunda",
+   "not": "Kesin sonuç · Hamiyet 29 Aralık 08:00 videosunda açtı",
    "acilis": "29 Aralık 08:00",
+   "hamiyet": "makas",
    "iller": {
     "1": {
      "c": {
@@ -2301,8 +2302,8 @@
   {
    "tur": 9,
    "baslik": "9. TUR",
-   "not": "Oylar sayıldı · sonuç 30 Aralık 08:00 videosunda",
-   "acilis": "30 Aralık 08:00",
+   "not": "Oylar sayıldı · sonuç 30 Aralık 15:00 videosunda",
+   "acilis": "30 Aralık 15:00",
    "iller": {
     "4": {
      "c": {
