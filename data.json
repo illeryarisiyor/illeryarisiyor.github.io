@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3131,
- "youtube_oy": 1611,
+ "toplam_oy": 3135,
+ "youtube_oy": 1613,
  "tiktok_oy": 4,
- "instagram_oy": 1516,
+ "instagram_oy": 1518,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -362,8 +362,8 @@
   {
    "plaka": 33,
    "il": "Mersin",
-   "oy": 49,
-   "youtube": 33,
+   "oy": 50,
+   "youtube": 34,
    "tiktok": 0,
    "instagram": 16,
    "facebook": 0,
@@ -522,10 +522,10 @@
   {
    "plaka": 49,
    "il": "Muş",
-   "oy": 54,
+   "oy": 55,
    "youtube": 35,
    "tiktok": 0,
-   "instagram": 19,
+   "instagram": 20,
    "facebook": 0,
    "sira": 21
   },
@@ -662,8 +662,8 @@
   {
    "plaka": 63,
    "il": "Şanlıurfa",
-   "oy": 82,
-   "youtube": 49,
+   "oy": 83,
+   "youtube": 50,
    "tiktok": 0,
    "instagram": 33,
    "facebook": 0,
@@ -692,10 +692,10 @@
   {
    "plaka": 66,
    "il": "Yozgat",
-   "oy": 44,
+   "oy": 45,
    "youtube": 14,
    "tiktok": 0,
-   "instagram": 30,
+   "instagram": 31,
    "facebook": 0,
    "sira": 27
   },
@@ -1455,7 +1455,7 @@
  "bugun": {
   "gun": "2026-12-29",
   "gun_metin": "29.12.2026",
-  "toplam_oy": 203,
+  "toplam_oy": 207,
   "oy_alan_il": 66,
   "sampiyon": "Konya",
   "ilk5": [
@@ -1503,7 +1503,7 @@
     2,
     1,
     0,
-    40,
+    41,
     1,
     0
    ],
@@ -1511,7 +1511,7 @@
     1,
     1,
     0,
-    45,
+    46,
     0,
     0
    ],
@@ -1519,7 +1519,7 @@
     4,
     4,
     0,
-    16,
+    17,
     0,
     0
    ],
@@ -1527,7 +1527,7 @@
     7,
     5,
     0,
-    6,
+    7,
     2,
     0
    ],
@@ -1551,7 +1551,7 @@
     2,
     1,
     0,
-    34,
+    35,
     1,
     0
    ],
@@ -1559,7 +1559,7 @@
     2,
     2,
     0,
-    33,
+    34,
     0,
     0
    ],
@@ -1567,7 +1567,7 @@
     2,
     1,
     0,
-    36,
+    37,
     1,
     0
    ],
@@ -1575,7 +1575,7 @@
     4,
     3,
     0,
-    17,
+    19,
     1,
     0
    ],
@@ -1615,7 +1615,7 @@
     2,
     1,
     0,
-    35,
+    36,
     1,
     0
    ],
@@ -1631,7 +1631,7 @@
     2,
     2,
     0,
-    38,
+    39,
     0,
     0
    ],
@@ -1639,7 +1639,7 @@
     3,
     3,
     0,
-    23,
+    25,
     0,
     0
    ],
@@ -1647,7 +1647,7 @@
     2,
     2,
     0,
-    44,
+    45,
     0,
     0
    ],
@@ -1679,7 +1679,7 @@
     2,
     2,
     0,
-    39,
+    40,
     0,
     0
    ],
@@ -1700,10 +1700,10 @@
     0
    ],
    "33": [
+    4,
     3,
-    2,
     0,
-    25,
+    18,
     1,
     0
    ],
@@ -1727,7 +1727,7 @@
     3,
     1,
     0,
-    22,
+    24,
     2,
     0
    ],
@@ -1759,7 +1759,7 @@
     4,
     2,
     0,
-    20,
+    22,
     2,
     0
    ],
@@ -1775,7 +1775,7 @@
     1,
     1,
     0,
-    46,
+    47,
     0,
     0
    ],
@@ -1791,7 +1791,7 @@
     4,
     3,
     0,
-    18,
+    20,
     1,
     0
    ],
@@ -1812,11 +1812,11 @@
     0
    ],
    "49": [
-    3,
+    4,
     3,
     0,
-    24,
-    0,
+    16,
+    1,
     0
    ],
    "51": [
@@ -1847,7 +1847,7 @@
     4,
     3,
     0,
-    19,
+    21,
     1,
     0
    ],
@@ -1892,10 +1892,10 @@
     0
    ],
    "63": [
-    6,
-    2,
-    0,
     7,
+    3,
+    0,
+    6,
     4,
     0
    ],
@@ -1903,7 +1903,7 @@
     2,
     2,
     0,
-    43,
+    44,
     0,
     0
    ],
@@ -1911,23 +1911,23 @@
     3,
     1,
     0,
-    21,
+    23,
     2,
     0
    ],
    "66": [
-    1,
+    2,
     0,
     0,
-    47,
-    1,
+    33,
+    2,
     0
    ],
    "67": [
     2,
     2,
     0,
-    37,
+    38,
     0,
     0
    ],
@@ -1943,7 +1943,7 @@
     2,
     2,
     0,
-    42,
+    43,
     0,
     0
    ],
@@ -2007,7 +2007,7 @@
     2,
     2,
     0,
-    41,
+    42,
     0,
     0
    ],
@@ -2325,6 +2325,11 @@
       "link": "https://www.youtube.com/@mehmetoyunda-shorts"
      },
      {
+      "ad": "@AliYıldız-d8i",
+      "p": "yt",
+      "link": "https://www.youtube.com/@AliYıldız-d8i"
+     },
+     {
       "ad": "@elizyakutlu",
       "p": "ig",
       "link": "https://www.instagram.com/elizyakutlu"
@@ -2533,6 +2538,11 @@
       "ad": "@GDGFToprak",
       "p": "yt",
       "link": "https://www.youtube.com/@GDGFToprak"
+     },
+     {
+      "ad": "@fanatik3032",
+      "p": "ig",
+      "link": "https://www.instagram.com/fanatik3032"
      }
     ],
     "fazla": 0
@@ -2669,6 +2679,11 @@
    },
    "Yozgat": {
     "adlar": [
+     {
+      "ad": "@zokara_888",
+      "p": "ig",
+      "link": "https://www.instagram.com/zokara_888"
+     },
      {
       "ad": "@erdemalp362",
       "p": "ig",
@@ -3063,6 +3078,11 @@
       "ad": "@dumrukbaris",
       "p": "ig",
       "link": "https://www.instagram.com/dumrukbaris"
+     },
+     {
+      "ad": "@kerim-j8y",
+      "p": "yt",
+      "link": "https://www.youtube.com/@kerim-j8y"
      }
     ],
     "fazla": 0
@@ -3371,8 +3391,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-29",
- "guncelleme": "2026-12-29T22:04:04+03:00",
- "guncelleme_metin": "29.12.2026 22:04",
+ "guncelleme": "2026-12-29T23:04:06+03:00",
+ "guncelleme_metin": "29.12.2026 23:04",
  "yorum": "Konya 177 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5676,7 +5696,7 @@
      "ad": "@AliYıldız-d8i",
      "p": "yt",
      "link": "https://www.youtube.com/@AliYıldız-d8i",
-     "oy": 3
+     "oy": 4
     },
     {
      "ad": "@NazifeKürkcü-p9o",
@@ -7786,7 +7806,8 @@
     {
      "ad": "@fanatik3032",
      "p": "ig",
-     "link": "https://www.instagram.com/fanatik3032"
+     "link": "https://www.instagram.com/fanatik3032",
+     "oy": 2
     },
     {
      "ad": "@devrim_tly_4949",
@@ -9133,7 +9154,7 @@
      "ad": "@zokara_888",
      "p": "ig",
      "link": "https://www.instagram.com/zokara_888",
-     "oy": 6
+     "oy": 7
     },
     {
      "ad": "@Esinxpvp",
@@ -12946,6 +12967,11 @@
      "ad": "@dumrukbaris",
      "p": "ig",
      "link": "https://www.instagram.com/dumrukbaris"
+    },
+    {
+     "ad": "@kerim-j8y",
+     "p": "yt",
+     "link": "https://www.youtube.com/@kerim-j8y"
     }
    ],
    "fazla": 0
