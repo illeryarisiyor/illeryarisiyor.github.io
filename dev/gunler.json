@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T00:07:45+03:00",
+ "guncelleme": "2026-12-30T01:04:08+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 1721,
+ "kalan": 1718,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1500,12 +1500,46 @@
    "baslik": "3. GÜN",
    "tarih": "30 Aralık",
    "acik": true,
-   "vurus": 0,
-   "kalan": 1721,
+   "vurus": 3,
+   "kalan": 1718,
    "gizli": {
     "var": true
    },
-   "yemek": {}
+   "yemek": {
+    "dis": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@YusufAk-k3u",
+       "Bingöl",
+       1
+      ]
+     ]
+    },
+    "hosmerim": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@yeterinan6799",
+       "Malatya",
+       1
+      ]
+     ]
+    },
+    "iskender": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@Maniblink-d8h",
+       "Aydın",
+       1
+      ]
+     ]
+    }
+   }
   }
  ],
  "kisiler": [
@@ -1602,11 +1636,11 @@
    "puan": 14
   },
   {
-   "ad": "yt:@Eray-c5w",
-   "puan": 13
+   "ad": "yt:@Maniblink-d8h",
+   "puan": 14
   },
   {
-   "ad": "yt:@Maniblink-d8h",
+   "ad": "yt:@Eray-c5w",
    "puan": 13
   },
   {
@@ -1647,7 +1681,7 @@
   },
   {
    "ad": "yt:@yeterinan6799",
-   "puan": 9
+   "puan": 10
   },
   {
    "ad": "yt:@Halilibrahim-f8z",
@@ -2291,6 +2325,10 @@
   },
   {
    "ad": "ig:@yt_neco1903",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@YusufAk-k3u",
    "puan": 1
   },
   {

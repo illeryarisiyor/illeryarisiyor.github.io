@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T00:07:35+03:00",
+ "guncelleme": "2026-12-30T01:04:01+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2502,7 +2502,21 @@
    "baslik": "10. TUR",
    "not": "30 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "31 Aralık 08:00",
-   "iller": {}
+   "iller": {
+    "44": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@yeterinan6799"
+      ]
+     }
+    }
+   }
   }
  ]
 }
