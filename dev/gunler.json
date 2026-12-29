@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T14:04:24+03:00",
+ "guncelleme": "2026-12-29T15:04:05+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 3823,
+ "kalan": 3818,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -766,15 +766,15 @@
    "baslik": "2. GÜN",
    "tarih": "29 Aralık",
    "acik": true,
-   "vurus": 75,
-   "kalan": 3823,
+   "vurus": 80,
+   "kalan": 3818,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 17,
-     "v": 19,
+     "n": 19,
+     "v": 21,
      "k": [
       [
        "yt:@PikselKafa-e1n",
@@ -859,6 +859,16 @@
       [
        "yt:@AyazYurt-w5i",
        "Eskişehir",
+       1
+      ],
+      [
+       "yt:@EMOTİVİ-b6j",
+       "Kahramanmaraş",
+       1
+      ],
+      [
+       "yt:@adamaslaskomi",
+       "Manisa",
        1
       ]
      ]
@@ -983,6 +993,28 @@
        "yt:@AlperGüneş-z1g",
        "Elazığ",
        1
+      ]
+     ]
+    },
+    "bademezmesi": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@NuraAslan-jg5wc",
+       "",
+       1
+      ]
+     ]
+    },
+    "ciger": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@mesutkasap2358",
+       "Edirne",
+       2
       ]
      ]
     }
@@ -1207,6 +1239,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@mesutkasap2358",
+   "puan": 2
+  },
+  {
    "ad": "yt:@metinalkan2496",
    "puan": 2
   },
@@ -1221,6 +1257,10 @@
   {
    "ad": "ig:@ygtkocoglu10",
    "puan": 2
+  },
+  {
+   "ad": "yt:@adamaslaskomi",
+   "puan": 1
   },
   {
    "ad": "yt:@AliYıldız-d8i",
@@ -1312,6 +1352,10 @@
   },
   {
    "ad": "ig:@emir_aslan_07",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@EMOTİVİ-b6j",
    "puan": 1
   },
   {
@@ -1420,6 +1464,10 @@
   },
   {
    "ad": "ig:@nuh32032",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@NuraAslan-jg5wc",
    "puan": 1
   },
   {
