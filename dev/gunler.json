@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T06:03:46+03:00",
+ "guncelleme": "2026-12-29T06:33:01+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 3883,
+ "kalan": 3881,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -766,8 +766,8 @@
    "baslik": "2. GÜN",
    "tarih": "29 Aralık",
    "acik": true,
-   "vurus": 15,
-   "kalan": 3883,
+   "vurus": 17,
+   "kalan": 3881,
    "gizli": {
     "var": true
    },
@@ -837,6 +837,17 @@
       [
        "yt:@NevrezAkarsu-u3c8i",
        "Sakarya",
+       2
+      ]
+     ]
+    },
+    "kofte": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@Capy61",
+       "Tekirdağ",
        2
       ]
      ]
@@ -995,6 +1006,10 @@
   },
   {
    "ad": "yt:@aysimamehmed",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@Capy61",
    "puan": 2
   },
   {

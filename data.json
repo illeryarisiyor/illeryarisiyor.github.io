@@ -1,6 +1,6 @@
 {
- "toplam_oy": 2940,
- "youtube_oy": 1486,
+ "toplam_oy": 2941,
+ "youtube_oy": 1487,
  "tiktok_oy": 4,
  "instagram_oy": 1450,
  "facebook_oy": 0,
@@ -622,8 +622,8 @@
   {
    "plaka": 59,
    "il": "Tekirdağ",
-   "oy": 25,
-   "youtube": 17,
+   "oy": 26,
+   "youtube": 18,
    "tiktok": 0,
    "instagram": 8,
    "facebook": 0,
@@ -1455,8 +1455,8 @@
  "bugun": {
   "gun": "2026-12-29",
   "gun_metin": "29.12.2026",
-  "toplam_oy": 12,
-  "oy_alan_il": 10,
+  "toplam_oy": 13,
+  "oy_alan_il": 11,
   "sampiyon": "Mersin",
   "ilk5": [
    {
@@ -1547,6 +1547,14 @@
     0,
     0
    ],
+   "59": [
+    1,
+    1,
+    0,
+    9,
+    0,
+    0
+   ],
    "72": [
     1,
     0,
@@ -1559,7 +1567,7 @@
     1,
     1,
     0,
-    10,
+    11,
     0,
     0
    ],
@@ -1567,7 +1575,7 @@
     1,
     1,
     0,
-    9,
+    10,
     0,
     0
    ]
@@ -1674,6 +1682,16 @@
     ],
     "fazla": 0
    },
+   "Tekirdağ": {
+    "adlar": [
+     {
+      "ad": "@Capy61",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Capy61"
+     }
+    ],
+    "fazla": 0
+   },
    "Yalova": {
     "adlar": [
      {
@@ -1688,8 +1706,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-29",
- "guncelleme": "2026-12-29T06:03:37+03:00",
- "guncelleme_metin": "29.12.2026 06:03",
+ "guncelleme": "2026-12-29T06:32:51+03:00",
+ "guncelleme_metin": "29.12.2026 06:32",
  "yorum": "Konya 162 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -11636,7 +11654,7 @@
      "ad": "@Capy61",
      "p": "yt",
      "link": "https://www.youtube.com/@Capy61",
-     "oy": 3
+     "oy": 4
     },
     {
      "ad": "@zurnaldo59",
@@ -13106,6 +13124,16 @@
      "link": "https://www.youtube.com/@Maniblink-d8h"
     },
     {
+     "ad": "@Capy61",
+     "p": "yt",
+     "gun": 3,
+     "oy": 3,
+     "il": [
+      "Tekirdağ"
+     ],
+     "link": "https://www.youtube.com/@Capy61"
+    },
+    {
      "ad": "@BarbarosCilli",
      "p": "yt",
      "gun": 2,
@@ -13193,17 +13221,6 @@
       "Şanlıurfa"
      ],
      "link": "https://www.instagram.com/eskicibesime"
-    },
-    {
-     "ad": "@2121eymen",
-     "p": "yt",
-     "gun": 2,
-     "oy": 3,
-     "il": [
-      "Tekirdağ",
-      "Ağrı"
-     ],
-     "link": "https://www.youtube.com/@2121eymen"
     }
    ]
   },
