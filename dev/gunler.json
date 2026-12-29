@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T13:04:04+03:00",
+ "guncelleme": "2026-12-29T14:04:24+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 3839,
+ "kalan": 3823,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -766,15 +766,15 @@
    "baslik": "2. GÜN",
    "tarih": "29 Aralık",
    "acik": true,
-   "vurus": 59,
-   "kalan": 3839,
+   "vurus": 75,
+   "kalan": 3823,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 14,
-     "v": 16,
+     "n": 17,
+     "v": 19,
      "k": [
       [
        "yt:@PikselKafa-e1n",
@@ -845,27 +845,47 @@
        "yt:@karaniyumak6969",
        "Bayburt",
        1
+      ],
+      [
+       "yt:@BarbarosCilli",
+       "Zonguldak",
+       1
+      ],
+      [
+       "yt:@Eymen-vj5vd",
+       "Ağrı",
+       1
+      ],
+      [
+       "yt:@AyazYurt-w5i",
+       "Eskişehir",
+       1
       ]
      ]
     },
     "iskender": {
-     "n": 3,
-     "v": 15,
+     "n": 4,
+     "v": 24,
      "k": [
       [
        "yt:@bulentersoy3135",
        "Bursa",
-       6
+       8
       ],
       [
        "yt:@Maniblink-d8h",
        "Aydın",
-       3
+       4
       ],
       [
        "yt:@KasiimAsln55",
        "Bursa",
-       6
+       8
+      ],
+      [
+       "yt:@Rüzgar_coltmain",
+       "Afyonkarahisar",
+       4
       ]
      ]
     },
@@ -881,13 +901,18 @@
      ]
     },
     "pasta": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 3,
      "k": [
       [
        "yt:@NevrezAkarsu-u3c8i",
        "Sakarya",
        2
+      ],
+      [
+       "yt:@FatmaGüneş-z7b",
+       "Kahramanmaraş",
+       1
       ]
      ]
     },
@@ -924,6 +949,39 @@
       [
        "yt:@OktayYaman-p3e",
        "Konya",
+       1
+      ]
+     ]
+    },
+    "simit": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@ismetaramcetin",
+       "",
+       1
+      ]
+     ]
+    },
+    "boza": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@buketcanatar6157",
+       "Hatay",
+       1
+      ]
+     ]
+    },
+    "ayran": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@AlperGüneş-z1g",
+       "Elazığ",
        1
       ]
      ]
@@ -985,12 +1043,24 @@
    "puan": 10
   },
   {
+   "ad": "yt:@bulentersoy3135",
+   "puan": 8
+  },
+  {
    "ad": "yt:@Capy61",
    "puan": 8
   },
   {
    "ad": "yt:@ExpecXo",
    "puan": 8
+  },
+  {
+   "ad": "yt:@KasiimAsln55",
+   "puan": 8
+  },
+  {
+   "ad": "yt:@BarbarosCilli",
+   "puan": 7
   },
   {
    "ad": "yt:@Aras-n9q9h",
@@ -1001,15 +1071,7 @@
    "puan": 6
   },
   {
-   "ad": "yt:@BarbarosCilli",
-   "puan": 6
-  },
-  {
    "ad": "ig:@bermol341",
-   "puan": 6
-  },
-  {
-   "ad": "yt:@bulentersoy3135",
    "puan": 6
   },
   {
@@ -1018,10 +1080,6 @@
   },
   {
    "ad": "yt:@GDGFToprak",
-   "puan": 6
-  },
-  {
-   "ad": "yt:@KasiimAsln55",
    "puan": 6
   },
   {
@@ -1065,6 +1123,10 @@
    "puan": 5
   },
   {
+   "ad": "yt:@Maniblink-d8h",
+   "puan": 5
+  },
+  {
    "ad": "yt:@MNNZZ21",
    "puan": 5
   },
@@ -1081,7 +1143,7 @@
    "puan": 5
   },
   {
-   "ad": "yt:@Maniblink-d8h",
+   "ad": "yt:@Rüzgar_coltmain",
    "puan": 4
   },
   {
@@ -1169,6 +1231,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@AlperGüneş-z1g",
+   "puan": 1
+  },
+  {
    "ad": "yt:@AlpKayıhanİşcan",
    "puan": 1
   },
@@ -1178,6 +1244,10 @@
   },
   {
    "ad": "yt:@AsyaVurucu-z4n",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@AyazYurt-w5i",
    "puan": 1
   },
   {
@@ -1210,6 +1280,10 @@
   },
   {
    "ad": "ig:@boluluboluspor",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@buketcanatar6157",
    "puan": 1
   },
   {
@@ -1269,6 +1343,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@Eymen-vj5vd",
+   "puan": 1
+  },
+  {
    "ad": "ig:@eymen91908",
    "puan": 1
   },
@@ -1277,11 +1355,19 @@
    "puan": 1
   },
   {
+   "ad": "yt:@FatmaGüneş-z7b",
+   "puan": 1
+  },
+  {
    "ad": "yt:@GunduzAlp-w1o",
    "puan": 1
   },
   {
    "ad": "yt:@hazal-n6d",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@ismetaramcetin",
    "puan": 1
   },
   {
