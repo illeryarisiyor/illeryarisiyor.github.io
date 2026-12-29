@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T15:04:05+03:00",
+ "guncelleme": "2026-12-29T16:04:31+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 3818,
+ "kalan": 3797,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -766,15 +766,15 @@
    "baslik": "2. GÜN",
    "tarih": "29 Aralık",
    "acik": true,
-   "vurus": 80,
-   "kalan": 3818,
+   "vurus": 101,
+   "kalan": 3797,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 19,
-     "v": 21,
+     "n": 23,
+     "v": 25,
      "k": [
       [
        "yt:@PikselKafa-e1n",
@@ -870,32 +870,57 @@
        "yt:@adamaslaskomi",
        "Manisa",
        1
+      ],
+      [
+       "yt:@GunerBayrak-mq1ei",
+       "Giresun",
+       1
+      ],
+      [
+       "yt:@hamzahazar36",
+       "Iğdır",
+       1
+      ],
+      [
+       "yt:@Elvin-f8i7q",
+       "Diyarbakır",
+       1
+      ],
+      [
+       "yt:@macsevmez",
+       "Mardin",
+       1
       ]
      ]
     },
     "iskender": {
-     "n": 4,
-     "v": 24,
+     "n": 5,
+     "v": 35,
      "k": [
       [
        "yt:@bulentersoy3135",
        "Bursa",
-       8
+       10
       ],
       [
        "yt:@Maniblink-d8h",
        "Aydın",
-       4
+       5
       ],
       [
        "yt:@KasiimAsln55",
        "Bursa",
-       8
+       10
       ],
       [
        "yt:@Rüzgar_coltmain",
        "Afyonkarahisar",
-       4
+       5
+      ],
+      [
+       "yt:@sevimsezen5892",
+       "Zonguldak",
+       5
       ]
      ]
     },
@@ -911,8 +936,8 @@
      ]
     },
     "pasta": {
-     "n": 2,
-     "v": 3,
+     "n": 4,
+     "v": 5,
      "k": [
       [
        "yt:@NevrezAkarsu-u3c8i",
@@ -922,6 +947,16 @@
       [
        "yt:@FatmaGüneş-z7b",
        "Kahramanmaraş",
+       1
+      ],
+      [
+       "yt:@jay_love456",
+       "Kayseri",
+       1
+      ],
+      [
+       "yt:@Poyraz-s4q",
+       "Erzincan",
        1
       ]
      ]
@@ -1008,12 +1043,17 @@
      ]
     },
     "ciger": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 6,
      "k": [
       [
        "yt:@mesutkasap2358",
        "Edirne",
+       4
+      ],
+      [
+       "yt:@ElanazAkin-b4s",
+       "Aksaray",
        2
       ]
      ]
@@ -1067,7 +1107,15 @@
    "puan": 10
   },
   {
+   "ad": "yt:@bulentersoy3135",
+   "puan": 10
+  },
+  {
    "ad": "yt:@Ecrin_dayi",
+   "puan": 10
+  },
+  {
+   "ad": "yt:@KasiimAsln55",
    "puan": 10
   },
   {
@@ -1075,19 +1123,11 @@
    "puan": 10
   },
   {
-   "ad": "yt:@bulentersoy3135",
-   "puan": 8
-  },
-  {
    "ad": "yt:@Capy61",
    "puan": 8
   },
   {
    "ad": "yt:@ExpecXo",
-   "puan": 8
-  },
-  {
-   "ad": "yt:@KasiimAsln55",
    "puan": 8
   },
   {
@@ -1112,6 +1152,10 @@
   },
   {
    "ad": "yt:@GDGFToprak",
+   "puan": 6
+  },
+  {
+   "ad": "yt:@Maniblink-d8h",
    "puan": 6
   },
   {
@@ -1155,11 +1199,15 @@
    "puan": 5
   },
   {
-   "ad": "yt:@Maniblink-d8h",
+   "ad": "yt:@MNNZZ21",
    "puan": 5
   },
   {
-   "ad": "yt:@MNNZZ21",
+   "ad": "yt:@Rüzgar_coltmain",
+   "puan": 5
+  },
+  {
+   "ad": "yt:@sevimsezen5892",
    "puan": 5
   },
   {
@@ -1175,7 +1223,7 @@
    "puan": 5
   },
   {
-   "ad": "yt:@Rüzgar_coltmain",
+   "ad": "yt:@mesutkasap2358",
    "puan": 4
   },
   {
@@ -1215,6 +1263,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@ElanazAkin-b4s",
+   "puan": 2
+  },
+  {
    "ad": "yt:@eymenkoc5324",
    "puan": 2
   },
@@ -1236,10 +1288,6 @@
   },
   {
    "ad": "yt:@meralaydn3680",
-   "puan": 2
-  },
-  {
-   "ad": "yt:@mesutkasap2358",
    "puan": 2
   },
   {
@@ -1347,6 +1395,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@Elvin-f8i7q",
+   "puan": 1
+  },
+  {
    "ad": "ig:@emiraliydz",
    "puan": 1
   },
@@ -1407,11 +1459,23 @@
    "puan": 1
   },
   {
+   "ad": "yt:@GunerBayrak-mq1ei",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@hamzahazar36",
+   "puan": 1
+  },
+  {
    "ad": "yt:@hazal-n6d",
    "puan": 1
   },
   {
    "ad": "ig:@ismetaramcetin",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@jay_love456",
    "puan": 1
   },
   {
@@ -1424,6 +1488,10 @@
   },
   {
    "ad": "yt:@karaniyumak6969",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@macsevmez",
    "puan": 1
   },
   {
@@ -1488,6 +1556,10 @@
   },
   {
    "ad": "ig:@orakci1e",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Poyraz-s4q",
    "puan": 1
   },
   {
