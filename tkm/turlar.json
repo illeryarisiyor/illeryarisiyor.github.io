@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T14:04:01+03:00",
+ "guncelleme": "2026-12-30T15:00:43+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2302,8 +2302,9 @@
   {
    "tur": 9,
    "baslik": "9. TUR",
-   "not": "Oylar sayıldı · sonuç 30 Aralık 15:00 videosunda",
+   "not": "Kesin sonuç · Hamiyet 30 Aralık 15:00 videosunda açtı",
    "acilis": "30 Aralık 15:00",
+   "hamiyet": "tas",
    "iller": {
     "4": {
      "c": {
