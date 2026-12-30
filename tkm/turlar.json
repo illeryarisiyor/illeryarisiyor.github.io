@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T23:04:01+03:00",
+ "guncelleme": "2026-12-31T00:06:55+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2502,7 +2502,7 @@
   {
    "tur": 10,
    "baslik": "10. TUR",
-   "not": "30 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "not": "Oylar sayıldı · sonuç 31 Aralık 08:00 videosunda",
    "acilis": "31 Aralık 08:00",
    "iller": {
     "13": {
@@ -2628,6 +2628,19 @@
       ]
      }
     },
+    "42": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Ecrin_dayi"
+      ]
+     }
+    },
     "43": {
      "c": {
       "tas": 1,
@@ -2749,6 +2762,13 @@
      }
     }
    }
+  },
+  {
+   "tur": 11,
+   "baslik": "11. TUR",
+   "not": "31 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "acilis": "1 Ocak 08:00",
+   "iller": {}
   }
  ]
 }
