@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T21:04:39+03:00",
+ "guncelleme": "2026-12-30T22:04:15+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 637,
+ "kalan": 623,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1596,15 +1596,15 @@
    "baslik": "3. GÜN",
    "tarih": "30 Aralık",
    "acik": true,
-   "vurus": 52,
-   "kalan": 637,
+   "vurus": 66,
+   "kalan": 623,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 8,
-     "v": 9,
+     "n": 10,
+     "v": 11,
      "k": [
       [
        "yt:@YusufAk-k3u",
@@ -1645,6 +1645,16 @@
        "yt:@KaderOlam-g1r",
        "Mardin",
        1
+      ],
+      [
+       "yt:@mirveymisisteaq09",
+       "Bitlis",
+       1
+      ],
+      [
+       "ig:@belinayerkan5151",
+       "Niğde",
+       1
       ]
      ]
     },
@@ -1670,23 +1680,28 @@
      ]
     },
     "iskender": {
-     "n": 3,
-     "v": 9,
+     "n": 4,
+     "v": 16,
      "k": [
       [
        "yt:@Maniblink-d8h",
        "Aydın",
-       3
+       4
       ],
       [
        "yt:@yigiterenokatan",
        "Kırıkkale",
-       3
+       4
       ],
       [
        "yt:@Elawsllyৎ",
        "Ağrı",
-       3
+       4
+      ],
+      [
+       "yt:@macsevmez",
+       "Mardin",
+       4
       ]
      ]
     },
@@ -1782,12 +1797,17 @@
      ]
     },
     "kofte": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 6,
      "k": [
       [
        "yt:@efe.hacker",
        "Bursa",
+       4
+      ],
+      [
+       "yt:@ZeynepYazıcı-h8t",
+       "Trabzon",
        2
       ]
      ]
@@ -1799,6 +1819,17 @@
       [
        "yt:@AlperGüneş-z1g",
        "Elazığ",
+       1
+      ]
+     ]
+    },
+    "hayrabolu": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@Arasiştelann",
+       "Kırıkkale",
        1
       ]
      ]
@@ -1844,12 +1875,12 @@
    "puan": 30
   },
   {
-   "ad": "yt:@4hmetedits-4445",
+   "ad": "yt:@efe.hacker",
    "puan": 30
   },
   {
-   "ad": "yt:@efe.hacker",
-   "puan": 28
+   "ad": "yt:@4hmetedits-4445",
+   "puan": 30
   },
   {
    "ad": "yt:@BarbarosCilli",
@@ -1896,11 +1927,11 @@
    "puan": 18
   },
   {
-   "ad": "yt:@ExpecXo",
-   "puan": 16
+   "ad": "yt:@Maniblink-d8h",
+   "puan": 17
   },
   {
-   "ad": "yt:@Maniblink-d8h",
+   "ad": "yt:@ExpecXo",
    "puan": 16
   },
   {
@@ -1952,6 +1983,10 @@
    "puan": 12
   },
   {
+   "ad": "yt:@macsevmez",
+   "puan": 11
+  },
+  {
    "ad": "yt:@GülhatunPerçin-z3f",
    "puan": 9
   },
@@ -1984,6 +2019,10 @@
    "puan": 7
   },
   {
+   "ad": "ig:@belinayerkan5151",
+   "puan": 7
+  },
+  {
    "ad": "ig:@bermol341",
    "puan": 7
   },
@@ -1996,20 +2035,12 @@
    "puan": 7
   },
   {
-   "ad": "yt:@macsevmez",
-   "puan": 7
-  },
-  {
    "ad": "yt:@ROJOHTV",
    "puan": 7
   },
   {
    "ad": "yt:@Zeynep-r9u3x",
    "puan": 7
-  },
-  {
-   "ad": "ig:@belinayerkan5151",
-   "puan": 6
   },
   {
    "ad": "yt:@Çiğdem-h6w8v",
@@ -2088,11 +2119,19 @@
    "puan": 4
   },
   {
+   "ad": "yt:@Elawsllyৎ",
+   "puan": 4
+  },
+  {
    "ad": "yt:@mesutkasap2358",
    "puan": 4
   },
   {
    "ad": "yt:@Semih-v6n",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@yigiterenokatan",
    "puan": 4
   },
   {
@@ -2108,10 +2147,6 @@
    "puan": 3
   },
   {
-   "ad": "yt:@Elawsllyৎ",
-   "puan": 3
-  },
-  {
    "ad": "ig:@ismetaramcetin",
    "puan": 3
   },
@@ -2124,7 +2159,7 @@
    "puan": 3
   },
   {
-   "ad": "yt:@yigiterenokatan",
+   "ad": "yt:@ZeynepYazıcı-h8t",
    "puan": 3
   },
   {
@@ -2204,6 +2239,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@mirveymisisteaq09",
+   "puan": 2
+  },
+  {
    "ad": "yt:@NevrezAkarsu-u3c8i",
    "puan": 2
   },
@@ -2257,6 +2296,10 @@
   },
   {
    "ad": "yt:@AlpKayıhanİşcan",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Arasiştelann",
    "puan": 1
   },
   {
@@ -2504,10 +2547,6 @@
    "puan": 1
   },
   {
-   "ad": "yt:@mirveymisisteaq09",
-   "puan": 1
-  },
-  {
    "ad": "yt:@muhammedfatihaydnmerkezi1468",
    "puan": 1
   },
@@ -2669,10 +2708,6 @@
   },
   {
    "ad": "yt:@ZehraYücedağ-h1q",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@ZeynepYazıcı-h8t",
    "puan": 1
   },
   {
