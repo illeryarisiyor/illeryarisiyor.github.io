@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-30T12:03:46+03:00",
- "guncelleme_metin": "30.12.2026 12:03",
+ "guncelleme": "2026-12-30T13:03:41+03:00",
+ "guncelleme_metin": "30.12.2026 13:03",
  "aktif": 3,
  "mevkiler": [
   {
@@ -1139,7 +1139,7 @@
    "kapanis": "2027-01-01T23:59:59",
    "video": null,
    "durum": "acik",
-   "toplam": 42,
+   "toplam": 43,
    "adaylar": [
     {
      "no": 1,
@@ -1394,7 +1394,7 @@
     {
      "no": 10,
      "ad": "Eren Elmalı",
-     "oy": 4,
+     "oy": 5,
      "adlar": [
       {
        "ad": "@akkayaeren2013",
@@ -1415,12 +1415,18 @@
        "ad": "@GülhatunPerçin-z3f",
        "p": "yt",
        "link": "https://www.youtube.com/@GülhatunPerçin-z3f"
+      },
+      {
+       "ad": "@ahmet_kircali_",
+       "p": "ig",
+       "link": "https://www.instagram.com/ahmet_kircali_"
       }
      ],
      "gunluk": {
       "2026-12-26": 1,
       "2026-12-27": 1,
-      "2026-12-28": 2
+      "2026-12-28": 2,
+      "2026-12-30": 1
      }
     }
    ],
@@ -1710,6 +1716,21 @@
        }
       ]
      }
+    },
+    "2026-12-30": {
+     "toplam": 1,
+     "oy": {
+      "10": 1
+     },
+     "adlar": {
+      "10": [
+       {
+        "ad": "@ahmet_kircali_",
+        "p": "ig",
+        "link": "https://www.instagram.com/ahmet_kircali_"
+       }
+      ]
+     }
     }
    },
    "onde": [
@@ -1721,7 +1742,7 @@
     {
      "no": 10,
      "ad": "Eren Elmalı",
-     "oy": 4
+     "oy": 5
     },
     {
      "no": 1,
