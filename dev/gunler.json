@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T00:07:02+03:00",
+ "guncelleme": "2026-12-31T01:03:43+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 610,
+ "kalan": 608,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1889,12 +1889,35 @@
    "baslik": "4. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 0,
-   "kalan": 610,
+   "vurus": 2,
+   "kalan": 608,
    "gizli": {
     "var": true
    },
-   "yemek": {}
+   "yemek": {
+    "pasta": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@mvlt_efe_ozn",
+       "Afyonkarahisar",
+       1
+      ]
+     ]
+    },
+    "dis": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@mehmetoyunda-shorts",
+       "Mersin",
+       1
+      ]
+     ]
+    }
+   }
   }
  ],
  "kisiler": [
@@ -2299,6 +2322,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@mehmetoyunda-shorts",
+   "puan": 2
+  },
+  {
    "ad": "yt:@meralaydn3680",
    "puan": 2
   },
@@ -2308,6 +2335,10 @@
   },
   {
    "ad": "yt:@mirveymisisteaq09",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@mvlt_efe_ozn",
    "puan": 2
   },
   {
@@ -2579,10 +2610,6 @@
    "puan": 1
   },
   {
-   "ad": "yt:@mehmetoyunda-shorts",
-   "puan": 1
-  },
-  {
    "ad": "yt:@MehmetŞahin-q1q",
    "puan": 1
   },
@@ -2632,10 +2659,6 @@
   },
   {
    "ad": "yt:@MustafaEraslan-d6j",
-   "puan": 1
-  },
-  {
-   "ad": "ig:@mvlt_efe_ozn",
    "puan": 1
   },
   {
