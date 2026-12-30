@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T20:04:25+03:00",
+ "guncelleme": "2026-12-30T21:04:39+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 642,
+ "kalan": 637,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1596,8 +1596,8 @@
    "baslik": "3. GÜN",
    "tarih": "30 Aralık",
    "acik": true,
-   "vurus": 47,
-   "kalan": 642,
+   "vurus": 52,
+   "kalan": 637,
    "gizli": {
     "var": true
    },
@@ -1670,24 +1670,29 @@
      ]
     },
     "iskender": {
-     "n": 2,
-     "v": 4,
+     "n": 3,
+     "v": 9,
      "k": [
       [
        "yt:@Maniblink-d8h",
        "Aydın",
-       2
+       3
       ],
       [
        "yt:@yigiterenokatan",
        "Kırıkkale",
-       2
+       3
+      ],
+      [
+       "yt:@Elawsllyৎ",
+       "Ağrı",
+       3
       ]
      ]
     },
     "pasta": {
-     "n": 6,
-     "v": 7,
+     "n": 5,
+     "v": 6,
      "k": [
       [
        "yt:@DevranElmastaş-q5m",
@@ -1698,11 +1703,6 @@
        "yt:@edityapanmaymun",
        "Yalova",
        2
-      ],
-      [
-       "yt:@Elawsllyৎ",
-       "Ağrı",
-       1
       ],
       [
        "yt:@melikeaslan7032",
@@ -1789,6 +1789,17 @@
        "yt:@efe.hacker",
        "Bursa",
        2
+      ]
+     ]
+    },
+    "ayvalokumu": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@AlperGüneş-z1g",
+       "Elazığ",
+       1
       ]
      ]
     }
@@ -1890,7 +1901,7 @@
   },
   {
    "ad": "yt:@Maniblink-d8h",
-   "puan": 15
+   "puan": 16
   },
   {
    "ad": "yt:@crusherselinツ",
@@ -2069,6 +2080,10 @@
    "puan": 5
   },
   {
+   "ad": "yt:@AlperGüneş-z1g",
+   "puan": 4
+  },
+  {
    "ad": "yt:@anlguc12",
    "puan": 4
   },
@@ -2089,11 +2104,11 @@
    "puan": 3
   },
   {
-   "ad": "yt:@AlperGüneş-z1g",
+   "ad": "yt:@CD-H.Demirci",
    "puan": 3
   },
   {
-   "ad": "yt:@CD-H.Demirci",
+   "ad": "yt:@Elawsllyৎ",
    "puan": 3
   },
   {
@@ -2106,6 +2121,10 @@
   },
   {
    "ad": "yt:@SevdaMustafa-v2h",
+   "puan": 3
+  },
+  {
+   "ad": "yt:@yigiterenokatan",
    "puan": 3
   },
   {
@@ -2202,10 +2221,6 @@
   },
   {
    "ad": "ig:@ygtkocoglu10",
-   "puan": 2
-  },
-  {
-   "ad": "yt:@yigiterenokatan",
    "puan": 2
   },
   {
@@ -2326,10 +2341,6 @@
   },
   {
    "ad": "yt:@EgeÖzşahin-m8z",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@Elawsllyৎ",
    "puan": 1
   },
   {

@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3242,
+ "toplam_oy": 3245,
  "youtube_oy": 1680,
  "tiktok_oy": 4,
- "instagram_oy": 1558,
+ "instagram_oy": 1561,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -57,7 +57,7 @@
    "tiktok": 0,
    "instagram": 17,
    "facebook": 0,
-   "sira": 56
+   "sira": 57
   },
   {
    "plaka": 3,
@@ -317,7 +317,7 @@
    "tiktok": 0,
    "instagram": 10,
    "facebook": 0,
-   "sira": 55
+   "sira": 56
   },
   {
    "plaka": 29,
@@ -492,12 +492,12 @@
   {
    "plaka": 46,
    "il": "Kahramanmaraş",
-   "oy": 46,
+   "oy": 48,
    "youtube": 19,
    "tiktok": 0,
-   "instagram": 27,
+   "instagram": 29,
    "facebook": 0,
-   "sira": 28
+   "sira": 27
   },
   {
    "plaka": 47,
@@ -697,7 +697,7 @@
    "tiktok": 0,
    "instagram": 31,
    "facebook": 0,
-   "sira": 27
+   "sira": 28
   },
   {
    "plaka": 67,
@@ -832,12 +832,12 @@
   {
    "plaka": 80,
    "il": "Osmaniye",
-   "oy": 24,
+   "oy": 25,
    "youtube": 9,
    "tiktok": 0,
-   "instagram": 15,
+   "instagram": 16,
    "facebook": 0,
-   "sira": 57
+   "sira": 55
   },
   {
    "plaka": 81,
@@ -1423,7 +1423,7 @@
  "bugun": {
   "gun": "2026-12-30",
   "gun_metin": "30.12.2026",
-  "toplam_oy": 95,
+  "toplam_oy": 98,
   "oy_alan_il": 52,
   "sampiyon": "Eskişehir",
   "ilk5": [
@@ -1447,14 +1447,14 @@
    },
    {
     "sira": 4,
-    "plaka": 42,
-    "il": "Konya",
-    "oy": 3
+    "plaka": 46,
+    "il": "Kahramanmaraş",
+    "oy": 4
    },
    {
     "sira": 5,
-    "plaka": 31,
-    "il": "Hatay",
+    "plaka": 42,
+    "il": "Konya",
     "oy": 3
    }
   ],
@@ -1463,7 +1463,7 @@
     2,
     2,
     0,
-    15,
+    17,
     0,
     0
    ],
@@ -1479,7 +1479,7 @@
     2,
     1,
     0,
-    16,
+    18,
     1,
     0
    ],
@@ -1487,7 +1487,7 @@
     2,
     2,
     0,
-    20,
+    22,
     0,
     0
    ],
@@ -1495,7 +1495,7 @@
     2,
     1,
     0,
-    23,
+    24,
     1,
     0
    ],
@@ -1511,7 +1511,7 @@
     2,
     1,
     0,
-    21,
+    23,
     1,
     0
    ],
@@ -1535,7 +1535,7 @@
     2,
     2,
     0,
-    12,
+    14,
     0,
     0
    ],
@@ -1551,7 +1551,7 @@
     2,
     0,
     0,
-    25,
+    26,
     2,
     0
    ],
@@ -1559,7 +1559,7 @@
     3,
     2,
     0,
-    8,
+    9,
     1,
     0
    ],
@@ -1575,7 +1575,7 @@
     2,
     2,
     0,
-    14,
+    16,
     0,
     0
    ],
@@ -1583,7 +1583,7 @@
     2,
     1,
     0,
-    18,
+    20,
     1,
     0
    ],
@@ -1607,7 +1607,7 @@
     3,
     2,
     0,
-    5,
+    6,
     1,
     0
    ],
@@ -1623,7 +1623,7 @@
     2,
     1,
     0,
-    19,
+    21,
     1,
     0
    ],
@@ -1655,7 +1655,7 @@
     3,
     2,
     0,
-    6,
+    7,
     1,
     0
    ],
@@ -1663,7 +1663,7 @@
     3,
     1,
     0,
-    11,
+    13,
     2,
     0
    ],
@@ -1671,7 +1671,7 @@
     3,
     2,
     0,
-    4,
+    5,
     1,
     0
    ],
@@ -1687,23 +1687,23 @@
     2,
     2,
     0,
-    17,
+    19,
     0,
     0
    ],
    "46": [
-    2,
+    4,
     0,
     0,
-    22,
-    2,
+    4,
+    4,
     0
    ],
    "47": [
     3,
     2,
     0,
-    7,
+    8,
     1,
     0
    ],
@@ -1719,7 +1719,7 @@
     3,
     2,
     0,
-    9,
+    10,
     1,
     0
    ],
@@ -1775,7 +1775,7 @@
     2,
     2,
     0,
-    24,
+    25,
     0,
     0
    ],
@@ -1799,7 +1799,7 @@
     2,
     2,
     0,
-    13,
+    15,
     0,
     0
    ],
@@ -1855,7 +1855,7 @@
     3,
     0,
     0,
-    10,
+    11,
     3,
     0
    ],
@@ -1868,11 +1868,11 @@
     0
    ],
    "80": [
-    2,
+    3,
     1,
     0,
-    26,
-    1,
+    12,
+    2,
     0
    ]
   },
@@ -2306,6 +2306,11 @@
    "Kahramanmaraş": {
     "adlar": [
      {
+      "ad": "@kanuni.sultan.suleyman_online",
+      "p": "ig",
+      "link": "https://www.instagram.com/kanuni.sultan.suleyman_online"
+     },
+     {
       "ad": "@eleniiii_3446",
       "p": "ig",
       "link": "https://www.instagram.com/eleniiii_3446"
@@ -2314,6 +2319,11 @@
       "ad": "@cihat_okuducu1",
       "p": "ig",
       "link": "https://www.instagram.com/cihat_okuducu1"
+     },
+     {
+      "ad": "@gumburender46",
+      "p": "ig",
+      "link": "https://www.instagram.com/gumburender46"
      }
     ],
     "fazla": 0
@@ -2569,6 +2579,11 @@
       "ad": "@cemalkaanyuksel",
       "p": "ig",
       "link": "https://www.instagram.com/cemalkaanyuksel"
+     },
+     {
+      "ad": "@gumburender46",
+      "p": "ig",
+      "link": "https://www.instagram.com/gumburender46"
      }
     ],
     "fazla": 0
@@ -2617,8 +2632,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-30",
- "guncelleme": "2026-12-30T20:04:11+03:00",
- "guncelleme_metin": "30.12.2026 20:04",
+ "guncelleme": "2026-12-30T21:04:29+03:00",
+ "guncelleme_metin": "30.12.2026 21:04",
  "yorum": "Konya 182 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -9188,7 +9203,8 @@
     {
      "ad": "@kanuni.sultan.suleyman_online",
      "p": "ig",
-     "link": "https://www.instagram.com/kanuni.sultan.suleyman_online"
+     "link": "https://www.instagram.com/kanuni.sultan.suleyman_online",
+     "oy": 2
     },
     {
      "ad": "@bildircinkaan12",
@@ -9346,6 +9362,11 @@
      "ad": "@cihat_okuducu1",
      "p": "ig",
      "link": "https://www.instagram.com/cihat_okuducu1"
+    },
+    {
+     "ad": "@gumburender46",
+     "p": "ig",
+     "link": "https://www.instagram.com/gumburender46"
     }
    ],
    "fazla": 0
@@ -14171,6 +14192,11 @@
      "ad": "@cemalkaanyuksel",
      "p": "ig",
      "link": "https://www.instagram.com/cemalkaanyuksel"
+    },
+    {
+     "ad": "@gumburender46",
+     "p": "ig",
+     "link": "https://www.instagram.com/gumburender46"
     }
    ],
    "fazla": 0
