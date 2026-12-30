@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T07:04:20+03:00",
+ "guncelleme": "2026-12-30T08:04:11+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 1718,
+ "kalan": 1716,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1500,19 +1500,24 @@
    "baslik": "3. GÜN",
    "tarih": "30 Aralık",
    "acik": true,
-   "vurus": 3,
-   "kalan": 1718,
+   "vurus": 5,
+   "kalan": 1716,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 2,
      "k": [
       [
        "yt:@YusufAk-k3u",
        "Bingöl",
+       1
+      ],
+      [
+       "yt:@Eray-p9j",
+       "Malatya",
        1
       ]
      ]
@@ -1535,6 +1540,17 @@
       [
        "yt:@Maniblink-d8h",
        "Aydın",
+       1
+      ]
+     ]
+    },
+    "pasta": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@DevranElmastaş-q5m",
+       "Mersin",
        1
       ]
      ]
@@ -1876,6 +1892,10 @@
    "puan": 2
   },
   {
+   "ad": "yt:@Eray-p9j",
+   "puan": 2
+  },
+  {
    "ad": "yt:@eymenkoc5324",
    "puan": 2
   },
@@ -2020,6 +2040,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@DevranElmastaş-q5m",
+   "puan": 1
+  },
+  {
    "ad": "ig:@dumrukbaris",
    "puan": 1
   },
@@ -2053,10 +2077,6 @@
   },
   {
    "ad": "yt:@EnsarOcakhan",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@Eray-p9j",
    "puan": 1
   },
   {
