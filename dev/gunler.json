@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T14:04:10+03:00",
+ "guncelleme": "2026-12-30T15:04:26+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 1715,
+ "kalan": 1713,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1500,15 +1500,15 @@
    "baslik": "3. GÜN",
    "tarih": "30 Aralık",
    "acik": true,
-   "vurus": 6,
-   "kalan": 1715,
+   "vurus": 8,
+   "kalan": 1713,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 3,
-     "v": 3,
+     "n": 5,
+     "v": 5,
      "k": [
       [
        "yt:@YusufAk-k3u",
@@ -1523,6 +1523,16 @@
       [
        "yt:@BarbarosCilli",
        "Zonguldak",
+       1
+      ],
+      [
+       "yt:@mehmetgokhangurbuz",
+       "Hatay",
+       1
+      ],
+      [
+       "yt:@YusufBolat-t8q",
+       "Samsun",
        1
       ]
      ]
@@ -1705,6 +1715,10 @@
    "puan": 10
   },
   {
+   "ad": "yt:@YusufBolat-t8q",
+   "puan": 9
+  },
+  {
    "ad": "yt:@Halilibrahim-f8z",
    "puan": 8
   },
@@ -1714,10 +1728,6 @@
   },
   {
    "ad": "yt:@minak856",
-   "puan": 8
-  },
-  {
-   "ad": "yt:@YusufBolat-t8q",
    "puan": 8
   },
   {
@@ -2166,6 +2176,10 @@
   },
   {
    "ad": "ig:@livanursurer16",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@mehmetgokhangurbuz",
    "puan": 1
   },
   {
