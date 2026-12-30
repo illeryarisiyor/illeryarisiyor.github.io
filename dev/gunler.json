@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T19:04:22+03:00",
+ "guncelleme": "2026-12-30T20:04:25+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 645,
+ "kalan": 642,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1596,8 +1596,8 @@
    "baslik": "3. GÜN",
    "tarih": "30 Aralık",
    "acik": true,
-   "vurus": 44,
-   "kalan": 645,
+   "vurus": 47,
+   "kalan": 642,
    "gizli": {
     "var": true
    },
@@ -1686,8 +1686,8 @@
      ]
     },
     "pasta": {
-     "n": 5,
-     "v": 6,
+     "n": 6,
+     "v": 7,
      "k": [
       [
        "yt:@DevranElmastaş-q5m",
@@ -1712,6 +1712,11 @@
       [
        "yt:@at-siki-tuttu-seni",
        "Kayseri",
+       1
+      ],
+      [
+       "ig:@eymendkcc",
+       "Van",
        1
       ]
      ]
@@ -1775,6 +1780,17 @@
        2
       ]
      ]
+    },
+    "kofte": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@efe.hacker",
+       "Bursa",
+       2
+      ]
+     ]
     }
    }
   }
@@ -1822,7 +1838,7 @@
   },
   {
    "ad": "yt:@efe.hacker",
-   "puan": 26
+   "puan": 28
   },
   {
    "ad": "yt:@BarbarosCilli",
@@ -2354,6 +2370,10 @@
   },
   {
    "ad": "yt:@eylulhiraarpaut7842",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@eymendkcc",
    "puan": 1
   },
   {
