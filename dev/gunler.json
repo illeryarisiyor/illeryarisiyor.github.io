@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T18:04:24+03:00",
+ "guncelleme": "2026-12-30T19:04:22+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 655,
+ "kalan": 645,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1596,15 +1596,15 @@
    "baslik": "3. GÜN",
    "tarih": "30 Aralık",
    "acik": true,
-   "vurus": 34,
-   "kalan": 655,
+   "vurus": 44,
+   "kalan": 645,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 7,
-     "v": 8,
+     "n": 8,
+     "v": 9,
      "k": [
       [
        "yt:@YusufAk-k3u",
@@ -1640,22 +1640,32 @@
        "yt:@Esila_gvn",
        "Tekirdağ",
        2
+      ],
+      [
+       "yt:@KaderOlam-g1r",
+       "Mardin",
+       1
       ]
      ]
     },
     "hosmerim": {
-     "n": 2,
-     "v": 6,
+     "n": 3,
+     "v": 15,
      "k": [
       [
        "yt:@yeterinan6799",
        "Malatya",
-       2
+       3
       ],
       [
        "ig:@erennurdan_243222",
        "Balıkesir",
-       4
+       6
+      ],
+      [
+       "yt:@NurgülErdoğan-h1u",
+       "Edirne",
+       6
       ]
      ]
     },
@@ -1771,11 +1781,11 @@
  ],
  "kisiler": [
   {
-   "ad": "yt:@Snoopy-cheryy",
-   "puan": 60
+   "ad": "yt:@NurgülErdoğan-h1u",
+   "puan": 66
   },
   {
-   "ad": "yt:@NurgülErdoğan-h1u",
+   "ad": "yt:@Snoopy-cheryy",
    "puan": 60
   },
   {
@@ -1907,12 +1917,12 @@
    "puan": 12
   },
   {
-   "ad": "yt:@2121eymen",
+   "ad": "yt:@yeterinan6799",
    "puan": 12
   },
   {
-   "ad": "yt:@yeterinan6799",
-   "puan": 11
+   "ad": "yt:@2121eymen",
+   "puan": 12
   },
   {
    "ad": "yt:@GülhatunPerçin-z3f",
@@ -1979,6 +1989,10 @@
    "puan": 6
   },
   {
+   "ad": "ig:@erennurdan_243222",
+   "puan": 6
+  },
+  {
    "ad": "yt:@OktayYaman-p3e",
    "puan": 6
   },
@@ -2040,10 +2054,6 @@
   },
   {
    "ad": "yt:@anlguc12",
-   "puan": 4
-  },
-  {
-   "ad": "ig:@erennurdan_243222",
    "puan": 4
   },
   {
@@ -2392,6 +2402,10 @@
   },
   {
    "ad": "ig:@jr.oskiww",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@KaderOlam-g1r",
    "puan": 1
   },
   {
