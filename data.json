@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3252,
- "youtube_oy": 1684,
+ "toplam_oy": 3254,
+ "youtube_oy": 1685,
  "tiktok_oy": 4,
- "instagram_oy": 1564,
+ "instagram_oy": 1565,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -492,18 +492,18 @@
   {
    "plaka": 46,
    "il": "Kahramanmaraş",
-   "oy": 49,
+   "oy": 50,
    "youtube": 19,
    "tiktok": 0,
-   "instagram": 30,
+   "instagram": 31,
    "facebook": 0,
    "sira": 27
   },
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 73,
-   "youtube": 44,
+   "oy": 74,
+   "youtube": 45,
    "tiktok": 0,
    "instagram": 29,
    "facebook": 0,
@@ -1423,7 +1423,7 @@
  "bugun": {
   "gun": "2026-12-30",
   "gun_metin": "30.12.2026",
-  "toplam_oy": 105,
+  "toplam_oy": 107,
   "oy_alan_il": 53,
   "sampiyon": "Trabzon",
   "ilk5": [
@@ -1435,26 +1435,26 @@
    },
    {
     "sira": 2,
+    "plaka": 46,
+    "il": "Kahramanmaraş",
+    "oy": 6
+   },
+   {
+    "sira": 3,
     "plaka": 26,
     "il": "Eskişehir",
     "oy": 6
    },
    {
-    "sira": 3,
-    "plaka": 46,
-    "il": "Kahramanmaraş",
-    "oy": 5
-   },
-   {
     "sira": 4,
-    "plaka": 60,
-    "il": "Tokat",
+    "plaka": 47,
+    "il": "Mardin",
     "oy": 4
    },
    {
     "sira": 5,
-    "plaka": 80,
-    "il": "Osmaniye",
+    "plaka": 60,
+    "il": "Tokat",
     "oy": 4
    }
   ],
@@ -1591,7 +1591,7 @@
     6,
     5,
     0,
-    2,
+    3,
     1,
     0
    ],
@@ -1615,7 +1615,7 @@
     3,
     2,
     0,
-    7,
+    8,
     1,
     0
    ],
@@ -1663,7 +1663,7 @@
     3,
     2,
     0,
-    8,
+    9,
     1,
     0
    ],
@@ -1679,7 +1679,7 @@
     3,
     2,
     0,
-    6,
+    7,
     1,
     0
    ],
@@ -1700,18 +1700,18 @@
     0
    ],
    "46": [
-    5,
+    6,
     0,
     0,
-    3,
-    5,
+    2,
+    6,
     0
    ],
    "47": [
+    4,
     3,
-    2,
     0,
-    9,
+    4,
     1,
     0
    ],
@@ -1791,7 +1791,7 @@
     4,
     2,
     0,
-    4,
+    5,
     2,
     0
    ],
@@ -1879,12 +1879,12 @@
     4,
     1,
     0,
-    5,
+    6,
     3,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Trabzon 6 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Trabzon 6 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bitlis": {
     "adlar": [
@@ -2063,6 +2063,11 @@
    },
    "Mardin": {
     "adlar": [
+     {
+      "ad": "@QuarzTraing",
+      "p": "yt",
+      "link": "https://www.youtube.com/@QuarzTraing"
+     },
      {
       "ad": "@KaderOlam-g1r",
       "p": "yt",
@@ -2342,6 +2347,11 @@
       "ad": "@baslimithat",
       "p": "ig",
       "link": "https://www.instagram.com/baslimithat"
+     },
+     {
+      "ad": "@nigrxarda_2821",
+      "p": "ig",
+      "link": "https://www.instagram.com/nigrxarda_2821"
      }
     ],
     "fazla": 0
@@ -2680,8 +2690,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-30",
- "guncelleme": "2026-12-30T22:04:05+03:00",
- "guncelleme_metin": "30.12.2026 22:04",
+ "guncelleme": "2026-12-30T23:04:01+03:00",
+ "guncelleme_metin": "30.12.2026 23:04",
  "yorum": "Konya 182 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5908,7 +5918,7 @@
      "ad": "@QuarzTraing",
      "p": "yt",
      "link": "https://www.youtube.com/@QuarzTraing",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@selahattinSavaş-b4m",
@@ -9420,6 +9430,11 @@
      "ad": "@baslimithat",
      "p": "ig",
      "link": "https://www.instagram.com/baslimithat"
+    },
+    {
+     "ad": "@nigrxarda_2821",
+     "p": "ig",
+     "link": "https://www.instagram.com/nigrxarda_2821"
     }
    ],
    "fazla": 0
