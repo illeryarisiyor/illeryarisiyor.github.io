@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T16:04:23+03:00",
+ "guncelleme": "2026-12-30T17:05:04+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2518,6 +2518,71 @@
       ]
      }
     },
+    "14": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@mesut_c1yir"
+      ]
+     }
+    },
+    "16": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@efe.hacker"
+      ]
+     }
+    },
+    "18": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@BurakDur-q1b"
+      ]
+     }
+    },
+    "23": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@meralaydn3680"
+      ]
+     }
+    },
+    "26": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@KemalKaryemez0326"
+      ]
+     }
+    },
     "38": {
      "c": {
       "tas": 1,
@@ -2528,6 +2593,19 @@
      "k": {
       "tas": [
        "ig:@nis_a9385"
+      ]
+     }
+    },
+    "43": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@yusufemir_byn"
       ]
      }
     },
@@ -2544,16 +2622,32 @@
       ]
      }
     },
+    "49": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@GDGFToprak"
+      ]
+     }
+    },
     "51": {
      "c": {
       "tas": 0,
       "kagit": 1,
-      "makas": 0
+      "makas": 1
      },
      "e": "kagit",
      "k": {
       "kagit": [
        "ig:@belinayerkan5151"
+      ],
+      "makas": [
+       "yt:@Tugara2643"
       ]
      }
     },
