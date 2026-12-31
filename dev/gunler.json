@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T23:04:35+03:00",
+ "guncelleme": "2027-01-01T00:07:30+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 6907,
+ "kalan": 6903,
  "bitti": null,
  "onceki": [
   {
@@ -167,9 +167,9 @@
    "gun": "2026-12-31",
    "baslik": "1. GÜN",
    "tarih": "31 Aralık",
-   "acik": true,
-   "vurus": 93,
-   "kalan": 6907,
+   "acik": false,
+   "vurus": 97,
+   "kalan": 6903,
    "gizli": {
     "var": true
    },
@@ -466,17 +466,34 @@
      ]
     },
     "cay": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 6,
      "k": [
       [
        "yt:@BarbarosCilli",
        "Zonguldak",
+       4
+      ],
+      [
+       "yt:@sadeceMC-m3j",
+       "Erzurum",
        2
       ]
      ]
     }
    }
+  },
+  {
+   "gun": "2027-01-01",
+   "baslik": "2. GÜN",
+   "tarih": "1 Ocak",
+   "acik": true,
+   "vurus": 0,
+   "kalan": 6903,
+   "gizli": {
+    "var": true
+   },
+   "yemek": {}
   }
  ],
  "kisiler": [
@@ -513,6 +530,10 @@
    "puan": 4
   },
   {
+   "ad": "yt:@BarbarosCilli",
+   "puan": 4
+  },
+  {
    "ad": "yt:@EymenboraEr",
    "puan": 4
   },
@@ -529,10 +550,6 @@
    "puan": 2
   },
   {
-   "ad": "yt:@BarbarosCilli",
-   "puan": 2
-  },
-  {
    "ad": "ig:@ezel_5759",
    "puan": 2
   },
@@ -542,6 +559,10 @@
   },
   {
    "ad": "yt:@MustafaEraslan-d6j",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@sadeceMC-m3j",
    "puan": 2
   },
   {

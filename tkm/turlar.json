@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T23:04:26+03:00",
+ "guncelleme": "2027-01-01T00:07:21+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2780,7 +2780,7 @@
   {
    "tur": 11,
    "baslik": "11. TUR",
-   "not": "31 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
+   "not": "Oylar sayıldı · sonuç 1 Ocak 08:00 videosunda",
    "acilis": "1 Ocak 08:00",
    "iller": {
     "4": {
@@ -2983,6 +2983,13 @@
      }
     }
    }
+  },
+  {
+   "tur": 12,
+   "baslik": "12. TUR",
+   "not": "1 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
+   "acilis": "2 Ocak 08:00",
+   "iller": {}
   }
  ]
 }
