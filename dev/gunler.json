@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T11:04:09+03:00",
+ "guncelleme": "2026-12-31T12:03:58+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 582,
+ "kalan": 577,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1889,8 +1889,8 @@
    "baslik": "4. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 28,
-   "kalan": 582,
+   "vurus": 33,
+   "kalan": 577,
    "gizli": {
     "var": true
    },
@@ -1996,18 +1996,23 @@
      ]
     },
     "kofte": {
-     "n": 2,
-     "v": 4,
+     "n": 3,
+     "v": 9,
      "k": [
       [
        "ig:@onurali3458",
        "Sivas",
-       2
+       3
       ],
       [
        "ig:@yusuf_snyrtt",
        "Sivas",
-       2
+       3
+      ],
+      [
+       "yt:@HülyaŞanci-p6n1m",
+       "Muş",
+       3
       ]
      ]
     },
@@ -2363,11 +2368,23 @@
    "puan": 3
   },
   {
+   "ad": "yt:@HülyaŞanci-p6n1m",
+   "puan": 3
+  },
+  {
    "ad": "ig:@kaganaydogdu32",
    "puan": 3
   },
   {
+   "ad": "ig:@onurali3458",
+   "puan": 3
+  },
+  {
    "ad": "yt:@SevdaMustafa-v2h",
+   "puan": 3
+  },
+  {
+   "ad": "ig:@yusuf_snyrtt",
    "puan": 3
   },
   {
@@ -2479,10 +2496,6 @@
    "puan": 2
   },
   {
-   "ad": "ig:@onurali3458",
-   "puan": 2
-  },
-  {
    "ad": "yt:@PikselKafa-e1n",
    "puan": 2
   },
@@ -2508,10 +2521,6 @@
   },
   {
    "ad": "yt:@ymcgms",
-   "puan": 2
-  },
-  {
-   "ad": "ig:@yusuf_snyrtt",
    "puan": 2
   },
   {
