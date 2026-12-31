@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T21:04:38+03:00",
+ "guncelleme": "2026-12-31T22:04:02+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 6910,
+ "kalan": 6909,
  "bitti": null,
  "onceki": [
   {
@@ -168,15 +168,15 @@
    "baslik": "1. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 90,
-   "kalan": 6910,
+   "vurus": 91,
+   "kalan": 6909,
    "gizli": {
     "var": true
    },
    "yemek": {
     "pasta": {
-     "n": 5,
-     "v": 6,
+     "n": 6,
+     "v": 7,
      "k": [
       [
        "ig:@mvlt_efe_ozn",
@@ -202,12 +202,17 @@
        "yt:@emrullahceylan1379",
        "Bursa",
        1
+      ],
+      [
+       "yt:@efe.hacker",
+       "Bursa",
+       1
       ]
      ]
     },
     "dis": {
-     "n": 21,
-     "v": 22,
+     "n": 20,
+     "v": 20,
      "k": [
       [
        "yt:@mehmetoyunda-shorts",
@@ -273,11 +278,6 @@
        "yt:@HafsaCivelekoğlu",
        "Bursa",
        1
-      ],
-      [
-       "yt:@BarbarosCilli",
-       "Zonguldak",
-       2
       ],
       [
        "yt:@kero09-r5n",
@@ -454,6 +454,17 @@
        2
       ]
      ]
+    },
+    "cay": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@BarbarosCilli",
+       "Zonguldak",
+       2
+      ]
+     ]
     }
    }
   }
@@ -569,6 +580,10 @@
   },
   {
    "ad": "yt:@Doruk-st6nu",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@efe.hacker",
    "puan": 1
   },
   {
