@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3293,
- "youtube_oy": 1711,
+ "toplam_oy": 3296,
+ "youtube_oy": 1712,
  "tiktok_oy": 4,
- "instagram_oy": 1578,
+ "instagram_oy": 1580,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -517,7 +517,7 @@
    "tiktok": 1,
    "instagram": 18,
    "facebook": 0,
-   "sira": 52
+   "sira": 53
   },
   {
    "plaka": 49,
@@ -527,7 +527,7 @@
    "tiktok": 0,
    "instagram": 20,
    "facebook": 0,
-   "sira": 20
+   "sira": 21
   },
   {
    "plaka": 50,
@@ -612,12 +612,12 @@
   {
    "plaka": 58,
    "il": "Sivas",
-   "oy": 57,
+   "oy": 59,
    "youtube": 34,
    "tiktok": 0,
-   "instagram": 23,
+   "instagram": 25,
    "facebook": 0,
-   "sira": 21
+   "sira": 20
   },
   {
    "plaka": 59,
@@ -832,12 +832,12 @@
   {
    "plaka": 80,
    "il": "Osmaniye",
-   "oy": 26,
-   "youtube": 9,
+   "oy": 27,
+   "youtube": 10,
    "tiktok": 0,
    "instagram": 17,
    "facebook": 0,
-   "sira": 53
+   "sira": 52
   },
   {
    "plaka": 81,
@@ -1391,8 +1391,8 @@
  "bugun": {
   "gun": "2026-12-31",
   "gun_metin": "31.12.2026",
-  "toplam_oy": 8,
-  "oy_alan_il": 7,
+  "toplam_oy": 11,
+  "oy_alan_il": 9,
   "sampiyon": "Hatay",
   "ilk5": [
    {
@@ -1403,26 +1403,26 @@
    },
    {
     "sira": 2,
+    "plaka": 58,
+    "il": "Sivas",
+    "oy": 2
+   },
+   {
+    "sira": 3,
     "plaka": 35,
     "il": "İzmir",
     "oy": 1
    },
    {
-    "sira": 3,
+    "sira": 4,
     "plaka": 33,
     "il": "Mersin",
     "oy": 1
    },
    {
-    "sira": 4,
+    "sira": 5,
     "plaka": 20,
     "il": "Denizli",
-    "oy": 1
-   },
-   {
-    "sira": 5,
-    "plaka": 5,
-    "il": "Amasya",
     "oy": 1
    }
   ],
@@ -1431,7 +1431,7 @@
     1,
     1,
     0,
-    5,
+    6,
     0,
     0
    ],
@@ -1439,7 +1439,7 @@
     1,
     0,
     0,
-    4,
+    5,
     1,
     0
    ],
@@ -1455,7 +1455,7 @@
     1,
     0,
     0,
-    3,
+    4,
     1,
     0
    ],
@@ -1463,7 +1463,7 @@
     1,
     1,
     0,
-    2,
+    3,
     0,
     0
    ],
@@ -1471,20 +1471,36 @@
     1,
     0,
     0,
-    6,
+    7,
     1,
+    0
+   ],
+   "58": [
+    2,
+    0,
+    0,
+    2,
+    2,
     0
    ],
    "68": [
     1,
     0,
     0,
-    7,
+    9,
     1,
+    0
+   ],
+   "80": [
+    1,
+    1,
+    0,
+    8,
+    0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Hatay 2 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Hatay 2 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Mersin": {
     "adlar": [
@@ -1531,6 +1547,21 @@
     ],
     "fazla": 0
    },
+   "Sivas": {
+    "adlar": [
+     {
+      "ad": "@yusuf_snyrtt",
+      "p": "ig",
+      "link": "https://www.instagram.com/yusuf_snyrtt"
+     },
+     {
+      "ad": "@onurali3458",
+      "p": "ig",
+      "link": "https://www.instagram.com/onurali3458"
+     }
+    ],
+    "fazla": 0
+   },
    "Denizli": {
     "adlar": [
      {
@@ -1560,13 +1591,23 @@
      }
     ],
     "fazla": 0
+   },
+   "Osmaniye": {
+    "adlar": [
+     {
+      "ad": "@Rabiayarikk",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Rabiayarikk"
+     }
+    ],
+    "fazla": 0
    }
   }
  },
  "yukselen": null,
  "gun": "2026-12-31",
- "guncelleme": "2026-12-31T08:04:30+03:00",
- "guncelleme_metin": "31.12.2026 08:04",
+ "guncelleme": "2026-12-31T09:04:25+03:00",
+ "guncelleme_metin": "31.12.2026 09:04",
  "yorum": "Konya 186 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -10139,6 +10180,16 @@
      "ad": "@mehmetcnar8034",
      "p": "yt",
      "link": "https://www.youtube.com/@mehmetcnar8034"
+    },
+    {
+     "ad": "@yusuf_snyrtt",
+     "p": "ig",
+     "link": "https://www.instagram.com/yusuf_snyrtt"
+    },
+    {
+     "ad": "@onurali3458",
+     "p": "ig",
+     "link": "https://www.instagram.com/onurali3458"
     }
    ],
    "fazla": 0
@@ -13157,7 +13208,7 @@
      "ad": "@Rabiayarikk",
      "p": "yt",
      "link": "https://www.youtube.com/@Rabiayarikk",
-     "oy": 4
+     "oy": 5
     },
     {
      "ad": "@rks_team_osmaniye80",
