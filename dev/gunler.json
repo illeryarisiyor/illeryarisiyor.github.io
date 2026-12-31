@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T07:04:05+03:00",
+ "guncelleme": "2026-12-31T08:04:41+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 605,
+ "kalan": 601,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1889,8 +1889,8 @@
    "baslik": "4. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 5,
-   "kalan": 605,
+   "vurus": 9,
+   "kalan": 601,
    "gizli": {
     "var": true
    },
@@ -1912,8 +1912,8 @@
      ]
     },
     "dis": {
-     "n": 2,
-     "v": 2,
+     "n": 4,
+     "v": 4,
      "k": [
       [
        "yt:@mehmetoyunda-shorts",
@@ -1923,6 +1923,16 @@
       [
        "ig:@farukyasin24",
        "Denizli",
+       1
+      ],
+      [
+       "yt:@GDGF-ADEM",
+       "Amasya",
+       1
+      ],
+      [
+       "ig:@bora_yldrm99",
+       "Mersin",
        1
       ]
      ]
@@ -1934,6 +1944,28 @@
       [
        "ig:@bilal_ozbex_31",
        "Hatay",
+       1
+      ]
+     ]
+    },
+    "boza": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@ArelNeşatKüçük",
+       "İzmir",
+       1
+      ]
+     ]
+    },
+    "ayran": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@omer.ctn68",
+       "Aksaray",
        1
       ]
      ]
@@ -2423,6 +2455,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@ArelNeşatKüçük",
+   "puan": 1
+  },
+  {
    "ad": "yt:@Arifeymen-f9j",
    "puan": 1
   },
@@ -2480,6 +2516,10 @@
   },
   {
    "ad": "ig:@boluluboluspor",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@bora_yldrm99",
    "puan": 1
   },
   {
@@ -2572,6 +2612,10 @@
   },
   {
    "ad": "yt:@FatmaGüneş-z7b",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@GDGF-ADEM",
    "puan": 1
   },
   {
@@ -2720,6 +2764,10 @@
   },
   {
    "ad": "ig:@omerimisteee",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@omer.ctn68",
    "puan": 1
   },
   {

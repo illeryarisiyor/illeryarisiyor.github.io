@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3288,
- "youtube_oy": 1709,
+ "toplam_oy": 3293,
+ "youtube_oy": 1711,
  "tiktok_oy": 4,
- "instagram_oy": 1575,
+ "instagram_oy": 1578,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -35,7 +35,7 @@
    "sira": 5,
    "plaka": 31,
    "il": "Hatay",
-   "oy": 88
+   "oy": 89
   }
  ],
  "iller": [
@@ -82,8 +82,8 @@
   {
    "plaka": 5,
    "il": "Amasya",
-   "oy": 28,
-   "youtube": 15,
+   "oy": 29,
+   "youtube": 16,
    "tiktok": 0,
    "instagram": 13,
    "facebook": 0,
@@ -342,10 +342,10 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 88,
+   "oy": 89,
    "youtube": 44,
    "tiktok": 1,
-   "instagram": 43,
+   "instagram": 44,
    "facebook": 0,
    "sira": 5
   },
@@ -362,10 +362,10 @@
   {
    "plaka": 33,
    "il": "Mersin",
-   "oy": 52,
+   "oy": 53,
    "youtube": 35,
    "tiktok": 0,
-   "instagram": 17,
+   "instagram": 18,
    "facebook": 0,
    "sira": 24
   },
@@ -382,8 +382,8 @@
   {
    "plaka": 35,
    "il": "İzmir",
-   "oy": 64,
-   "youtube": 28,
+   "oy": 65,
+   "youtube": 29,
    "tiktok": 0,
    "instagram": 36,
    "facebook": 0,
@@ -712,10 +712,10 @@
   {
    "plaka": 68,
    "il": "Aksaray",
-   "oy": 23,
+   "oy": 24,
    "youtube": 15,
    "tiktok": 0,
-   "instagram": 8,
+   "instagram": 9,
    "facebook": 0,
    "sira": 59
   },
@@ -1045,7 +1045,7 @@
     2,
     1,
     0,
-    26,
+    27,
     1,
     0
    ],
@@ -1093,7 +1093,7 @@
     2,
     1,
     0,
-    27,
+    26,
     1,
     0
    ],
@@ -1391,63 +1391,142 @@
  "bugun": {
   "gun": "2026-12-31",
   "gun_metin": "31.12.2026",
-  "toplam_oy": 3,
-  "oy_alan_il": 3,
+  "toplam_oy": 8,
+  "oy_alan_il": 7,
   "sampiyon": "Hatay",
   "ilk5": [
    {
     "sira": 1,
     "plaka": 31,
     "il": "Hatay",
-    "oy": 1
+    "oy": 2
    },
    {
     "sira": 2,
+    "plaka": 35,
+    "il": "İzmir",
+    "oy": 1
+   },
+   {
+    "sira": 3,
+    "plaka": 33,
+    "il": "Mersin",
+    "oy": 1
+   },
+   {
+    "sira": 4,
     "plaka": 20,
     "il": "Denizli",
     "oy": 1
    },
    {
-    "sira": 3,
-    "plaka": 53,
-    "il": "Rize",
+    "sira": 5,
+    "plaka": 5,
+    "il": "Amasya",
     "oy": 1
    }
   ],
   "oylar": {
+   "5": [
+    1,
+    1,
+    0,
+    5,
+    0,
+    0
+   ],
    "20": [
     1,
     0,
     0,
-    2,
+    4,
     1,
     0
    ],
    "31": [
-    1,
+    2,
     0,
     0,
     1,
-    1,
+    2,
     0
    ],
-   "53": [
+   "33": [
     1,
     0,
     0,
     3,
     1,
     0
+   ],
+   "35": [
+    1,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "53": [
+    1,
+    0,
+    0,
+    6,
+    1,
+    0
+   ],
+   "68": [
+    1,
+    0,
+    0,
+    7,
+    1,
+    0
    ]
   },
-  "yorum": "Bugün şu ana kadar Hatay 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Hatay 2 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Mersin": {
+    "adlar": [
+     {
+      "ad": "@bora_yldrm99",
+      "p": "ig",
+      "link": "https://www.instagram.com/bora_yldrm99"
+     }
+    ],
+    "fazla": 0
+   },
    "Hatay": {
     "adlar": [
+     {
+      "ad": "@muhammed_dgr80",
+      "p": "ig",
+      "link": "https://www.instagram.com/muhammed_dgr80"
+     },
      {
       "ad": "@bilal_ozbex_31",
       "p": "ig",
       "link": "https://www.instagram.com/bilal_ozbex_31"
+     }
+    ],
+    "fazla": 0
+   },
+   "Amasya": {
+    "adlar": [
+     {
+      "ad": "@GDGF-ADEM",
+      "p": "yt",
+      "link": "https://www.youtube.com/@GDGF-ADEM"
+     }
+    ],
+    "fazla": 0
+   },
+   "İzmir": {
+    "adlar": [
+     {
+      "ad": "@ArelNeşatKüçük",
+      "p": "yt",
+      "link": "https://www.youtube.com/@ArelNeşatKüçük"
      }
     ],
     "fazla": 0
@@ -1458,6 +1537,16 @@
       "ad": "@farukyasin24",
       "p": "ig",
       "link": "https://www.instagram.com/farukyasin24"
+     }
+    ],
+    "fazla": 0
+   },
+   "Aksaray": {
+    "adlar": [
+     {
+      "ad": "@omer.ctn68",
+      "p": "ig",
+      "link": "https://www.instagram.com/omer.ctn68"
      }
     ],
     "fazla": 0
@@ -1476,8 +1565,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-31",
- "guncelleme": "2026-12-31T08:01:07+03:00",
- "guncelleme_metin": "31.12.2026 08:01",
+ "guncelleme": "2026-12-31T08:04:30+03:00",
+ "guncelleme_metin": "31.12.2026 08:04",
  "yorum": "Konya 186 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3863,6 +3952,11 @@
      "ad": "@DevranElmastaş-q5m",
      "p": "yt",
      "link": "https://www.youtube.com/@DevranElmastaş-q5m"
+    },
+    {
+     "ad": "@bora_yldrm99",
+     "p": "ig",
+     "link": "https://www.instagram.com/bora_yldrm99"
     }
    ],
    "fazla": 0
@@ -5665,7 +5759,7 @@
      "ad": "@muhammed_dgr80",
      "p": "ig",
      "link": "https://www.instagram.com/muhammed_dgr80",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@bilal_ozbex_31",
@@ -6958,6 +7052,11 @@
      "ad": "@eymen91908",
      "p": "ig",
      "link": "https://www.instagram.com/eymen91908"
+    },
+    {
+     "ad": "@GDGF-ADEM",
+     "p": "yt",
+     "link": "https://www.youtube.com/@GDGF-ADEM"
     }
    ],
    "fazla": 0
@@ -9396,6 +9495,11 @@
      "ad": "@bgx_official-l3c",
      "p": "yt",
      "link": "https://www.youtube.com/@bgx_official-l3c"
+    },
+    {
+     "ad": "@ArelNeşatKüçük",
+     "p": "yt",
+     "link": "https://www.youtube.com/@ArelNeşatKüçük"
     }
    ],
    "fazla": 0
@@ -11622,6 +11726,11 @@
      "ad": "@besirozbek1909",
      "p": "yt",
      "link": "https://www.youtube.com/@besirozbek1909"
+    },
+    {
+     "ad": "@omer.ctn68",
+     "p": "ig",
+     "link": "https://www.instagram.com/omer.ctn68"
     }
    ],
    "fazla": 0
