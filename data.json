@@ -1,6 +1,6 @@
 {
- "toplam_oy": 3434,
- "youtube_oy": 1789,
+ "toplam_oy": 3435,
+ "youtube_oy": 1790,
  "tiktok_oy": 4,
  "instagram_oy": 1641,
  "facebook_oy": 0,
@@ -722,8 +722,8 @@
   {
    "plaka": 69,
    "il": "Bayburt",
-   "oy": 18,
-   "youtube": 8,
+   "oy": 19,
+   "youtube": 9,
    "tiktok": 0,
    "instagram": 10,
    "facebook": 0,
@@ -1391,8 +1391,8 @@
  "bugun": {
   "gun": "2026-12-31",
   "gun_metin": "31.12.2026",
-  "toplam_oy": 149,
-  "oy_alan_il": 61,
+  "toplam_oy": 150,
+  "oy_alan_il": 62,
   "sampiyon": "Bursa",
   "ilk5": [
    {
@@ -1527,7 +1527,7 @@
     1,
     0,
     0,
-    60,
+    61,
     1,
     0
    ],
@@ -1543,7 +1543,7 @@
     1,
     0,
     0,
-    59,
+    60,
     1,
     0
    ],
@@ -1615,7 +1615,7 @@
     1,
     1,
     0,
-    61,
+    62,
     0,
     0
    ],
@@ -1679,7 +1679,7 @@
     1,
     1,
     0,
-    58,
+    59,
     0,
     0
    ],
@@ -1873,6 +1873,14 @@
     0,
     35,
     2,
+    0
+   ],
+   "69": [
+    1,
+    1,
+    0,
+    58,
+    0,
     0
    ],
    "72": [
@@ -2893,6 +2901,16 @@
     ],
     "fazla": 0
    },
+   "Bayburt": {
+    "adlar": [
+     {
+      "ad": "@MustafaEraslan-d6j",
+      "p": "yt",
+      "link": "https://www.youtube.com/@MustafaEraslan-d6j"
+     }
+    ],
+    "fazla": 0
+   },
    "Çanakkale": {
     "adlar": [
      {
@@ -2972,8 +2990,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-31",
- "guncelleme": "2026-12-31T20:04:23+03:00",
- "guncelleme_metin": "31.12.2026 20:04",
+ "guncelleme": "2026-12-31T21:04:28+03:00",
+ "guncelleme_metin": "31.12.2026 21:04",
  "yorum": "Konya 194 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -14674,7 +14692,8 @@
     {
      "ad": "@MustafaEraslan-d6j",
      "p": "yt",
-     "link": "https://www.youtube.com/@MustafaEraslan-d6j"
+     "link": "https://www.youtube.com/@MustafaEraslan-d6j",
+     "oy": 2
     }
    ],
    "fazla": 0

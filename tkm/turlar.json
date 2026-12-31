@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T20:04:23+03:00",
+ "guncelleme": "2026-12-31T21:04:29+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2953,6 +2953,19 @@
      "k": {
       "tas": [
        "yt:@BarbarosCilli"
+      ]
+     }
+    },
+    "69": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@MustafaEraslan-d6j"
       ]
      }
     }
