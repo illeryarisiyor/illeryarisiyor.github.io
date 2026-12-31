@@ -42,6 +42,7 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
 .at{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;padding:4px 0 4px 10px;border-radius:12px}
 .at .ad{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .at .rt{flex:none}
+.kisi.sadik{border-color:var(--gold);box-shadow:0 0 10px rgba(255,210,63,.45)}.at small{display:block;color:var(--yel);font-size:12px;line-height:1.1}
 .kisi a{flex:none;color:var(--mut);font-size:12px;padding:12px 2px}
 .saha{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:68/100;border-radius:16px;border:4px solid var(--ink);overflow:hidden;background:repeating-linear-gradient(180deg,#2F9E4A 0 10%,#2A8F43 10% 20%)}
 .saha svg.cizgi{position:absolute;inset:0;width:100%;height:100%}
@@ -182,7 +183,7 @@ const kucuk=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').rep
 function isaret(){document.querySelectorAll('.kisi').forEach(e=>e.classList.toggle('sira',+e.dataset.i===simdi))}
 function listele(){
   const q=kucuk($('ara').value.trim().replace(/^@/,''));G=T.map((x,i)=>i).filter(i=>!q||kucuk(T[i].ad).includes(q));
-  const r=G.map(i=>{const x=T[i];return `<div class="kisi" data-i="${i}"><button type="button" class="at" data-i="${i}" aria-label="${esc(x.ad)} şut atsın"><span aria-hidden="true">⚽</span><span class="ad">${esc(x.ad)}</span>${RT(x.p,x.ad)}</button><a href="${esc(x.link)}" target="_blank" rel="noopener nofollow" aria-label="${esc(x.ad)} profili"><span class="uz">${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</span><span class="ks">↗</span></a></div>`});
+  const r=G.map(i=>{const x=T[i];return `<div class="kisi${x.sadik?' sadik':''}" data-i="${i}"><button type="button" class="at" data-i="${i}" aria-label="${esc(x.ad)} şut atsın"><span aria-hidden="true">${x.sadik?'👑':'⚽'}</span><span class="ad">${esc(x.ad)}${x.sadik?'<small>En sadık taraftar</small>':''}</span>${RT(x.p,x.ad)}</button><a href="${esc(x.link)}" target="_blank" rel="noopener nofollow" aria-label="${esc(x.ad)} profili"><span class="uz">${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</span><span class="ks">↗</span></a></div>`});
   sayfala($('liste'),r.length?r:['<div class="bos">Bu ad listede yok. Yazımını kontrol et.</div>'],{adet:10,anahtar:q,don:isaret});
 }
 $('ara').oninput=listele;
@@ -231,9 +232,11 @@ fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
   const m=new Map();
   d.haftalar.forEach(h=>(h.adaylar||[]).forEach(a=>a.adlar.forEach(x=>{if(typeof x==='object')m.set(x.p+'|'+x.ad,x)})));
   T=[...m.values()].sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+  // En sadık taraftar (cihan 31 Ara): listenin başında, ilk şut onun
+  const E={ad:'@Ecrin_dayi',p:'yt',link:'https://www.youtube.com/@Ecrin_dayi',sadik:1};T=[E,...T.filter(x=>x.ad.toLowerCase()!=='@ecrin_dayi')];
   $('say').textContent=`${T.length} taraftar. Adını bul, dokun, şutunu at.`;listele();
   $('oylar').innerHTML=d.haftalar.filter(h=>h.toplam&&h.onde&&h.onde[0]).map(h=>`<li>🗳️ ${esc(h.mevki)}: <b>${esc(h.onde[0].ad)}</b> · ${h.toplam} oyun ${h.onde[0].oy}'${ek(h.onde[0].oy)}</li>`).join('')+'<li>🔎 Diğer mevkileri Hamiyet Teyze araştırıp seçti.</li>';
-  if(!T.length)return;document.fonts.ready.then(()=>{if(!s){basla(siradaki());if(AZ){cancelAnimationFrame(raf);raf=0}}});
+  if(!T.length)return;document.fonts.ready.then(()=>{if(!s){basla(0);if(AZ){cancelAnimationFrame(raf);raf=0}}});
 }).catch(()=>{$('say').textContent='Liste yüklenemedi, biraz sonra tekrar dene.'});
 // sayı eki: 62'si, 17'si, 26'sı
 function ek(n){const b=n%10,o=n%100;return b?['','i','si','ü','ü','i','sı','si','i','u'][b]:({10:'u',20:'si',30:'u',40:'ı',50:'si',60:'ı',70:'i',80:'i',90:'ı'}[o]||'ü')}
