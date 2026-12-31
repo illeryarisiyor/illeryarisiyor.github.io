@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T18:05:02+03:00",
+ "guncelleme": "2026-12-31T19:04:22+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 6939,
+ "kalan": 6937,
  "bitti": null,
  "onceki": [
   {
@@ -168,8 +168,8 @@
    "baslik": "1. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 61,
-   "kalan": 6939,
+   "vurus": 63,
+   "kalan": 6937,
    "gizli": {
     "var": true
    },
@@ -206,8 +206,8 @@
      ]
     },
     "dis": {
-     "n": 19,
-     "v": 20,
+     "n": 21,
+     "v": 22,
      "k": [
       [
        "yt:@mehmetoyunda-shorts",
@@ -301,6 +301,16 @@
       ],
       [
        "yt:@MirMuhammedOğur",
+       "Ağrı",
+       1
+      ],
+      [
+       "ig:@ahmet___sahan___",
+       "Hatay",
+       1
+      ],
+      [
+       "yt:@Elawsllyৎ",
        "Ağrı",
        1
       ]
@@ -465,6 +475,10 @@
    "puan": 2
   },
   {
+   "ad": "ig:@ahmet___sahan___",
+   "puan": 1
+  },
+  {
    "ad": "yt:@ArelNeşatKüçük",
    "puan": 1
   },
@@ -498,6 +512,10 @@
   },
   {
    "ad": "ig:@doblo.sagonfardaily",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Elawsllyৎ",
    "puan": 1
   },
   {
