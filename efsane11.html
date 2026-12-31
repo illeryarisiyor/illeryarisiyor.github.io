@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Türkiye'nin Efsane 11'i · İller Yarışıyor</title>
-<meta name="description" content="Türkiye'nin Efsane 11'ini sen kuruyorsun! Her hafta bir mevki, 10 aday sandıkta. Numaranı yorumlara yaz, sandıktaki oyları burada canlı izle.">
+<meta name="description" content="Türkiye'nin Efsane 11'i tamam! Kadro, kupa ve oy veren taraftarlar burada. Adını bul, Rüştü'ye şut at.">
 <link rel="canonical" href="https://illeryarisiyor.com/efsane11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="İller Yarışıyor">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://illeryarisiyor.com/efsane11">
 <meta property="og:title" content="Türkiye'nin Efsane 11'i · İller Yarışıyor">
-<meta property="og:description" content="Her hafta bir mevki, 10 aday. Numaranı yaz, adın sandıkta!">
+<meta property="og:description" content="Kadro tamam, kupa geldi! Oy verdiysen adını bul, Rüştü'ye şut at.">
 <meta property="og:image" content="https://illeryarisiyor.com/paylas-efsane11.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,83 +24,45 @@
 <style>
 header{text-align:center;padding:8px 0 4px}
 header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink);line-height:1.05}
-.sub{color:var(--mut);font-size:15px;margin-top:8px}
-.sub b{color:var(--txt)}
-.durum{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#1E7A3A;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:16px;color:#fff}
-.durum .nok{width:12px;height:12px;border-radius:50%;background:#7CFF9B;box-shadow:0 0 8px #7CFF9B;animation:yan 1.4s infinite}
-@keyframes yan{50%{opacity:.35}}
-.grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
-.sahacard{padding:12px}
-.saha{position:relative;width:100%;aspect-ratio:68/100;border-radius:16px;border:4px solid var(--ink);overflow:hidden;
- background:repeating-linear-gradient(180deg,#2F9E4A 0 10%,#2A8F43 10% 20%)}
+.sub{color:var(--mut);font-size:15px;margin-top:8px}.sub b{color:var(--txt)}
+.tamam{display:inline-block;margin-top:10px;background:#1E7A3A;border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:17px;color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:stretch}
+.kutu{padding:14px 16px;min-width:0}
+.kutu h2{margin:0 0 4px;color:var(--yel);font-size:26px;line-height:1.1}
+.kutu .ac{color:var(--mut);font-size:14px;margin:0 0 10px}
+#sut{display:block;width:100%;height:auto;border-radius:16px;border:4px solid var(--ink);background:#2F9E4A}
+.skor{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;font-size:18px;flex-wrap:wrap}
+.skor b{color:var(--yel);font-size:26px}
+.dugme{font:inherit;cursor:pointer;min-height:44px;background:#3C2660;color:var(--txt);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-family:Fredoka,sans-serif;font-weight:700}
+.dugme:focus-visible,.at:focus-visible,.slot:focus-visible,#ara:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ara{width:100%;min-height:46px;font-size:16px;padding:8px 14px;border-radius:14px;border:3px solid var(--ink);background:#FBF6E6;color:#1E122E;margin-bottom:10px}
+#liste{min-height:520px}
+.kisi{display:flex;align-items:center;gap:8px;background:#3C2660;border:3px solid var(--ink);border-radius:14px;margin-bottom:6px;padding:0 10px 0 0}
+.kisi.sira{background:#7A5408;border-color:var(--gold)}
+.at{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;padding:4px 0 4px 10px;border-radius:12px}
+.at .ad{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.at .rt{flex:none}
+.kisi a{flex:none;color:var(--mut);font-size:12px;padding:12px 2px}
+.saha{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:68/100;border-radius:16px;border:4px solid var(--ink);overflow:hidden;background:repeating-linear-gradient(180deg,#2F9E4A 0 10%,#2A8F43 10% 20%)}
 .saha svg.cizgi{position:absolute;inset:0;width:100%;height:100%}
-.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;
- background:none;border:0;padding:0;color:#fff;font:inherit;width:27%}
+.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;background:none;border:0;padding:0;color:#fff;font:inherit;width:27%;border-radius:12px}
 .forma{width:46px;height:46px;display:grid;place-items:center;position:relative}
 .forma svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
-.forma span{position:relative;font-family:Fredoka,sans-serif;font-weight:700;font-size:13px;color:#fff;margin-top:6px;-webkit-text-stroke:.5px var(--ink)}
-.slot .et{font-family:Fredoka,sans-serif;font-weight:700;font-size:12px;background:rgba(20,11,40,.85);border:2px solid var(--ink);border-radius:999px;
- padding:2px 8px;max-width:100%;white-space:normal;text-align:center;line-height:1.15;overflow-wrap:anywhere;border-radius:12px}
-.slot .et .on{display:block;font-size:10px;font-weight:600;opacity:.8;line-height:1.1}
-.slot.bekliyor .forma{opacity:.55}
-.slot .top{position:absolute;top:-6px;right:-10px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6B0,#FFD23F 45%,#C98A00);border:2px solid var(--ink);display:grid;place-items:center;font-size:14px;line-height:1;box-shadow:0 0 10px rgba(255,210,63,.9)}
-.slot .et2{font-family:Fredoka,sans-serif;font-weight:700;font-size:11px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 7px;max-width:100%;white-space:normal;text-align:center;line-height:1.15;overflow-wrap:anywhere;border-radius:12px}
-.slot .et2 .bas{display:block;font-size:10px;font-weight:600;line-height:1.1;white-space:nowrap}
-.dunyil{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0 6px;background:#7A5408;border:3px solid var(--gold);border-radius:999px;padding:5px 14px;font-size:15px;color:var(--txt)}
-.dunyil b{color:var(--yel)}
-.slot.bekliyor .et{color:var(--mut)}
-.slot.acik .forma:before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(124,255,155,1) 0,rgba(60,255,120,.75) 35%,rgba(60,255,120,0) 70%);animation:nabiz 1.4s ease-in-out infinite}
-@keyframes nabiz{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-.slot.acik .et{background:#1E7A3A;color:#fff}
-.slot.kapandi .et{background:var(--gold);color:var(--ink)}
-.slot.sec .forma{outline:3px solid var(--yel);outline-offset:4px;border-radius:50%}
-.slot:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
-.yedek{display:flex;justify-content:center;margin-top:10px}
-.yedek .slot{position:static;transform:none;width:auto;flex-direction:row;gap:8px;background:rgba(20,11,40,.6);border:3px solid var(--ink);border-radius:999px;padding:4px 12px 4px 4px}
-.yedek .forma{width:38px;height:38px}
-.ipucu{text-align:center;color:var(--mut);font-size:13px;margin-top:8px}
-.panel{padding:16px 18px}
-.panel h2{margin:0;color:var(--yel);font-size:30px}
-.panel .meta{color:var(--mut);font-size:14px;margin:2px 0 12px}
-.panel .meta b{color:var(--txt)}
-.sandiklar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.sandik{background:#3C2660;border:3px solid var(--ink);border-radius:16px;padding:10px;cursor:pointer;position:relative;text-align:left;color:var(--txt);font:inherit}
-.sandik:hover{filter:brightness(1.12)}
-.sandik .ust2{display:flex;align-items:center;gap:8px}
-.sandik .no{flex:none;width:34px;height:34px;border-radius:9px;background:#B5651D;border:3px solid var(--ink);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;color:#FFE7B8;font-size:17px}
-.sandik .ad{font-weight:700;font-size:15px;line-height:1.15}
-.sandik .oy{font-family:Fredoka,sans-serif;font-weight:700;color:var(--yel);font-size:24px;margin-top:6px}
-.sandik .oy small{font-size:13px;color:var(--mut);font-family:system-ui,sans-serif;font-weight:400}
-.sandik .bar{height:8px;border-radius:5px;background:#24163F;border:2px solid var(--ink);margin-top:4px;overflow:hidden}
-.sandik .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD23F,#FF9F1C)}
-.sandik.l1{background:#7A5408;border-color:var(--gold)}
-.sandik.l1 .no{background:var(--gold);color:var(--ink)}
-.sandik .rozet{position:absolute;top:-11px;right:10px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:10px;font-size:11px;padding:0 8px;font-weight:700}
-.sandik.sec{outline:3px solid #fff;outline-offset:2px}
-#adlar{margin-top:14px;display:none}
-#adlar.on{display:block}
-#adlar h3{margin:0 0 6px;font-size:20px;color:var(--yel)}
-.names{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.names span,.names a{background:#3C2660;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:14px;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.names a:hover{border-color:var(--yel)}
-.names small{font-size:11px;opacity:.75;font-weight:700}
+.forma span{position:relative;font-family:Fredoka,sans-serif;font-weight:700;font-size:10.5px;color:#1E122E;margin-top:4px}
+.slot .et{font-family:Fredoka,sans-serif;font-weight:700;font-size:12px;background:rgba(20,11,40,.88);border:2px solid var(--ink);border-radius:12px;padding:2px 8px;max-width:100%;text-align:center;line-height:1.15}
+.slot.sec .et{background:var(--gold);color:var(--ink)}
+.td{display:flex;justify-content:center;margin-top:10px}.td .slot{position:static;transform:none;width:auto;min-height:44px}
+.bilgi{text-align:center;margin-top:10px;min-height:48px;font-size:15px;color:var(--mut)}.bilgi b{color:var(--yel);font-size:18px;display:block}
+.kupa{text-align:center;display:flex;flex-direction:column;align-items:center}
+.kupa img{width:min(300px,78%);height:auto;margin:8px 0 10px}
+.oylar{width:100%;text-align:left;margin:8px 0 0;padding:0;list-style:none}
+.oylar li{background:#3C2660;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin-bottom:6px;font-size:15px}
+.oylar b{color:var(--yel)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:center}
 .bos{color:var(--mut);font-size:15px;padding:10px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.tab{background:#3C2660;color:var(--txt);border:4px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:16px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
-.tab.on{background:var(--yel);color:var(--ink)}
-.champ{background:rgba(122,84,8,.92);border:4px solid var(--gold);border-radius:18px;padding:8px 14px;margin-bottom:12px;font-size:16px}
-.champ b{color:var(--yel)}
-.champ .dun{display:block;font-size:13px;color:var(--mut);margin-top:3px}
-.nasil{padding:16px 18px;margin-top:18px;line-height:1.5}
-.nasil h2{margin:0 0 6px;color:var(--yel);font-size:24px}
-.nasil ol{margin:6px 0 0;padding-left:20px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-@media (max-width:860px){.grid{grid-template-columns:1fr}.sahacard{max-width:460px;margin:0 auto;width:100%}}
-@media (max-width:420px){.forma{width:38px;height:38px}.slot .et{font-size:10.5px;padding:1px 5px}.slot .et2{font-size:10px;padding:1px 5px}.slot .et2 .bas,.slot .et .on{font-size:9px}.slot{width:30%}}
-@media (prefers-reduced-motion:reduce){.slot.acik .forma:before,.durum .nok{animation:none}}
-/* Yer ayırma: veri gelene kadar boş kutular kapladıkları yeri tutar, sayfa açılırken kaymaz */
-#durum:empty{min-height:75px}#yedek:empty{min-height:52px}#panel:has(>.bos:only-child){min-height:581px}
-@media (max-width:860px){#durum:empty{min-height:120px}}@media (max-width:640px){#durum:empty{min-height:140px}#panel:has(>.bos:only-child){min-height:904px}}
+.ks{display:none}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media (max-width:420px){.forma{width:38px;height:38px}.slot .et{font-size:10.5px;padding:1px 5px}.slot{width:26%}.slot .uz,.kisi a .uz{display:none}.slot .ks,.kisi a .ks{display:inline}.forma span{font-size:9px}.kisi a{font-size:18px;padding:8px 4px;text-decoration:none}.at .rt{font-size:0;margin-left:0}}
 </style>
 </head>
 <body>
@@ -127,43 +89,70 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
 <div class="wrap">
   <header>
     <h1 class="h">TÜRKİYE'NİN<br>EFSANE 11'İ</h1>
-    <div class="sub">Takımı <b>sen</b> kuruyorsun! Her hafta bir mevki, 10 aday sandıkta.</div>
-    <div id="durum"></div>
+    <div class="tamam h">🏆 Kadro tamam, kupa geldi!</div>
+    <div class="sub">Oylama bitti. Bu takımı <b>oy veren taraftarlar</b> ve Hamiyet Teyze kurdu.</div>
   </header>
 
   <div class="grid">
-    <div>
-      <div class="card sahacard">
-        <div class="saha" id="saha">
-          <svg class="cizgi" viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.8)" stroke-width=".5">
-            <rect x="2" y="2" width="64" height="96"/>
-            <line x1="2" y1="50" x2="66" y2="50"/>
-            <circle cx="34" cy="50" r="8.5"/>
-            <circle cx="34" cy="50" r=".7" fill="rgba(255,255,255,.8)"/>
-            <rect x="14" y="2" width="40" height="15"/><rect x="24" y="2" width="20" height="5.5"/>
-            <rect x="14" y="83" width="40" height="15"/><rect x="24" y="92.5" width="20" height="5.5"/>
-          </svg>
-        </div>
-        <div class="yedek" id="yedek"></div>
-        <div class="ipucu">Bir mevkiye dokun, sandıklar açılsın.</div>
-      </div>
+    <div class="card kutu">
+      <h2 class="h">Rüştü'ye şut at!</h2>
+      <p class="ac">Oy veren herkes sırayla sahaya çıkıyor. Adına dokun, sıra sana gelsin.</p>
+      <svg id="sut" viewBox="0 0 400 440" role="img" aria-label="Kalede Rüştü, oy verenler sırayla şut atıyor">
+        <defs><pattern id="ag" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0L13 13M13 0L0 13" stroke="#fff" stroke-opacity=".45" stroke-width="1"/></pattern></defs>
+        <rect width="400" height="440" fill="#1C1236"/>
+        <g fill="#3C2660"><circle cx="20" cy="42" r="15"/><circle cx="56" cy="36" r="15"/><circle cx="92" cy="42" r="15"/><circle cx="128" cy="36" r="15"/><circle cx="164" cy="42" r="15"/><circle cx="200" cy="36" r="15"/><circle cx="236" cy="42" r="15"/><circle cx="272" cy="36" r="15"/><circle cx="308" cy="42" r="15"/><circle cx="344" cy="36" r="15"/><circle cx="380" cy="42" r="15"/></g>
+        <rect y="52" width="400" height="110" fill="#7A2CBF"/>
+        <rect y="162" width="400" height="278" fill="#2F9E4A"/><g fill="#2A8F43"><rect y="200" width="400" height="44"/><rect y="292" width="400" height="52"/><rect y="396" width="400" height="44"/></g>
+        <path d="M30 178H370M10 178L-40 330H440L390 178" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+        <rect x="70" y="66" width="260" height="112" fill="#140B28" fill-opacity=".35"/><rect x="70" y="66" width="260" height="112" fill="url(#ag)"/>
+        <path d="M70 180V66H330V180" fill="none" stroke="#1E122E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 180V66H330V180" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="kaleci" stroke="#1E122E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-9 -34V-4M9 -34V-4" stroke-width="13"/><path d="M-9 -34V-6M9 -34V-6" stroke="#22314F" stroke-width="8"/>
+          <path d="M-16 -62L-30 -84L-17 -103M16 -62L30 -84L17 -103" fill="none" stroke-width="13"/><path d="M-16 -62L-30 -84L-17 -103M16 -62L30 -84L17 -103" fill="none" stroke="#18A999" stroke-width="8"/>
+          <rect x="-19" y="-70" width="38" height="40" rx="9" fill="#18A999"/><text y="-44" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#fff" stroke="none">1</text>
+          <circle cy="-84" r="15" fill="#E8B48C"/><path d="M-15 -86Q-14 -102 0 -102T15 -86Q8 -93 0 -93T-15 -86Z" fill="#2A1A12"/>
+          <g fill="#1E122E" stroke="none"><circle cx="-5" cy="-83" r="2.2"/><circle cx="5" cy="-83" r="2.2"/></g><path d="M-5 -76Q0 -73 5 -76" fill="none" stroke-width="2"/>
+          <circle cx="-15" cy="-106" r="8" fill="#FFD23F"/><circle cx="15" cy="-106" r="8" fill="#FFD23F"/>
+        </g>
+        <g id="kad"><rect x="-34" y="-11" width="68" height="22" rx="11" fill="#FFD23F" stroke="#1E122E" stroke-width="2.5"/><text y="5.5" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#1E122E">RÜŞTÜ</text></g>
+        <g id="top"><circle r="13" fill="#fff" stroke="#1E122E" stroke-width="3"/><path d="M0 -6L5.7 -1.8L3.5 4.9H-3.5L-5.7 -1.8Z" fill="#1E122E"/><path d="M0 -6V-12M5.7 -1.8L11 -4M3.5 4.9L7 10M-3.5 4.9L-7 10M-5.7 -1.8L-11 -4" stroke="#1E122E" stroke-width="2"/></g>
+        <g id="atan" stroke="#1E122E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <g id="b1"><path d="M-9 -40V0" stroke-width="15"/><path d="M-9 -40V-2" stroke="#fff" stroke-width="9"/></g><g id="b2"><path d="M9 -40V0" stroke-width="15"/><path d="M9 -40V-2" stroke="#fff" stroke-width="9"/></g>
+          <path d="M-20 -76L-34 -50M20 -76L34 -50" stroke-width="14"/><path d="M-20 -76L-34 -50M20 -76L34 -50" stroke="#FFD23F" stroke-width="8"/>
+          <rect x="-23" y="-86" width="46" height="50" rx="11" fill="#FFD23F"/><text y="-53" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#1E122E" stroke="none">11</text>
+          <circle cy="-101" r="18" fill="#3A2418"/>
+        </g>
+        <g id="aad"><rect y="-15" height="30" rx="15" fill="#fff" stroke="#1E122E" stroke-width="3"/><text y="6" text-anchor="middle" font-family="Fredoka" font-weight="700" fill="#1E122E"></text></g>
+        <g id="kon"></g>
+        <text id="son" x="200" y="250" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="50" fill="#FFD23F" stroke="#1E122E" stroke-width="9" paint-order="stroke" stroke-linejoin="round"></text>
+      </svg>
+      <div class="skor h"><span>Taraftar <b id="sg">0</b></span><span>–</span><span><b id="sk">0</b> Rüştü</span><button type="button" class="dugme" id="dur">⏸ Durdur</button></div>
+      <p class="ac" style="text-align:center;margin:8px 0 0">Gol mü, kurtarış mı? Her şutta şans belirler, yalnız eğlencedir.</p>
     </div>
-    <div>
-      <div class="card panel" id="panel"><div class="bos">Yükleniyor…</div></div>
-      <div class="card nasil">
-        <h2 class="h">Nasıl oy verilir?</h2>
-        <ol>
-          <li>Haftanın <b>Efsane 11</b> videosunu aç.</li>
-          <li>Yorumlara sadece adayın <b>sandık numarasını</b> yaz (1–10). Örnek: <b>5</b></li>
-          <li><b>Her gün 1 oy:</b> her gün yeni yorum, yeni oy! O gün ilk yazdığın numara sayılır. Sandık kapanana kadar her gün yazabilirsin.</li>
-          <li>Sandık <b>cuma gece 24:00</b>'te kapanır. <b>Cumartesi</b> sandıklar tek tek açılır, en çok oyu alan sahaya girer, oy verenlerin adı videoda görünür.</li>
-        </ol>
-        <div class="cta">
-          <a class="btn yt" id="videoBtn" href="https://www.youtube.com/@illeryarisiyor/shorts" target="_blank" rel="noopener">▶ Videoya git, oyunu ver</a>
-          <a class="btn y" href="./">🗺️ İl haritası</a>
-        </div>
-        <p style="color:var(--mut);font-size:13px;margin:12px 0 0">Bu sandık il haritasından ayrıdır: Efsane 11 videolarına yazılan yorumlar haritaya sayılmaz. Sayılar her saat güncellenir.</p>
+    <div class="card kutu">
+      <h2 class="h">Oy veren taraftarlar</h2>
+      <p class="ac" id="say">Yükleniyor…</p>
+      <input id="ara" type="search" placeholder="Kullanıcı adını yaz" aria-label="Kullanıcı adını ara" autocomplete="off">
+      <div id="liste"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card kutu">
+      <h2 class="h">İşte kadro</h2>
+      <p class="ac">Bir oyuncuya dokun, neden seçildiğini gör.</p>
+      <div class="saha" id="saha">
+        <svg class="cizgi" viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.8)" stroke-width=".5"><rect x="2" y="2" width="64" height="96"/><line x1="2" y1="50" x2="66" y2="50"/><circle cx="34" cy="50" r="8.5"/><rect x="14" y="2" width="40" height="15"/><rect x="24" y="2" width="20" height="5.5"/><rect x="14" y="83" width="40" height="15"/><rect x="24" y="92.5" width="20" height="5.5"/></svg>
       </div>
+      <div class="td" id="td"></div>
+      <div class="bilgi" id="bilgi" aria-live="polite"></div>
+    </div>
+    <div class="card kutu kupa">
+      <h2 class="h">Efsane 11 Kupası</h2>
+      <p class="ac">Takımımıza ve oy veren herkese Hamiyet Teyze'nin armağanı.</p>
+      <img src="efsane11/kupa.webp" width="501" height="640" alt="Üstünde altın top, ortasında 11 yazan Efsane 11 kupası" loading="lazy">
+      <ul class="oylar" id="oylar"></ul>
+      <div class="cta"><a class="btn yt" href="https://youtube.com/shorts/PQ_-Myi1Jg8" target="_blank" rel="noopener">▶ Büyük finali izle</a></div>
     </div>
   </div>
 
@@ -179,69 +168,75 @@ header h1{margin:0;font-size:clamp(32px,6vw,60px);color:var(--yel);-webkit-text-
   <div class="telif">© 2026 İller Yarışıyor · Adaylar yalnızca adlarıyla anılır; kulüp adı, arma ve görsel kullanılmaz.</div>
 </footer>
 <script>
-const FORMA='<svg viewBox="0 0 46 46"><path d="M15 4l-11 7 5 10 5-3v24h18V18l5 3 5-10-11-7c-1 4-5 6-8 6s-7-2-8-6z" fill="#D7261E" stroke="#1E122E" stroke-width="2.5" stroke-linejoin="round"/></svg>';
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D=null,secili=null,mod='tum';
-const BUGUN=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
-const gunMetin=g=>g.split('-').reverse().join('.');
-// Gunun yildizi: o gun en cok oy alan aday (esitlikte kucuk numara)
-function gunYildizi(h,g){const o=((h.gun_gun||{})[g]||{}).oy||{};let en=null;
-  h.adaylar.forEach(a=>{const v=o[a.no]||0;if(v&&(!en||v>en.oy))en={no:a.no,ad:a.ad,oy:v}});return en}
-function dunYildizi(h){if(!h||!h.gun_gun)return null;const g=Object.keys(h.gun_gun).filter(x=>x<BUGUN).sort().pop();if(!g)return null;const y=gunYildizi(h,g);return y?{...y,gun:g}:null}
-function hafta(n){return D.haftalar.find(h=>h.hafta===n)}
-function slotHTML(m){
-  const h=hafta(m.hafta)||{durum:'bekliyor'};let et=m.ad;
-  let dy=null;
-  if(h.durum==='acik'){const o=(h.onde||[])[m.sira];et=o?{on:'Önde',ad:o.ad}:'Sandık açık!';if(m.sira===0)dy=dunYildizi(h)}
-  else if(h.durum==='kapandi'){const o=(h.onde||[])[m.sira];et=o?o.ad:m.ad}
-  return `<button class="slot ${h.durum}" data-h="${m.hafta}" ${m.x!=null?`style="left:${Math.min(Math.max(m.x,16.5),83.5)}%;top:${m.y}%${m.x==50?';width:44%':''}"`:''} aria-label="${esc(m.ad)}"><span class="forma">${FORMA}<span>${esc(m.kisa)}</span>${dy?'<i class="top" title="Dünün yıldızı">⚽</i>':''}</span><span class="et">${typeof et==='object'?`<span class="on">${et.on}</span>${esc(et.ad)}`:esc(et)}</span>${dy?`<span class="et2"><span class="bas">⚽ Dünün yıldızı</span>${esc(dy.ad)}</span>`:''}</button>`
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Final kadrosu (30 Ara 2026 videosu). Oylama bitti; oy verenlerin adları sonuc.json'dan gelir.
+const OY='Sizin oylarınızla seçildi',K=[['KL','Kaleci','Rüştü Reçber',50,91,OY],['SĞB','Sağ bek','Gökhan Gönül',86,70,OY],['SLB','Sol bek','Ferdi Kadıoğlu',14,70,OY],['STP','Stoper','Merih Demiral',36,77,'21 milyon euro bonservis'],['STP','Stoper','Bülent Korkmaz',64,77,'102 millî maç'],['ÖL','Ön libero','Hakan Çalhanoğlu',35,55,'110 millî maç'],['ÖL','Ön libero','Emre Belözoğlu',65,55,'101 millî maç'],['10','On numara','Arda Güler',50,37,'17,6 milyon takipçi'],['SĞK','Sağ kanat','Barış Alper Yılmaz',83,31,'3,1 milyon takipçi'],['SLK','Sol kanat','Kenan Yıldız',17,31,'4,5 milyon takipçi'],['SNT','Santrfor','Burak Yılmaz',50,14,'31 millî gol'],['TD','Teknik direktör','Fatih Terim',null,null,'8 lig şampiyonluğu']];
+const FORMA='<svg viewBox="0 0 46 46"><path d="M15 4l-11 7 5 10 5-3v24h18V18l5 3 5-10-11-7c-1 4-5 6-8 6s-7-2-8-6z" fill="#FFD23F" stroke="#1E122E" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+K.forEach((k,i)=>(k[3]==null?$('td'):$('saha')).insertAdjacentHTML('beforeend',`<button type="button" class="slot" data-i="${i}" ${k[3]==null?'':`style="left:${k[3]}%;top:${k[4]}%"`} aria-label="${k[1]}: ${k[2]}"><span class="forma">${FORMA}<span>${k[0]}</span></span><span class="et"><span class="uz">${k[2]}</span><span class="ks">${k[2].startsWith("Barış")?"Barış Alper":k[2].split(" ").pop()}</span></span></button>`));
+const oyuncu=i=>{document.querySelectorAll('.slot').forEach(b=>b.classList.toggle('sec',+b.dataset.i===i));$('bilgi').innerHTML=`<b class="h">${K[i][2]}</b>${K[i][1]} · ${K[i][5]}`};
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>oyuncu(+b.dataset.i));oyuncu(0);
+
+// Oy verenler
+let T=[],G=[],sira=[],simdi=-1;
+const kucuk=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function isaret(){document.querySelectorAll('.kisi').forEach(e=>e.classList.toggle('sira',+e.dataset.i===simdi))}
+function listele(){
+  const q=kucuk($('ara').value.trim().replace(/^@/,''));G=T.map((x,i)=>i).filter(i=>!q||kucuk(T[i].ad).includes(q));
+  const r=G.map(i=>{const x=T[i];return `<div class="kisi" data-i="${i}"><button type="button" class="at" data-i="${i}" aria-label="${esc(x.ad)} şut atsın"><span aria-hidden="true">⚽</span><span class="ad">${esc(x.ad)}</span>${RT(x.p,x.ad)}</button><a href="${esc(x.link)}" target="_blank" rel="noopener nofollow" aria-label="${esc(x.ad)} profili"><span class="uz">${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</span><span class="ks">↗</span></a></div>`});
+  sayfala($('liste'),r.length?r:['<div class="bos">Bu ad listede yok. Yazımını kontrol et.</div>'],{adet:10,anahtar:q,don:isaret});
+}
+$('ara').oninput=listele;
+$('liste').onclick=e=>{const b=e.target.closest('.at');if(!b)return;basla(+b.dataset.i);const r=$('sut').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$('sut').scrollIntoView({block:'center',behavior:AZ?'auto':'smooth'})};
+
+// Şut sahnesi
+const AZ=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let dur=AZ,gorunur=true,s=null,gol=0,kur=0,raf=0,son0=0;
+const tr=(i,v)=>$(i).setAttribute('transform',v),kis=x=>Math.min(1,Math.max(0,x)),yum=x=>1-(1-x)**3;
+const HEDEF=[[104,92],[104,148],[200,88],[296,92],[296,148]];
+function dalis(h){const y=h[0]<200?-1:h[0]>200?1:0,a=y*(h[1]<120?52:68),r=a*Math.PI/180;return{a,x:h[0]-Math.sin(r)*106,y:h[1]+Math.cos(r)*106}}
+function basla(i){
+  const h=HEDEF[Math.random()*5|0],k=Math.random()<.3;let d=k?h:HEDEF[[4,3,Math.random()<.5?1:4,1,0][HEDEF.indexOf(h)]];
+  s={i,h,k,d:dalis(d),t:0,bitti:false};simdi=i;isaret();
+  const ad=T[i].ad,t=$('aad').querySelector('text'),r=$('aad').querySelector('rect');t.textContent=ad;t.setAttribute('font-size',ad.length>16?17:20);
+  const w=Math.min(300,t.getComputedTextLength()+30);s.w=w;r.setAttribute('x',-w/2);r.setAttribute('width',w);
+  $('son').textContent='';$('kon').innerHTML='';ciz();if(!raf){son0=performance.now();raf=requestAnimationFrame(adim)}
 }
 function ciz(){
-  const saha=document.getElementById('saha');saha.querySelectorAll('.slot').forEach(e=>e.remove());
-  saha.insertAdjacentHTML('beforeend',D.mevkiler.filter(m=>m.x!=null).map(slotHTML).join(''));
-  document.getElementById('yedek').innerHTML=D.mevkiler.filter(m=>m.x==null).map(slotHTML).join('');
-  document.querySelectorAll('.slot').forEach(b=>{b.onclick=()=>sec(+b.dataset.h);b.classList.toggle('sec',+b.dataset.h===secili)});
+  const t=s.t,k=yum(kis(t/.95)),v=kis((t-1)/.45),d=yum(kis((t-1.08)/.4));
+  const ax=40+128*k,ay=462-34*k,sal=t<.95?Math.sin(t*22)*24:t<1.15?-38*Math.sin((t-.95)/.2*Math.PI):0;
+  tr('atan',`translate(${ax} ${ay-(t<.95?Math.abs(Math.sin(t*22))*5:0)})`);tr('b1',`rotate(${t<.95?sal:0} -9 -40)`);tr('b2',`rotate(${-Math.abs(sal)*(t<.95?Math.sign(sal):-1)} 9 -40)`);
+  tr('aad',`translate(${Math.min(394-s.w/2,Math.max(6+s.w/2,ax))} ${ay-138})`);
+  const zx=t<1?Math.sin(t*7)*7:0,kx=200+zx+(s.d.x-200-zx)*d,ky=182+(s.d.y-182)*d;tr('kaleci',`translate(${kx} ${ky}) rotate(${s.d.a*d})`);tr('kad',`translate(200 196)`);
+  let bx=200+(s.h[0]-200)*v,by=392+(s.h[1]-392)*v-Math.sin(v*Math.PI)*26,o=1.15-.5*v;
+  if(!s.k&&t>1.45){const q=kis((t-1.45)/.35);by+=(170-s.h[1])*q*q}
+  tr('top',`translate(${bx} ${by}) rotate(${v*540}) scale(${o})`);
+  if(t>=1.45&&!s.bitti){s.bitti=true;s.k?kur++:gol++;$('sg').textContent=gol;$('sk').textContent=kur;$('son').textContent=s.k?'KURTARDI!':'GOOOL!';$('son').setAttribute('fill',s.k?'#7FE0D6':'#FFD23F');
+    if(!s.k&&!AZ)$('kon').innerHTML=Array.from({length:26},(_,j)=>`<rect width="8" height="5" fill="${['#FFD23F','#fff','#E5251E','#B6FF6E'][j%4]}" data-x="${Math.random()*400}" data-h="${70+Math.random()*120}" data-y="${-20-Math.random()*60}"/>`).join('')}
+  if(t>1.45){tr('son',`translate(200 250) scale(${Math.min(1,.4+(t-1.45)*4)}) translate(-200 -250)`);
+    $('kon').querySelectorAll('rect').forEach(e=>{const q=t-1.45;e.setAttribute('transform',`translate(${+e.dataset.x+Math.sin(q*6+ +e.dataset.h)*8} ${+e.dataset.y+q*e.dataset.h*2}) rotate(${q*200})`)})}
 }
-function sec(n){
-  secili=n;ciz();const h=hafta(n),p=document.getElementById('panel');
-  if(h.durum==='bekliyor'){p.innerHTML=`<h2 class="h">${esc(h.mevki)}</h2><div class="meta">${h.hafta}. hafta</div><div class="bos">Bu sandık henüz açılmadı. Sırası gelince 10 aday burada olacak! 🗳️</div>`;return}
-  const gunVar=h.durum==='acik'&&!!h.gun_gun;if(!gunVar)mod='tum';const gm=mod==='gun';
-  const go=gm?(((h.gun_gun||{})[BUGUN]||{}).oy||{}):null,ga=gm?(((h.gun_gun||{})[BUGUN]||{}).adlar||{}):null;
-  const L=h.adaylar.map(a=>gm?{...a,oy:go[a.no]||0,adlar:ga[a.no]||[]}:a);h._L=L;
-  const gy=gm?gunYildizi(h,BUGUN):null,top=L.reduce((s,a)=>s+a.oy,0);
-  const max=Math.max(1,...L.map(a=>a.oy)),lider=gm?new Set(gy?[gy.no]:[]):new Set((h.onde||[]).slice(0,h.kac).map(o=>o.no));
-  const gunler=Object.keys(h.gun_gun||{}).filter(g=>g<BUGUN||h.durum!=='acik').sort();
-  const dunler=gunler.map(g=>{const y=gunYildizi(h,g);return y?`${gunMetin(g).slice(0,5)}: <b>${esc(y.ad)}</b> (${y.oy})`:''}).filter(Boolean);
-  const o1=(h.onde||[])[0];
-  let champ='';
-  if(gm)champ=(gy?`⭐ Bugün şu an önde: <b>${esc(gy.ad)}</b> (${gy.oy} oy) · günün yıldızı gece 00:00'da belli olur`:`⭐ Bugün henüz oy yok, <b>ilk sen ol!</b> Numaranı yorumlara yaz.`)+(dunler.length?`<span class="dun">Önceki günlerin yıldızları: ${dunler.join(' · ')}</span>`:'');
-  else if(o1&&o1.oy)champ=`${h.durum==='acik'?'👑 Toplamda önde':'👑 Kazanan'}: <b>${esc(o1.ad)}</b> (${o1.oy} oy)`+(dunler.length?`<span class="dun">⚽ Günlerin yıldızları: ${dunler.join(' · ')}</span>`:'');
-  const ust=h.durum==='acik'?`Sandık <b>açık</b> · kapanış <b>${esc(h.kapanis_metin)}</b>`:`Sandık <b>kapandı</b> · kazanan sahada`;
-  p.innerHTML=`<h2 class="h">${esc(h.mevki)}${h.kac>1?` <small style="font-size:16px;color:var(--mut)">(ilk ${h.kac} sahaya)</small>`:''}</h2>
-   <div class="meta">${h.hafta}. hafta · ${ust} · ${gm?`bugün (${gunMetin(BUGUN)}) <b>${top}</b> oy`:`toplam <b>${h.toplam}</b> oy`}</div>
-   ${gunVar?`<div class="tabs"><button class="tab h ${gm?'':'on'}" data-m="tum">🏆 Tüm zamanlar</button><button class="tab h ${gm?'on':''}" data-m="gun">⭐ Günün yıldızı · Bugün</button></div>`:''}
-   ${champ?`<div class="champ">${champ}</div>`:''}
-   <div class="sandiklar">${L.map(a=>`<button class="sandik ${lider.has(a.no)&&a.oy?'l1':''}" data-no="${a.no}">
-     ${lider.has(a.no)&&a.oy?`<span class="rozet">${gm?'BUGÜN ÖNDE':h.durum==='acik'?'ÖNDE':'SAHADA'}</span>`:''}
-     <div class="ust2"><span class="no">${a.no}</span><span class="ad">${esc(a.ad)}</span></div>
-     <div class="oy">${a.oy} <small>oy</small></div><div class="bar"><i style="width:${a.oy/max*100}%"></i></div></button>`).join('')}</div>
-   <div id="adlar"></div>`;
-  p.querySelectorAll('.sandik').forEach(b=>b.onclick=()=>adlar(h,+b.dataset.no));
-  p.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mod=b.dataset.m;sec(n)});
-  const v=document.getElementById('videoBtn');if(D&&D.son_video)v.href=D.son_video;else if(h.video)v.href=h.video;
+function siradaki(){if(!sira.length)sira=T.map((x,i)=>i).sort(()=>Math.random()-.5);return sira.pop()}
+function adim(n){
+  raf=0;const g=Math.min(.05,(n-son0)/1000);son0=n;
+  if(!gorunur||!s)return;s.t+=g;ciz();
+  if(s.t>=3.1){if(dur)return;basla(siradaki());return}
+  raf=requestAnimationFrame(adim);
 }
-function adlar(h,no){
-  const a=(h._L||h.adaylar).find(x=>x.no===no),k=document.getElementById('adlar');
-  document.querySelectorAll('.sandik').forEach(b=>b.classList.toggle('sec',+b.dataset.no===no));
-  k.className='on';
-  k.innerHTML=`<h3 class="h">${no} numara · ${esc(a.ad)}: ${mod==='gun'?'bugün ':''}${a.oy} oy</h3>`+(a.adlar.length?`<div class="names"></div>`:`<div class="bos">Bu sandığa ${mod==='gun'?'bugün ':''}henüz oy yok. İlk oyu sen ver!</div>`);
-  if(a.adlar.length)sayfala(k.querySelector('.names'),a.adlar.map(x=>typeof x==='string'?`<span>${esc(x)}</span>`:`<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${x.p==='ig'?'📸':x.p==='fb'?'👍':'▶'} ${esc(x.ad)}${RT(x.p,x.ad)} <small>${x.p==='ig'?'Instagram':x.p==='fb'?'Facebook':'YouTube'}</small></a>`),{adet:20});
-}
+function surdur(){if(gorunur&&!raf&&T.length&&s&&(!dur||s.t<3.1)){son0=performance.now();raf=requestAnimationFrame(adim)}}
+const dugme=()=>{$('dur').textContent=dur?'▶ Oynat':'⏸ Durdur'};dugme();
+$('dur').onclick=()=>{dur=!dur;dugme();surdur()};
+new IntersectionObserver(L=>{gorunur=L[0].isIntersecting;surdur()}).observe($('sut'));
+
 fetch('efsane11/sonuc.json?'+Date.now()).then(r=>r.json()).then(d=>{
-  D=d;const a=d.aktif?hafta(d.aktif):null;
-  document.getElementById('durum').innerHTML=a?`<span class="durum h"><span class="nok"></span>Sandık açık: ${esc(a.mevki.toLocaleUpperCase('tr'))} · ${esc(a.kapanis_metin)} kapanır</span>${(y=>y?`<span class="dunyil h">⚽ Dünün yıldızı (${gunMetin(y.gun).slice(0,5)}): <b>${esc(y.ad)}</b> · ${y.oy} oy</span>`:'')(dunYildizi(a))}<div class="sub">Son güncelleme: ${esc(d.guncelleme_metin)}</div>`:`<div class="sub">Son güncelleme: ${esc(d.guncelleme_metin)}</div>`;
-  const ilk=d.aktif||([...d.haftalar].reverse().find(h=>h.durum==='kapandi')||d.haftalar[0]).hafta;sec(ilk);
-}).catch(()=>{document.getElementById('panel').innerHTML='<div class="bos">Sandık bilgisi yüklenemedi, biraz sonra tekrar dene.</div>'});
+  const m=new Map();
+  d.haftalar.forEach(h=>(h.adaylar||[]).forEach(a=>a.adlar.forEach(x=>{if(typeof x==='object')m.set(x.p+'|'+x.ad,x)})));
+  T=[...m.values()].sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+  $('say').textContent=`${T.length} taraftar. Adını bul, dokun, şutunu at.`;listele();
+  $('oylar').innerHTML=d.haftalar.filter(h=>h.toplam&&h.onde&&h.onde[0]).map(h=>`<li>🗳️ ${esc(h.mevki)}: <b>${esc(h.onde[0].ad)}</b> · ${h.toplam} oyun ${h.onde[0].oy}'${ek(h.onde[0].oy)}</li>`).join('')+'<li>🔎 Diğer mevkileri Hamiyet Teyze araştırıp seçti.</li>';
+  if(!T.length)return;document.fonts.ready.then(()=>{if(!s){basla(siradaki());if(AZ){cancelAnimationFrame(raf);raf=0}}});
+}).catch(()=>{$('say').textContent='Liste yüklenemedi, biraz sonra tekrar dene.'});
+// sayı eki: 62'si, 17'si, 26'sı
+function ek(n){const b=n%10,o=n%100;return b?['','i','si','ü','ü','i','sı','si','i','u'][b]:({10:'u',20:'si',30:'u',40:'ı',50:'si',60:'ı',70:'i',80:'i',90:'ı'}[o]||'ü')}
 </script>
 <script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
