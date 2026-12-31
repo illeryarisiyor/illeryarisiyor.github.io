@@ -1,7 +1,7 @@
 {
- "guncelleme": "2026-12-31T10:03:59+03:00",
- "guncelleme_metin": "31.12.2026 10:03",
- "aktif": 3,
+ "guncelleme": "2026-12-31T11:04:02+03:00",
+ "guncelleme_metin": "31.12.2026 11:04",
+ "aktif": null,
  "mevkiler": [
   {
    "kod": "kl",
@@ -1136,9 +1136,9 @@
    "mevki": "Sol bek",
    "kac": 1,
    "acilis": "2026-12-26T15:00:00",
-   "kapanis": "2027-01-01T23:59:59",
+   "kapanis": "2026-12-30T23:59:59",
    "video": null,
-   "durum": "acik",
+   "durum": "kapandi",
    "toplam": 44,
    "adaylar": [
     {
@@ -1760,7 +1760,7 @@
      "oy": 3
     }
    ],
-   "kapanis_metin": "1 Ocak Cuma gece 24:00"
+   "kapanis_metin": "30 Aralık Çarşamba gece 24:00"
   },
   {
    "hafta": 4,
