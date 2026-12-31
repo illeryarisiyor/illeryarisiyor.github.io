@@ -1,6 +1,6 @@
 {
- "toplam_oy": 3440,
- "youtube_oy": 1793,
+ "toplam_oy": 3442,
+ "youtube_oy": 1795,
  "tiktok_oy": 4,
  "instagram_oy": 1643,
  "facebook_oy": 0,
@@ -162,8 +162,8 @@
   {
    "plaka": 13,
    "il": "Bitlis",
-   "oy": 54,
-   "youtube": 28,
+   "oy": 55,
+   "youtube": 29,
    "tiktok": 0,
    "instagram": 26,
    "facebook": 0,
@@ -362,8 +362,8 @@
   {
    "plaka": 33,
    "il": "Mersin",
-   "oy": 55,
-   "youtube": 35,
+   "oy": 56,
+   "youtube": 36,
    "tiktok": 0,
    "instagram": 20,
    "facebook": 0,
@@ -917,7 +917,7 @@
     2,
     2,
     0,
-    27,
+    28,
     0,
     0
    ],
@@ -1093,7 +1093,7 @@
     2,
     1,
     0,
-    28,
+    27,
     1,
     0
    ],
@@ -1391,7 +1391,7 @@
  "bugun": {
   "gun": "2026-12-31",
   "gun_metin": "31.12.2026",
-  "toplam_oy": 155,
+  "toplam_oy": 157,
   "oy_alan_il": 62,
   "sampiyon": "Bursa",
   "ilk5": [
@@ -1447,7 +1447,7 @@
     3,
     0,
     0,
-    16,
+    18,
     3,
     0
    ],
@@ -1508,10 +1508,10 @@
     0
    ],
    "13": [
+    4,
     3,
-    2,
     0,
-    18,
+    14,
     1,
     0
    ],
@@ -1575,7 +1575,7 @@
     3,
     3,
     0,
-    14,
+    16,
     0,
     0
    ],
@@ -1636,10 +1636,10 @@
     0
    ],
    "33": [
-    3,
+    4,
+    1,
     0,
-    0,
-    17,
+    13,
     3,
     0
    ],
@@ -1647,7 +1647,7 @@
     3,
     3,
     0,
-    15,
+    17,
     0,
     0
    ],
@@ -1775,7 +1775,7 @@
     3,
     3,
     0,
-    13,
+    15,
     0,
     0
    ],
@@ -1942,6 +1942,11 @@
       "ad": "@weyslo_13",
       "p": "ig",
       "link": "https://www.instagram.com/weyslo_13"
+     },
+     {
+      "ad": "@volgvaryok",
+      "p": "yt",
+      "link": "https://www.youtube.com/@volgvaryok"
      }
     ],
     "fazla": 0
@@ -2133,6 +2138,11 @@
    },
    "Mersin": {
     "adlar": [
+     {
+      "ad": "@UmutYT",
+      "p": "yt",
+      "link": "https://www.youtube.com/@UmutYT"
+     },
      {
       "ad": "@bora_yldrm99",
       "p": "ig",
@@ -3015,8 +3025,8 @@
  },
  "yukselen": null,
  "gun": "2026-12-31",
- "guncelleme": "2026-12-31T22:03:53+03:00",
- "guncelleme_metin": "31.12.2026 22:03",
+ "guncelleme": "2026-12-31T23:04:26+03:00",
+ "guncelleme_metin": "31.12.2026 23:04",
  "yorum": "Konya 194 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -3135,6 +3145,11 @@
      "ad": "@ertan.acar.14203544",
      "p": "ig",
      "link": "https://www.instagram.com/ertan.acar.14203544"
+    },
+    {
+     "ad": "@volgvaryok",
+     "p": "yt",
+     "link": "https://www.youtube.com/@volgvaryok"
     }
    ],
    "fazla": 0
@@ -5319,7 +5334,8 @@
     {
      "ad": "@UmutYT",
      "p": "yt",
-     "link": "https://www.youtube.com/@UmutYT"
+     "link": "https://www.youtube.com/@UmutYT",
+     "oy": 2
     },
     {
      "ad": "@İnciTuran-e3o",
