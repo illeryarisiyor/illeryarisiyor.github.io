@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3468,
- "youtube_oy": 1806,
+ "toplam_oy": 3472,
+ "youtube_oy": 1809,
  "tiktok_oy": 4,
- "instagram_oy": 1658,
+ "instagram_oy": 1659,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -17,7 +17,7 @@
    "sira": 2,
    "plaka": 16,
    "il": "Bursa",
-   "oy": 113
+   "oy": 114
   },
   {
    "sira": 3,
@@ -35,7 +35,7 @@
    "sira": 5,
    "plaka": 31,
    "il": "Hatay",
-   "oy": 93
+   "oy": 94
   }
  ],
  "iller": [
@@ -192,8 +192,8 @@
   {
    "plaka": 16,
    "il": "Bursa",
-   "oy": 113,
-   "youtube": 68,
+   "oy": 114,
+   "youtube": 69,
    "tiktok": 0,
    "instagram": 45,
    "facebook": 0,
@@ -342,10 +342,10 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 93,
+   "oy": 94,
    "youtube": 45,
    "tiktok": 1,
-   "instagram": 47,
+   "instagram": 48,
    "facebook": 0,
    "sira": 5
   },
@@ -432,8 +432,8 @@
   {
    "plaka": 40,
    "il": "Kırşehir",
-   "oy": 21,
-   "youtube": 10,
+   "oy": 22,
+   "youtube": 11,
    "tiktok": 0,
    "instagram": 11,
    "facebook": 0,
@@ -662,8 +662,8 @@
   {
    "plaka": 63,
    "il": "Şanlıurfa",
-   "oy": 88,
-   "youtube": 54,
+   "oy": 89,
+   "youtube": 55,
    "tiktok": 0,
    "instagram": 34,
    "facebook": 0,
@@ -1423,13 +1423,112 @@
  "bugun": {
   "gun": "2027-01-01",
   "gun_metin": "01.01.2027",
-  "toplam_oy": 0,
-  "oy_alan_il": 0,
-  "sampiyon": null,
-  "ilk5": [],
-  "oylar": {},
-  "yorum": "Bugün henüz kimse yazmadı evladım! İlini yorumlara yaz, bugünün ilk yıldızı sen ol! Abone olmayı da unutma evladım! 🔔",
-  "isteyenler": {}
+  "toplam_oy": 4,
+  "oy_alan_il": 4,
+  "sampiyon": "Bursa",
+  "ilk5": [
+   {
+    "sira": 1,
+    "plaka": 16,
+    "il": "Bursa",
+    "oy": 1
+   },
+   {
+    "sira": 2,
+    "plaka": 31,
+    "il": "Hatay",
+    "oy": 1
+   },
+   {
+    "sira": 3,
+    "plaka": 63,
+    "il": "Şanlıurfa",
+    "oy": 1
+   },
+   {
+    "sira": 4,
+    "plaka": 40,
+    "il": "Kırşehir",
+    "oy": 1
+   }
+  ],
+  "oylar": {
+   "16": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "31": [
+    1,
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
+   "40": [
+    1,
+    1,
+    0,
+    4,
+    0,
+    0
+   ],
+   "63": [
+    1,
+    1,
+    0,
+    3,
+    0,
+    0
+   ]
+  },
+  "yorum": "Bugün şu ana kadar Bursa 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "isteyenler": {
+   "Bursa": {
+    "adlar": [
+     {
+      "ad": "@Snoopy-cheryy",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Snoopy-cheryy"
+     }
+    ],
+    "fazla": 0
+   },
+   "Hatay": {
+    "adlar": [
+     {
+      "ad": "@bilal_ozbex_31",
+      "p": "ig",
+      "link": "https://www.instagram.com/bilal_ozbex_31"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kırşehir": {
+    "adlar": [
+     {
+      "ad": "@Suedafanıolanbiri",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Suedafanıolanbiri"
+     }
+    ],
+    "fazla": 0
+   },
+   "Şanlıurfa": {
+    "adlar": [
+     {
+      "ad": "@MiraçKurt-k4y",
+      "p": "yt",
+      "link": "https://www.youtube.com/@MiraçKurt-k4y"
+     }
+    ],
+    "fazla": 0
+   }
+  }
  },
  "yukselen": {
   "plaka": 16,
@@ -1437,8 +1536,8 @@
   "artis": 12
  },
  "gun": "2027-01-01",
- "guncelleme": "2027-01-01T00:09:51+03:00",
- "guncelleme_metin": "01.01.2027 00:09",
+ "guncelleme": "2027-01-01T01:04:13+03:00",
+ "guncelleme_metin": "01.01.2027 01:04",
  "yorum": "Konya 195 oyla zirvede, tacı takmış! Dünün yıldızı Bursa, bir günde 12 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -2807,7 +2906,7 @@
      "ad": "@Snoopy-cheryy",
      "p": "yt",
      "link": "https://www.youtube.com/@Snoopy-cheryy",
-     "oy": 4
+     "oy": 5
     },
     {
      "ad": "@keoyy2",
@@ -5785,7 +5884,7 @@
      "ad": "@bilal_ozbex_31",
      "p": "ig",
      "link": "https://www.instagram.com/bilal_ozbex_31",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@alperenumul",
@@ -7346,7 +7445,7 @@
      "ad": "@Suedafanıolanbiri",
      "p": "yt",
      "link": "https://www.youtube.com/@Suedafanıolanbiri",
-     "oy": 6
+     "oy": 7
     },
     {
      "ad": "@srnhuso",
@@ -11542,6 +11641,11 @@
      "p": "yt",
      "link": "https://www.youtube.com/@kerim-j8y",
      "oy": 2
+    },
+    {
+     "ad": "@MiraçKurt-k4y",
+     "p": "yt",
+     "link": "https://www.youtube.com/@MiraçKurt-k4y"
     }
    ],
    "fazla": 0
