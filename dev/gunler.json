@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T14:03:59+03:00",
+ "guncelleme": "2026-12-31T15:03:54+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 573,
+ "kalan": 567,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1889,15 +1889,15 @@
    "baslik": "4. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 37,
-   "kalan": 573,
+   "vurus": 43,
+   "kalan": 567,
    "gizli": {
     "var": true
    },
    "yemek": {
     "pasta": {
-     "n": 4,
-     "v": 4,
+     "n": 3,
+     "v": 3,
      "k": [
       [
        "ig:@mvlt_efe_ozn",
@@ -1912,11 +1912,6 @@
       [
        "ig:@doblo.sagonfardaily",
        "",
-       1
-      ],
-      [
-       "yt:@MuhammetBozkurt-g9o",
-       "Muş",
        1
       ]
      ]
@@ -2011,23 +2006,28 @@
      ]
     },
     "kofte": {
-     "n": 3,
-     "v": 9,
+     "n": 4,
+     "v": 16,
      "k": [
       [
        "ig:@onurali3458",
        "Sivas",
-       3
+       4
       ],
       [
        "ig:@yusuf_snyrtt",
        "Sivas",
-       3
+       4
       ],
       [
        "yt:@HülyaŞanci-p6n1m",
        "Muş",
-       3
+       4
+      ],
+      [
+       "yt:@MuhammetBozkurt-g9o",
+       "Muş",
+       4
       ]
      ]
     },
@@ -2366,7 +2366,19 @@
    "puan": 4
   },
   {
+   "ad": "yt:@HülyaŞanci-p6n1m",
+   "puan": 4
+  },
+  {
    "ad": "yt:@mesutkasap2358",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@MuhammetBozkurt-g9o",
+   "puan": 4
+  },
+  {
+   "ad": "ig:@onurali3458",
    "puan": 4
   },
   {
@@ -2375,6 +2387,10 @@
   },
   {
    "ad": "yt:@yigiterenokatan",
+   "puan": 4
+  },
+  {
+   "ad": "ig:@yusuf_snyrtt",
    "puan": 4
   },
   {
@@ -2394,23 +2410,11 @@
    "puan": 3
   },
   {
-   "ad": "yt:@HülyaŞanci-p6n1m",
-   "puan": 3
-  },
-  {
    "ad": "ig:@kaganaydogdu32",
    "puan": 3
   },
   {
-   "ad": "ig:@onurali3458",
-   "puan": 3
-  },
-  {
    "ad": "yt:@SevdaMustafa-v2h",
-   "puan": 3
-  },
-  {
-   "ad": "ig:@yusuf_snyrtt",
    "puan": 3
   },
   {
@@ -2875,10 +2879,6 @@
   },
   {
    "ad": "ig:@muhammed_koray37",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@MuhammetBozkurt-g9o",
    "puan": 1
   },
   {
