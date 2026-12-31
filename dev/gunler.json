@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T12:03:58+03:00",
+ "guncelleme": "2026-12-31T13:04:23+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 577,
+ "kalan": 575,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1889,8 +1889,8 @@
    "baslik": "4. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 33,
-   "kalan": 577,
+   "vurus": 35,
+   "kalan": 575,
    "gizli": {
     "var": true
    },
@@ -1917,8 +1917,8 @@
      ]
     },
     "dis": {
-     "n": 7,
-     "v": 7,
+     "n": 8,
+     "v": 8,
      "k": [
       [
        "yt:@mehmetoyunda-shorts",
@@ -1953,6 +1953,11 @@
       [
        "yt:@DailyyVlogg00",
        "Eskişehir",
+       1
+      ],
+      [
+       "yt:@aylindogan4488",
+       "Adıyaman",
        1
       ]
      ]
@@ -2040,6 +2045,17 @@
        "yt:@HafsaCivelekoğlu",
        "Bursa",
        2
+      ]
+     ]
+    },
+    "manti": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@ezel_5759",
+       "Sinop",
+       1
       ]
      ]
     }
@@ -2584,6 +2600,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@aylindogan4488",
+   "puan": 1
+  },
+  {
    "ad": "yt:@babaprodevran02",
    "puan": 1
   },
@@ -2713,6 +2733,10 @@
   },
   {
    "ad": "ig:@eymen91908",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@ezel_5759",
    "puan": 1
   },
   {
