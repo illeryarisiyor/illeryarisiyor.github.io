@@ -1,6 +1,6 @@
 {
- "toplam_oy": 3472,
- "youtube_oy": 1809,
+ "toplam_oy": 3475,
+ "youtube_oy": 1812,
  "tiktok_oy": 4,
  "instagram_oy": 1659,
  "facebook_oy": 0,
@@ -11,7 +11,7 @@
    "sira": 1,
    "plaka": 42,
    "il": "Konya",
-   "oy": 195
+   "oy": 196
   },
   {
    "sira": 2,
@@ -282,8 +282,8 @@
   {
    "plaka": 25,
    "il": "Erzurum",
-   "oy": 58,
-   "youtube": 29,
+   "oy": 59,
+   "youtube": 30,
    "tiktok": 0,
    "instagram": 29,
    "facebook": 0,
@@ -452,8 +452,8 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 195,
-   "youtube": 116,
+   "oy": 196,
+   "youtube": 117,
    "tiktok": 0,
    "instagram": 79,
    "facebook": 0,
@@ -662,8 +662,8 @@
   {
    "plaka": 63,
    "il": "Şanlıurfa",
-   "oy": 89,
-   "youtube": 55,
+   "oy": 90,
+   "youtube": 56,
    "tiktok": 0,
    "instagram": 34,
    "facebook": 0,
@@ -1423,32 +1423,38 @@
  "bugun": {
   "gun": "2027-01-01",
   "gun_metin": "01.01.2027",
-  "toplam_oy": 4,
-  "oy_alan_il": 4,
-  "sampiyon": "Bursa",
+  "toplam_oy": 7,
+  "oy_alan_il": 6,
+  "sampiyon": "Şanlıurfa",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 63,
+    "il": "Şanlıurfa",
+    "oy": 2
+   },
+   {
+    "sira": 2,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 1
+   },
+   {
+    "sira": 3,
     "plaka": 16,
     "il": "Bursa",
     "oy": 1
    },
    {
-    "sira": 2,
+    "sira": 4,
     "plaka": 31,
     "il": "Hatay",
     "oy": 1
    },
    {
-    "sira": 3,
-    "plaka": 63,
-    "il": "Şanlıurfa",
-    "oy": 1
-   },
-   {
-    "sira": 4,
-    "plaka": 40,
-    "il": "Kırşehir",
+    "sira": 5,
+    "plaka": 25,
+    "il": "Erzurum",
     "oy": 1
    }
   ],
@@ -1457,7 +1463,15 @@
     1,
     1,
     0,
+    3,
+    0,
+    0
+   ],
+   "25": [
     1,
+    1,
+    0,
+    5,
     0,
     0
    ],
@@ -1465,7 +1479,7 @@
     1,
     0,
     0,
-    2,
+    4,
     1,
     0
    ],
@@ -1473,27 +1487,55 @@
     1,
     1,
     0,
-    4,
+    6,
+    0,
+    0
+   ],
+   "42": [
+    1,
+    1,
+    0,
+    2,
     0,
     0
    ],
    "63": [
-    1,
-    1,
+    2,
+    2,
     0,
-    3,
+    1,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Bursa 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Şanlıurfa 2 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Konya": {
+    "adlar": [
+     {
+      "ad": "@OktayYaman-p3e",
+      "p": "yt",
+      "link": "https://www.youtube.com/@OktayYaman-p3e"
+     }
+    ],
+    "fazla": 0
+   },
    "Bursa": {
     "adlar": [
      {
       "ad": "@Snoopy-cheryy",
       "p": "yt",
       "link": "https://www.youtube.com/@Snoopy-cheryy"
+     }
+    ],
+    "fazla": 0
+   },
+   "Erzurum": {
+    "adlar": [
+     {
+      "ad": "@zyroxs-w5o",
+      "p": "yt",
+      "link": "https://www.youtube.com/@zyroxs-w5o"
      }
     ],
     "fazla": 0
@@ -1521,6 +1563,11 @@
    "Şanlıurfa": {
     "adlar": [
      {
+      "ad": "@VoleyboltopuOfficalTV-r8m",
+      "p": "yt",
+      "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m"
+     },
+     {
       "ad": "@MiraçKurt-k4y",
       "p": "yt",
       "link": "https://www.youtube.com/@MiraçKurt-k4y"
@@ -1536,9 +1583,9 @@
   "artis": 12
  },
  "gun": "2027-01-01",
- "guncelleme": "2027-01-01T01:04:13+03:00",
- "guncelleme_metin": "01.01.2027 01:04",
- "yorum": "Konya 195 oyla zirvede, tacı takmış! Dünün yıldızı Bursa, bir günde 12 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2027-01-01T02:04:10+03:00",
+ "guncelleme_metin": "01.01.2027 02:04",
+ "yorum": "Konya 196 oyla zirvede, tacı takmış! Dünün yıldızı Bursa, bir günde 12 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -2173,7 +2220,7 @@
      "ad": "@OktayYaman-p3e",
      "p": "yt",
      "link": "https://www.youtube.com/@OktayYaman-p3e",
-     "oy": 3
+     "oy": 4
     },
     {
      "ad": "@BarbarosCilli",
@@ -5046,7 +5093,7 @@
      "ad": "@zyroxs-w5o",
      "p": "yt",
      "link": "https://www.youtube.com/@zyroxs-w5o",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@o1.hamza_",
@@ -11411,7 +11458,7 @@
      "ad": "@VoleyboltopuOfficalTV-r8m",
      "p": "yt",
      "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m",
-     "oy": 13
+     "oy": 14
     },
     {
      "ad": "@muhammed.elcerad",
@@ -14165,6 +14212,17 @@
      "link": "https://www.youtube.com/@BarbarosCilli"
     },
     {
+     "ad": "@VoleyboltopuOfficalTV-r8m",
+     "p": "yt",
+     "gun": 5,
+     "oy": 8,
+     "il": [
+      "Şanlıurfa",
+      "Konya"
+     ],
+     "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m"
+    },
+    {
      "ad": "@meralaydn3680",
      "p": "yt",
      "gun": 5,
@@ -14238,16 +14296,6 @@
       "Ankara"
      ],
      "link": "https://www.instagram.com/yigiterol.altuntas"
-    },
-    {
-     "ad": "@İbrahimGültekin-p1x",
-     "p": "yt",
-     "gun": 5,
-     "oy": 5,
-     "il": [
-      "Gaziantep"
-     ],
-     "link": "https://www.youtube.com/@İbrahimGültekin-p1x"
     }
    ]
   },
@@ -14283,6 +14331,17 @@
     "link": "https://www.youtube.com/@Çiğdem-h6w8v"
    },
    {
+    "ad": "@VoleyboltopuOfficalTV-r8m",
+    "p": "yt",
+    "gun": 14,
+    "oy": 17,
+    "il": [
+     "Şanlıurfa",
+     "Konya"
+    ],
+    "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m"
+   },
+   {
     "ad": "@CD-H.Demirci",
     "p": "yt",
     "gun": 13,
@@ -14293,17 +14352,6 @@
      "Mersin"
     ],
     "link": "https://www.youtube.com/@CD-H.Demirci"
-   },
-   {
-    "ad": "@VoleyboltopuOfficalTV-r8m",
-    "p": "yt",
-    "gun": 13,
-    "oy": 16,
-    "il": [
-     "Şanlıurfa",
-     "Konya"
-    ],
-    "link": "https://www.youtube.com/@VoleyboltopuOfficalTV-r8m"
    },
    {
     "ad": "@macsevmez",
