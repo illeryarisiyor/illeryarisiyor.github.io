@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T16:05:08+03:00",
+ "guncelleme": "2026-12-31T17:04:24+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2809,6 +2809,32 @@
       ]
      }
     },
+    "16": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@efe.hacker"
+      ]
+     }
+    },
+    "18": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@BurakDur-q1b"
+      ]
+     }
+    },
     "30": {
      "c": {
       "tas": 1,
@@ -2832,6 +2858,19 @@
      "k": {
       "makas": [
        "yt:@Aras-n9q9h"
+      ]
+     }
+    },
+    "44": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@yeterinan6799"
       ]
      }
     },
