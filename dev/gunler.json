@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T04:04:10+03:00",
+ "guncelleme": "2026-12-31T04:35:36+03:00",
  "bolge": {
   "id": "marmara",
   "ad": "Marmara",
@@ -19,7 +19,7 @@
   ]
  },
  "final": 500,
- "kalan": 607,
+ "kalan": 606,
  "bitti": null,
  "tasinan": 1711,
  "onceki": [
@@ -1889,8 +1889,8 @@
    "baslik": "4. GÜN",
    "tarih": "31 Aralık",
    "acik": true,
-   "vurus": 3,
-   "kalan": 607,
+   "vurus": 4,
+   "kalan": 606,
    "gizli": {
     "var": true
    },
@@ -1907,12 +1907,17 @@
      ]
     },
     "dis": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 2,
      "k": [
       [
        "yt:@mehmetoyunda-shorts",
        "Mersin",
+       1
+      ],
+      [
+       "ig:@farukyasin24",
+       "Denizli",
        1
       ]
      ]
@@ -2554,6 +2559,10 @@
   },
   {
    "ad": "yt:@ezgiylmaz96",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@farukyasin24",
    "puan": 1
   },
   {

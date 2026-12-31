@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3285,
+ "toplam_oy": 3286,
  "youtube_oy": 1709,
  "tiktok_oy": 4,
- "instagram_oy": 1572,
+ "instagram_oy": 1573,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -87,7 +87,7 @@
    "tiktok": 0,
    "instagram": 13,
    "facebook": 0,
-   "sira": 47
+   "sira": 48
   },
   {
    "plaka": 6,
@@ -157,7 +157,7 @@
    "tiktok": 0,
    "instagram": 14,
    "facebook": 0,
-   "sira": 48
+   "sira": 49
   },
   {
    "plaka": 13,
@@ -232,12 +232,12 @@
   {
    "plaka": 20,
    "il": "Denizli",
-   "oy": 28,
+   "oy": 29,
    "youtube": 13,
    "tiktok": 0,
-   "instagram": 15,
+   "instagram": 16,
    "facebook": 0,
-   "sira": 49
+   "sira": 47
   },
   {
    "plaka": 21,
@@ -1391,8 +1391,8 @@
  "bugun": {
   "gun": "2026-12-31",
   "gun_metin": "31.12.2026",
-  "toplam_oy": 1,
-  "oy_alan_il": 1,
+  "toplam_oy": 2,
+  "oy_alan_il": 2,
   "sampiyon": "Hatay",
   "ilk5": [
    {
@@ -1400,9 +1400,23 @@
     "plaka": 31,
     "il": "Hatay",
     "oy": 1
+   },
+   {
+    "sira": 2,
+    "plaka": 20,
+    "il": "Denizli",
+    "oy": 1
    }
   ],
   "oylar": {
+   "20": [
+    1,
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
    "31": [
     1,
     0,
@@ -1412,7 +1426,7 @@
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Hatay 1 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Hatay 1 oyla önde! Ama 2 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Hatay": {
     "adlar": [
@@ -1423,13 +1437,23 @@
      }
     ],
     "fazla": 0
+   },
+   "Denizli": {
+    "adlar": [
+     {
+      "ad": "@farukyasin24",
+      "p": "ig",
+      "link": "https://www.instagram.com/farukyasin24"
+     }
+    ],
+    "fazla": 0
    }
   }
  },
  "yukselen": null,
  "gun": "2026-12-31",
- "guncelleme": "2026-12-31T04:04:00+03:00",
- "guncelleme_metin": "31.12.2026 04:04",
+ "guncelleme": "2026-12-31T04:35:27+03:00",
+ "guncelleme_metin": "31.12.2026 04:35",
  "yorum": "Konya 186 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -11305,7 +11329,7 @@
      "ad": "@farukyasin24",
      "p": "ig",
      "link": "https://www.instagram.com/farukyasin24",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@huseyinertugrul1218",
