@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T15:03:46+03:00",
+ "guncelleme": "2026-12-31T16:05:08+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2782,7 +2782,99 @@
    "baslik": "11. TUR",
    "not": "31 Ara 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "1 Ocak 08:00",
-   "iller": {}
+   "iller": {
+    "4": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Kkrtay_04"
+      ]
+     }
+    },
+    "6": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@nilgunkarakas2276"
+      ]
+     }
+    },
+    "30": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@ZahirSoylu-30"
+      ]
+     }
+    },
+    "36": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@Aras-n9q9h"
+      ]
+     }
+    },
+    "52": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@vano.usak5261"
+      ]
+     }
+    },
+    "53": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@mahmutcan_ünder"
+      ]
+     }
+    },
+    "67": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@BarbarosCilli"
+      ]
+     }
+    }
+   }
   }
  ]
 }
