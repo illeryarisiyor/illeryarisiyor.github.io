@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T00:07:20+03:00",
+ "guncelleme": "2027-01-02T01:04:41+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5640,
+ "kalan": 5637,
  "bitti": null,
  "onceki": [
   {
@@ -983,12 +983,46 @@
    "baslik": "3. GÜN",
    "tarih": "2 Ocak",
    "acik": true,
-   "vurus": 0,
-   "kalan": 5640,
+   "vurus": 3,
+   "kalan": 5637,
    "gizli": {
     "var": true
    },
-   "yemek": {}
+   "yemek": {
+    "pasta": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@YarenÇiftçi-o9s",
+       "Şanlıurfa",
+       1
+      ]
+     ]
+    },
+    "kofte": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@Snoopy-cheryy",
+       "Bursa",
+       1
+      ]
+     ]
+    },
+    "etliekmek": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@yeterinan6799",
+       "Malatya",
+       1
+      ]
+     ]
+    }
+   }
   }
  ],
  "kisiler": [
@@ -1181,7 +1215,15 @@
    "puan": 2
   },
   {
+   "ad": "yt:@Snoopy-cheryy",
+   "puan": 2
+  },
+  {
    "ad": "yt:@user-ku8xp9dr5w",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@YarenÇiftçi-o9s",
    "puan": 2
   },
   {
@@ -1345,10 +1387,6 @@
    "puan": 1
   },
   {
-   "ad": "yt:@Snoopy-cheryy",
-   "puan": 1
-  },
-  {
    "ad": "ig:@the_hiraa06",
    "puan": 1
   },
@@ -1365,7 +1403,7 @@
    "puan": 1
   },
   {
-   "ad": "yt:@YarenÇiftçi-o9s",
+   "ad": "yt:@yeterinan6799",
    "puan": 1
   },
   {
