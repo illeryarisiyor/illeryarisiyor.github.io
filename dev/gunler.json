@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T22:04:56+03:00",
+ "guncelleme": "2027-01-01T23:04:17+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5648,
+ "kalan": 5640,
  "bitti": null,
  "onceki": [
   {
@@ -568,8 +568,8 @@
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
    "acik": true,
-   "vurus": 172,
-   "kalan": 5648,
+   "vurus": 180,
+   "kalan": 5640,
    "gizli": {
     "var": true
    },
@@ -805,18 +805,23 @@
      ]
     },
     "kofte": {
-     "n": 2,
-     "v": 6,
+     "n": 3,
+     "v": 12,
      "k": [
       [
        "yt:@Zoktayvibesqs",
        "Tekirdağ",
-       2
+       3
       ],
       [
        "yt:@MustafaEraslan-d6j",
        "Bayburt",
-       4
+       6
+      ],
+      [
+       "yt:@Ecrin_dayi",
+       "Konya",
+       3
       ]
      ]
     },
@@ -959,6 +964,17 @@
        1
       ]
      ]
+    },
+    "etliekmek": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@ZeynepYazıcı-h8t",
+       "Trabzon",
+       2
+      ]
+     ]
     }
    }
   }
@@ -982,6 +998,14 @@
   },
   {
    "ad": "yt:@bike_60",
+   "puan": 8
+  },
+  {
+   "ad": "yt:@Ecrin_dayi",
+   "puan": 8
+  },
+  {
+   "ad": "yt:@MustafaEraslan-d6j",
    "puan": 8
   },
   {
@@ -1017,16 +1041,12 @@
    "puan": 6
   },
   {
-   "ad": "yt:@MustafaEraslan-d6j",
-   "puan": 6
-  },
-  {
    "ad": "yt:@Rüzgar_coltmain",
    "puan": 6
   },
   {
-   "ad": "yt:@Ecrin_dayi",
-   "puan": 5
+   "ad": "yt:@ZeynepYazıcı-h8t",
+   "puan": 6
   },
   {
    "ad": "yt:@Glictchwdit",
@@ -1077,11 +1097,11 @@
    "puan": 4
   },
   {
-   "ad": "yt:@ZeynepYazıcı-h8t",
-   "puan": 4
+   "ad": "yt:@FarukyasınBuşgut",
+   "puan": 3
   },
   {
-   "ad": "yt:@FarukyasınBuşgut",
+   "ad": "yt:@Zoktayvibesqs",
    "puan": 3
   },
   {
@@ -1154,10 +1174,6 @@
   },
   {
    "ad": "ig:@zenusu1234",
-   "puan": 2
-  },
-  {
-   "ad": "yt:@Zoktayvibesqs",
    "puan": 2
   },
   {
