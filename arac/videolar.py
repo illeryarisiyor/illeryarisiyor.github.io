@@ -37,6 +37,8 @@ SERILER = [
 ]
 # Bölüm sırasıyla dizilen listeler: liste akışı hep ilk 15 bölümü verir, yeniler kanalın kendi akışından başlığa bakılarak eklenir; bilinen bölüm düşürülmez.
 SIRALI = {'karate': 'i̇ller karatesi'}
+# Aynı serinin ayrı oynatma listesindeki kısaları (1 Oca 2027): sitede tek seri kalır, ayrı seri olarak eklenmez.
+EK_LISTE = {'karate': 'PLBRjL8dbnaFM'}
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
 
 
@@ -101,7 +103,7 @@ def yeni_listeler():
         h = getir(SAYFA + 'playlists')
     except Exception:
         return []
-    out, bilinen = [], {s[1] for s in SERILER}
+    out, bilinen = [], {s[1] for s in SERILER} | set(EK_LISTE.values())
     for p in h.split('"lockupViewModel":')[1:]:
         c = re.search(r'"contentId":"(PL[\w-]+)"', p)
         t = re.search(r'"lockupMetadataViewModel":\{"title":\{"content":("(?:[^"\\]|\\.)+")', p)
@@ -139,11 +141,13 @@ def calis(cikti=None):
     sekme, out = acik_videolar(), []
     acik = set().union(*sekme.values())
     liste = SERILER + yeni_listeler()
-    liste += [(k, s['liste'], s['ad']) for k, s in eski.items() if k not in {x[0] for x in liste}]
+    liste += [(k, s['liste'], s['ad']) for k, s in eski.items() if k not in {x[0] for x in liste} | set(EK_LISTE.values())]
     for k, pl, ad in liste:
         once = eski.get(k, {}).get('v', [])
         try:
             yeni = akis('playlist_id=' + pl)
+            if k in EK_LISTE:
+                yeni += [v for v in akis('playlist_id=' + EK_LISTE[k]) if v['id'] not in {x['id'] for x in yeni}]
             if k in SIRALI:
                 v = sirali(once, yeni, akis('channel_id=' + KANAL), SIRALI[k], acik)
             else:
