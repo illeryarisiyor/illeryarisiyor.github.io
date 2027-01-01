@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T17:04:07+03:00",
+ "guncelleme": "2027-01-01T18:04:23+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -3017,6 +3017,19 @@
       ],
       "makas": [
        "yt:@Maniblink-d8h"
+      ]
+     }
+    },
+    "16": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@efe.hacker"
       ]
      }
     },
