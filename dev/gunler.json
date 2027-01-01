@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T23:04:17+03:00",
+ "guncelleme": "2027-01-02T00:07:20+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -567,7 +567,7 @@
    "gun": "2027-01-01",
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
-   "acik": true,
+   "acik": false,
    "vurus": 180,
    "kalan": 5640,
    "gizli": {
@@ -977,6 +977,18 @@
      ]
     }
    }
+  },
+  {
+   "gun": "2027-01-02",
+   "baslik": "3. GÜN",
+   "tarih": "2 Ocak",
+   "acik": true,
+   "vurus": 0,
+   "kalan": 5640,
+   "gizli": {
+    "var": true
+   },
+   "yemek": {}
   }
  ],
  "kisiler": [

@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T23:04:09+03:00",
+ "guncelleme": "2027-01-02T00:07:12+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2988,9 +2988,22 @@
   {
    "tur": 12,
    "baslik": "12. TUR",
-   "not": "1 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
+   "not": "Oylar sayıldı · sonuç 2 Ocak 08:00 videosunda",
    "acilis": "2 Ocak 08:00",
    "iller": {
+    "6": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "ig:@yigiterol.altuntas"
+      ]
+     }
+    },
     "7": {
      "c": {
       "tas": 0,
@@ -3232,6 +3245,13 @@
      }
     }
    }
+  },
+  {
+   "tur": 13,
+   "baslik": "13. TUR",
+   "not": "2 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
+   "acilis": "3 Ocak 08:00",
+   "iller": {}
   }
  ]
 }
