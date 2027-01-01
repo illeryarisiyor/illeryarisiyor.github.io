@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T14:04:29+03:00",
+ "guncelleme": "2027-01-01T15:01:34+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2780,8 +2780,9 @@
   {
    "tur": 11,
    "baslik": "11. TUR",
-   "not": "Oylar sayıldı · sonuç 1 Ocak 15:00 videosunda",
+   "not": "Kesin sonuç · Hamiyet 1 Ocak 15:00 videosunda açtı",
    "acilis": "1 Ocak 15:00",
+   "hamiyet": "kagit",
    "iller": {
     "4": {
      "c": {
