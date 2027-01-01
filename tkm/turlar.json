@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T15:04:25+03:00",
+ "guncelleme": "2027-01-01T16:04:23+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2991,6 +2991,71 @@
    "not": "1 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "2 Ocak 08:00",
    "iller": {
+    "7": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@heseyavuz3103"
+      ]
+     }
+    },
+    "9": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Berkaygültekingd5os"
+      ]
+     }
+    },
+    "36": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Hiranurasya"
+      ]
+     }
+    },
+    "37": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@EfeensarGün"
+      ]
+     }
+    },
+    "38": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@HüseyinGezici-b6x"
+      ]
+     }
+    },
     "42": {
      "c": {
       "tas": 1,
@@ -3001,6 +3066,85 @@
      "k": {
       "tas": [
        "yt:@BAKÜ_BALL"
+      ]
+     }
+    },
+    "49": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 2
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@GDGFToprak",
+       "yt:@Zoktay-i4j2n"
+      ]
+     }
+    },
+    "51": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@Tugara2643"
+      ]
+     }
+    },
+    "53": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "yt:@mahmutcan_ünder"
+      ]
+     }
+    },
+    "55": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@Batuhan-ve1fo"
+      ]
+     }
+    },
+    "69": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@MustafaEraslan-d6j"
+      ]
+     }
+    },
+    "74": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@74KAAN74"
       ]
      }
     }
