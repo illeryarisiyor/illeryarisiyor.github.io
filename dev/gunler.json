@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T10:04:26+03:00",
+ "guncelleme": "2027-01-01T11:04:57+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 6902,
+ "kalan": 6899,
  "bitti": null,
  "onceki": [
   {
@@ -488,19 +488,40 @@
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
    "acik": true,
-   "vurus": 1,
-   "kalan": 6902,
+   "vurus": 4,
+   "kalan": 6899,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 1,
-     "v": 1,
+     "n": 3,
+     "v": 3,
      "k": [
       [
        "yt:@Snoopy-cheryy",
        "Bursa",
+       1
+      ],
+      [
+       "yt:@anlguc12",
+       "Balıkesir",
+       1
+      ],
+      [
+       "yt:@Elifsuxwy",
+       "Yalova",
+       1
+      ]
+     ]
+    },
+    "kuymak": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@babaprodevran02",
+       "Gaziantep",
        1
       ]
      ]
@@ -586,6 +607,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@anlguc12",
+   "puan": 1
+  },
+  {
    "ad": "yt:@ArelNeşatKüçük",
    "puan": 1
   },
@@ -595,6 +620,10 @@
   },
   {
    "ad": "yt:@aylindogan4488",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@babaprodevran02",
    "puan": 1
   },
   {
@@ -631,6 +660,10 @@
   },
   {
    "ad": "yt:@Elawsllyৎ",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Elifsuxwy",
    "puan": 1
   },
   {
