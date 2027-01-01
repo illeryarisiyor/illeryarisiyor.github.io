@@ -1,10 +1,23 @@
 {
- "guncelleme": "2027-01-01T12:04:21+03:00",
- "bekleyen": {
-  "gun": "2026-12-31",
-  "zaman": "2027-01-01T13:00+03:00"
- },
+ "guncelleme": "2027-01-01T13:04:33+03:00",
+ "bekleyen": null,
  "kayitlar": [
+  {
+   "gun": "2026-12-31",
+   "aciklama": "2027-01-01T13:00+03:00",
+   "kupa": "bulusuyor",
+   "il": "Konya",
+   "plaka": 42,
+   "oy": 195
+  },
+  {
+   "gun": "2026-12-31",
+   "aciklama": "2027-01-01T13:00+03:00",
+   "kupa": "yildiz",
+   "il": "Bursa",
+   "plaka": 16,
+   "oy": 12
+  },
   {
    "gun": "2026-12-30",
    "aciklama": "2026-12-31T13:00+03:00",
