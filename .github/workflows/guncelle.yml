@@ -135,6 +135,16 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: python arac/videolar.py 2>&1 | tee /tmp/videolar.log
+      - name: Iller Karatesi'ne katkida bulunanlar (karate-katki.json)
+        # cihan 1 Oca: yalniz Karate videolarina yorum yazanlar. Yorum sayisi degismeyen video okunmaz (saatte 1-3 birim).
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python arac/karate_katki.py 2>&1 | tee /tmp/karate-katki.log
       - name: Performans olcumu
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -157,6 +167,7 @@ jobs:
           git add hikaye/ 2>/dev/null || true
           git add dev/ 2>/dev/null || true   # ek oyun acilinca sayfasi ve menudeki sekmesi
           git add videolar.json 2>/dev/null || true
+          git add karate-katki.json 2>/dev/null || true
           git add rutbe.json 2>/dev/null || true
           git add rutbe-il.json 2>/dev/null || true    # rutbeler.html haritasi (yalniz sayi)
           git add rutbe-ara.json 2>/dev/null || true   # rutbeler.html aramasi (sitede zaten yazan adlar)

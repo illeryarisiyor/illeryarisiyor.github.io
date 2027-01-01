@@ -34,6 +34,7 @@ h2{margin:0 0 6px;color:var(--yel);font-size:24px}
 .sad b{display:block;font-size:17px;overflow-wrap:anywhere;line-height:1.2}
 .sad small{color:var(--mut);font-size:13px}
 .sad small i{font-style:normal;font-weight:700}
+.knk{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:28px}
 </style>
 </head>
 <body>
@@ -60,12 +61,12 @@ h2{margin:0 0 6px;color:var(--yel);font-size:24px}
     <h1 class="h">İLLER KARATESİ</h1>
     <div class="sub">Kupa mı, aşk mı? Hamiyet, Cihan ve Şahika tatamide!</div>
   </header>
-  <div class="card" id="bolumler" data-bolumler="karate"></div>
+  <div class="card" id="bolumler" data-bolumler="karate" data-sekme="1"></div>
   <div class="card kutu" id="sadik" hidden>
-    <h2 class="h">💛 Sadık yorum yazanlar</h2>
-    <p class="not">Kanalımıza en çok ayrı günde yorum yazan evlatlarım. Yorum yazdığın her farklı gün seni bir basamak yukarı taşır. Liste her gün yenilenir.</p>
+    <h2 class="h">💛 İller Karatesi'ne katkıda bulunanlar</h2>
+    <p class="not">İller Karatesi videolarına yorum yazan evlatlarım. En çok bölüme yazan en üstte. Liste her saat yenilenir.</p>
     <ul class="sad" id="sl"></ul>
-    <p class="not" style="margin:12px 0 0">Kendini burada göremedin mi? <a href="rutbeler">Rütbeler sayfasında adını ara</a>, kaç günün kaldığını gör. Adının görünmesini istemiyorsan videolarımızdan birine "adımı kaldır" yaz.</p>
+    <p class="not" style="margin:12px 0 0">Sen de burada görünmek istersen İller Karatesi bölümlerinden birine yorum yaz. Rütbeni <a href="rutbeler">Rütbeler sayfasında</a> ara. Adının görünmesini istemiyorsan videolarımızdan birine "adımı kaldır" yaz.</p>
   </div>
   <p style="text-align:center;margin-top:18px"><a class="btn yt" href="https://www.youtube.com/playlist?list=PLaL2dGn93IZY" target="_blank" rel="noopener">▶ Bütün bölümler YouTube'da</a></p>
 </div>
@@ -79,15 +80,15 @@ h2{margin:0 0 6px;color:var(--yel);font-size:24px}
 <script src="sayfala.js"></script>
 <script>
 {
-// Sadık yorum yazanlar: rutbe-ara.json (Rütbeler sayfasıyla aynı veri). Hemşehri (8 gün) ve üstü.
-const R=['Konuk','Komşu','Çaydaş','Hemşehri','Gönüldaş','Sırdaş','Yiğit','Usta','Bilge','Kahraman','Çınar','Baş Tacı'],EN_AZ=3;
+// Yalnız İller Karatesi videolarına yorum yazanlar: karate-katki.json (arac/karate_katki.py). Satır: [platform, ad, rütbe, kaç bölüm, yorum]
+const R=['Konuk','Komşu','Çaydaş','Hemşehri','Gönüldaş','Sırdaş','Yiğit','Usta','Bilge','Kahraman','Çınar','Baş Tacı'];
 const RENK=i=>i<4?'#7FE09A':i<7?'#8EC2FF':i<10?'#D3A6FF':i<11?'#FF9A8F':'#FFD23F',PL={yt:'YouTube',ig:'Instagram',tt:'TikTok',fb:'Facebook'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-fetch('rutbe-ara.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
-  const L=d.k.filter(k=>k[2]>=EN_AZ).sort((a,b)=>b[2]-a[2]||a[3]-b[3]||a[1].localeCompare(b[1],'tr'));
+fetch('karate-katki.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
+  const L=d.k;
   if(!L.length)return;
   document.getElementById('sadik').hidden=false;
-  sayfala(document.getElementById('sl'),L.map(([p,ad,i,,il])=>`<li><img src="rutbe/${i}.png?v=2" alt=""><div style="min-width:0"><b>${esc(ad)}</b><small><i style="color:${RENK(i)}">${R[i]}</i> · ${il.length?esc(il[0])+' · ':''}${PL[p]||''}</small></div></li>`),{adet:12,anahtar:'sadik'});
+  sayfala(document.getElementById('sl'),L.map(([p,ad,i,b])=>`<li>${i?`<img src="rutbe/${i}.png?v=2" alt="">`:'<span class="knk" aria-hidden="true">🥋</span>'}<div style="min-width:0"><b>${esc(ad)}</b><small><i style="color:${RENK(i)}">${R[i]}</i> · ${b} videoya yazdı · ${PL[p]||''}</small></div></li>`),{adet:12,anahtar:'sadik'});
 }).catch(()=>{});
 }
 </script>

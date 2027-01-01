@@ -35,6 +35,8 @@ SERILER = [
     ('kapisiyor', 'PLMEZ2S98BX1I', '🥊 İller Kapışıyor'),
     ('ondekim', 'PLaufU5RMLHW4', '🏆 Önde Kim?'),
 ]
+# Bölüm sırasıyla dizilen listeler: liste akışı hep ilk 15 bölümü verir, yeniler kanalın kendi akışından başlığa bakılarak eklenir; bilinen bölüm düşürülmez.
+SIRALI = {'karate': 'i̇ller karatesi'}
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
 
 
@@ -122,6 +124,12 @@ def birlestir(eski, yeni, acik):
     return sorted(kalan.values(), key=lambda v: v['t'], reverse=True)
 
 
+def sirali(eski, yeni, kanal, anahtar, acik):
+    kalan = {v['id']: v for v in eski}
+    kalan.update({v['id']: v for v in yeni + [v for v in kanal if anahtar in v['ad'].lower()] if v['id'] in kalan or v['id'] in acik})
+    return sorted(kalan.values(), key=lambda v: v['t'], reverse=True)          # sonradan gizlenen video calis() sonunda gizlenen() ile çıkar
+
+
 def calis(cikti=None):
     f = Path(cikti or K / 'videolar.json')
     try:
@@ -136,7 +144,10 @@ def calis(cikti=None):
         once = eski.get(k, {}).get('v', [])
         try:
             yeni = akis('playlist_id=' + pl)
-            v = birlestir(once, yeni, acik) if yeni or not once else once   # boş gelen akış listeyi silmez
+            if k in SIRALI:
+                v = sirali(once, yeni, akis('channel_id=' + KANAL), SIRALI[k], acik)
+            else:
+                v = birlestir(once, yeni, acik) if yeni or not once else once   # boş gelen akış listeyi silmez
         except Exception as e:
             print(f'videolar: {ad} okunamadı, eskisi kaldı:', type(e).__name__, getattr(e, 'code', ''))
             v = once
