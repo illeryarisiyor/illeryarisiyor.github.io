@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T11:04:57+03:00",
+ "guncelleme": "2027-01-01T12:04:21+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 6899,
+ "kalan": 6897,
  "bitti": null,
  "onceki": [
   {
@@ -488,8 +488,8 @@
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
    "acik": true,
-   "vurus": 4,
-   "kalan": 6899,
+   "vurus": 6,
+   "kalan": 6897,
    "gizli": {
     "var": true
    },
@@ -522,6 +522,28 @@
       [
        "yt:@babaprodevran02",
        "Gaziantep",
+       1
+      ]
+     ]
+    },
+    "cay": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@Zeynep-r9u3x",
+       "Bingöl",
+       1
+      ]
+     ]
+    },
+    "pasta": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@VoleyboltopuOfficalTV-r8m",
+       "Şanlıurfa",
        1
       ]
      ]
@@ -727,11 +749,19 @@
    "puan": 1
   },
   {
+   "ad": "yt:@VoleyboltopuOfficalTV-r8m",
+   "puan": 1
+  },
+  {
    "ad": "yt:@volgvaryok",
    "puan": 1
   },
   {
    "ad": "ig:@yigiterol.altuntas",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Zeynep-r9u3x",
    "puan": 1
   }
  ]

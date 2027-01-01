@@ -1,6 +1,6 @@
 {
- "toplam_oy": 3488,
- "youtube_oy": 1822,
+ "toplam_oy": 3489,
+ "youtube_oy": 1823,
  "tiktok_oy": 4,
  "instagram_oy": 1662,
  "facebook_oy": 0,
@@ -502,8 +502,8 @@
   {
    "plaka": 47,
    "il": "Mardin",
-   "oy": 76,
-   "youtube": 45,
+   "oy": 77,
+   "youtube": 46,
    "tiktok": 0,
    "instagram": 31,
    "facebook": 0,
@@ -1423,8 +1423,8 @@
  "bugun": {
   "gun": "2027-01-01",
   "gun_metin": "01.01.2027",
-  "toplam_oy": 20,
-  "oy_alan_il": 16,
+  "toplam_oy": 21,
+  "oy_alan_il": 17,
   "sampiyon": "Hatay",
   "ilk5": [
    {
@@ -1463,7 +1463,7 @@
     1,
     1,
     0,
-    12,
+    13,
     0,
     0
    ],
@@ -1487,7 +1487,7 @@
     1,
     1,
     0,
-    8,
+    9,
     0,
     0
    ],
@@ -1503,7 +1503,7 @@
     1,
     1,
     0,
-    10,
+    11,
     0,
     0
    ],
@@ -1511,7 +1511,7 @@
     1,
     1,
     0,
-    15,
+    16,
     0,
     0
    ],
@@ -1527,7 +1527,7 @@
     1,
     1,
     0,
-    13,
+    14,
     0,
     0
    ],
@@ -1535,8 +1535,16 @@
     1,
     0,
     0,
-    11,
+    12,
     1,
+    0
+   ],
+   "47": [
+    1,
+    1,
+    0,
+    8,
+    0,
     0
    ],
    "58": [
@@ -1551,7 +1559,7 @@
     1,
     1,
     0,
-    9,
+    10,
     0,
     0
    ],
@@ -1575,7 +1583,7 @@
     1,
     1,
     0,
-    14,
+    15,
     0,
     0
    ],
@@ -1583,7 +1591,7 @@
     1,
     1,
     0,
-    16,
+    17,
     0,
     0
    ]
@@ -1616,6 +1624,16 @@
       "ad": "@veliklc5058",
       "p": "yt",
       "link": "https://www.youtube.com/@veliklc5058"
+     }
+    ],
+    "fazla": 0
+   },
+   "Mardin": {
+    "adlar": [
+     {
+      "ad": "@GulceAgalday-cz8tx",
+      "p": "yt",
+      "link": "https://www.youtube.com/@GulceAgalday-cz8tx"
      }
     ],
     "fazla": 0
@@ -1778,8 +1796,8 @@
   "artis": 12
  },
  "gun": "2027-01-01",
- "guncelleme": "2027-01-01T11:04:47+03:00",
- "guncelleme_metin": "01.01.2027 11:04",
+ "guncelleme": "2027-01-01T12:04:13+03:00",
+ "guncelleme_metin": "01.01.2027 12:04",
  "yorum": "Konya 196 oyla zirvede, tacı takmış! Dünün yıldızı Bursa, bir günde 12 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5229,7 +5247,8 @@
     {
      "ad": "@GulceAgalday-cz8tx",
      "p": "yt",
-     "link": "https://www.youtube.com/@GulceAgalday-cz8tx"
+     "link": "https://www.youtube.com/@GulceAgalday-cz8tx",
+     "oy": 2
     },
     {
      "ad": "@bermol341",
