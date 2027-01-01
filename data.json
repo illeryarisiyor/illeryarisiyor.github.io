@@ -1,6 +1,6 @@
 {
- "toplam_oy": 3475,
- "youtube_oy": 1812,
+ "toplam_oy": 3478,
+ "youtube_oy": 1815,
  "tiktok_oy": 4,
  "instagram_oy": 1659,
  "facebook_oy": 0,
@@ -612,8 +612,8 @@
   {
    "plaka": 58,
    "il": "Sivas",
-   "oy": 59,
-   "youtube": 34,
+   "oy": 60,
+   "youtube": 35,
    "tiktok": 0,
    "instagram": 25,
    "facebook": 0,
@@ -632,8 +632,8 @@
   {
    "plaka": 60,
    "il": "Tokat",
-   "oy": 67,
-   "youtube": 35,
+   "oy": 68,
+   "youtube": 36,
    "tiktok": 0,
    "instagram": 32,
    "facebook": 0,
@@ -772,8 +772,8 @@
   {
    "plaka": 74,
    "il": "Bartın",
-   "oy": 31,
-   "youtube": 11,
+   "oy": 32,
+   "youtube": 12,
    "tiktok": 0,
    "instagram": 20,
    "facebook": 0,
@@ -1423,8 +1423,8 @@
  "bugun": {
   "gun": "2027-01-01",
   "gun_metin": "01.01.2027",
-  "toplam_oy": 7,
-  "oy_alan_il": 6,
+  "toplam_oy": 10,
+  "oy_alan_il": 9,
   "sampiyon": "Şanlıurfa",
   "ilk5": [
    {
@@ -1453,8 +1453,8 @@
    },
    {
     "sira": 5,
-    "plaka": 25,
-    "il": "Erzurum",
+    "plaka": 60,
+    "il": "Tokat",
     "oy": 1
    }
   ],
@@ -1471,7 +1471,7 @@
     1,
     1,
     0,
-    5,
+    7,
     0,
     0
    ],
@@ -1487,7 +1487,7 @@
     1,
     1,
     0,
-    6,
+    9,
     0,
     0
    ],
@@ -1499,11 +1499,35 @@
     0,
     0
    ],
+   "58": [
+    1,
+    1,
+    0,
+    6,
+    0,
+    0
+   ],
+   "60": [
+    1,
+    1,
+    0,
+    5,
+    0,
+    0
+   ],
    "63": [
     2,
     2,
     0,
     1,
+    0,
+    0
+   ],
+   "74": [
+    1,
+    1,
+    0,
+    8,
     0,
     0
    ]
@@ -1540,6 +1564,16 @@
     ],
     "fazla": 0
    },
+   "Bartın": {
+    "adlar": [
+     {
+      "ad": "@YiğitSerenli-u9x",
+      "p": "yt",
+      "link": "https://www.youtube.com/@YiğitSerenli-u9x"
+     }
+    ],
+    "fazla": 0
+   },
    "Hatay": {
     "adlar": [
      {
@@ -1550,12 +1584,32 @@
     ],
     "fazla": 0
    },
+   "Tokat": {
+    "adlar": [
+     {
+      "ad": "@eslembuzkir",
+      "p": "yt",
+      "link": "https://www.youtube.com/@eslembuzkir"
+     }
+    ],
+    "fazla": 0
+   },
    "Kırşehir": {
     "adlar": [
      {
       "ad": "@Suedafanıolanbiri",
       "p": "yt",
       "link": "https://www.youtube.com/@Suedafanıolanbiri"
+     }
+    ],
+    "fazla": 0
+   },
+   "Sivas": {
+    "adlar": [
+     {
+      "ad": "@eslembuzkir",
+      "p": "yt",
+      "link": "https://www.youtube.com/@eslembuzkir"
      }
     ],
     "fazla": 0
@@ -1583,8 +1637,8 @@
   "artis": 12
  },
  "gun": "2027-01-01",
- "guncelleme": "2027-01-01T02:04:10+03:00",
- "guncelleme_metin": "01.01.2027 02:04",
+ "guncelleme": "2027-01-01T03:03:55+03:00",
+ "guncelleme_metin": "01.01.2027 03:03",
  "yorum": "Konya 196 oyla zirvede, tacı takmış! Dünün yıldızı Bursa, bir günde 12 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5323,7 +5377,7 @@
      "ad": "@YiğitSerenli-u9x",
      "p": "yt",
      "link": "https://www.youtube.com/@YiğitSerenli-u9x",
-     "oy": 5
+     "oy": 6
     },
     {
      "ad": "@utkumertt74",
@@ -6737,6 +6791,11 @@
      "ad": "@EymenboraEr",
      "p": "yt",
      "link": "https://www.youtube.com/@EymenboraEr"
+    },
+    {
+     "ad": "@eslembuzkir",
+     "p": "yt",
+     "link": "https://www.youtube.com/@eslembuzkir"
     }
    ],
    "fazla": 0
@@ -10438,6 +10497,11 @@
      "ad": "@onurali3458",
      "p": "ig",
      "link": "https://www.instagram.com/onurali3458"
+    },
+    {
+     "ad": "@eslembuzkir",
+     "p": "yt",
+     "link": "https://www.youtube.com/@eslembuzkir"
     }
    ],
    "fazla": 0
