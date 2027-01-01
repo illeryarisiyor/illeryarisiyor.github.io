@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T19:04:48+03:00",
+ "guncelleme": "2027-01-01T20:05:09+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5753,
+ "kalan": 5697,
  "bitti": null,
  "onceki": [
   {
@@ -568,8 +568,8 @@
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
    "acik": true,
-   "vurus": 67,
-   "kalan": 5753,
+   "vurus": 123,
+   "kalan": 5697,
    "gizli": {
     "var": true
    },
@@ -604,11 +604,6 @@
        1
       ],
       [
-       "yt:@Maniblink-d8h",
-       "Aydın",
-       1
-      ],
-      [
        "yt:@efe.hacker",
        "Bursa",
        1
@@ -637,32 +632,47 @@
        "ig:@koyacakadbulamadim11",
        "Eskişehir",
        1
+      ],
+      [
+       "ig:@ismailcirah07",
+       "Antalya",
+       1
       ]
      ]
     },
     "kuymak": {
-     "n": 4,
-     "v": 16,
+     "n": 6,
+     "v": 42,
      "k": [
       [
        "yt:@babaprodevran02",
        "Gaziantep",
-       4
+       6
       ],
       [
        "yt:@Rüzgar_coltmain",
        "Afyonkarahisar",
-       4
+       6
       ],
       [
        "ig:@kuzeyesila20",
        "",
-       4
+       6
       ],
       [
        "ig:@enesardakaya20",
        "Denizli",
-       4
+       6
+      ],
+      [
+       "ig:@ruzgaremin61",
+       "Trabzon",
+       12
+      ],
+      [
+       "yt:@Maniblink-d8h",
+       "Aydın",
+       6
       ]
      ]
     },
@@ -678,8 +688,8 @@
      ]
     },
     "pasta": {
-     "n": 5,
-     "v": 6,
+     "n": 12,
+     "v": 16,
      "k": [
       [
        "yt:@VoleyboltopuOfficalTV-r8m",
@@ -704,6 +714,41 @@
       [
        "yt:@Esila_gvn",
        "Tekirdağ",
+       1
+      ],
+      [
+       "yt:@MiraçAltnkynk",
+       "Burdur",
+       1
+      ],
+      [
+       "yt:@EmirTüysüz-p3t5j",
+       "Trabzon",
+       2
+      ],
+      [
+       "yt:@Caine-editz-t8t",
+       "Bartın",
+       2
+      ],
+      [
+       "ig:@_batuhanszgn55",
+       "Samsun",
+       2
+      ],
+      [
+       "yt:@Tugara2643",
+       "Niğde",
+       1
+      ],
+      [
+       "yt:@YarenÇiftçi-o9s",
+       "Şanlıurfa",
+       1
+      ],
+      [
+       "yt:@MuhammetBozkurt-g9o",
+       "Muş",
        1
       ]
      ]
@@ -739,7 +784,7 @@
      "v": 1,
      "k": [
       [
-       "yt:@cusyasemin",
+       "yt:@Zoktayvibesqs",
        "Tekirdağ",
        1
       ]
@@ -762,24 +807,34 @@
      ]
     },
     "pilav": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 6,
      "k": [
       [
        "yt:@Dhs-i2l",
        "Bolu",
+       4
+      ],
+      [
+       "ig:@omer_zengin_42",
+       "Konya",
        2
       ]
      ]
     },
     "pide": {
-     "n": 1,
-     "v": 2,
+     "n": 2,
+     "v": 8,
      "k": [
       [
        "yt:@BaRaN_092",
        "Samsun",
-       2
+       4
+      ],
+      [
+       "ig:@cagan_esen55",
+       "Samsun",
+       4
       ]
      ]
     },
@@ -793,6 +848,44 @@
        2
       ]
      ]
+    },
+    "pestil": {
+     "n": 2,
+     "v": 6,
+     "k": [
+      [
+       "yt:@GDGFToprak",
+       "Muş",
+       2
+      ],
+      [
+       "ig:@dorukhanali50",
+       "Gümüşhane",
+       4
+      ]
+     ]
+    },
+    "tokatkebabi": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@JJKDOUBLE",
+       "Tokat",
+       2
+      ]
+     ]
+    },
+    "sutlac": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@MustafaEraslan-dw4xr",
+       "Bayburt",
+       2
+      ]
+     ]
     }
    }
   }
@@ -803,12 +896,36 @@
    "puan": 14
   },
   {
+   "ad": "ig:@ruzgaremin61",
+   "puan": 12
+  },
+  {
+   "ad": "yt:@MuhammetBozkurt-g9o",
+   "puan": 6
+  },
+  {
    "ad": "yt:@Aylinozdemir_m4z",
    "puan": 6
   },
   {
-   "ad": "ig:@onurali3458",
-   "puan": 5
+   "ad": "yt:@babaprodevran02",
+   "puan": 6
+  },
+  {
+   "ad": "ig:@enesardakaya20",
+   "puan": 6
+  },
+  {
+   "ad": "ig:@kuzeyesila20",
+   "puan": 6
+  },
+  {
+   "ad": "yt:@Maniblink-d8h",
+   "puan": 6
+  },
+  {
+   "ad": "yt:@Rüzgar_coltmain",
+   "puan": 6
   },
   {
    "ad": "ig:@bermol341",
@@ -827,7 +944,7 @@
    "puan": 5
   },
   {
-   "ad": "yt:@MuhammetBozkurt-g9o",
+   "ad": "ig:@onurali3458",
    "puan": 5
   },
   {
@@ -835,11 +952,11 @@
    "puan": 5
   },
   {
-   "ad": "yt:@babaprodevran02",
+   "ad": "yt:@baharogut9464",
    "puan": 4
   },
   {
-   "ad": "yt:@baharogut9464",
+   "ad": "yt:@BaRaN_092",
    "puan": 4
   },
   {
@@ -847,7 +964,15 @@
    "puan": 4
   },
   {
-   "ad": "ig:@enesardakaya20",
+   "ad": "ig:@cagan_esen55",
+   "puan": 4
+  },
+  {
+   "ad": "yt:@Dhs-i2l",
+   "puan": 4
+  },
+  {
+   "ad": "ig:@dorukhanali50",
    "puan": 4
   },
   {
@@ -856,14 +981,6 @@
   },
   {
    "ad": "yt:@Glictchwdit",
-   "puan": 4
-  },
-  {
-   "ad": "ig:@kuzeyesila20",
-   "puan": 4
-  },
-  {
-   "ad": "yt:@Rüzgar_coltmain",
    "puan": 4
   },
   {
@@ -879,15 +996,11 @@
    "puan": 2
   },
   {
-   "ad": "yt:@BaRaN_092",
-   "puan": 2
-  },
-  {
    "ad": "ig:@bir_kucuksazan",
    "puan": 2
   },
   {
-   "ad": "yt:@Dhs-i2l",
+   "ad": "yt:@Caine-editz-t8t",
    "puan": 2
   },
   {
@@ -895,11 +1008,23 @@
    "puan": 2
   },
   {
+   "ad": "yt:@EmirTüysüz-p3t5j",
+   "puan": 2
+  },
+  {
    "ad": "ig:@ezel_5759",
    "puan": 2
   },
   {
+   "ad": "yt:@GDGFToprak",
+   "puan": 2
+  },
+  {
    "ad": "yt:@GDGF-ADEM",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@JJKDOUBLE",
    "puan": 2
   },
   {
@@ -911,7 +1036,15 @@
    "puan": 2
   },
   {
+   "ad": "yt:@MustafaEraslan-dw4xr",
+   "puan": 2
+  },
+  {
    "ad": "yt:@MustafaEraslan-d6j",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@omer_zengin_42",
    "puan": 2
   },
   {
@@ -928,6 +1061,10 @@
   },
   {
    "ad": "ig:@zenusu1234",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@_batuhanszgn55",
    "puan": 2
   },
   {
@@ -964,10 +1101,6 @@
   },
   {
    "ad": "yt:@B4SICI",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@cusyasemin",
    "puan": 1
   },
   {
@@ -1015,6 +1148,10 @@
    "puan": 1
   },
   {
+   "ad": "ig:@ismailcirah07",
+   "puan": 1
+  },
+  {
    "ad": "ig:@ismetaramcetin",
    "puan": 1
   },
@@ -1035,11 +1172,11 @@
    "puan": 1
   },
   {
-   "ad": "yt:@Maniblink-d8h",
+   "ad": "yt:@mehmetoyunda-shorts",
    "puan": 1
   },
   {
-   "ad": "yt:@mehmetoyunda-shorts",
+   "ad": "yt:@MiraçAltnkynk",
    "puan": 1
   },
   {
@@ -1075,6 +1212,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@Tugara2643",
+   "puan": 1
+  },
+  {
    "ad": "yt:@UmutYT",
    "puan": 1
   },
@@ -1087,11 +1228,19 @@
    "puan": 1
   },
   {
+   "ad": "yt:@YarenÇiftçi-o9s",
+   "puan": 1
+  },
+  {
    "ad": "ig:@yigiterol.altuntas",
    "puan": 1
   },
   {
    "ad": "yt:@Zeynep-r9u3x",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Zoktayvibesqs",
    "puan": 1
   },
   {

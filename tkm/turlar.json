@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T19:04:39+03:00",
+ "guncelleme": "2027-01-01T20:04:59+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -3192,14 +3192,15 @@
     },
     "69": {
      "c": {
-      "tas": 1,
+      "tas": 2,
       "kagit": 0,
       "makas": 0
      },
      "e": "tas",
      "k": {
       "tas": [
-       "yt:@MustafaEraslan-d6j"
+       "yt:@MustafaEraslan-d6j",
+       "yt:@MustafaEraslan-dw4xr"
       ]
      }
     },
