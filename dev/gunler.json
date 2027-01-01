@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T16:04:31+03:00",
+ "guncelleme": "2027-01-01T17:04:15+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 6893,
+ "kalan": 5809,
  "bitti": null,
  "onceki": [
   {
@@ -169,9 +169,89 @@
    "tarih": "31 Aralık",
    "acik": false,
    "vurus": 97,
-   "kalan": 6903,
+   "kalan": 5820,
    "gizli": {
-    "var": true
+    "var": true,
+    "yemekler": [
+     "malay",
+     "leblebi",
+     "kurufasulye"
+    ],
+    "kursu": [
+     [
+      "ig:@onurali3458",
+      "Sivas",
+      "kofte",
+      false,
+      250
+     ],
+     [
+      "yt:@Aylinozdemir_m4z",
+      "Bolu",
+      "hamsi",
+      false,
+      150
+     ],
+     [
+      "yt:@ZeynepYazıcı-h8t",
+      "Trabzon",
+      "kuymak",
+      false,
+      100
+     ]
+    ],
+    "atis": 500,
+    "hamiyet": {
+     "yorum": 52,
+     "begeni": 34,
+     "takip": 37,
+     "can": 490,
+     "toplam": {
+      "youtube": 352,
+      "instagram": 338
+     }
+    },
+    "roket": {
+     "can": 93,
+     "iller": {
+      "Bursa": 7,
+      "Hatay": 7,
+      "Mersin": 7,
+      "Denizli": 4,
+      "Elazığ": 4,
+      "Konya": 4,
+      "Malatya": 4,
+      "Samsun": 4,
+      "Zonguldak": 4,
+      "Afyonkarahisar": 3,
+      "Ağrı": 3,
+      "Ankara": 3,
+      "Mardin": 3,
+      "Osmaniye": 3,
+      "Trabzon": 3,
+      "Batman": 2,
+      "Bayburt": 2,
+      "Bolu": 2,
+      "Erzurum": 2,
+      "Eskişehir": 2,
+      "Muş": 2,
+      "Niğde": 2,
+      "Sinop": 2,
+      "Sivas": 2,
+      "": 1,
+      "Adıyaman": 1,
+      "Aksaray": 1,
+      "Amasya": 1,
+      "Bitlis": 1,
+      "İstanbul": 1,
+      "İzmir": 1,
+      "Kırklareli": 1,
+      "Kütahya": 1,
+      "Rize": 1,
+      "Tokat": 1,
+      "Uşak": 1
+     }
+    }
    },
    "yemek": {
     "pasta": {
@@ -488,15 +568,15 @@
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
    "acik": true,
-   "vurus": 10,
-   "kalan": 6893,
+   "vurus": 11,
+   "kalan": 5809,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 5,
-     "v": 6,
+     "n": 6,
+     "v": 7,
      "k": [
       [
        "yt:@Snoopy-cheryy",
@@ -521,6 +601,11 @@
       [
        "yt:@esinfannn-c9b",
        "Diyarbakır",
+       1
+      ],
+      [
+       "yt:@Maniblink-d8h",
+       "Aydın",
        1
       ]
      ]
@@ -751,6 +836,10 @@
   },
   {
    "ad": "yt:@kero09-r5n",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Maniblink-d8h",
    "puan": 1
   },
   {
