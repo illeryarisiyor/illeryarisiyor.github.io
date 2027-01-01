@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3478,
- "youtube_oy": 1815,
+ "toplam_oy": 3480,
+ "youtube_oy": 1816,
  "tiktok_oy": 4,
- "instagram_oy": 1659,
+ "instagram_oy": 1660,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -35,7 +35,7 @@
    "sira": 5,
    "plaka": 31,
    "il": "Hatay",
-   "oy": 94
+   "oy": 95
   }
  ],
  "iller": [
@@ -282,12 +282,12 @@
   {
    "plaka": 25,
    "il": "Erzurum",
-   "oy": 59,
-   "youtube": 30,
+   "oy": 60,
+   "youtube": 31,
    "tiktok": 0,
    "instagram": 29,
    "facebook": 0,
-   "sira": 24
+   "sira": 23
   },
   {
    "plaka": 26,
@@ -342,10 +342,10 @@
   {
    "plaka": 31,
    "il": "Hatay",
-   "oy": 94,
+   "oy": 95,
    "youtube": 45,
    "tiktok": 1,
-   "instagram": 48,
+   "instagram": 49,
    "facebook": 0,
    "sira": 5
   },
@@ -367,7 +367,7 @@
    "tiktok": 0,
    "instagram": 22,
    "facebook": 0,
-   "sira": 23
+   "sira": 24
   },
   {
    "plaka": 34,
@@ -1423,38 +1423,38 @@
  "bugun": {
   "gun": "2027-01-01",
   "gun_metin": "01.01.2027",
-  "toplam_oy": 10,
+  "toplam_oy": 12,
   "oy_alan_il": 9,
-  "sampiyon": "Şanlıurfa",
+  "sampiyon": "Hatay",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 31,
+    "il": "Hatay",
+    "oy": 2
+   },
+   {
+    "sira": 2,
     "plaka": 63,
     "il": "Şanlıurfa",
     "oy": 2
    },
    {
-    "sira": 2,
+    "sira": 3,
+    "plaka": 25,
+    "il": "Erzurum",
+    "oy": 2
+   },
+   {
+    "sira": 4,
     "plaka": 42,
     "il": "Konya",
     "oy": 1
    },
    {
-    "sira": 3,
+    "sira": 5,
     "plaka": 16,
     "il": "Bursa",
-    "oy": 1
-   },
-   {
-    "sira": 4,
-    "plaka": 31,
-    "il": "Hatay",
-    "oy": 1
-   },
-   {
-    "sira": 5,
-    "plaka": 60,
-    "il": "Tokat",
     "oy": 1
    }
   ],
@@ -1463,24 +1463,24 @@
     1,
     1,
     0,
-    3,
+    5,
     0,
     0
    ],
    "25": [
-    1,
-    1,
+    2,
+    2,
     0,
-    7,
+    3,
     0,
     0
    ],
    "31": [
-    1,
+    2,
     0,
     0,
-    4,
     1,
+    2,
     0
    ],
    "40": [
@@ -1495,7 +1495,7 @@
     1,
     1,
     0,
-    2,
+    4,
     0,
     0
    ],
@@ -1503,7 +1503,7 @@
     1,
     1,
     0,
-    6,
+    7,
     0,
     0
    ],
@@ -1511,7 +1511,7 @@
     1,
     1,
     0,
-    5,
+    6,
     0,
     0
    ],
@@ -1519,7 +1519,7 @@
     2,
     2,
     0,
-    1,
+    2,
     0,
     0
    ],
@@ -1532,7 +1532,7 @@
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Şanlıurfa 2 oyla önde! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Hatay 2 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Konya": {
     "adlar": [
@@ -1560,6 +1560,11 @@
       "ad": "@zyroxs-w5o",
       "p": "yt",
       "link": "https://www.youtube.com/@zyroxs-w5o"
+     },
+     {
+      "ad": "@sadeceMC-m3j",
+      "p": "yt",
+      "link": "https://www.youtube.com/@sadeceMC-m3j"
      }
     ],
     "fazla": 0
@@ -1576,6 +1581,11 @@
    },
    "Hatay": {
     "adlar": [
+     {
+      "ad": "@ahmet___sahan___",
+      "p": "ig",
+      "link": "https://www.instagram.com/ahmet___sahan___"
+     },
      {
       "ad": "@bilal_ozbex_31",
       "p": "ig",
@@ -1637,8 +1647,8 @@
   "artis": 12
  },
  "gun": "2027-01-01",
- "guncelleme": "2027-01-01T08:04:34+03:00",
- "guncelleme_metin": "01.01.2027 08:04",
+ "guncelleme": "2027-01-01T09:04:00+03:00",
+ "guncelleme_metin": "01.01.2027 09:04",
  "yorum": "Konya 196 oyla zirvede, tacı takmış! Dünün yıldızı Bursa, bir günde 12 oy topladı! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -5163,7 +5173,7 @@
      "ad": "@sadeceMC-m3j",
      "p": "yt",
      "link": "https://www.youtube.com/@sadeceMC-m3j",
-     "oy": 4
+     "oy": 5
     },
     {
      "ad": "@nisasareb",
@@ -5792,7 +5802,7 @@
      "ad": "@ahmet___sahan___",
      "p": "ig",
      "link": "https://www.instagram.com/ahmet___sahan___",
-     "oy": 12
+     "oy": 13
     },
     {
      "ad": "@erdemakin_31",
@@ -14439,6 +14449,16 @@
     "link": "https://www.youtube.com/@Miholii1903"
    },
    {
+    "ad": "@ahmet___sahan___",
+    "p": "ig",
+    "gun": 13,
+    "oy": 13,
+    "il": [
+     "Hatay"
+    ],
+    "link": "https://www.instagram.com/ahmet___sahan___"
+   },
+   {
     "ad": "@ZehraYücedağ-h1q",
     "p": "yt",
     "gun": 12,
@@ -14459,16 +14479,6 @@
      "Bitlis"
     ],
     "link": "https://www.instagram.com/weyslo_13"
-   },
-   {
-    "ad": "@ahmet___sahan___",
-    "p": "ig",
-    "gun": 12,
-    "oy": 12,
-    "il": [
-     "Hatay"
-    ],
-    "link": "https://www.instagram.com/ahmet___sahan___"
    }
   ]
  },
