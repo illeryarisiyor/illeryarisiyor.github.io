@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T15:01:34+03:00",
+ "guncelleme": "2027-01-01T15:04:25+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2990,7 +2990,21 @@
    "baslik": "12. TUR",
    "not": "1 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "2 Ocak 08:00",
-   "iller": {}
+   "iller": {
+    "42": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@BAKÜ_BALL"
+      ]
+     }
+    }
+   }
   }
  ]
 }
