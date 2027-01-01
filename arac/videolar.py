@@ -22,6 +22,7 @@ SERILER = [
     ('tkm', 'PLC3651Hdqn5M', '✊ Taş-Kağıt-Makas'),
     ('dev', 'PLLEGYav3Eh3s', '👹 Devi Uyandır'),
     ('efsane11', 'PLERUwLtLWatE', '⚽ Efsane 11'),
+    ('karate', 'PLaL2dGn93IZY', '🥋 İller Karatesi'),
     ('destekci', 'PLMtDKhVzYwoQ', '💛 Sadık Destekçiler'),
     ('yilbasi', 'PLQ9hfFZCwJ9Y', '🎄 Kapı Çalıyor!'),
     ('pazar', 'PLADv2oR344WA', '🎄 Yılbaşı Pazarı'),

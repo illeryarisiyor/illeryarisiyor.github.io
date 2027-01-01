@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hamiyet, Cihan ve Şahika tatamide! İller Karatesi'nin bütün bölümleri ve en sadık yorumcularımız burada.">
+<link rel="canonical" href="https://illeryarisiyor.com/karate">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="İller Yarışıyor">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://illeryarisiyor.com/karate">
+<meta property="og:title" content="İller Karatesi · İller Yarışıyor">
+<meta property="og:description" content="Hamiyet, Cihan ve Şahika tatamide! İller Karatesi'nin bütün bölümleri ve en sadık yorumcularımız burada.">
+<meta property="og:image" content="https://illeryarisiyor.com/paylas-karate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<title>İller Karatesi · İller Yarışıyor</title>
+<link rel="stylesheet" href="ortak.css">
+<script src="adres.js" defer></script>
+<style>
+.wrap{max-width:1000px}
+header{text-align:center;padding:8px 0 4px}
+header h1{margin:0;font-size:clamp(34px,7vw,58px);line-height:1.1;color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
+header img{width:150px;height:150px;display:block;margin:0 auto 6px}
+.sub{color:var(--mut);font-size:17px;margin-top:8px}
+h2{margin:0 0 6px;color:var(--yel);font-size:24px}
+.kutu{padding:16px;margin-top:18px}
+.not{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 10px}
+.sad{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.sad li{display:flex;align-items:center;gap:12px;background:#3C2660;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;min-width:0}
+.sad img{width:44px;height:44px;flex:none}
+.sad b{display:block;font-size:17px;overflow-wrap:anywhere;line-height:1.2}
+.sad small{color:var(--mut);font-size:13px}
+.sad small i{font-style:normal;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="ust">
+  <div class="ust-ic">
+    <a class="logo h" href="./">İller Yarışıyor</a>
+    <div class="menu">
+      <a href="./">Harita</a>
+      <a href="tkm">✊ Taş-Kağıt-Makas</a>
+      <a href="dev">👹 Devi Uyandır</a>
+      <a href="efsane11">⚽ Efsane 11</a>
+      <a href="karate" aria-current="page">🥋 İller Karatesi</a>
+      <a href="gurur">🏆 Gurur Tablosu</a>
+      <a href="rutbeler">🏠 Rütbeler</a>
+      <a href="sss">❓ Sık Sorulanlar</a>
+      <a href="hakkinda">Hakkında</a>
+      <a class="abone h" href="https://www.youtube.com/@illeryarisiyor?sub_confirmation=1" target="_blank" rel="noopener">Abone ol</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header>
+    <img src="karate-amblem.png" alt="İller Karatesi amblemi: Hamiyet, Cihan ve Şahika" width="150" height="150">
+    <h1 class="h">İLLER KARATESİ</h1>
+    <div class="sub">Kupa mı, aşk mı? Hamiyet, Cihan ve Şahika tatamide!</div>
+  </header>
+  <div class="card" id="bolumler" data-bolumler="karate"></div>
+  <div class="card kutu" id="sadik" hidden>
+    <h2 class="h">💛 Sadık yorum yazanlar</h2>
+    <p class="not">Kanalımıza en çok ayrı günde yorum yazan evlatlarım. Yorum yazdığın her farklı gün seni bir basamak yukarı taşır. Liste her gün yenilenir.</p>
+    <ul class="sad" id="sl"></ul>
+    <p class="not" style="margin:12px 0 0">Kendini burada göremedin mi? <a href="rutbeler">Rütbeler sayfasında adını ara</a>, kaç günün kaldığını gör. Adının görünmesini istemiyorsan videolarımızdan birine "adımı kaldır" yaz.</p>
+  </div>
+  <p style="text-align:center;margin-top:18px"><a class="btn yt" href="https://www.youtube.com/playlist?list=PLaL2dGn93IZY" target="_blank" rel="noopener">▶ Bütün bölümler YouTube'da</a></p>
+</div>
+<footer class="alt">
+  <div class="alt-ic">
+    <div><b class="h">İller Yarışıyor</b><br>81 il, tek meydan.</div>
+    <div><a href="./">Harita</a> · <a href="tkm">Taş-Kağıt-Makas</a> · <a href="efsane11">Efsane 11</a> · <a href="karate">İller Karatesi</a> · <a href="sss">Sık Sorulanlar</a> · <a href="hakkinda">Hakkında</a> · <a href="gizlilik">Gizlilik</a></div>
+  </div>
+</footer>
+<script src="videolar.js" defer></script>
+<script src="sayfala.js"></script>
+<script>
+{
+// Sadık yorum yazanlar: rutbe-ara.json (Rütbeler sayfasıyla aynı veri). Hemşehri (8 gün) ve üstü.
+const R=['Konuk','Komşu','Çaydaş','Hemşehri','Gönüldaş','Sırdaş','Yiğit','Usta','Bilge','Kahraman','Çınar','Baş Tacı'],EN_AZ=3;
+const RENK=i=>i<4?'#7FE09A':i<7?'#8EC2FF':i<10?'#D3A6FF':i<11?'#FF9A8F':'#FFD23F',PL={yt:'YouTube',ig:'Instagram',tt:'TikTok',fb:'Facebook'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+fetch('rutbe-ara.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
+  const L=d.k.filter(k=>k[2]>=EN_AZ).sort((a,b)=>b[2]-a[2]||a[3]-b[3]||a[1].localeCompare(b[1],'tr'));
+  if(!L.length)return;
+  document.getElementById('sadik').hidden=false;
+  sayfala(document.getElementById('sl'),L.map(([p,ad,i,,il])=>`<li><img src="rutbe/${i}.png?v=2" alt=""><div style="min-width:0"><b>${esc(ad)}</b><small><i style="color:${RENK(i)}">${R[i]}</i> · ${il.length?esc(il[0])+' · ':''}${PL[p]||''}</small></div></li>`),{adet:12,anahtar:'sadik'});
+}).catch(()=>{});
+}
+</script>
+<script data-goatcounter="https://illeryarisiyor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
