@@ -1,6 +1,6 @@
 {
- "toplam_oy": 3646,
- "youtube_oy": 1909,
+ "toplam_oy": 3647,
+ "youtube_oy": 1910,
  "tiktok_oy": 4,
  "instagram_oy": 1733,
  "facebook_oy": 0,
@@ -672,8 +672,8 @@
   {
    "plaka": 64,
    "il": "Uşak",
-   "oy": 20,
-   "youtube": 13,
+   "oy": 21,
+   "youtube": 14,
    "tiktok": 0,
    "instagram": 7,
    "facebook": 0,
@@ -1431,8 +1431,8 @@
  "bugun": {
   "gun": "2027-01-02",
   "gun_metin": "02.01.2027",
-  "toplam_oy": 3,
-  "oy_alan_il": 3,
+  "toplam_oy": 4,
+  "oy_alan_il": 4,
   "sampiyon": "Bursa",
   "ilk5": [
    {
@@ -1451,6 +1451,12 @@
     "sira": 3,
     "plaka": 52,
     "il": "Ordu",
+    "oy": 1
+   },
+   {
+    "sira": 4,
+    "plaka": 64,
+    "il": "Uşak",
     "oy": 1
    }
   ],
@@ -1478,9 +1484,17 @@
     3,
     1,
     0
+   ],
+   "64": [
+    1,
+    1,
+    0,
+    4,
+    0,
+    0
    ]
   },
-  "yorum": "Bugün şu ana kadar Bursa 1 oyla önde! Ama 3 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Bursa 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bursa": {
     "adlar": [
@@ -1511,13 +1525,23 @@
      }
     ],
     "fazla": 0
+   },
+   "Uşak": {
+    "adlar": [
+     {
+      "ad": "@nurhanozturk9780",
+      "p": "yt",
+      "link": "https://www.youtube.com/@nurhanozturk9780"
+     }
+    ],
+    "fazla": 0
    }
   }
  },
  "yukselen": null,
  "gun": "2027-01-02",
- "guncelleme": "2027-01-02T01:04:31+03:00",
- "guncelleme_metin": "02.01.2027 01:04",
+ "guncelleme": "2027-01-02T02:03:57+03:00",
+ "guncelleme_metin": "02.01.2027 02:03",
  "yorum": "Konya 207 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -14246,7 +14270,7 @@
      "ad": "@nurhanozturk9780",
      "p": "yt",
      "link": "https://www.youtube.com/@nurhanozturk9780",
-     "oy": 2
+     "oy": 3
     },
     {
      "ad": "@nadiguner9243",
