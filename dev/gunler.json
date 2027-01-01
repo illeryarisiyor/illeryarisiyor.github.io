@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T20:05:09+03:00",
+ "guncelleme": "2027-01-01T21:04:40+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5697,
+ "kalan": 5689,
  "bitti": null,
  "onceki": [
   {
@@ -568,15 +568,15 @@
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
    "acik": true,
-   "vurus": 123,
-   "kalan": 5697,
+   "vurus": 131,
+   "kalan": 5689,
    "gizli": {
     "var": true
    },
    "yemek": {
     "dis": {
-     "n": 12,
-     "v": 13,
+     "n": 14,
+     "v": 16,
      "k": [
       [
        "yt:@Snoopy-cheryy",
@@ -637,6 +637,16 @@
        "ig:@ismailcirah07",
        "Antalya",
        1
+      ],
+      [
+       "ig:@senturkumutmete4343",
+       "Kütahya",
+       1
+      ],
+      [
+       "ig:@arslandogus52_",
+       "Ordu",
+       2
       ]
      ]
     },
@@ -688,11 +698,11 @@
      ]
     },
     "pasta": {
-     "n": 12,
-     "v": 16,
+     "n": 14,
+     "v": 19,
      "k": [
       [
-       "yt:@VoleyboltopuOfficalTV-r8m",
+       "yt:@FiatEgea-c3q",
        "Şanlıurfa",
        1
       ],
@@ -749,6 +759,16 @@
       [
        "yt:@MuhammetBozkurt-g9o",
        "Muş",
+       1
+      ],
+      [
+       "ig:@beytullaah0",
+       "Samsun",
+       2
+      ],
+      [
+       "yt:@luiemojicat16cointryballs",
+       "Bursa",
        1
       ]
      ]
@@ -886,6 +906,28 @@
        2
       ]
      ]
+    },
+    "iskilip": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@ahmet___sahan___",
+       "Hatay",
+       1
+      ]
+     ]
+    },
+    "malay": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@OktayYaman-p3e",
+       "Konya",
+       1
+      ]
+     ]
     }
    }
   }
@@ -992,7 +1034,19 @@
    "puan": 3
   },
   {
+   "ad": "ig:@ahmet___sahan___",
+   "puan": 2
+  },
+  {
    "ad": "yt:@AlperGüneş-z1g",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@arslandogus52_",
+   "puan": 2
+  },
+  {
+   "ad": "ig:@beytullaah0",
    "puan": 2
   },
   {
@@ -1068,10 +1122,6 @@
    "puan": 2
   },
   {
-   "ad": "ig:@ahmet___sahan___",
-   "puan": 1
-  },
-  {
    "ad": "yt:@anlguc12",
    "puan": 1
   },
@@ -1144,6 +1194,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@FiatEgea-c3q",
+   "puan": 1
+  },
+  {
    "ad": "yt:@HafsaCivelekoğlu",
    "puan": 1
   },
@@ -1172,6 +1226,10 @@
    "puan": 1
   },
   {
+   "ad": "yt:@luiemojicat16cointryballs",
+   "puan": 1
+  },
+  {
    "ad": "yt:@mehmetoyunda-shorts",
    "puan": 1
   },
@@ -1192,11 +1250,19 @@
    "puan": 1
   },
   {
+   "ad": "yt:@OktayYaman-p3e",
+   "puan": 1
+  },
+  {
    "ad": "ig:@omer.ctn68",
    "puan": 1
   },
   {
    "ad": "yt:@Rabiayarikk",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@senturkumutmete4343",
    "puan": 1
   },
   {
@@ -1217,10 +1283,6 @@
   },
   {
    "ad": "yt:@UmutYT",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@VoleyboltopuOfficalTV-r8m",
    "puan": 1
   },
   {
