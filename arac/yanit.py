@@ -321,6 +321,8 @@ KISI_DOSYA = V / 'izleme' / 'cevaplanan-kisiler.json'
 PENCERE_SAAT = (16, 17, 18)   # cihan 21 Ara: 16:00-19:00 TSI yogun saatler
 PENCERE_AZAMI = 20            # pencerede saatte en fazla cevap
 PENCERE_PAY = 2000            # 11:00-16:00 arasi bu kadar birim pencereye ayrilir (gunduz siniri 5.000)
+SABAH_SAAT = (8, 9)           # cihan 1 Oca 2027: 08:00-10:00 TSI saatlik 10 ve gunluk 7.000 siniri yok (kota 11:00'de yenilenir)
+SABAH_ESIK = 9700             # 10.000'in son 300'u 09:00 ve 10:00 oy sayimina kalir
 SADECE_ILK_CEVAP = True   # cihan 21 Ara: daha once cevap almis kisiye yeni otomatik cevap yok
 
 
@@ -630,6 +632,11 @@ def calis(deneme=False):
     gece = simdi.hour >= 19 or simdi.hour < 11   # cihan 21 Ara: kota artarsa 19:00 sonrasi eski kisilere de
     kalan_saat = ((11 - simdi.hour) % 24) or 1
     donen_tavan = max(0, int((KOTA_ESIK - (KOTA_ESIK if K.toplam() is None else K.toplam())) / 50 / kalan_saat)) if gece else 0
+    sabah = simdi.hour in SABAH_SAAT
+    saat_sinir = YT_SAATLIK
+    if sabah:   # kalan kota bitene kadar; eski kisiye de cevap, ama turda kisi basina tek
+        kota_esik, saat_sinir, donen_tavan = SABAH_ESIK, AZAMI, AZAMI
+    sabah_kisi = set()
     donen = 0
     # cihan 21 Ara: daha once cevap yazilan yorum kimlikleri (otomatik + elle push edilenler); YouTube listesi gec gosterebilir
     kayit = G.oku(LOG) if LOG.exists() else []
@@ -649,8 +656,8 @@ def calis(deneme=False):
     for L in tkm_grup.values():
         tkm_karar.update(tkm_kararlar(L))
     for th in sorted(threads, key=lambda x: x['snippet']['topLevelComment']['snippet']['publishedAt'], reverse=True):
-        if saatte + len(yapilan) >= YT_SAATLIK:
-            print(f'YouTube cevapları durdu: bu saat {saatte + len(yapilan)} / {YT_SAATLIK}'); break
+        if saatte + len(yapilan) >= saat_sinir:
+            print(f'YouTube cevapları durdu: bu saat {saatte + len(yapilan)} / {saat_sinir}'); break
         if not K.yazabilir(50, kota_esik):   # GitHub + bilgisayar toplamı
             print('YouTube cevapları durdu: günlük toplam', K.toplam(), '/', kota_esik); break
         _vid = th['snippet'].get('videoId', '')
@@ -670,6 +677,8 @@ def calis(deneme=False):
             continue
         cevaplar = (th.get('replies') or {}).get('comments', [])
         if any((c['snippet'].get('authorChannelId') or {}).get('value') == KANAL for c in cevaplar):
+            continue
+        if sabah and not tkm and _ozet_kim(sn) in sabah_kisi:
             continue
         if SADECE_ILK_CEVAP and not pencere and not tkm and _ozet_kim(sn) in kisi_set:
             if gece and donen < donen_tavan:
@@ -769,7 +778,7 @@ def calis(deneme=False):
                 w.writerow(yapilan[-1])
         tkm_sayi += tur == 'tkm-oyun'
         if _ozet_kim(sn):
-            kisi_set.add(_ozet_kim(sn))
+            kisi_set.add(_ozet_kim(sn)); sabah_kisi.add(_ozet_kim(sn))
     if SADECE_ILK_CEVAP and not deneme:
         kisileri_yaz(kisi_set)
     print(f'yanıt: daha önce cevap almış {ilk_atlanan} kişinin yorumu atlandı (sadece ilk cevap kuralı); son anda kanal cevabı görülen: {canli_atlanan}')
