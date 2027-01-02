@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3650,
- "youtube_oy": 1911,
+ "toplam_oy": 3654,
+ "youtube_oy": 1913,
  "tiktok_oy": 4,
- "instagram_oy": 1735,
+ "instagram_oy": 1737,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -11,7 +11,7 @@
    "sira": 1,
    "plaka": 42,
    "il": "Konya",
-   "oy": 207
+   "oy": 208
   },
   {
    "sira": 2,
@@ -162,10 +162,10 @@
   {
    "plaka": 13,
    "il": "Bitlis",
-   "oy": 56,
+   "oy": 57,
    "youtube": 29,
    "tiktok": 0,
-   "instagram": 27,
+   "instagram": 28,
    "facebook": 0,
    "sira": 27
   },
@@ -432,10 +432,10 @@
   {
    "plaka": 40,
    "il": "Kırşehir",
-   "oy": 22,
+   "oy": 23,
    "youtube": 11,
    "tiktok": 0,
-   "instagram": 11,
+   "instagram": 12,
    "facebook": 0,
    "sira": 62
   },
@@ -452,8 +452,8 @@
   {
    "plaka": 42,
    "il": "Konya",
-   "oy": 207,
-   "youtube": 122,
+   "oy": 208,
+   "youtube": 123,
    "tiktok": 0,
    "instagram": 85,
    "facebook": 0,
@@ -732,8 +732,8 @@
   {
    "plaka": 70,
    "il": "Karaman",
-   "oy": 21,
-   "youtube": 5,
+   "oy": 22,
+   "youtube": 6,
    "tiktok": 0,
    "instagram": 16,
    "facebook": 0,
@@ -1431,38 +1431,38 @@
  "bugun": {
   "gun": "2027-01-02",
   "gun_metin": "02.01.2027",
-  "toplam_oy": 7,
-  "oy_alan_il": 7,
-  "sampiyon": "Bursa",
+  "toplam_oy": 11,
+  "oy_alan_il": 11,
+  "sampiyon": "Konya",
   "ilk5": [
    {
     "sira": 1,
+    "plaka": 42,
+    "il": "Konya",
+    "oy": 1
+   },
+   {
+    "sira": 2,
     "plaka": 16,
     "il": "Bursa",
     "oy": 1
    },
    {
-    "sira": 2,
+    "sira": 3,
     "plaka": 1,
     "il": "Adana",
     "oy": 1
    },
    {
-    "sira": 3,
+    "sira": 4,
     "plaka": 44,
     "il": "Malatya",
     "oy": 1
    },
    {
-    "sira": 4,
-    "plaka": 10,
-    "il": "Balıkesir",
-    "oy": 1
-   },
-   {
     "sira": 5,
-    "plaka": 26,
-    "il": "Eskişehir",
+    "plaka": 13,
+    "il": "Bitlis",
     "oy": 1
    }
   ],
@@ -1471,7 +1471,7 @@
     1,
     0,
     0,
-    2,
+    3,
     1,
     0
    ],
@@ -1479,7 +1479,15 @@
     1,
     0,
     0,
-    4,
+    6,
+    1,
+    0
+   ],
+   "13": [
+    1,
+    0,
+    0,
+    5,
     1,
     0
    ],
@@ -1487,7 +1495,7 @@
     1,
     1,
     0,
-    1,
+    2,
     0,
     0
    ],
@@ -1495,7 +1503,23 @@
     1,
     1,
     0,
-    5,
+    7,
+    0,
+    0
+   ],
+   "40": [
+    1,
+    0,
+    0,
+    9,
+    1,
+    0
+   ],
+   "42": [
+    1,
+    1,
+    0,
+    1,
     0,
     0
    ],
@@ -1503,7 +1527,7 @@
     1,
     1,
     0,
-    3,
+    4,
     0,
     0
    ],
@@ -1511,7 +1535,7 @@
     1,
     0,
     0,
-    6,
+    8,
     1,
     0
    ],
@@ -1519,13 +1543,41 @@
     1,
     1,
     0,
-    7,
+    11,
+    0,
+    0
+   ],
+   "70": [
+    1,
+    1,
+    0,
+    10,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Bursa 1 oyla önde! Ama 7 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Konya 1 oyla önde! Ama 11 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
+   "Bitlis": {
+    "adlar": [
+     {
+      "ad": "@azra_ecrin_drdrn",
+      "p": "ig",
+      "link": "https://www.instagram.com/azra_ecrin_drdrn"
+     }
+    ],
+    "fazla": 0
+   },
+   "Konya": {
+    "adlar": [
+     {
+      "ad": "@MuratAliArıgut",
+      "p": "yt",
+      "link": "https://www.youtube.com/@MuratAliArıgut"
+     }
+    ],
+    "fazla": 0
+   },
    "Bursa": {
     "adlar": [
      {
@@ -1552,6 +1604,16 @@
       "ad": "@yeterinan6799",
       "p": "yt",
       "link": "https://www.youtube.com/@yeterinan6799"
+     }
+    ],
+    "fazla": 0
+   },
+   "Kırşehir": {
+    "adlar": [
+     {
+      "ad": "@srnhuso",
+      "p": "ig",
+      "link": "https://www.instagram.com/srnhuso"
      }
     ],
     "fazla": 0
@@ -1586,6 +1648,16 @@
     ],
     "fazla": 0
    },
+   "Karaman": {
+    "adlar": [
+     {
+      "ad": "@Milanfans_btw",
+      "p": "yt",
+      "link": "https://www.youtube.com/@Milanfans_btw"
+     }
+    ],
+    "fazla": 0
+   },
    "Uşak": {
     "adlar": [
      {
@@ -1600,9 +1672,9 @@
  },
  "yukselen": null,
  "gun": "2027-01-02",
- "guncelleme": "2027-01-02T09:03:48+03:00",
- "guncelleme_metin": "02.01.2027 09:03",
- "yorum": "Konya 207 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
+ "guncelleme": "2027-01-02T10:03:45+03:00",
+ "guncelleme_metin": "02.01.2027 10:03",
+ "yorum": "Konya 208 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
    "adlar": [
@@ -1725,6 +1797,11 @@
      "ad": "@volgvaryok",
      "p": "yt",
      "link": "https://www.youtube.com/@volgvaryok"
+    },
+    {
+     "ad": "@azra_ecrin_drdrn",
+     "p": "ig",
+     "link": "https://www.instagram.com/azra_ecrin_drdrn"
     }
    ],
    "fazla": 0
@@ -2342,6 +2419,11 @@
      "ad": "@mehmeteminadibelli15",
      "p": "ig",
      "link": "https://www.instagram.com/mehmeteminadibelli15"
+    },
+    {
+     "ad": "@MuratAliArıgut",
+     "p": "yt",
+     "link": "https://www.youtube.com/@MuratAliArıgut"
     }
    ],
    "fazla": 0
@@ -7689,7 +7771,7 @@
      "ad": "@srnhuso",
      "p": "ig",
      "link": "https://www.instagram.com/srnhuso",
-     "oy": 5
+     "oy": 6
     },
     {
      "ad": "@hiratosun86",
@@ -13858,7 +13940,8 @@
     {
      "ad": "@Milanfans_btw",
      "p": "yt",
-     "link": "https://www.youtube.com/@Milanfans_btw"
+     "link": "https://www.youtube.com/@Milanfans_btw",
+     "oy": 2
     }
    ],
    "fazla": 0
