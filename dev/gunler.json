@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T10:03:50+03:00",
+ "guncelleme": "2027-01-02T11:04:02+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5636,
+ "kalan": 5623,
  "bitti": null,
  "onceki": [
   {
@@ -983,8 +983,8 @@
    "baslik": "3. GÜN",
    "tarih": "2 Ocak",
    "acik": true,
-   "vurus": 4,
-   "kalan": 5636,
+   "vurus": 17,
+   "kalan": 5623,
    "gizli": {
     "var": true
    },
@@ -1032,6 +1032,38 @@
        1
       ]
      ]
+    },
+    "hamsi": {
+     "n": 3,
+     "v": 12,
+     "k": [
+      [
+       "yt:@Berkaygültekingd5os",
+       "Aydın",
+       3
+      ],
+      [
+       "yt:@Milanfans_btw",
+       "Karaman",
+       3
+      ],
+      [
+       "yt:@BarbarosCilli",
+       "Zonguldak",
+       6
+      ]
+     ]
+    },
+    "dis": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@Çiğdem-h6w8v",
+       "Muş",
+       1
+      ]
+     ]
     }
    }
   }
@@ -1048,6 +1080,10 @@
   {
    "ad": "ig:@ruzgaremin61",
    "puan": 12
+  },
+  {
+   "ad": "yt:@BarbarosCilli",
+   "puan": 10
   },
   {
    "ad": "yt:@Maho61ts",
@@ -1130,10 +1166,6 @@
    "puan": 4
   },
   {
-   "ad": "yt:@BarbarosCilli",
-   "puan": 4
-  },
-  {
    "ad": "ig:@cagan_esen55",
    "puan": 4
   },
@@ -1154,7 +1186,15 @@
    "puan": 4
   },
   {
+   "ad": "yt:@Berkaygültekingd5os",
+   "puan": 3
+  },
+  {
    "ad": "yt:@FarukyasınBuşgut",
+   "puan": 3
+  },
+  {
+   "ad": "yt:@Milanfans_btw",
    "puan": 3
   },
   {
@@ -1275,6 +1315,10 @@
   },
   {
    "ad": "yt:@B4SICI",
+   "puan": 1
+  },
+  {
+   "ad": "yt:@Çiğdem-h6w8v",
    "puan": 1
   },
   {
