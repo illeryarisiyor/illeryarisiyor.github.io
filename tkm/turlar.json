@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T03:04:41+03:00",
+ "guncelleme": "2027-01-02T04:04:16+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -3251,7 +3251,21 @@
    "baslik": "13. TUR",
    "not": "2 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "3 Ocak 08:00",
-   "iller": {}
+   "iller": {
+    "6": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@arda.cgld"
+      ]
+     }
+    }
+   }
   }
  ]
 }

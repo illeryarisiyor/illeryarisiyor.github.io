@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T03:04:53+03:00",
+ "guncelleme": "2027-01-02T04:04:25+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5637,
+ "kalan": 5636,
  "bitti": null,
  "onceki": [
   {
@@ -983,8 +983,8 @@
    "baslik": "3. GÜN",
    "tarih": "2 Ocak",
    "acik": true,
-   "vurus": 3,
-   "kalan": 5637,
+   "vurus": 4,
+   "kalan": 5636,
    "gizli": {
     "var": true
    },
@@ -1018,6 +1018,17 @@
       [
        "yt:@yeterinan6799",
        "Malatya",
+       1
+      ]
+     ]
+    },
+    "kuymak": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@erennurdan_",
+       "Balıkesir",
        1
       ]
      ]
@@ -1288,6 +1299,10 @@
   },
   {
    "ad": "yt:@emrullahceylan1379",
+   "puan": 1
+  },
+  {
+   "ad": "ig:@erennurdan_",
    "puan": 1
   },
   {

@@ -1,8 +1,8 @@
 {
- "toplam_oy": 3647,
+ "toplam_oy": 3648,
  "youtube_oy": 1910,
  "tiktok_oy": 4,
- "instagram_oy": 1733,
+ "instagram_oy": 1734,
  "facebook_oy": 0,
  "oy_alan_il": 81,
  "lider": "Konya",
@@ -132,10 +132,10 @@
   {
    "plaka": 10,
    "il": "Balıkesir",
-   "oy": 47,
+   "oy": 48,
    "youtube": 24,
    "tiktok": 0,
-   "instagram": 23,
+   "instagram": 24,
    "facebook": 0,
    "sira": 31
   },
@@ -965,7 +965,7 @@
     2,
     2,
     0,
-    36,
+    34,
     0,
     0
    ],
@@ -1237,7 +1237,7 @@
     2,
     1,
     0,
-    35,
+    36,
     1,
     0
    ],
@@ -1381,7 +1381,7 @@
     2,
     0,
     0,
-    34,
+    35,
     2,
     0
    ],
@@ -1431,8 +1431,8 @@
  "bugun": {
   "gun": "2027-01-02",
   "gun_metin": "02.01.2027",
-  "toplam_oy": 4,
-  "oy_alan_il": 4,
+  "toplam_oy": 5,
+  "oy_alan_il": 5,
   "sampiyon": "Bursa",
   "ilk5": [
    {
@@ -1449,18 +1449,32 @@
    },
    {
     "sira": 3,
+    "plaka": 10,
+    "il": "Balıkesir",
+    "oy": 1
+   },
+   {
+    "sira": 4,
     "plaka": 52,
     "il": "Ordu",
     "oy": 1
    },
    {
-    "sira": 4,
+    "sira": 5,
     "plaka": 64,
     "il": "Uşak",
     "oy": 1
    }
   ],
   "oylar": {
+   "10": [
+    1,
+    0,
+    0,
+    3,
+    1,
+    0
+   ],
    "16": [
     1,
     1,
@@ -1481,7 +1495,7 @@
     1,
     0,
     0,
-    3,
+    4,
     1,
     0
    ],
@@ -1489,12 +1503,12 @@
     1,
     1,
     0,
-    4,
+    5,
     0,
     0
    ]
   },
-  "yorum": "Bugün şu ana kadar Bursa 1 oyla önde! Ama 4 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
+  "yorum": "Bugün şu ana kadar Bursa 1 oyla önde! Ama 5 il başa baş, bir oy her şeyi değiştirir! Gün bitmeden ilini yaz, yıldızı sen kap! Bugünün yıldızı gece 00:00'da belli oluyor. Abone olmayı da unutma evladım! 🔔",
   "isteyenler": {
    "Bursa": {
     "adlar": [
@@ -1512,6 +1526,16 @@
       "ad": "@yeterinan6799",
       "p": "yt",
       "link": "https://www.youtube.com/@yeterinan6799"
+     }
+    ],
+    "fazla": 0
+   },
+   "Balıkesir": {
+    "adlar": [
+     {
+      "ad": "@erennurdan_",
+      "p": "ig",
+      "link": "https://www.instagram.com/erennurdan_"
      }
     ],
     "fazla": 0
@@ -1540,8 +1564,8 @@
  },
  "yukselen": null,
  "gun": "2027-01-02",
- "guncelleme": "2027-01-02T03:04:40+03:00",
- "guncelleme_metin": "02.01.2027 03:04",
+ "guncelleme": "2027-01-02T04:04:15+03:00",
+ "guncelleme_metin": "02.01.2027 04:04",
  "yorum": "Konya 207 oyla zirvede, tacı takmış! Dünün yıldızı da yine Konya! 81 ilin hepsi haritada! Şimdi sıra zirvede; her gün ilini yaz, yukarı taşı! Abone olmayı da unutma evladım! 🔔",
  "isteyenler": {
   "Bitlis": {
@@ -9201,6 +9225,11 @@
      "ad": "@SümeyraÇiçek-k1k",
      "p": "yt",
      "link": "https://www.youtube.com/@SümeyraÇiçek-k1k"
+    },
+    {
+     "ad": "@erennurdan_",
+     "p": "ig",
+     "link": "https://www.instagram.com/erennurdan_"
     }
    ],
    "fazla": 0
