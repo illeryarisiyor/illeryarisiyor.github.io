@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T14:04:47+03:00",
+ "guncelleme": "2027-01-02T15:04:09+03:00",
  "bekleyen": null,
  "kayitlar": [
   {
@@ -17,6 +17,16 @@
    "il": "Konya",
    "plaka": 42,
    "oy": 12
+  },
+  {
+   "gun": "2027-01-01",
+   "aciklama": "2027-01-02T15:00+03:00",
+   "kupa": "tkm",
+   "il": "Bursa",
+   "plaka": 16,
+   "puan": 15,
+   "tur": 12,
+   "sezon": 1
   },
   {
    "gun": "2026-12-31",
