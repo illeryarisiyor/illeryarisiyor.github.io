@@ -134,9 +134,9 @@ const bin=n=>n.toLocaleString('tr-TR'),PL={yt:'YouTube',ig:'Instagram',tt:'TikTo
 const rozet=i=>i?`<img src="rutbe/${i}.png?v=2" alt="">`:'<span class="bos"></span>';
 let K=[],sayfa=0,ARA=false,SEC=null,IL={},TOP=[];
 const top_=c=>c.reduce((a,b)=>a+b,0);
-const satir=([p,ad,i,kalan,iller],yol)=>{const s=R[i+1],top=s?s[1]-R[i][1]:0;
+const satir=([p,ad,i,kalan,iller])=>{const s=R[i+1],top=s?s[1]-R[i][1]:0;
   return `<div class="kisi">${rozet(i)}<div><span class="ad">${esc(ad)}</span><small>${iller.length?esc(iller.join(', ')):'İli belli değil'} · ${PL[p]}</small></div><b class="r h" style="color:${RENK(i)}">${R[i][0]}</b>${
-    !yol?'':s?`<div class="yol"><div class="cub"><i style="width:${Math.max(4,Math.round(100*(top-kalan)/top))}%"></i></div><p><b>${s[0]}</b> rütbesine <b>${kalan} gün</b> kaldı.</p></div>`:'<div class="yol"><p>En yüksek rütbe. Baş tacımızsın!</p></div>'}</div>`};
+    s?`<div class="yol"><div class="cub"><i style="width:${Math.max(4,Math.round(100*(top-kalan)/top))}%"></i></div><p><b>${s[0]}</b> rütbesine <b>${kalan} gün</b> kaldı.</p></div>`:'<div class="yol"><p>En yüksek rütbe. Baş tacımızsın!</p></div>'}</div>`};
 function bilgi(p){
   const [ad,c]=p?IL[p]:['Türkiye',TOP],n=top_(c);
   $('bil').innerHTML=`<h2 class="h">${esc(ad)}</h2><p class="t"><b class="h">${bin(n)}</b> kişi</p>`+(n?'<ul>'+c.map((x,i)=>x?`<li style="color:${RENK(i)}">${rozet(i)}<span>${R[i][0]}</span><span>${bin(x)}</span></li>`:'').reverse().join('')+'</ul>':`<p class="not">Henüz kimse yazmadı. Yorumlara “${esc(ad)}” yaz, ilk sen ol!</p>`)
@@ -169,13 +169,13 @@ function ciz(){
   if(ara){
     L.sort((a,b)=>(b[5]===q)-(a[5]===q)||b[5].startsWith(q)-a[5].startsWith(q)||b[2]-a[2]||a[5].localeCompare(b[5],'tr'));
     $('sb').textContent=L.length?`${bin(L.length)} kişi bulundu`:'Bu adı bulamadık';
-    $('liste').innerHTML=dilim(L).map(k=>satir(k,true)).join('')
+    $('liste').innerHTML=dilim(L).map(satir).join('')
       ||`<p class="bosluk">Adını yorumda göründüğü gibi yaz.${il||rt!==''?' İl ve rütbe seçimini de kaldırıp dene.':''}<br>İlk kez bugün yazdıysan yarın burada olursun.</p>`;
     return}
   const G=KONUK_LISTEDE?L:L.filter(k=>k[2]),kon=L.length-G.length;
   G.sort((a,b)=>b[2]-a[2]||a[5].localeCompare(b[5],'tr'));
   $('sb').textContent=[il,rt===''?'':R[rt][0]].filter(Boolean).join(' · ')+`: ${bin(L.length)} kişi`;
-  $('liste').innerHTML=dilim(G).map(k=>satir(k)).join('')
+  $('liste').innerHTML=dilim(G).map(satir).join('')
     +(kon?`<p class="bosluk">${G.length?'Ayrıca ':''}${bin(kon)} Konuk var. Konuklar listede yazılmaz, adını arayan kendini bulur.<br><b>İkinci gün de yaz, Komşu ol, adın listeye girsin!</b></p>`:'')
     ||'<p class="bosluk">Burada henüz kimse yok. İlk sen ol!</p>';}
 const yeni=()=>{sayfa=0;ciz()};
