@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T16:04:40+03:00",
+ "guncelleme": "2027-01-02T17:04:55+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5617,
+ "kalan": 4442,
  "bitti": null,
  "onceki": [
   {
@@ -568,10 +568,89 @@
    "baslik": "2. GÜN",
    "tarih": "1 Ocak",
    "acik": false,
-   "vurus": 180,
-   "kalan": 5640,
+   "vurus": 230,
+   "kalan": 4469,
    "gizli": {
-    "var": true
+    "var": true,
+    "yemekler": [
+     "lazboregi",
+     "sarma",
+     "cay"
+    ],
+    "kursu": [
+     [
+      "yt:@Zeynep-r9u3x",
+      "Bingöl",
+      "cay",
+      true,
+      250
+     ],
+     [
+      "yt:@Yusuf-u9h2y",
+      "",
+      "sarma",
+      true,
+      150
+     ],
+     [
+      "yt:@babaprodevran02",
+      "Gaziantep",
+      "kuymak",
+      false,
+      100
+     ]
+    ],
+    "atis": 500,
+    "hamiyet": {
+     "yorum": 76,
+     "begeni": 48,
+     "takip": 32,
+     "can": 492,
+     "toplam": {
+      "youtube": 370,
+      "instagram": 352
+     }
+    },
+    "roket": {
+     "can": 129,
+     "iller": {
+      "Bursa": 10,
+      "Konya": 10,
+      "Muş": 10,
+      "Trabzon": 10,
+      "Mardin": 8,
+      "Samsun": 7,
+      "Tokat": 7,
+      "Afyonkarahisar": 5,
+      "Bayburt": 5,
+      "Hatay": 5,
+      "": 4,
+      "Isparta": 4,
+      "Kayseri": 4,
+      "Malatya": 4,
+      "Aydın": 3,
+      "Gaziantep": 3,
+      "Niğde": 3,
+      "Amasya": 2,
+      "Antalya": 2,
+      "Balıkesir": 2,
+      "Bingöl": 2,
+      "Bolu": 2,
+      "Denizli": 2,
+      "Ordu": 2,
+      "Şanlıurfa": 2,
+      "Tekirdağ": 2,
+      "Bartın": 1,
+      "Burdur": 1,
+      "Çorum": 1,
+      "Diyarbakır": 1,
+      "Eskişehir": 1,
+      "Gümüşhane": 1,
+      "Kilis": 1,
+      "Kütahya": 1,
+      "Yalova": 1
+     }
+    }
    },
    "yemek": {
     "dis": {
@@ -693,12 +772,12 @@
     },
     "cay": {
      "n": 1,
-     "v": 1,
+     "v": 3,
      "k": [
       [
        "yt:@Zeynep-r9u3x",
        "Bingöl",
-       1
+       3
       ]
      ]
     },
@@ -827,27 +906,27 @@
     },
     "sarma": {
      "n": 4,
-     "v": 24,
+     "v": 72,
      "k": [
       [
        "yt:@Yusuf-u9h2y",
        "",
-       4
+       12
       ],
       [
        "yt:@KaderOlam-g1r",
        "Mardin",
-       4
+       12
       ],
       [
        "yt:@bike_60",
        "Tokat",
-       8
+       24
       ],
       [
        "yt:@EymenboraEr",
        "Tokat",
-       8
+       24
       ]
      ]
     },
@@ -983,8 +1062,8 @@
    "baslik": "3. GÜN",
    "tarih": "2 Ocak",
    "acik": true,
-   "vurus": 23,
-   "kalan": 5617,
+   "vurus": 27,
+   "kalan": 4442,
    "gizli": {
     "var": true
    },
@@ -1012,13 +1091,18 @@
      ]
     },
     "etliekmek": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 4,
      "k": [
       [
        "yt:@yeterinan6799",
        "Malatya",
-       1
+       2
+      ],
+      [
+       "ig:@tograa_124",
+       "Konya",
+       2
       ]
      ]
     },
@@ -1055,12 +1139,17 @@
      ]
     },
     "dis": {
-     "n": 1,
-     "v": 1,
+     "n": 2,
+     "v": 2,
      "k": [
       [
        "yt:@Çiğdem-h6w8v",
        "Muş",
+       1
+      ],
+      [
+       "yt:@Eymeen-d6b",
+       "Niğde",
        1
       ]
      ]
@@ -1114,15 +1203,27 @@
  ],
  "kisiler": [
   {
+   "ad": "yt:@EymenboraEr",
+   "puan": 28
+  },
+  {
+   "ad": "yt:@bike_60",
+   "puan": 24
+  },
+  {
    "ad": "yt:@ALEVTEAM",
    "puan": 16
   },
   {
-   "ad": "yt:@EymenboraEr",
+   "ad": "yt:@KaderOlam-g1r",
    "puan": 12
   },
   {
    "ad": "ig:@ruzgaremin61",
+   "puan": 12
+  },
+  {
+   "ad": "yt:@Yusuf-u9h2y",
    "puan": 12
   },
   {
@@ -1132,10 +1233,6 @@
   {
    "ad": "yt:@Maho61ts",
    "puan": 10
-  },
-  {
-   "ad": "yt:@bike_60",
-   "puan": 8
   },
   {
    "ad": "yt:@Ecrin_dayi",
@@ -1222,14 +1319,6 @@
    "puan": 4
   },
   {
-   "ad": "yt:@KaderOlam-g1r",
-   "puan": 4
-  },
-  {
-   "ad": "yt:@Yusuf-u9h2y",
-   "puan": 4
-  },
-  {
    "ad": "yt:@AlperGüneş-z1g",
    "puan": 3
   },
@@ -1243,6 +1332,10 @@
   },
   {
    "ad": "yt:@Milanfans_btw",
+   "puan": 3
+  },
+  {
+   "ad": "yt:@Zeynep-r9u3x",
    "puan": 3
   },
   {
@@ -1279,6 +1372,10 @@
   },
   {
    "ad": "yt:@EmirTüysüz-p3t5j",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@Eymeen-d6b",
    "puan": 2
   },
   {
@@ -1322,11 +1419,19 @@
    "puan": 2
   },
   {
+   "ad": "ig:@tograa_124",
+   "puan": 2
+  },
+  {
    "ad": "yt:@user-ku8xp9dr5w",
    "puan": 2
   },
   {
    "ad": "yt:@YarenÇiftçi-o9s",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@yeterinan6799",
    "puan": 2
   },
   {
@@ -1411,10 +1516,6 @@
   },
   {
    "ad": "yt:@esinfannn-c9b",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@Eymeen-d6b",
    "puan": 1
   },
   {
@@ -1514,15 +1615,7 @@
    "puan": 1
   },
   {
-   "ad": "yt:@yeterinan6799",
-   "puan": 1
-  },
-  {
    "ad": "ig:@yigiterol.altuntas",
-   "puan": 1
-  },
-  {
-   "ad": "yt:@Zeynep-r9u3x",
    "puan": 1
   },
   {

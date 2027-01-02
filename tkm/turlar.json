@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T16:04:30+03:00",
+ "guncelleme": "2027-01-02T17:04:42+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -3253,6 +3253,19 @@
    "not": "2 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "3 Ocak 08:00",
    "iller": {
+    "1": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@Hiraaaaa24q"
+      ]
+     }
+    },
     "2": {
      "c": {
       "tas": 1,
@@ -3305,6 +3318,19 @@
       ]
      }
     },
+    "20": {
+     "c": {
+      "tas": 0,
+      "kagit": 1,
+      "makas": 0
+     },
+     "e": "kagit",
+     "k": {
+      "kagit": [
+       "ig:@farukyasin24"
+      ]
+     }
+    },
     "23": {
      "c": {
       "tas": 0,
@@ -3344,6 +3370,19 @@
       ]
      }
     },
+    "31": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@wraymnsr"
+      ]
+     }
+    },
     "34": {
      "c": {
       "tas": 1,
@@ -3372,17 +3411,47 @@
     },
     "42": {
      "c": {
-      "tas": 0,
+      "tas": 1,
       "kagit": 1,
       "makas": 1
      },
      "e": "kagit",
      "k": {
+      "tas": [
+       "ig:@yusuf_424214"
+      ],
       "kagit": [
        "yt:@Ecrin_dayi"
       ],
       "makas": [
        "yt:@LGStaktigiverin"
+      ]
+     }
+    },
+    "46": {
+     "c": {
+      "tas": 2,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "yt:@3brwrr.aksuuu",
+       "ig:@tr_levron"
+      ]
+     }
+    },
+    "47": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@GulceAgalday-cz8tx"
       ]
      }
     },
@@ -3409,6 +3478,19 @@
      "k": {
       "tas": [
        "ig:@o.y.k.uc"
+      ]
+     }
+    },
+    "66": {
+     "c": {
+      "tas": 0,
+      "kagit": 0,
+      "makas": 1
+     },
+     "e": "makas",
+     "k": {
+      "makas": [
+       "yt:@erenayince6157"
       ]
      }
     },
