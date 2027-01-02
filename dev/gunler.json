@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T11:04:02+03:00",
+ "guncelleme": "2027-01-02T12:04:00+03:00",
  "bolge": {
   "id": "karadeniz",
   "ad": "Karadeniz",
@@ -26,7 +26,7 @@
   ]
  },
  "final": 500,
- "kalan": 5623,
+ "kalan": 5619,
  "bitti": null,
  "onceki": [
   {
@@ -983,8 +983,8 @@
    "baslik": "3. GÜN",
    "tarih": "2 Ocak",
    "acik": true,
-   "vurus": 17,
-   "kalan": 5623,
+   "vurus": 21,
+   "kalan": 5619,
    "gizli": {
     "var": true
    },
@@ -1061,6 +1061,39 @@
       [
        "yt:@Çiğdem-h6w8v",
        "Muş",
+       1
+      ]
+     ]
+    },
+    "cay": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "ig:@ismetaramcetin",
+       "Batman",
+       1
+      ]
+     ]
+    },
+    "leblebi": {
+     "n": 1,
+     "v": 2,
+     "k": [
+      [
+       "yt:@yunjin-v2n",
+       "Çorum",
+       2
+      ]
+     ]
+    },
+    "malay": {
+     "n": 1,
+     "v": 1,
+     "k": [
+      [
+       "yt:@AlperGüneş-z1g",
+       "Elazığ",
        1
       ]
      ]
@@ -1186,6 +1219,10 @@
    "puan": 4
   },
   {
+   "ad": "yt:@AlperGüneş-z1g",
+   "puan": 3
+  },
+  {
    "ad": "yt:@Berkaygültekingd5os",
    "puan": 3
   },
@@ -1203,10 +1240,6 @@
   },
   {
    "ad": "ig:@ahmet___sahan___",
-   "puan": 2
-  },
-  {
-   "ad": "yt:@AlperGüneş-z1g",
    "puan": 2
   },
   {
@@ -1246,6 +1279,10 @@
    "puan": 2
   },
   {
+   "ad": "ig:@ismetaramcetin",
+   "puan": 2
+  },
+  {
    "ad": "yt:@JJKDOUBLE",
    "puan": 2
   },
@@ -1275,6 +1312,10 @@
   },
   {
    "ad": "yt:@YarenÇiftçi-o9s",
+   "puan": 2
+  },
+  {
+   "ad": "yt:@yunjin-v2n",
    "puan": 2
   },
   {
@@ -1375,10 +1416,6 @@
   },
   {
    "ad": "ig:@ismailcirah07",
-   "puan": 1
-  },
-  {
-   "ad": "ig:@ismetaramcetin",
    "puan": 1
   },
   {

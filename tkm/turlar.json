@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T11:03:49+03:00",
+ "guncelleme": "2027-01-02T12:03:54+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -3252,6 +3252,19 @@
    "not": "2 Oca 24:00'a kadar oy açık · eller her saat güncellenir",
    "acilis": "3 Ocak 08:00",
    "iller": {
+    "2": {
+     "c": {
+      "tas": 1,
+      "kagit": 0,
+      "makas": 0
+     },
+     "e": "tas",
+     "k": {
+      "tas": [
+       "ig:@eskicibesime"
+      ]
+     }
+    },
     "6": {
      "c": {
       "tas": 1,
