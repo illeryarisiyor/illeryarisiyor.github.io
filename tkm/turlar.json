@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-02T14:04:39+03:00",
+ "guncelleme": "2027-01-02T15:00:42+03:00",
  "turlar": [
   {
    "tur": 1,
@@ -2988,8 +2988,9 @@
   {
    "tur": 12,
    "baslik": "12. TUR",
-   "not": "Oylar sayıldı · sonuç 2 Ocak 15:00 videosunda",
+   "not": "Kesin sonuç · Hamiyet 2 Ocak 15:00 videosunda açtı",
    "acilis": "2 Ocak 15:00",
+   "hamiyet": "makas",
    "iller": {
     "6": {
      "c": {
